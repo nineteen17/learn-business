@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GLOSSARY, GLOSSARY_MAP, type GlossaryEntry } from "@/data/glossary";
-import { AID_MAP, MEMORY_AIDS, aidPart, aidsForTerm } from "@/data/memoryAids";
+import { AID_GROUPS, AID_MAP, MEMORY_AIDS, aidPart, aidsForTerm } from "@/data/memoryAids";
 import { DRILLS, DRILL_MAP, maskTerm } from "@/data/study/drills";
 import { DRILL_GROUPS, type DrillGroup } from "@/data/study/core";
 import { DrillRun, makeSet, type RunItem } from "./DrillRun";
@@ -87,6 +87,9 @@ export function Study() {
     // ?drill=key (a lesson's "Practise this" link) starts that drill straight away
     const k = q.get("drill");
     if (k && DRILL_MAP[k]) setRun(drillRun(k));
+    // ?aids=nz (from the memory aids page) browses that group's memory aids as flashcards
+    const g = q.get("aids");
+    if (g && g in AID_GROUPS) setBrowse(MEMORY_AIDS.filter((a) => a.group === g).sort((a, b) => aidPart(a) - aidPart(b)).map((a) => `a:${a.key}`));
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
@@ -113,7 +116,10 @@ export function Study() {
   }, [scope, settings.dir, settings.aids, settings.parts]);
   const due = ids.filter((id) => isDue(data.cards[id], today));
   const fresh = ids.filter((id) => !data.cards[id]);
-  const known = scope.filter((e) => isKnown(data.cards[`f:${e.key}`])).length;
+  // known: each term (by its term → meaning card) and each memory aid in the chosen set
+  const aidIds = ids.filter((id) => id.startsWith("a:"));
+  const knownTotal = scope.length + aidIds.length;
+  const known = scope.filter((e) => isKnown(data.cards[`f:${e.key}`])).length + aidIds.filter((id) => isKnown(data.cards[id])).length;
   const missedDue = today ? dueMissed(data, today).filter((m) => DRILL_MAP[m.drill]) : [];
 
   /** Today's review: missed questions that are due, then a few new ones from across the course, weakest drills first */
@@ -177,7 +183,7 @@ export function Study() {
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Due for review" value={due.length} note="cards you've seen before, ready to recall again" />
         <Stat label="Seen" value={`${ids.length - fresh.length} / ${ids.length}`} note={`cards you've studied at least once. ${fresh.length} not seen yet: up to ${Math.min(settings.newCount, fresh.length)} join each session`} />
-        <Stat label="Known" value={`${known} / ${scope.length}`} note="terms you've recalled well over a week or more" />
+        <Stat label="Known" value={`${known} / ${knownTotal}`} note={aidIds.length ? "terms and memory aids you've recalled well over a week or more" : "terms you've recalled well over a week or more"} />
         <Stat label="Streak" value={`${streak(data.days, today)} day${streak(data.days, today) === 1 ? "" : "s"}`} note="days in a row you've studied" />
       </div>
 

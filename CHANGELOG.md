@@ -15,6 +15,11 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-11-29
 
+### Memory aids count as known, and can be studied from their page
+
+- **Known** on the Study page now counts the memory-aid cards as well as the terms, so it's out of the same total as Seen (for example 0 / 91, not 0 / 73).
+- Each group on the Memory aids page has a **Flip through these as flashcards →** link. It opens that group's aids in the flashcard browser (`/study?aids=nz`). The aids were already cards of their own in the deck; now they can be reached as cards from both places.
+
 ### Flashcards: "seen / not seen" instead of "new"
 
 The **New cards** count is now **Seen** (for example 12 / 91), which counts the cards studied at least once, with the number not seen yet beside it. The same wording is used everywhere else:

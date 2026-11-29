@@ -31,7 +31,10 @@ export function MemoryAidGroups() {
       </div>
       <section role="tabpanel" aria-label={AID_GROUPS[group].title}>
         <h2 className="text-xl font-bold">{AID_GROUPS[group].title}</h2>
-        <p className="text-sm text-stone-600">{AID_GROUPS[group].blurb}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="text-sm text-stone-600">{AID_GROUPS[group].blurb}</p>
+          <Link href={`/study?aids=${group}`} className="text-sm font-semibold text-kowhai-700 hover:underline">🃏 Flip through these as flashcards →</Link>
+        </div>
         <div className="mt-2 grid items-start gap-x-4 md:grid-cols-2">
           {aids.map((a) => <MemoryAid key={a.key} k={a.key} />)}
         </div>
