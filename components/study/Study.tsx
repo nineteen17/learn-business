@@ -71,6 +71,7 @@ export function Study() {
   const [today, setToday] = useState("");
   const [tab, setTab] = useState<"cards" | "drills" | "progress">("cards");
   const [session, setSession] = useState<string[] | null>(null);
+  const [browse, setBrowse] = useState<string[] | null>(null);
   const [run, setRun] = useState<Run | null>(null);
 
   useEffect(() => {
@@ -148,6 +149,7 @@ export function Study() {
       />
     );
   }
+  if (browse) return <CardBrowser ids={browse} data={data} today={today} onExit={() => setBrowse(null)} />;
   if (run) {
     const k = run.drill;
     return (
@@ -220,6 +222,10 @@ export function Study() {
             </Field>
             <button onClick={start} disabled={!due.length && !fresh.length} className="w-full rounded-xl bg-kowhai-400 px-5 py-3 font-bold text-ink hover:bg-kowhai-300 disabled:opacity-50">
               {due.length || fresh.length ? `Start: ${due.length} to review + ${Math.min(settings.newCount, fresh.length)} new →` : "All done for today ✓"}
+            </button>
+            <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="w-full rounded-xl px-5 py-2.5 font-semibold text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100 disabled:opacity-50">
+              🗂 Browse all {ids.length} cards
+              <span className="block text-xs font-normal text-stone-500">Flip through every card above, in course order. Nothing is marked, so your review schedule doesn&apos;t change.</span>
             </button>
           </div>
           <HowItWorks />
@@ -464,6 +470,80 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
         )}
       </div>
       <p className="mt-3 text-center text-xs text-stone-500">Due for review on {today} or earlier: {Object.values(data.cards).filter((c) => isDue(c, today)).length} cards in all</p>
+    </div>
+  );
+}
+
+/** every card in the chosen set, one at a time: flip, step back and forward, jump; no marking, so the schedule is untouched */
+function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data: StudyData; today: string; onExit: () => void }) {
+  const [ids, setIds] = useState(start);
+  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(false);
+  const id = ids[i];
+  const aid = id.startsWith("a:") ? AID_MAP[cardKey(id)] : undefined;
+  const e = !aid ? GLOSSARY_MAP[cardKey(id)] : undefined;
+  const reverse = id.startsWith("r:");
+  const go = useCallback((n: number) => { setI(Math.max(0, Math.min(ids.length - 1, n))); setShown(false); }, [ids.length]);
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if ((ev.key === " " || ev.key === "Enter") && pageKey(ev, true)) { ev.preventDefault(); setShown((v) => !v); }
+      if (ev.key === "ArrowRight" && pageKey(ev)) go(i + 1);
+      if (ev.key === "ArrowLeft" && pageKey(ev)) go(i - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [i, go]);
+  const c = data.cards[id];
+  // where this card stands in your reviews
+  const status = !c ? "Not studied yet" : isKnown(c) ? "Known" : isDue(c, today) ? "Due for review" : "Studying";
+  return (
+    <div className="mx-auto max-w-3xl">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-stone-500">
+        <button onClick={onExit} className="underline">← Back to study</button>
+        <span className="flex flex-wrap items-center gap-3">
+          <button onClick={() => { setIds(ids === start ? shuffled(start) : start); go(0); }} className="underline">{ids === start ? "🔀 Shuffle" : "Course order"}</button>
+          <label className="flex items-center gap-1">Card
+            <select aria-label="Jump to a card" value={i} onChange={(ev) => go(Number(ev.target.value))} className="max-w-48 rounded border border-stone-300 bg-white px-1 py-0.5">
+              {ids.map((x, n) => <option key={x} value={n}>{n + 1}. {cardName(x)}{x.startsWith("r:") ? " (meaning → term)" : ""}</option>)}
+            </select>
+            of {ids.length}
+          </label>
+        </span>
+      </div>
+      <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-teal-500 transition-all" style={{ width: `${((i + 1) / ids.length) * 100}%` }} /></div>
+
+      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{PARTS[aid ? aidPart(aid) : e!.part]}</span>
+          <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{status}</span>
+        </div>
+        {aid ? (
+          <>
+            <div className="mt-4 text-sm font-semibold uppercase tracking-wider text-stone-500">What does this help you remember, and how?</div>
+            <div className="mt-2 text-3xl font-bold tracking-tight">{aid.hook}</div>
+          </>
+        ) : (
+          <>
+            <div className="mt-4 text-sm font-semibold uppercase tracking-wider text-stone-500">{reverse ? "Which term is this?" : "What does this mean?"}</div>
+            {reverse
+              ? <div className="mt-2 text-xl leading-snug"><RichText text={maskTerm(e!, e!.short)} inlineOnly /></div>
+              : <div className="mt-2 text-3xl font-bold tracking-tight">{e!.term}</div>}
+          </>
+        )}
+        {shown ? (
+          <div className="mt-6 border-t border-stone-200 pt-5">
+            {aid ? <MemoryAid k={aid.key} className="my-0" /> : <CardBack e={e!} reverse={reverse} />}
+          </div>
+        ) : (
+          <button onClick={() => setShown(true)} className="mt-8 w-full rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85">Show answer <span className="font-normal text-stone-400">(Space)</span></button>
+        )}
+      </div>
+      <div className="mt-4 flex justify-between gap-3">
+        <button onClick={() => go(i - 1)} disabled={i === 0} className="rounded-xl px-5 py-2.5 font-semibold ring-1 ring-stone-300 hover:bg-stone-100 disabled:opacity-40">← Previous</button>
+        <button onClick={() => go(i + 1)} disabled={i === ids.length - 1} className="rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300 disabled:opacity-40">Next →</button>
+      </div>
+      <p className="mt-3 text-center text-xs text-stone-500">Browsing doesn&apos;t mark anything. To make cards stick, try to recall each one before you show the answer, then use a review session. Keys: Space to flip, ← → to move.</p>
     </div>
   );
 }

@@ -15,6 +15,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-11-29
 
+### Browse all flashcards
+
+The flashcards tab could only run review sessions: the cards due today, plus a few new ones. Nothing let you look through the whole deck. A **Browse all N cards** button under Start now opens every card in the chosen Parts, levels, direction and memory aids, in course order. It shows one card at a time, with:
+- a flip;
+- previous / next (and the ← → keys);
+- a jump-to-card list;
+- shuffle;
+- a badge for where each card stands (not studied yet, studying, due, known).
+
+Browsing marks nothing, so the review schedule doesn't change. (`CardBrowser` in `components/study/Study.tsx`.)
+
 ### Long pages split into tabs
 
 The same fix as the memory aids page, on the other pages that rendered everything at once. A shared `QueryTabs` component (`components/learn/QueryTabs.tsx`) shows one section at a time, keeps the choice in the address so it can be linked to, and has previous / next links at the bottom.
