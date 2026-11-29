@@ -176,7 +176,7 @@ export function Study() {
     <div>
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Due for review" value={due.length} note="cards you've seen before, ready to recall again" />
-        <Stat label="New cards" value={fresh.length} note={`not studied yet (${Math.min(settings.newCount, fresh.length)} per session)`} />
+        <Stat label="Seen" value={`${ids.length - fresh.length} / ${ids.length}`} note={`cards you've studied at least once. ${fresh.length} not seen yet: up to ${Math.min(settings.newCount, fresh.length)} join each session`} />
         <Stat label="Known" value={`${known} / ${scope.length}`} note="terms you've recalled well over a week or more" />
         <Stat label="Streak" value={`${streak(data.days, today)} day${streak(data.days, today) === 1 ? "" : "s"}`} note="days in a row you've studied" />
       </div>
@@ -217,11 +217,11 @@ export function Study() {
             <Field label="Memory aids too?" hint="The memory hooks (like DEAD CLIC) as cards of their own.">
               {([[true, "Yes"], [false, "No"]] as const).map(([v, l]) => <button key={l} {...chipProps(settings.aids === v)} onClick={() => changeSettings({ ...settings, aids: v })}>{l}</button>)}
             </Field>
-            <Field label="New cards per session">
+            <Field label="Not-seen cards per session" hint="How many cards you haven't seen before join each session.">
               {[5, 10, 20, 50].map((n) => <button key={n} {...chipProps(settings.newCount === n)} onClick={() => changeSettings({ ...settings, newCount: n })}>{n}</button>)}
             </Field>
             <button onClick={start} disabled={!due.length && !fresh.length} className="w-full rounded-xl bg-kowhai-400 px-5 py-3 font-bold text-ink hover:bg-kowhai-300 disabled:opacity-50">
-              {due.length || fresh.length ? `Start: ${due.length} to review + ${Math.min(settings.newCount, fresh.length)} new →` : "All done for today ✓"}
+              {due.length || fresh.length ? `Start: ${due.length} to review + ${Math.min(settings.newCount, fresh.length)} not seen yet →` : "All done for today ✓"}
             </button>
             <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="w-full rounded-xl px-5 py-2.5 font-semibold text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100 disabled:opacity-50">
               🗂 Browse all {ids.length} cards
@@ -414,7 +414,7 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
     <div className="mx-auto max-w-3xl">
       <div className="mb-3 flex items-center justify-between text-sm text-stone-500">
         <button onClick={onExit} className="underline">← End session</button>
-        <span>{Math.min(i + 1, queue.length)} / {queue.length}{prev ? "" : " · new card"}</span>
+        <span>{Math.min(i + 1, queue.length)} / {queue.length}{prev ? "" : " · not seen before"}</span>
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-kowhai-400 transition-all" style={{ width: `${(i / queue.length) * 100}%` }} /></div>
 
@@ -495,7 +495,7 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
   }, [i, go]);
   const c = data.cards[id];
   // where this card stands in your reviews
-  const status = !c ? "Not studied yet" : isKnown(c) ? "Known" : isDue(c, today) ? "Due for review" : "Studying";
+  const status = !c ? "Not seen yet" : isKnown(c) ? "Seen · known" : isDue(c, today) ? "Seen · due for review" : "Seen · learning";
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-stone-500">
@@ -635,7 +635,7 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onReset }
       </div>
       <div className="rounded-2xl border border-stone-200 bg-white p-5">
         <h3 className="font-bold">Terms by Part</h3>
-        <p className="text-sm text-stone-500"><span className="font-semibold text-emerald-700">Known</span>: recalled well for a week or more · <span className="font-semibold text-kowhai-700">Learning</span>: seen, not yet known · <span className="font-semibold text-stone-500">New</span>: not studied yet (term → meaning cards)</p>
+        <p className="text-sm text-stone-500"><span className="font-semibold text-emerald-700">Known</span>: recalled well for a week or more · <span className="font-semibold text-kowhai-700">Learning</span>: seen, not yet known · <span className="font-semibold text-stone-500">Not seen</span>: not studied yet (term → meaning cards)</p>
         <div className="mt-4 space-y-4">
           {[1, 2, 3, 4].map((p) => (
             <div key={p}>

@@ -15,6 +15,15 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-11-29
 
+### Flashcards: "seen / not seen" instead of "new"
+
+The **New cards** count is now **Seen** (for example 12 / 91), which counts the cards studied at least once, with the number not seen yet beside it. The same wording is used everywhere else:
+- the Start button: "+ 10 not seen yet";
+- the "Not-seen cards per session" setting;
+- a session's "not seen before" tag;
+- the browse badges: not seen yet, or seen · learning / due / known;
+- the Progress legend.
+
 ### Browse all flashcards
 
 The flashcards tab could only run review sessions: the cards due today, plus a few new ones. Nothing let you look through the whole deck. A **Browse all N cards** button under Start now opens every card in the chosen Parts, levels, direction and memory aids, in course order. It shows one card at a time, with:
