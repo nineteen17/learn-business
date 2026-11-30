@@ -1,13 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { GLOSSARY_MAP } from "@/data/glossary";
 import { useOverlay } from "./Overlay";
 
 /** A glossary term: hover for a one-line definition, click for the full explainer overlay */
 export function Term({ k, children }: { k: string; children?: ReactNode }) {
-  const { openTerm } = useOverlay();
-  const e = GLOSSARY_MAP[k];
+  const { openTerm, terms } = useOverlay();
+  const e = terms.lookup(k);
   const label = children ?? e?.term.replace(/\s*\(.*\)$/, "").toLowerCase() ?? k;
   return (
     <span className="group relative inline">

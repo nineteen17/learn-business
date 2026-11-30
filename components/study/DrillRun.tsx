@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACCOUNTS } from "@/data/chartOfAccounts";
-import { DRILL_MAP } from "@/data/study/drills";
-import { $, formatAnswer, isRight, newSeed, parseAnswer, seeded, shuffle, type ChoiceQ, type EntryLine, type EntryQ, type NumberQ, type OrderQ, type Question } from "@/data/study/core";
+import { useDeck } from "./deck";
+import { $, formatAnswer, type Drill, isRight, newSeed, parseAnswer, seeded, shuffle, type ChoiceQ, type EntryLine, type EntryQ, type NumberQ, type OrderQ, type Question } from "@/data/study/core";
 import { RichText } from "@/components/learn/RichText";
 import { SourceDoc } from "@/components/documents/SourceDoc";
 import { cx, pageKey } from "@/lib/ui";
@@ -15,15 +15,15 @@ const sig = (q: Question) => q.prompt + (q.kind === "choice" ? q.options[q.answe
 /** one question: which drill, and the seed that regenerates it exactly */
 export interface RunItem { drill: string; seed: number }
 
-export const makeQuestion = (it: RunItem) => DRILL_MAP[it.drill].make(seeded(it.seed));
+export const makeQuestion = (drills: Record<string, Drill>, it: RunItem) => drills[it.drill].make(seeded(it.seed));
 
 /** a fresh set for one drill, with no repeats */
-export function makeSet(k: string, n = DRILL_MAP[k].length ?? 10): RunItem[] {
+export function makeSet(drills: Record<string, Drill>, k: string, n = drills[k].length ?? 10): RunItem[] {
   const seen = new Set<string>();
   const out: RunItem[] = [];
   for (let tries = 0; out.length < n && tries < 300; tries++) {
     const it = { drill: k, seed: newSeed() };
-    const q = makeQuestion(it);
+    const q = makeQuestion(drills, it);
     if (seen.has(sig(q))) continue;
     seen.add(sig(q));
     out.push(it);
@@ -61,7 +61,8 @@ export function DrillRun({ title, icon, items: start, mixed, learn, onAnswer, on
   // DrillRun only renders after the page has loaded in the browser, so localStorage is available here
   const [hard, setHardState] = useState(() => typeof window !== "undefined" && localStorage.getItem(HARD_KEY) === "1");
   const setHard = useCallback((v: boolean) => { setHardState(v); localStorage.setItem(HARD_KEY, v ? "1" : "0"); }, []);
-  const qs = useMemo(() => items.map(makeQuestion), [items]);
+  const { DRILL_MAP } = useDeck();
+  const qs = useMemo(() => items.map((it) => makeQuestion(DRILL_MAP, it)), [items, DRILL_MAP]);
   const [i, setI] = useState(0);
   const [result, setResult] = useState<boolean | null>(null);
   const [results, setResults] = useState<boolean[]>([]);

@@ -1,0 +1,43 @@
+"use client";
+
+import { ECON_GLOSSARY, type EconCategory } from "@/data/economics/glossary";
+import { ECON_DRILLS, ECON_DRILL_GROUPS } from "@/data/economics/drills";
+import { maskTerm } from "@/data/study/drills";
+import { makeDeck } from "@/components/study/deck";
+import { Study } from "@/components/study/Study";
+
+export const ECON_TOPICS: Record<EconCategory, { icon: string; title: string; about: string }> = {
+  thinking: { icon: "🧠", title: "Thinking like an economist", about: "Scarcity, opportunity cost, the margin, incentives, models, positive vs normative." },
+  markets: { icon: "⚖️", title: "Supply and demand", about: "Demand and supply, shifts vs movements, equilibrium, prices as signals." },
+  elasticity: { icon: "📏", title: "Elasticity", about: "How strongly buyers and sellers respond to prices, and what that does to revenue." },
+  welfare: { icon: "🎁", title: "Surplus, taxes, price rules and trade", about: "Consumer and producer surplus, deadweight loss, who pays a tax, price controls, tariffs." },
+  costs: { icon: "🏭", title: "Production and costs", about: "Short and long run, diminishing returns, fixed, variable, average and marginal cost, scale." },
+  profit: { icon: "💰", title: "Profit and competition", about: "Economic vs accounting profit, MR = MC, sunk costs, make or buy, entry and exit." },
+};
+
+/** economics' deck: its own save keys, so its progress is separate from Accounting's */
+export const ECON_DECK = makeDeck({
+  course: "economics",
+  storageKey: "econ-study-v1",
+  settingsKey: "econ-study-settings-v1",
+  fileName: "kowhai-economics-progress",
+  glossary: ECON_GLOSSARY,
+  topics: ECON_TOPICS,
+  topicOrder: Object.keys(ECON_TOPICS),
+  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms" },
+  aids: [],
+  aidGroups: {},
+  aidPart: () => 1,
+  aidsForTerm: () => [],
+  drills: ECON_DRILLS,
+  drillGroups: ECON_DRILL_GROUPS,
+  mask: maskTerm,
+  exampleLabel: "💡 Example: ",
+  exampleWords: "an example",
+  drillsIntro: "Questions marked straight away, with the working for every answer. Numbers are made fresh each time, so there's always a new set.",
+  exercises: [],
+});
+
+export function EconomicsStudy() {
+  return <Study deck={ECON_DECK} />;
+}

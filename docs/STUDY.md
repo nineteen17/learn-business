@@ -34,7 +34,9 @@ A learner who finishes the course and keeps up with Study should be able to:
 
 | File | Role |
 |---|---|
-| `app/accounting/study/page.tsx` | The route. Static page; renders `<Study />`. |
+| `app/accounting/study/page.tsx` | The route. Static page; renders `<AccountingStudy />`. |
+| `components/study/deck.tsx` | A course's **deck**: everything the study tool needs from one course (glossary, topics, Parts, drills, drill groups, memory aids, save keys, wording). `makeDeck` builds the lookups; `DeckProvider` / `useDeck` pass it down. Every course's study page is the same `Study` with its own deck. |
+| `components/study/AccountingStudy.tsx` | Accounting's deck (`ACCOUNTING_DECK`, keeping the original `study-v1` keys) and the page component. Economics' is `components/economics/EconomicsStudy.tsx` (`econ-study-v1`). |
 | `components/study/Study.tsx` | The dashboard and tabs (client component): Today's review, `CardSession` (term and memory-aid flashcards), the drills list grouped by kind, `Progress` (weakest topics, missed questions, known by Part). |
 | `components/study/DrillRun.tsx` | A run of questions from a list of `{ drill, seed }` items (one drill, Today's review, or missed questions): `ChoiceView`, `NumberView`, `EntryView`, `OrderView`, the end-of-run review. Also `makeSet`. |
 | `components/study/PractiseLinks.tsx` | The "Make it stick" box at the end of each lesson: the drills whose revise link is that lesson, and the Part's flashcards. |
@@ -112,7 +114,9 @@ A learner who finishes the course and keeps up with Study should be able to:
 "gst-return-v1": { [periodKey]: { sorted, of, boxes, done } }   // best result per GST period
 "pay-run-v1": { [runKey]: { lines, of, entry, filing, done } }   // best result per pay run
 ```
-Bad data loads as empty. **Export / import** (Progress tab): `exportStudy` writes `{ app: "kowhai-cafe-study", exported, study, settings }` as a JSON file; `parseImport` refuses anything that isn't that (or is a different version), drops broken entries, and the settings are checked field by field before anything is replaced. `missed`, `aids` and `typed` were added without a version bump: they're new optional fields, and `loadStudy` / the settings loader fill them with defaults, so older saved progress still loads. **Any change to the shape needs a version bump plus a migration in `loadStudy`**, so learners don't lose progress.
+Other courses use their own keys from their deck (Economics: `econ-study-v1`, `econ-study-settings-v1`), so their progress never mixes with Accounting's.
+
+Bad data loads as empty. **Export / import** (Progress tab): `exportStudy` writes `{ app: "kowhai-cafe-study", exported, course, study, settings }` as a JSON file; `parseImport` refuses anything that isn't that, or that belongs to another course (a file without `course` is Accounting's, from before there were courses) (or is a different version), drops broken entries, and the settings are checked field by field before anything is replaced. `missed`, `aids` and `typed` were added without a version bump: they're new optional fields, and `loadStudy` / the settings loader fill them with defaults, so older saved progress still loads. **Any change to the shape needs a version bump plus a migration in `loadStudy`**, so learners don't lose progress.
 
 ### URL options
 - `/accounting/study?part=2` studies a single Part.
@@ -284,6 +288,7 @@ Shown on matching flashcards, and practised as cards of their own (`a:` cards, o
 - None open. Decided 2026-11-28: drills don't count towards Known; they have their own "mastered" (X3). Typed recall added as the "Type it" option for meaning → term cards (X4).
 
 ## 6. Log
+- **2026-12-01**: The study tool takes a **deck** per course (`components/study/deck.tsx`), so Economics has its own flashcards (59 terms in 6 topics), 23 drills and saved progress (`econ-study-v1`), with Accounting unchanged. Exports record their course. 350 tests.
 - **2026-12-01**: The accounting course moved under `/accounting` (the course framework, `docs/COURSE-FRAMEWORK.md`). Study is now at `/accounting/study`; saved progress is unchanged, and old addresses redirect.
 - **2026-11-29**: Flashcards are chosen by topic (the glossary categories plus memory aids), then studied (browse, unmarked) or tested (spaced repetition). Progress shows terms by topic.
 - **2026-11-29**: Known counts memory aids too; the Memory aids page links each group to the flashcard browser.

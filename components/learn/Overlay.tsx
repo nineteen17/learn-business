@@ -3,21 +3,27 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { GLOSSARY_MAP } from "@/data/glossary";
+import { TERM_SOURCES, type CourseId } from "./termSources";
+import type { TermSource } from "@/lib/terms";
 import { RichText } from "./RichText";
 import { MemoryAid } from "./MemoryAid";
-import { aidsForTerm } from "@/data/memoryAids";
 
 type Panel = { kind: "term"; key: string } | { kind: "custom"; title: string; content: ReactNode };
 
 interface Ctx {
   openTerm: (key: string) => void;
   openCustom: (title: string, content: ReactNode) => void;
+  /** the course's glossary: term links and the pop-up look terms up here */
+  terms: TermSource;
 }
-const OverlayCtx = createContext<Ctx>({ openTerm: () => {}, openCustom: () => {} });
+const OverlayCtx = createContext<Ctx>({ openTerm: () => {}, openCustom: () => {}, terms: TERM_SOURCES.accounting });
 export const useOverlay = () => useContext(OverlayCtx);
+/** the glossary of the course this page belongs to */
+export const useTerms = () => useContext(OverlayCtx).terms;
 
-export function OverlayProvider({ children }: { children: ReactNode }) {
+/** One per course layout: the pop-up and every term link inside use that course's glossary. */
+export function OverlayProvider({ children, course = "accounting" }: { children: ReactNode; course?: CourseId }) {
+  const terms = TERM_SOURCES[course];
   const [stack, setStack] = useState<Panel[]>([]);
   const openTerm = useCallback((key: string) => setStack((s) => [...s, { kind: "term", key }]), []);
   const openCustom = useCallback((title: string, content: ReactNode) => setStack((s) => [...s, { kind: "custom", title, content }]), []);
@@ -59,7 +65,7 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <OverlayCtx.Provider value={{ openTerm, openCustom }}>
+    <OverlayCtx.Provider value={{ openTerm, openCustom, terms }}>
       {/* every animation on the site follows the device's "reduce motion" setting */}
       <MotionConfig reducedMotion="user">
       {children}
@@ -80,7 +86,7 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
               tabIndex={-1}
               role="dialog"
               aria-modal="true"
-              aria-label={top.kind === "term" ? `Explainer: ${GLOSSARY_MAP[top.key]?.term ?? top.key}` : top.title}
+              aria-label={top.kind === "term" ? `Explainer: ${terms.lookup(top.key)?.term ?? top.key}` : top.title}
               className="fixed right-0 top-0 z-50 flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -118,16 +124,17 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
 }
 
 function TermPanel({ k, onNavigate }: { k: string; onNavigate: () => void }) {
-  const { openTerm } = useOverlay();
-  const e = GLOSSARY_MAP[k];
+  const { openTerm, terms } = useOverlay();
+  const e = terms.lookup(k);
   if (!e) return <p>Unknown term: {k}</p>;
+  const nz = e.nz ? terms.lookup(e.nz) : undefined;
   return (
     <div>
       <h2 className="text-2xl font-bold">{e.term}</h2>
       <p className="mt-2 rounded-lg bg-kowhai-50 px-4 py-3 text-lg leading-snug"><RichText text={e.short} inlineOnly /></p>
-      {e.nz && GLOSSARY_MAP[e.nz] && (
+      {e.nz && nz && (
         <button onClick={() => openTerm(e.nz!)} className="mt-3 inline-flex items-center gap-2 rounded-lg border-2 border-kowhai-400 bg-white px-3 py-1.5 text-sm font-semibold hover:bg-kowhai-50">
-          🇳🇿 NZ term: {GLOSSARY_MAP[e.nz].term} →
+          🇳🇿 NZ term: {nz.term} →
         </button>
       )}
       <div className="prose-learn mt-4">
@@ -135,7 +142,7 @@ function TermPanel({ k, onNavigate }: { k: string; onNavigate: () => void }) {
       </div>
       {e.example && (
         <div className="mt-5 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-sky-700">☕ At Kōwhai Café</div>
+          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-sky-700">{terms.exampleTitle(e)}</div>
           <div className="prose-learn text-sm"><RichText text={e.example} /></div>
         </div>
       )}
@@ -145,7 +152,7 @@ function TermPanel({ k, onNavigate }: { k: string; onNavigate: () => void }) {
           <div className="text-sm leading-relaxed"><RichText text={e.mistake} /></div>
         </div>
       )}
-      {aidsForTerm(k).map((a) => <MemoryAid key={a.key} k={a.key} compact link={false} className="mt-3" />)}
+      {terms.aidsFor(k).map((a) => <MemoryAid key={a} k={a} compact link={false} className="mt-3" />)}
       {e.href && (
         <Link href={e.href} onClick={onNavigate} className="mt-6 inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink/85">
           {e.category === "us" ? "All US vs NZ differences →" : "Go deeper: full page →"}

@@ -6,6 +6,16 @@ import { Offline } from "@/components/Offline";
 import { RatesNotice } from "@/components/RatesNotice";
 import { CourseVisit } from "@/components/CourseVisit";
 
+const LINKS = [
+  { href: "/accounting/foundations", label: "1 · Foundations" },
+  { href: "/accounting/cycle", label: "2 · Accounting cycle" },
+  { href: "/accounting/nz", label: "3 · NZ tax & rules" },
+  { href: "/accounting/on-the-job", label: "4 · A year on the job" },
+  { href: "/accounting/explore", label: "Explore the books" },
+  { href: "/accounting/study", label: "Study" },
+  { href: "/accounting/glossary", label: "Glossary" },
+];
+
 /** The accounting course: its own header and nav, rates notice, glossary pop-up and footer. */
 export default function AccountingLayout({ children }: LayoutProps<"/accounting">) {
   return (
@@ -22,7 +32,7 @@ export default function AccountingLayout({ children }: LayoutProps<"/accounting"
             <span aria-hidden className="text-stone-300">›</span>
             <Link href="/accounting" className="truncate rounded-lg hover:text-kowhai-700">📒 Accounting</Link>
           </nav>
-          <NavLinks />
+          <NavLinks links={LINKS} home={{ href: "/accounting", label: "Accounting home" }} />
         </div>
       </header>
       <RatesNotice />

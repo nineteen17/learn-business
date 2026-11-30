@@ -2,32 +2,29 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { GLOSSARY, GLOSSARY_MAP, type GlossaryEntry } from "@/data/glossary";
-import { AID_GROUPS, AID_MAP, MEMORY_AIDS, aidPart, aidsForTerm } from "@/data/memoryAids";
-import { DRILLS, DRILL_MAP, maskTerm } from "@/data/study/drills";
-import { DRILL_GROUPS, type DrillGroup } from "@/data/study/core";
+import type { TermEntry } from "@/lib/terms";
 import { DrillRun, makeSet, type RunItem } from "./DrillRun";
+import { DeckProvider, useDeck, type StudyDeck } from "./deck";
 import {
-  KNOWN_BOX, MASTERED_SCORE, STORAGE_KEY, dueMissed, isMastered, emptyStudy, exportStudy, parseImport, intervalLabel, isDue, isKnown, loadStudy, markStudied, recordAnswer, schedule, streak, todayLocal,
+  KNOWN_BOX, MASTERED_SCORE, dueMissed, isMastered, emptyStudy, exportStudy, parseImport, intervalLabel, isDue, isKnown, loadStudy, markStudied, recordAnswer, schedule, streak, todayLocal,
   type Grade, type StudyData,
 } from "@/lib/study/srs";
 import { checkRecall, type RecallResult } from "@/lib/study/recall";
 import { RichText } from "@/components/learn/RichText";
 import { MemoryAid } from "@/components/learn/MemoryAid";
 import { cx, pageKey } from "@/lib/ui";
-import { TOPICS, TOPIC_ORDER, type Topic } from "@/data/studyTopics";
 
-type Level = GlossaryEntry["level"];
+type Level = TermEntry["level"];
+type Topic = string;
 type Dir = "forward" | "reverse" | "both";
 interface Settings { parts: number[]; topics: Topic[]; levels: Level[]; dir: Dir; newCount: number; aids: boolean; typed: boolean }
-const SETTINGS_KEY = "study-settings-v1";
-const DEFAULT_SETTINGS: Settings = { parts: [1, 2, 3, 4], topics: TOPIC_ORDER, levels: ["essential"], dir: "forward", newCount: 10, aids: true, typed: false };
+const defaultSettings = (deck: StudyDeck): Settings => ({ parts: deck.partNums, topics: deck.TOPIC_ORDER, levels: ["essential"], dir: "forward", newCount: 10, aids: true, typed: false });
 
 /** settings from an imported file: keep only the known fields with sensible values */
-function cleanSettings(raw: Record<string, unknown> | undefined, base: Settings): Settings {
+function cleanSettings(raw: Record<string, unknown> | undefined, base: Settings, deck: StudyDeck): Settings {
   if (!raw) return base;
-  const parts = Array.isArray(raw.parts) ? raw.parts.filter((p): p is number => [1, 2, 3, 4].includes(p as number)) : [];
-  const topics = Array.isArray(raw.topics) ? raw.topics.filter((t): t is Topic => TOPIC_ORDER.includes(t as Topic)) : base.topics;
+  const parts = Array.isArray(raw.parts) ? raw.parts.filter((p): p is number => deck.partNums.includes(p as number)) : [];
+  const topics = Array.isArray(raw.topics) ? raw.topics.filter((t): t is Topic => deck.TOPIC_ORDER.includes(t as Topic)) : base.topics;
   const levels = Array.isArray(raw.levels) ? raw.levels.filter((l): l is Level => ["essential", "working", "reference"].includes(l as string)) : [];
   return {
     parts: parts.length ? parts : base.parts,
@@ -40,16 +37,9 @@ function cleanSettings(raw: Record<string, unknown> | undefined, base: Settings)
   };
 }
 
-const PARTS: Record<number, string> = { 1: "1 · Foundations", 2: "2 · Accounting cycle", 3: "3 · NZ tax & rules", 4: "4 · A year on the job" };
 const LEVELS: Record<Level, string> = { essential: "Essential", working: "Working knowledge", reference: "Reference" };
 const LEVEL_RANK: Record<Level, number> = { essential: 0, working: 1, reference: 2 };
-const ORDER = new Map(GLOSSARY.map((e, i) => [e.key, i]));
-/** the order new cards are introduced: by Part, essential first, then as the glossary lists them */
-const byCurriculum = (a: GlossaryEntry, b: GlossaryEntry) => a.part - b.part || LEVEL_RANK[a.level] - LEVEL_RANK[b.level] || ORDER.get(a.key)! - ORDER.get(b.key)!;
-
 const cardKey = (id: string) => id.slice(2);
-/** how a card is named in lists: the term, or the memory aid's topic */
-const cardName = (id: string) => (id.startsWith("a:") ? `🧠 ${AID_MAP[cardKey(id)]?.topic}` : GLOSSARY_MAP[cardKey(id)]?.term) ?? id;
 
 /** a run of drill questions: one drill, or a mixed review */
 interface Run {
@@ -68,7 +58,17 @@ const MAX_TODAY_MISSED = 10;
 const chipProps = (on: boolean) => ({ "aria-pressed": on, className: chip(on) });
 const chip = (on: boolean) => cx("rounded-lg px-3 py-1.5 text-sm font-medium transition", on ? "bg-ink text-white" : "bg-white ring-1 ring-stone-200 hover:bg-stone-100");
 
-export function Study() {
+/** The study tool for one course: flashcards, drills and progress, from the course's deck. */
+export function Study({ deck }: { deck: StudyDeck }) {
+  return <DeckProvider deck={deck}><StudyTool /></DeckProvider>;
+}
+
+function StudyTool() {
+  const deck = useDeck();
+  const { GLOSSARY, AID_GROUPS, MEMORY_AIDS, aidPart, DRILLS, DRILL_MAP, DRILL_GROUPS, TOPICS, TOPIC_ORDER, PARTS, partNums, byCurriculum, storageKey: STORAGE_KEY, settingsKey: SETTINGS_KEY } = deck;
+  const DEFAULT_SETTINGS = defaultSettings(deck);
+  const allParts = partNums.length;
+  const drillRun = (k: string) => makeDrillRun(DRILL_MAP, k);
   const [data, setData] = useState<StudyData>(emptyStudy);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [today, setToday] = useState("");
@@ -84,7 +84,7 @@ export function Study() {
     const part = Number(q.get("part"));
     /* eslint-disable react-hooks/set-state-in-effect -- restore saved progress after hydration */
     const topic = q.get("topic") as Topic | null;
-    setSettings(part >= 1 && part <= 4 ? { ...saved, parts: [part] } : topic && TOPIC_ORDER.includes(topic) ? { ...saved, parts: [1, 2, 3, 4], topics: [topic], aids: false } : saved);
+    setSettings(partNums.includes(part) ? { ...saved, parts: [part] } : topic && TOPIC_ORDER.includes(topic) ? { ...saved, parts: partNums, topics: [topic], aids: false } : saved);
     if (q.get("tab") === "drills" || q.get("tab") === "progress") setTab(q.get("tab") as "drills" | "progress");
     setData(loadStudy(localStorage.getItem(STORAGE_KEY)));
     setToday(todayLocal());
@@ -95,6 +95,7 @@ export function Study() {
     const g = q.get("aids");
     if (g && g in AID_GROUPS) setBrowse(MEMORY_AIDS.filter((a) => a.group === g).sort((a, b) => aidPart(a) - aidPart(b)).map((a) => `a:${a.key}`));
     /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the deck is fixed for the page
   }, []);
 
   const update = useCallback((f: (d: StudyData) => StudyData) => {
@@ -103,13 +104,13 @@ export function Study() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       return next;
     });
-  }, []);
+  }, [STORAGE_KEY]);
   const onAnswer = useCallback((it: RunItem, right: boolean) => update((d) => markStudied(recordAnswer(d, it.drill, it.seed, right, todayLocal()), todayLocal())), [update]);
   const changeSettings = (s: Settings) => { setSettings(s); localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); };
 
   const scope = useMemo(
     () => GLOSSARY.filter((e) => settings.parts.includes(e.part) && settings.topics.includes(e.category) && settings.levels.includes(e.level)).sort(byCurriculum),
-    [settings.parts, settings.topics, settings.levels],
+    [GLOSSARY, byCurriculum, settings.parts, settings.topics, settings.levels],
   );
   const ids = useMemo(() => {
     const dirs = settings.dir === "both" ? ["f", "r"] : [settings.dir === "forward" ? "f" : "r"];
@@ -117,7 +118,7 @@ export function Study() {
     // memory aids join each Part's cards after its essential terms
     const aids = settings.aids ? MEMORY_AIDS.filter((a) => settings.parts.includes(aidPart(a))).map((a) => ({ id: `a:${a.key}`, part: aidPart(a), rank: 0.5 })) : [];
     return [...terms, ...aids].sort((a, b) => a.part - b.part || a.rank - b.rank).map((x) => x.id);
-  }, [scope, settings.dir, settings.aids, settings.parts]);
+  }, [scope, settings.dir, settings.aids, settings.parts, MEMORY_AIDS, aidPart]);
   const due = ids.filter((id) => isDue(data.cards[id], today));
   const fresh = ids.filter((id) => !data.cards[id]);
   // known: each term (by its term → meaning card) and each memory aid in the chosen set
@@ -133,7 +134,7 @@ export function Study() {
     const picks = DRILLS.filter((d) => settings.parts.includes(d.part))
       .map((d) => ({ k: d.key, w: score(d.key) + Math.random() * 0.5 }))
       .sort((a, b) => a.w - b.w).slice(0, TODAY_NEW)
-      .flatMap((x) => makeSet(x.k, 1));
+      .flatMap((x) => makeSet(DRILL_MAP, x.k, 1));
     const dueCards = shuffled(due);
     return {
       title: "Today's review", icon: "☀️", mixed: true, items: [...retry, ...shuffled(picks)],
@@ -196,7 +197,7 @@ export function Study() {
           <div className="text-lg font-bold">☀️ Today&apos;s review</div>
           <p className="text-sm text-stone-600">
             {missedDue.length > 0 ? <><strong>{Math.min(missedDue.length, MAX_TODAY_MISSED)}</strong> question{missedDue.length === 1 ? "" : "s"} you missed before, then </> : null}
-            <strong>{TODAY_NEW}</strong> new questions from across {settings.parts.length === 4 ? "the course" : settings.parts.length === 1 ? `Part ${settings.parts[0]}` : `Parts ${settings.parts.join(", ")}`}, weakest topics first
+            <strong>{TODAY_NEW}</strong> new questions from across {settings.parts.length === allParts ? "the course" : settings.parts.length === 1 ? `Part ${settings.parts[0]}` : `Parts ${settings.parts.join(", ")}`}, weakest topics first
             {due.length > 0 ? <>, then your <strong>{due.length}</strong> due flashcard{due.length === 1 ? "" : "s"}</> : null}. About ten minutes.
           </p>
         </div>
@@ -222,10 +223,10 @@ export function Study() {
                 </span>
               </div>
               <p className="text-sm text-stone-500">Tap a topic to add or remove it. The count is how many cards it has at the levels picked below.</p>
-              {settings.parts.length < 4 && (
+              {settings.parts.length < allParts && (
                 <p className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-sm">
                   Only terms from {settings.parts.length === 1 ? `Part ${PARTS[settings.parts[0]]}` : `Parts ${settings.parts.join(", ")}`}.{" "}
-                  <button onClick={() => changeSettings({ ...settings, parts: [1, 2, 3, 4] })} className="font-semibold underline">Show every Part</button>
+                  <button onClick={() => changeSettings({ ...settings, parts: partNums })} className="font-semibold underline">Show every Part</button>
                 </p>
               )}
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -237,8 +238,8 @@ export function Study() {
                       onClick={() => changeSettings({ ...settings, topics: on ? settings.topics.filter((x) => x !== t) : TOPIC_ORDER.filter((x) => x === t || settings.topics.includes(x)) })} />
                   );
                 })}
-                <TopicTile on={settings.aids} icon="🧠" title="Memory aids" about="The short memory hooks (like DEAD CLIC), each as a card of its own."
-                  count={`${MEMORY_AIDS.filter((a) => settings.parts.includes(aidPart(a))).length} cards`} onClick={() => changeSettings({ ...settings, aids: !settings.aids })} />
+                {MEMORY_AIDS.length > 0 && <TopicTile on={settings.aids} icon="🧠" title="Memory aids" about="The short memory hooks (like DEAD CLIC), each as a card of its own."
+                  count={`${MEMORY_AIDS.filter((a) => settings.parts.includes(aidPart(a))).length} cards`} onClick={() => changeSettings({ ...settings, aids: !settings.aids })} />}
               </div>
             </div>
             <Field label="Which levels?" hint="Start with Essential: the terms to know cold.">
@@ -252,7 +253,7 @@ export function Study() {
             <div className="text-sm font-semibold uppercase tracking-wider text-stone-500">Then choose: study or test?</div>
             <div className="rounded-2xl border border-stone-200 bg-white p-5">
               <div className="text-lg font-bold">📖 Study</div>
-              <p className="mt-1 text-sm text-stone-600">Read through the cards you picked, one at a time, topic by topic: the term, then flip for its meaning, a Kōwhai example and the common mistake. Nothing is marked. Good for a first look, or a refresher before a test.</p>
+              <p className="mt-1 text-sm text-stone-600">Read through the cards you picked, one at a time, topic by topic: the term, then flip for its meaning, {deck.exampleWords} and the common mistake. Nothing is marked. Good for a first look, or a refresher before a test.</p>
               <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="mt-3 w-full rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85 disabled:opacity-50">
                 {ids.length ? `Study ${ids.length} card${ids.length === 1 ? "" : "s"} →` : "Pick a topic first"}
               </button>
@@ -279,25 +280,15 @@ export function Study() {
 
       {tab === "drills" && (
         <div className="space-y-8">
-          <p className="max-w-3xl text-stone-600">Questions marked straight away, with the reason for every answer. They&apos;re made from Kōwhai&apos;s own books and the NZ rules the course uses, so there&apos;s always a fresh set.</p>
+          <p className="max-w-3xl text-stone-600">{deck.drillsIntro}</p>
           <p className="text-sm text-stone-600"><strong className="num">{DRILLS.filter((d) => isMastered(data, d.key)).length} of {DRILLS.length}</strong> drills mastered: your last set scored {Math.round(MASTERED_SCORE * 100)}% or more, with no missed questions left to fix.</p>
-          <Link href="/accounting/study/year-end" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
-            <span className="font-bold">📒 Do the year-end yourself</span>
-            <span className="mt-0.5 block text-sm text-stone-600">Start from Kōwhai&apos;s real unadjusted trial balance, post every year-end adjustment, and see your profit beside the real one.</span>
-          </Link>
-          <Link href="/accounting/study/pay-run" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
-            <span className="font-bold">💸 Do a pay run yourself</span>
-            <span className="mt-0.5 block text-sm text-stone-600">Work out Mia&apos;s and Leo&apos;s real payslips the way IRD tells payroll software to, record the pay run, and do the payday filing.</span>
-          </Link>
-          <Link href="/accounting/study/gst-return" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
-            <span className="font-bold">🧾 Do the GST return yourself</span>
-            <span className="mt-0.5 block text-sm text-stone-600">Sort a real two-monthly period&apos;s transactions into the GST101A, fill in the boxes, and compare your return with the one Kōwhai filed.</span>
-          </Link>
-          <Link href="/accounting/study/ir4" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
-            <span className="font-bold">🏛️ Do the company tax return yourself</span>
-            <span className="mt-0.5 block text-sm text-stone-600">Turn Kōwhai&apos;s profit into taxable income, fill in its real IR4 and imputation return, and know when the tax is due.</span>
-          </Link>
-          {(Object.keys(DRILL_GROUPS) as DrillGroup[]).map((g) => (
+          {deck.exercises.map((x) => (
+            <Link key={x.href} href={x.href} className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
+              <span className="font-bold">{x.title}</span>
+              <span className="mt-0.5 block text-sm text-stone-600">{x.blurb}</span>
+            </Link>
+          ))}
+          {Object.keys(DRILL_GROUPS).filter((g) => DRILLS.some((d) => d.group === g)).map((g) => (
             <section key={g}>
               <h3 className="text-lg font-bold">{DRILL_GROUPS[g].title}</h3>
               <p className="mb-3 text-sm text-stone-500">{DRILL_GROUPS[g].blurb}</p>
@@ -329,10 +320,10 @@ export function Study() {
           data={data}
           today={today}
           settings={settings}
-          onImport={(d, raw) => { update(() => d); changeSettings(cleanSettings(raw, settings)); }}
+          onImport={(d, raw) => { update(() => d); changeSettings(cleanSettings(raw, settings, deck)); }}
           onDrill={(k) => setRun(drillRun(k))}
           onRetry={() => setRun(retryRun())}
-          onTopic={(t) => { changeSettings({ ...settings, parts: [1, 2, 3, 4], topics: [t], aids: false }); setTab("cards"); }}
+          onTopic={(t) => { changeSettings({ ...settings, parts: partNums, topics: [t], aids: false }); setTab("cards"); }}
           onReset={() => { if (confirm("Reset all study progress? This can't be undone.")) update(() => emptyStudy()); }}
         />
       )}
@@ -340,9 +331,9 @@ export function Study() {
   );
 }
 
-function drillRun(k: string): Run {
+function makeDrillRun(DRILL_MAP: StudyDeck["DRILL_MAP"], k: string): Run {
   const d = DRILL_MAP[k];
-  return { title: d.title, icon: d.icon, drill: k, learn: d.learn, items: makeSet(k), again: { label: `New set of ${d.length ?? 10} →`, run: () => makeSet(k) } };
+  return { title: d.title, icon: d.icon, drill: k, learn: d.learn, items: makeSet(DRILL_MAP, k), again: { label: `New set of ${d.length ?? 10} →`, run: () => makeSet(DRILL_MAP, k) } };
 }
 
 function shuffled<T>(xs: T[]) {
@@ -407,6 +398,7 @@ const GRADES: { g: Grade; label: string; cls: string }[] = [
 ];
 
 function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { queue: string[]; data: StudyData; today: string; typed: boolean; onGrade: (id: string, g: Grade) => void; onExit: () => void }) {
+  const { AID_MAP, GLOSSARY_MAP, AID_GROUPS, TOPICS, maskTerm } = useDeck();
   const [queue, setQueue] = useState(start);
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false);
@@ -534,13 +526,11 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
 /** every card in the chosen set, one at a time, topic by topic: flip, step back and forward, jump; no marking, so the schedule is untouched */
 /** which sidebar group a card belongs to: its glossary topic, or the memory aids */
 type CardGroup = Topic | "aids";
-const GROUP_ORDER: CardGroup[] = [...TOPIC_ORDER, "aids"];
-const cardGroup = (id: string): CardGroup => (id.startsWith("a:") ? "aids" : GLOSSARY_MAP[cardKey(id)]?.category ?? "basics");
-const groupLabel = (g: CardGroup) => (g === "aids" ? "🧠 Memory aids" : `${TOPICS[g].icon} ${TOPICS[g].title}`);
 
 function CardBrowser({ ids: given, data, today, onExit }: { ids: string[]; data: StudyData; today: string; onExit: () => void }) {
+  const { AID_MAP, GLOSSARY_MAP, AID_GROUPS, TOPICS, maskTerm, GROUP_ORDER, cardGroup, groupLabel, cardName } = useDeck();
   // topic by topic (course order within each), so Next follows the sidebar's groups
-  const ids = useMemo(() => [...given].sort((a, b) => GROUP_ORDER.indexOf(cardGroup(a)) - GROUP_ORDER.indexOf(cardGroup(b))), [given]);
+  const ids = useMemo(() => [...given].sort((a, b) => GROUP_ORDER.indexOf(cardGroup(a)) - GROUP_ORDER.indexOf(cardGroup(b))), [given, GROUP_ORDER, cardGroup]);
   const [i, setI] = useState(0);
   // groups: one per topic, unless there's only one (then one plain list)
   const groups = useMemo(() => {
@@ -551,7 +541,7 @@ function CardBrowser({ ids: given, data, today, onExit }: { ids: string[]; data:
       out.at(-1)!.items.push({ x, n });
     });
     return out;
-  }, [ids]);
+  }, [ids, cardGroup]);
   const grouped = groups.length > 1;
   const [open, setOpen] = useState<Set<CardGroup>>(new Set());
   const [shown, setShown] = useState(false);
@@ -671,6 +661,7 @@ function CardBrowser({ ids: given, data, today, onExit }: { ids: string[]; data:
 }
 
 function CardRow({ x, n, on, dot, go }: { x: string; n: number; on: boolean; dot: string; go: (n: number) => void }) {
+  const { cardName } = useDeck();
   return (
     <li data-n={n}>
       <button onClick={() => go(n)} aria-current={on ? "true" : undefined}
@@ -683,12 +674,13 @@ function CardRow({ x, n, on, dot, go }: { x: string; n: number; on: boolean; dot
   );
 }
 
-function CardBack({ e, reverse }: { e: GlossaryEntry; reverse?: boolean }) {
+function CardBack({ e, reverse }: { e: TermEntry; reverse?: boolean }) {
+  const { exampleLabel, aidsForTerm } = useDeck();
   return (
     <>
       {reverse && <div className="text-3xl font-bold tracking-tight">{e.term}</div>}
       <div className={cx("rounded-lg bg-kowhai-50 px-4 py-3 text-lg leading-snug", reverse && "mt-3")}><RichText text={e.short} inlineOnly /></div>
-      {e.example && <div className="mt-3 text-[15px] text-stone-700"><span className="font-semibold text-stone-500">☕ At Kōwhai: </span><RichText text={e.example} inlineOnly /></div>}
+      {e.example && <div className="mt-3 text-[15px] text-stone-700"><span className="font-semibold text-stone-500">{exampleLabel}</span><RichText text={e.example} inlineOnly /></div>}
       {e.mistake && <div className="mt-2 text-[15px] text-stone-700"><span className="font-semibold text-rose-700">⚠ Common mistake: </span><RichText text={e.mistake} inlineOnly /></div>}
       {aidsForTerm(e.key).slice(0, 1).map((a) => <MemoryAid key={a.key} k={a.key} compact link={false} />)}
       <details className="mt-3 text-[15px]">
@@ -714,6 +706,7 @@ interface ProgressProps {
 }
 
 function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, onReset }: ProgressProps) {
+  const { AID_MAP, GLOSSARY_MAP, GLOSSARY, MEMORY_AIDS, DRILLS, DRILL_MAP, TOPICS, TOPIC_ORDER, cardName } = useDeck();
   const missed = Object.values(data.missed).filter((m) => DRILL_MAP[m.drill]);
   const missedBy = missed.reduce<Record<string, number>>((acc, m) => ({ ...acc, [m.drill]: (acc[m.drill] ?? 0) + 1 }), {});
   // weakest drills: the lowest last score, then the most questions still to fix
@@ -796,11 +789,11 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
               <button onClick={() => onTopic(t)} className="text-xs font-semibold text-kowhai-700 underline">Study just this topic</button>
             </div>
           ))}
-          <div className="grid grid-cols-[8.5rem_minmax(0,1fr)_4.5rem] items-center gap-3 border-t border-stone-100 pt-3 text-sm">
+          {MEMORY_AIDS.length > 0 && <div className="grid grid-cols-[8.5rem_minmax(0,1fr)_4.5rem] items-center gap-3 border-t border-stone-100 pt-3 text-sm">
             <span className="text-stone-600">🧠 Memory aids</span>
             <span className="flex h-3 overflow-hidden rounded-full bg-stone-200"><span className="bg-emerald-500" style={{ width: `${(aidsKnown / MEMORY_AIDS.length) * 100}%` }} /></span>
             <span className="num text-right text-stone-600">{aidsKnown}/{MEMORY_AIDS.length}</span>
-          </div>
+          </div>}
         </div>
       </div>
       <div className="rounded-2xl border border-stone-200 bg-white p-5">
@@ -833,25 +826,26 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
 /* ───────────── export / import ───────────── */
 
 function SaveProgress({ data, today, settings, onImport, onReset }: { data: StudyData; today: string; settings: Settings; onImport: ProgressProps["onImport"]; onReset: () => void }) {
+  const deck = useDeck();
   const file = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const n = (x: object, one: string, many: string) => { const k = Object.keys(x).length; return `${k} ${k === 1 ? one : many}`; };
   const counts = (d: StudyData) => `${n(d.cards, "card", "cards")}, ${n(d.drills, "drill score", "drill scores")}, ${n(d.missed, "missed question", "missed questions")}`;
 
   const download = () => {
-    const blob = new Blob([exportStudy(data, settings)], { type: "application/json" });
+    const blob = new Blob([exportStudy(data, settings, deck.course)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `kowhai-study-progress-${today}.json`;
+    a.download = `${deck.fileName}-${today}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setMsg({ ok: true, text: `Saved ${counts(data)} to kowhai-study-progress-${today}.json.` });
+    setMsg({ ok: true, text: `Saved ${counts(data)} to ${deck.fileName}-${today}.json.` });
   };
 
   const load = async (f: File | undefined) => {
     if (!f) return;
-    const res = parseImport(await f.text());
+    const res = parseImport(await f.text(), deck.course);
     if (file.current) file.current.value = "";
     if ("error" in res) { setMsg({ ok: false, text: res.error }); return; }
     if (!confirm(`Replace the progress in this browser with the file's (${counts(res.study)})? Your current progress will be lost unless you've exported it.`)) return;

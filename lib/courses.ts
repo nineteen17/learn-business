@@ -20,7 +20,7 @@ export const COURSES: Course[] = [
     blurb: "Follow Kōwhai Café through two real years of books: recording, the year end, the financial statements, GST, payroll and income tax, all for New Zealand.",
   },
   {
-    id: "economics", icon: "🔬", title: "Economics for business", href: "/economics", built: false,
+    id: "economics", icon: "🔬", title: "Economics for business", href: "/economics", built: true,
     question: "Why do markets, prices and the economy behave as they do?",
     blurb: "Supply and demand, costs, competition, behaviour, and the whole economy, with interactive graphs and a consensus badge on every topic.",
   },

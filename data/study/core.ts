@@ -74,8 +74,10 @@ export interface Drill {
   title: string;
   icon: string;
   blurb: string;
-  part: 1 | 2 | 3 | 4;
-  group: DrillGroup;
+  /** the course Part it practises */
+  part: number;
+  /** a key of the course's drill groups (DRILL_GROUPS for accounting) */
+  group: string;
   learn: { href: string; label: string };
   /** questions per run (default 10) */
   length?: number;

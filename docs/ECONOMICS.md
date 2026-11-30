@@ -1,6 +1,15 @@
 # Plan: 🔬 Economics for business (course 2)
 
-Status: **planned** 2026-12-01. Not built. It depends on the course framework ([COURSES.md](COURSES.md), step 1) being built first.
+Status: **phase 1 built** 2026-12-01 (Parts 1–3 and the graph engine, at `/economics`). Phases 2–5 to come.
+
+### Built in phase 1
+- `data/economics/`: `course.ts` (Parts, topics, badges, the badge rule), `topics1–3.ts` (the content), `sources.ts` (every cited source, checked 1 December 2026), `glossary.ts` (59 terms), `drills.ts` (23 drills), `kowhai.ts` (the café figures used, tested against the books).
+- `lib/economics/`: `market.ts` and `firm.ts`, the model maths.
+- `components/economics/`: `graph.tsx` (the engine), `MarketSandbox`, `ElasticityLab`, `CostCurves`, `SmallTools` (one more hour, baristas, tariff), badges, the study deck and glossary list.
+- `app/economics/`: home, `[part]`, `[part]/[topic]`, study, glossary.
+- `tests/economics.test.ts`: the maths, the badge rule, the content pattern, glossary rules, drills, and the Kōwhai figures.
+
+Badges as built: all of Parts 1–3 is 🟢 except rent control, price-gouging laws, who loses from trade, and the rise in market power (🟡). Nothing in Parts 1–3 turned out 🔴; that's expected, as the contested topics are in Parts 6 and 7. Tariffs: the gains from trade and the cost of a tariff are 🟢 (textbooks, with the Clark Center surveys agreeing); the concentrated losses are 🟡.
 
 ## Why
 

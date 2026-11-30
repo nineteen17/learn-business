@@ -158,12 +158,14 @@ export const EXPORT_APP = "kowhai-cafe-study";
 export interface StudyExport {
   app: typeof EXPORT_APP;
   exported: string;
+  /** which course's progress (missing in exports from before there were courses: accounting) */
+  course?: string;
   study: StudyData;
   settings?: Record<string, unknown>;
 }
 
-export function exportStudy(study: StudyData, settings: object, now = new Date()): string {
-  const out: StudyExport = { app: EXPORT_APP, exported: now.toISOString(), study, settings: { ...settings } };
+export function exportStudy(study: StudyData, settings: object, course = "accounting", now = new Date()): string {
+  const out: StudyExport = { app: EXPORT_APP, exported: now.toISOString(), course, study, settings: { ...settings } };
   return JSON.stringify(out, null, 2);
 }
 
@@ -176,10 +178,12 @@ const isCard = (c: unknown) => isObj(c) && Number.isInteger(c.box) && (c.box as 
  * so a wrong or damaged file never replaces real progress.
  * Unknown or broken entries inside a good file are dropped rather than failing the whole import.
  */
-export function parseImport(text: string): { study: StudyData; settings?: Record<string, unknown> } | { error: string } {
+export function parseImport(text: string, course = "accounting"): { study: StudyData; settings?: Record<string, unknown> } | { error: string } {
   let raw: unknown;
   try { raw = JSON.parse(text); } catch { return { error: "That file isn't a progress export (it's not JSON)." }; }
   if (!isObj(raw) || raw.app !== EXPORT_APP || !isObj(raw.study)) return { error: "That file isn't a Kōwhai Café study export." };
+  const from = typeof raw.course === "string" ? raw.course : "accounting";
+  if (from !== course) return { error: `That file is progress from the ${from} course. Import it on that course's Study page.` };
   const s = raw.study;
   if (s.version !== 1) return { error: "That export is from a different version of the study tool." };
   const cards = Object.fromEntries(Object.entries(isObj(s.cards) ? s.cards : {}).filter(([k, c]) => /^[fra]:/.test(k) && isCard(c))) as Record<string, CardState>;

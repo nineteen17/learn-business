@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { GLOSSARY_MAP } from "@/data/glossary";
 import { Term } from "./Term";
+import { useTerms } from "./Overlay";
 
 /** the glossary's own name for a term, without its bracketed note: "Use-of-money interest (UOMI)" → "Use-of-money interest" */
-const nameOf = (k: string) => GLOSSARY_MAP[k]?.term.replace(/\s*\(.*\)$/, "") ?? k;
+const shortName = (term: string | undefined, k: string) => term?.replace(/\s*\(.*\)$/, "") ?? k;
 
 /**
  * "New here?": the beginner guide at the top of every Explore tool and study exercise.
@@ -18,6 +18,7 @@ export function ToolGuide({ what, steps, terms, read }: {
   terms: { k: string; label?: string; says: ReactNode }[];
   read?: ReactNode;
 }) {
+  const glossary = useTerms();
   return (
     <details open className="group rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200 sm:p-5">
       <summary className="cursor-pointer list-none font-bold text-sky-900">
@@ -47,7 +48,7 @@ export function ToolGuide({ what, steps, terms, read }: {
           <dl className="mt-1 space-y-1.5">
             {terms.map((t) => (
               <div key={t.k}>
-                <dt className="inline font-semibold"><Term k={t.k}>{t.label ?? nameOf(t.k)}</Term>: </dt>
+                <dt className="inline font-semibold"><Term k={t.k}>{t.label ?? shortName(glossary.lookup(t.k)?.term, t.k)}</Term>: </dt>
                 <dd className="inline">{t.says}</dd>
               </div>
             ))}

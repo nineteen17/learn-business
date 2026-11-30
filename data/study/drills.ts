@@ -223,7 +223,7 @@ export function plain(s: string) {
 }
 
 /** hide the term itself in its definition, for "meaning → term" cards */
-export function maskTerm(e: GlossaryEntry, text: string) {
+export function maskTerm(e: Pick<GlossaryEntry, "term">, text: string) {
   const names = [e.term, e.term.replace(/\s*\(.*\)\s*$/, ""), ...(e.term.match(/\(([^)]+)\)/)?.[1].split(/,|\bor\b/) ?? [])]
     .map((x) => x.trim())
     .filter((x) => x.length > 2)

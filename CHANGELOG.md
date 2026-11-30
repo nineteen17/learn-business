@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🔬 Economics for business (planned 2026-12-01).** Mainstream (neoclassical and New Keynesian) in depth; other schools in short sections, except their ideas now in the consensus, which are taught in full; a 🟢🟡🔴 consensus badge on every topic. Eight Parts, interactive graphs, built in five phases. Plan and decisions in `docs/ECONOMICS.md`.
+- **🔬 Economics, phases 2–5.** Phase 1 (Parts 1–3) is built (below). Still to come: Parts 4–5 (behaviour, information, market structures and game theory), Part 6 (labour and market failure, including the contested minimum-wage evidence), Part 7 (macro: inflation, the RBNZ and the OCR, money creation) and Part 8 (the schools of thought). Plan in `docs/ECONOMICS.md`.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,41 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🔬 Economics for business: Parts 1–3 are live
+
+The second course is open at `/economics`, chosen from the home page. Phase 1 of `docs/ECONOMICS.md`: the core of microeconomics, 24 topics in three Parts.
+- **Part 1 · Thinking like an economist** (6 topics): opportunity cost, the margin, incentives, models and evidence, positive vs normative, and how the consensus badges work.
+- **Part 2 · Markets** (10): demand, supply, equilibrium, prices as signals, elasticity of demand and of supply, surplus, who pays a tax, price ceilings and floors, trade and tariffs.
+- **Part 3 · Firms** (8): production and diminishing returns, costs, economies of scale, accounting vs economic profit, MR = MC, sunk costs, make or buy, entry and exit.
+
+Every topic page has the same shape: the consensus badges, the idea, a worked example, an interactive (with a "New here?" guide), "Where this model breaks", common mistakes, and drills to practise.
+
+**Consensus badges with sources.** Each claim carries 🟢 settled, 🟡 mostly agreed or 🔴 contested, and every badge cites its source; a test enforces the rule (🟢 needs a textbook, 🟡/🔴 an economist survey, review or study). Checked 1 December 2026:
+- textbook sections against CORE Econ's *The Economy 2.0: Microeconomics* contents (plus Mankiw for a few standard points);
+- the Clark Center Forum surveys from each survey's own page (rent control 2012, price gouging 2012, free trade 2012, steel and aluminium tariffs 2018), quoting the confidence-weighted results;
+- Diamond, McQuade & Qian (2019) on San Francisco rent control; Autor, Dorn & Hanson (2016) on the China shock; Syverson (2019) on market power; Gneezy & Rustichini (2000) on a fine that backfired.
+
+Phase 1's claims are 🟢 and 🟡; the genuinely contested topics (the minimum wage, the multiplier, government debt) come in Parts 6 and 7.
+
+**The graph engine and interactives.** A shared SVG graph engine (axes, curves, shaded areas, draggable handles that also work with the arrow keys and on a phone, colour-blind-checked colours, and every line named in words) drives:
+- the supply and demand sandbox (demand, supply, equilibrium with a price you set, surplus, a tax with buyer sensitivity, price ceilings and floors);
+- the elasticity lab (two Kōwhai drinks, revenue box and revenue curve);
+- cost curves and MR = MC, with a table;
+- one more hour of opening, baristas and diminishing returns, and a tariff graph.
+
+The model maths (equilibrium, surplus, tax incidence, price controls, elasticity, tariffs, cost and profit tables) are pure functions in `lib/economics/`, with tests: for example, the tariff's losses and gains add up to the dollar, and the MR = MC rule always lands on the highest profit in the table.
+
+**Kōwhai where it helps.** The café is the example for opportunity cost, the margin, elasticity, costs, economic profit, sunk costs and make-or-buy, using its real books: rent, insurance and depreciation ($141 a day of fixed costs), Mia's wage, the $30,000 fit-out, the $63,331 profit. A test checks every quoted figure against the accounting engine. Elsewhere (rent control, tariffs, Hayek's tin) a better example is used.
+
+**Its own glossary, flashcards and drills.** 59 economics terms (with the same rules as Accounting's), linking to Accounting's glossary for shared terms like depreciation and GST. 23 self-marking drills, including shift or movement along, find the equilibrium, elasticity, who pays the tax, MR = MC, sunk or not, and settled or contested. Economics progress is saved under its own keys (`econ-study-v1`), separate from Accounting's.
+
+### Shared pieces are now course-aware
+
+So each course has its own glossary pop-up, nav and study tool without repeating code:
+- The glossary pop-up, term links and "New here?" guides look terms up in the course they're in. Links like `[[accounting:gst]]` reach another course's glossary.
+- The nav takes its links from each course's layout.
+- The Study tool takes a **deck** (glossary, topics, Parts, drills, memory aids, save keys). Accounting's deck keeps its original keys, so nobody's progress changes. An exported progress file now records its course, and importing it into the wrong course is refused with a clear message.
 
 ### The repo is now `learn-business`
 
