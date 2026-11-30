@@ -553,13 +553,23 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
   const c = data.cards[id];
   // where this card stands in your reviews
   const status = !c ? "Not seen yet" : isKnown(c) ? "Seen · known" : isDue(c, today) ? "Seen · due for review" : "Seen · learning";
+  // keep the current card visible in the sidebar list (scrolls the list only, not the page)
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const ul = list.current, li = ul?.children[i] as HTMLElement | undefined;
+    if (!ul || !li) return;
+    if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop - 8;
+    else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight + 8;
+  }, [i, ids]);
+  const dot = (x: string) => { const k = data.cards[x]; return !k ? "bg-stone-300" : isKnown(k) ? "bg-emerald-500" : "bg-kowhai-400"; };
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-stone-500">
         <button onClick={onExit} className="underline">← Back to study</button>
         <span className="flex flex-wrap items-center gap-3">
           <button onClick={() => { setIds(ids === start ? shuffled(start) : start); go(0); }} className="underline">{ids === start ? "🔀 Shuffle" : "Course order"}</button>
-          <label className="flex items-center gap-1">Card
+          <span className="hidden lg:inline">Card {i + 1} of {ids.length}</span>
+          <label className="flex items-center gap-1 lg:hidden">Card
             <select aria-label="Jump to a card" value={i} onChange={(ev) => go(Number(ev.target.value))} className="max-w-48 rounded border border-stone-300 bg-white px-1 py-0.5">
               {ids.map((x, n) => <option key={x} value={n}>{n + 1}. {cardName(x)}{x.startsWith("r:") ? " (meaning → term)" : ""}</option>)}
             </select>
@@ -569,6 +579,27 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-teal-500 transition-all" style={{ width: `${((i + 1) / ids.length) * 100}%` }} /></div>
 
+      <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <nav aria-label="Cards" className="sticky top-4 hidden rounded-2xl border border-stone-200 bg-white lg:block">
+        <div className="border-b border-stone-100 px-3 py-2 text-xs text-stone-500">
+          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-stone-300" />not seen
+          <span className="ml-3 mr-2 inline-block h-2 w-2 rounded-full bg-kowhai-400" />learning
+          <span className="ml-3 mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />known
+        </div>
+        <ol ref={list} className="relative max-h-[calc(100vh-7rem)] overflow-y-auto p-1.5">
+          {ids.map((x, n) => (
+            <li key={x}>
+              <button onClick={() => go(n)} aria-current={n === i ? "true" : undefined}
+                className={cx("flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm", n === i ? "bg-ink font-semibold text-white" : "text-stone-700 hover:bg-stone-100")}>
+                <span className={cx("num w-6 shrink-0 text-right text-xs", n === i ? "text-stone-400" : "text-stone-400")}>{n + 1}</span>
+                <span className={cx("h-2 w-2 shrink-0 rounded-full", dot(x))} />
+                <span className="min-w-0 truncate">{cardName(x)}{x.startsWith("r:") ? " ↩" : ""}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div className="w-full">
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
           <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
@@ -600,7 +631,9 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
         <button onClick={() => go(i - 1)} disabled={i === 0} className="rounded-xl px-5 py-2.5 font-semibold ring-1 ring-stone-300 hover:bg-stone-100 disabled:opacity-40">← Previous</button>
         <button onClick={() => go(i + 1)} disabled={i === ids.length - 1} className="rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300 disabled:opacity-40">Next →</button>
       </div>
-      <p className="mt-3 text-center text-xs text-stone-500">Browsing doesn&apos;t mark anything. To make cards stick, try to recall each one before you show the answer, then use a review session. Keys: Space to flip, ← → to move.</p>
+      <p className="mt-3 text-center text-xs text-stone-500">Studying doesn&apos;t mark anything. To make cards stick, try to recall each one before you show the answer, then test yourself. Keys: Space to flip, ← → to move.</p>
+      </div>
+      </div>
     </div>
   );
 }
