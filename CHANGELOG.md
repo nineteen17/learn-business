@@ -19,6 +19,13 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-01
 
+### The repo is now `learn-business`
+
+The GitHub repo was renamed from `nz-accounting-visualiser` to **`learn-business`**, so the site is now at **https://nineteen17.github.io/learn-business/**. The deploy takes its base path from the repo name, so no code changed; a manual deploy rebuilt the site at the new address.
+- The old Pages address no longer works: GitHub redirects the repo, but not its Pages site.
+- Progress saved in a browser belongs to the old address. Re-import it with the Study page's Export / Import buttons, or start fresh.
+- The local git remote points at the new repo.
+
 ### A way back to all courses from the header
 
 The accounting header now reads **☕ Kōwhai › 📒 Accounting**. "Kōwhai" goes to the all-courses home page, and "Accounting" to the course's home. Before, the only ways back were the phone menu and the footer.
