@@ -476,7 +476,7 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-kowhai-400 transition-all" style={{ width: `${(i / queue.length) * 100}%` }} /></div>
 
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap gap-2 text-xs font-semibold">
+        <div className="flex flex-wrap justify-end gap-2 text-xs font-semibold">
           <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
           <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
         </div>
@@ -601,7 +601,7 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
       </nav>
       <div className="w-full">
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap gap-2 text-xs font-semibold">
+        <div className="flex flex-wrap justify-end gap-2 text-xs font-semibold">
           <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
           <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
           <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{status}</span>

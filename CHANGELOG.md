@@ -18,6 +18,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ### Study mode: card list sidebar, wider page
 
 - In **📖 Study**, on a laptop or desktop, the cards are listed in a sidebar to click through. The current card is highlighted and kept in view, and each card has a dot for not seen, learning or known. Phones keep the jump-to-card selector.
+- The tags on each card (topic, level, seen) sit on the right, in study and in test.
 - The Study page is wider (`max-w-7xl`), so it lines up with the site header instead of sitting in a narrow column.
 
 ### Flashcards: pick by topic, then choose study or test
