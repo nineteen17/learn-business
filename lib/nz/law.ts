@@ -9,7 +9,7 @@
 
 import { KIWISAVER } from "./rates";
 
-export const LAW_CHECKED = "29 November 2026";
+export const LAW_CHECKED = "1 December 2026";
 
 /** rates that change by law each year come from rates.ts, so an April update needs only that file */
 const pc = (x: number) => `${+(x * 100).toFixed(2)}%`;
@@ -23,7 +23,7 @@ export const ACTS = {
   era: { name: "Employment Relations Act 2000", year: 2000, no: 24, versionAsAt: "10 July 2026" },
   minwage: { name: "Minimum Wage Act 1983", year: 1983, no: 115, versionAsAt: "20 December 2023" },
   acc: { name: "Accident Compensation Act 2001", year: 2001, no: 49, versionAsAt: "10 July 2026" },
-  companies: { name: "Companies Act 1993", year: 1993, no: 105, versionAsAt: "1 July 2025" },
+  companies: { name: "Companies Act 1993", year: 1993, no: 105, versionAsAt: "18 November 2026" },
   partnership: { name: "Partnership Law Act 2019", year: 2019, no: 53, versionAsAt: "2 November 2026" },
   frep: { name: "Financial Reporting Act 2013", year: 2013, no: 101, versionAsAt: "2 November 2026" },
   // secondary legislation (an Order in Council): numbered in clauses, and never amended, so its only version is "as made"
