@@ -15,6 +15,21 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-11-29
 
+### Flashcards: pick by topic, then choose study or test
+
+The Flashcards tab used to ask "Which Parts?" (1–4), which didn't say what the cards were about. Now:
+- **First choose what to cover.**
+  - **Topics** are tiles, each saying what it covers and how many cards it has at the chosen levels: The basics, Business structures, Recording transactions, Accruals & adjustments, Statements & the year end, GST, Payroll, Income tax & shareholders, US → NZ terms, and Memory aids. Memory aids replace the old "Memory aids too?" setting.
+  - Select all / Clear links.
+  - Then levels and direction, as before.
+  - The topics are the glossary's categories (`data/studyTopics.ts`).
+- **Then choose: study or test?**
+  - **📖 Study** flips through the chosen cards with nothing marked.
+  - **📝 Test yourself** is the spaced-repetition session, with its own settings (think or type it, not-seen cards per test).
+- **Progress** shows terms by topic, not by Part, with a "Study just this topic" button. `?topic=gst` opens the tab with just that topic.
+- The Parts filter still works from a Part page's link (`?part=2`), and shows a note with a "Show every Part" button.
+- Cards show their topic (or memory-aid group) instead of their Part.
+
 ### Memory aids count as known, and can be studied from their page
 
 - **Known** on the Study page now counts the memory-aid cards as well as the terms, so it's out of the same total as Seen (for example 0 / 91, not 0 / 73).

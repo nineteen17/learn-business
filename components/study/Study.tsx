@@ -15,20 +15,23 @@ import { checkRecall, type RecallResult } from "@/lib/study/recall";
 import { RichText } from "@/components/learn/RichText";
 import { MemoryAid } from "@/components/learn/MemoryAid";
 import { cx, pageKey } from "@/lib/ui";
+import { TOPICS, TOPIC_ORDER, type Topic } from "@/data/studyTopics";
 
 type Level = GlossaryEntry["level"];
 type Dir = "forward" | "reverse" | "both";
-interface Settings { parts: number[]; levels: Level[]; dir: Dir; newCount: number; aids: boolean; typed: boolean }
+interface Settings { parts: number[]; topics: Topic[]; levels: Level[]; dir: Dir; newCount: number; aids: boolean; typed: boolean }
 const SETTINGS_KEY = "study-settings-v1";
-const DEFAULT_SETTINGS: Settings = { parts: [1, 2, 3, 4], levels: ["essential"], dir: "forward", newCount: 10, aids: true, typed: false };
+const DEFAULT_SETTINGS: Settings = { parts: [1, 2, 3, 4], topics: TOPIC_ORDER, levels: ["essential"], dir: "forward", newCount: 10, aids: true, typed: false };
 
 /** settings from an imported file: keep only the known fields with sensible values */
 function cleanSettings(raw: Record<string, unknown> | undefined, base: Settings): Settings {
   if (!raw) return base;
   const parts = Array.isArray(raw.parts) ? raw.parts.filter((p): p is number => [1, 2, 3, 4].includes(p as number)) : [];
+  const topics = Array.isArray(raw.topics) ? raw.topics.filter((t): t is Topic => TOPIC_ORDER.includes(t as Topic)) : base.topics;
   const levels = Array.isArray(raw.levels) ? raw.levels.filter((l): l is Level => ["essential", "working", "reference"].includes(l as string)) : [];
   return {
     parts: parts.length ? parts : base.parts,
+    topics,
     levels: levels.length ? levels : base.levels,
     dir: raw.dir === "forward" || raw.dir === "reverse" || raw.dir === "both" ? raw.dir : base.dir,
     newCount: [5, 10, 20, 50].includes(raw.newCount as number) ? (raw.newCount as number) : base.newCount,
@@ -76,11 +79,12 @@ export function Study() {
 
   useEffect(() => {
     const saved = (() => { try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "{}") } as Settings; } catch { return DEFAULT_SETTINGS; } })();
-    // ?part=2 (from a Part's page) studies just that Part; ?tab=drills opens the drills
+    // ?part=2 (from a Part's page) studies just that Part, ?topic=gst just that topic; ?tab=drills opens the drills
     const q = new URLSearchParams(window.location.search);
     const part = Number(q.get("part"));
     /* eslint-disable react-hooks/set-state-in-effect -- restore saved progress after hydration */
-    setSettings(part >= 1 && part <= 4 ? { ...saved, parts: [part] } : saved);
+    const topic = q.get("topic") as Topic | null;
+    setSettings(part >= 1 && part <= 4 ? { ...saved, parts: [part] } : topic && TOPIC_ORDER.includes(topic) ? { ...saved, parts: [1, 2, 3, 4], topics: [topic], aids: false } : saved);
     if (q.get("tab") === "drills" || q.get("tab") === "progress") setTab(q.get("tab") as "drills" | "progress");
     setData(loadStudy(localStorage.getItem(STORAGE_KEY)));
     setToday(todayLocal());
@@ -104,8 +108,8 @@ export function Study() {
   const changeSettings = (s: Settings) => { setSettings(s); localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); };
 
   const scope = useMemo(
-    () => GLOSSARY.filter((e) => settings.parts.includes(e.part) && settings.levels.includes(e.level)).sort(byCurriculum),
-    [settings.parts, settings.levels],
+    () => GLOSSARY.filter((e) => settings.parts.includes(e.part) && settings.topics.includes(e.category) && settings.levels.includes(e.level)).sort(byCurriculum),
+    [settings.parts, settings.topics, settings.levels],
   );
   const ids = useMemo(() => {
     const dirs = settings.dir === "both" ? ["f", "r"] : [settings.dir === "forward" ? "f" : "r"];
@@ -208,33 +212,68 @@ export function Study() {
       {tab === "cards" && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="space-y-5 rounded-2xl border border-stone-200 bg-white p-5">
-            <Field label="Which Parts?" hint="Study the terms from the Parts you've done.">
-              {[1, 2, 3, 4].map((p) => <button key={p} {...chipProps(settings.parts.includes(p))} onClick={() => changeSettings({ ...settings, parts: toggle(settings.parts, p) })}>{PARTS[p]}</button>)}
-            </Field>
+            <div className="text-sm font-semibold uppercase tracking-wider text-stone-500">First choose what to cover</div>
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="font-semibold">Which topics?</div>
+                <span className="flex gap-3 text-sm">
+                  <button onClick={() => changeSettings({ ...settings, topics: TOPIC_ORDER, aids: true })} className="font-semibold text-kowhai-700 hover:underline">Select all</button>
+                  <button onClick={() => changeSettings({ ...settings, topics: [], aids: false })} className="font-semibold text-stone-500 hover:underline">Clear</button>
+                </span>
+              </div>
+              <p className="text-sm text-stone-500">Tap a topic to add or remove it. The count is how many cards it has at the levels picked below.</p>
+              {settings.parts.length < 4 && (
+                <p className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-sm">
+                  Only terms from {settings.parts.length === 1 ? `Part ${PARTS[settings.parts[0]]}` : `Parts ${settings.parts.join(", ")}`}.{" "}
+                  <button onClick={() => changeSettings({ ...settings, parts: [1, 2, 3, 4] })} className="font-semibold underline">Show every Part</button>
+                </p>
+              )}
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {TOPIC_ORDER.map((t) => {
+                  const n = GLOSSARY.filter((e) => e.category === t && settings.parts.includes(e.part) && settings.levels.includes(e.level)).length;
+                  const on = settings.topics.includes(t);
+                  return (
+                    <TopicTile key={t} on={on} icon={TOPICS[t].icon} title={TOPICS[t].title} about={TOPICS[t].about} count={n ? `${n} card${n === 1 ? "" : "s"}` : "none at these levels"}
+                      onClick={() => changeSettings({ ...settings, topics: on ? settings.topics.filter((x) => x !== t) : TOPIC_ORDER.filter((x) => x === t || settings.topics.includes(x)) })} />
+                  );
+                })}
+                <TopicTile on={settings.aids} icon="🧠" title="Memory aids" about="The short memory hooks (like DEAD CLIC), each as a card of its own."
+                  count={`${MEMORY_AIDS.filter((a) => settings.parts.includes(aidPart(a))).length} cards`} onClick={() => changeSettings({ ...settings, aids: !settings.aids })} />
+              </div>
+            </div>
             <Field label="Which levels?" hint="Start with Essential: the terms to know cold.">
               {(Object.keys(LEVELS) as Level[]).map((l) => <button key={l} {...chipProps(settings.levels.includes(l))} onClick={() => changeSettings({ ...settings, levels: toggle(settings.levels, l) })}>{LEVELS[l]}</button>)}
             </Field>
             <Field label="Which way round?" hint="Meaning → term is harder: try it once a term is known.">
               {([["forward", "Term → meaning"], ["reverse", "Meaning → term"], ["both", "Both"]] as const).map(([d, l]) => <button key={d} {...chipProps(settings.dir === d)} onClick={() => changeSettings({ ...settings, dir: d })}>{l}</button>)}
             </Field>
-            <Field label="Meaning → term: think it or type it?" hint={settings.dir === "forward" ? "For the Meaning → term cards (pick that above to use it)." : "Typing the term makes you produce it, not just recognise it. It's checked for you; small typos are fine."}>
-              {([[false, "Think it"], [true, "Type it"]] as const).map(([v, l]) => <button key={l} {...chipProps(settings.typed === v)} onClick={() => changeSettings({ ...settings, typed: v })}>{l}</button>)}
-            </Field>
-            <Field label="Memory aids too?" hint="The memory hooks (like DEAD CLIC) as cards of their own.">
-              {([[true, "Yes"], [false, "No"]] as const).map(([v, l]) => <button key={l} {...chipProps(settings.aids === v)} onClick={() => changeSettings({ ...settings, aids: v })}>{l}</button>)}
-            </Field>
-            <Field label="Not-seen cards per session" hint="How many cards you haven't seen before join each session.">
-              {[5, 10, 20, 50].map((n) => <button key={n} {...chipProps(settings.newCount === n)} onClick={() => changeSettings({ ...settings, newCount: n })}>{n}</button>)}
-            </Field>
-            <button onClick={start} disabled={!due.length && !fresh.length} className="w-full rounded-xl bg-kowhai-400 px-5 py-3 font-bold text-ink hover:bg-kowhai-300 disabled:opacity-50">
-              {due.length || fresh.length ? `Start: ${due.length} to review + ${Math.min(settings.newCount, fresh.length)} not seen yet →` : "All done for today ✓"}
-            </button>
-            <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="w-full rounded-xl px-5 py-2.5 font-semibold text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100 disabled:opacity-50">
-              🗂 Browse all {ids.length} cards
-              <span className="block text-xs font-normal text-stone-500">Flip through every card above, in course order. Nothing is marked, so your review schedule doesn&apos;t change.</span>
-            </button>
           </div>
-          <HowItWorks />
+          <div className="space-y-4">
+            <div className="text-sm font-semibold uppercase tracking-wider text-stone-500">Then choose: study or test?</div>
+            <div className="rounded-2xl border border-stone-200 bg-white p-5">
+              <div className="text-lg font-bold">📖 Study</div>
+              <p className="mt-1 text-sm text-stone-600">Read through the cards you picked, one at a time, in course order: the term, then flip for its meaning, a Kōwhai example and the common mistake. Nothing is marked. Good for a first look, or a refresher before a test.</p>
+              <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="mt-3 w-full rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85 disabled:opacity-50">
+                {ids.length ? `Study ${ids.length} card${ids.length === 1 ? "" : "s"} →` : "Pick a topic first"}
+              </button>
+            </div>
+            <div className="rounded-2xl border border-kowhai-300 bg-kowhai-50 p-5">
+              <div className="text-lg font-bold">📝 Test yourself</div>
+              <p className="mt-1 text-sm text-stone-600">Try to remember each answer before you look, then mark how well you did. Cards you know come back less often; ones you forget come back soon. This is what makes it stick.</p>
+              <div className="mt-3 space-y-4">
+                <Field label="Meaning → term: think it or type it?" hint={settings.dir === "forward" ? "Only for Meaning → term cards (choose that under \"Which way round?\")." : "Typing the term makes you produce it, not just recognise it. It's checked for you; small typos are fine."}>
+                  {([[false, "Think it"], [true, "Type it"]] as const).map(([v, l]) => <button key={l} {...chipProps(settings.typed === v)} onClick={() => changeSettings({ ...settings, typed: v })}>{l}</button>)}
+                </Field>
+                <Field label="Not-seen cards per test" hint="How many cards you haven't seen before join each test, on top of the ones due for review.">
+                  {[5, 10, 20, 50].map((n) => <button key={n} {...chipProps(settings.newCount === n)} onClick={() => changeSettings({ ...settings, newCount: n })}>{n}</button>)}
+                </Field>
+              </div>
+              <button onClick={start} disabled={!due.length && !fresh.length} className="mt-4 w-full rounded-xl bg-kowhai-400 px-5 py-3 font-bold text-ink hover:bg-kowhai-300 disabled:opacity-50">
+                {!ids.length ? "Pick a topic first" : due.length || fresh.length ? `Test: ${due.length} to review + ${Math.min(settings.newCount, fresh.length)} not seen yet →` : "All tested for today ✓"}
+              </button>
+            </div>
+            <HowItWorks />
+          </div>
         </div>
       )}
 
@@ -293,6 +332,7 @@ export function Study() {
           onImport={(d, raw) => { update(() => d); changeSettings(cleanSettings(raw, settings)); }}
           onDrill={(k) => setRun(drillRun(k))}
           onRetry={() => setRun(retryRun())}
+          onTopic={(t) => { changeSettings({ ...settings, parts: [1, 2, 3, 4], topics: [t], aids: false }); setTab("cards"); }}
           onReset={() => { if (confirm("Reset all study progress? This can't be undone.")) update(() => emptyStudy()); }}
         />
       )}
@@ -321,6 +361,17 @@ function Stat({ label, value, note }: { label: string; value: string | number; n
   );
 }
 
+function TopicTile({ on, icon, title, about, count, onClick }: { on: boolean; icon: string; title: string; about: string; count: string; onClick: () => void }) {
+  return (
+    <button onClick={onClick} aria-pressed={on}
+      className={cx("flex flex-col rounded-xl border p-3 text-left transition", on ? "border-kowhai-500 bg-kowhai-50 ring-1 ring-kowhai-500" : "border-stone-200 bg-stone-50 text-stone-500 hover:border-kowhai-500")}>
+      <span className="font-bold">{icon} {title}</span>
+      <span className={cx("mt-1 text-xs leading-snug", on ? "text-stone-700" : "text-stone-500")}>{about}</span>
+      <span className={cx("mt-auto pt-1.5 text-xs font-semibold", on ? "text-kowhai-700" : "text-stone-400")}>{on ? "✓ " : ""}{count}</span>
+    </button>
+  );
+}
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
@@ -334,7 +385,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 function HowItWorks() {
   return (
     <div className="rounded-2xl bg-teal-50/70 p-5 text-[15px] leading-relaxed text-stone-700 ring-1 ring-teal-200">
-      <div className="text-xs font-semibold uppercase tracking-wider text-teal-700">How it works</div>
+      <div className="text-xs font-semibold uppercase tracking-wider text-teal-700">How testing works</div>
       <ol className="mt-2 list-decimal space-y-2 pl-5">
         <li><strong>Recall first.</strong> You see a term and try to remember what it means <em>before</em> you look. Pulling it out of memory is what makes it stick: much more than re-reading.</li>
         <li><strong>Then check, and be honest.</strong> Mark yourself <em>Again</em>, <em>Hard</em>, <em>Good</em> or <em>Easy</em>.</li>
@@ -426,7 +477,7 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
 
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{PARTS[aid ? aidPart(aid) : e!.part]}</span>
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
           <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
         </div>
         <div ref={front} tabIndex={-1}>
@@ -520,7 +571,7 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
 
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{PARTS[aid ? aidPart(aid) : e!.part]}</span>
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
           <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
           <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{status}</span>
         </div>
@@ -580,10 +631,11 @@ interface ProgressProps {
   onImport: (d: StudyData, settings?: Record<string, unknown>) => void;
   onDrill: (k: string) => void;
   onRetry: () => void;
+  onTopic: (t: Topic) => void;
   onReset: () => void;
 }
 
-function Progress({ data, today, settings, onImport, onDrill, onRetry, onReset }: ProgressProps) {
+function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, onReset }: ProgressProps) {
   const missed = Object.values(data.missed).filter((m) => DRILL_MAP[m.drill]);
   const missedBy = missed.reduce<Record<string, number>>((acc, m) => ({ ...acc, [m.drill]: (acc[m.drill] ?? 0) + 1 }), {});
   // weakest drills: the lowest last score, then the most questions still to fix
@@ -640,14 +692,14 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onReset }
         )}
       </div>
       <div className="rounded-2xl border border-stone-200 bg-white p-5">
-        <h3 className="font-bold">Terms by Part</h3>
+        <h3 className="font-bold">Terms by topic</h3>
         <p className="text-sm text-stone-500"><span className="font-semibold text-emerald-700">Known</span>: recalled well for a week or more · <span className="font-semibold text-kowhai-700">Learning</span>: seen, not yet known · <span className="font-semibold text-stone-500">Not seen</span>: not studied yet (term → meaning cards)</p>
         <div className="mt-4 space-y-4">
-          {[1, 2, 3, 4].map((p) => (
-            <div key={p}>
-              <div className="mb-1 text-sm font-semibold">{PARTS[p]}</div>
-              {(["essential", "working"] as Level[]).map((l) => {
-                const terms = GLOSSARY.filter((e) => e.part === p && e.level === l);
+          {TOPIC_ORDER.map((t) => (
+            <div key={t}>
+              <div className="mb-1 text-sm font-semibold">{TOPICS[t].icon} {TOPICS[t].title}</div>
+              {(["essential", "working", "reference"] as Level[]).map((l) => {
+                const terms = GLOSSARY.filter((e) => e.category === t && e.level === l);
                 if (!terms.length) return null;
                 const states = terms.map((e) => data.cards[`f:${e.key}`]);
                 const kn = states.filter((c) => c && c.box >= KNOWN_BOX).length;
@@ -663,7 +715,7 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onReset }
                   </div>
                 );
               })}
-              <Link href={`/study?part=${p}`} className="text-xs font-semibold text-kowhai-700 underline">Study Part {p} only</Link>
+              <button onClick={() => onTopic(t)} className="text-xs font-semibold text-kowhai-700 underline">Study just this topic</button>
             </div>
           ))}
           <div className="grid grid-cols-[8.5rem_minmax(0,1fr)_4.5rem] items-center gap-3 border-t border-stone-100 pt-3 text-sm">

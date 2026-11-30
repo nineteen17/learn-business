@@ -284,6 +284,7 @@ Shown on matching flashcards, and practised as cards of their own (`a:` cards, o
 - None open. Decided 2026-11-28: drills don't count towards Known; they have their own "mastered" (X3). Typed recall added as the "Type it" option for meaning → term cards (X4).
 
 ## 6. Log
+- **2026-11-29**: Flashcards are chosen by topic (the glossary categories plus memory aids), then studied (browse, unmarked) or tested (spaced repetition). Progress shows terms by topic.
 - **2026-11-29**: Known counts memory aids too; the Memory aids page links each group to the flashcard browser.
 - **2026-11-29**: Flashcards can now be browsed: every card in the chosen set, one at a time, with flip, previous / next, jump and shuffle. Browsing doesn't touch the review schedule.
 - **2026-11-29**: GST on mixed use tool in Explore and its drill (B9); four glossary terms (apportionment, adjustment period, percentage intended / actual use, principal purpose). 50 drills, 321 tests.
