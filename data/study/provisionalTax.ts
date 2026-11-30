@@ -71,5 +71,5 @@ function provQuestion(rng: Rng): Question {
 }
 
 export const PROVISIONAL_TAX_DRILLS: Drill[] = [
-  { key: "provisional-tax", group: "nz", part: 3, title: "Provisional tax: methods & interest", icon: "🗓️", blurb: "The standard amount, who's interest-free, interest on a shortfall, late payment penalties, and the GST ratio.", learn: { href: "/explore/provisional-tax", label: "Provisional tax planner" }, make: provQuestion },
+  { key: "provisional-tax", group: "nz", part: 3, title: "Provisional tax: methods & interest", icon: "🗓️", blurb: "The standard amount, who's interest-free, interest on a shortfall, late payment penalties, and the GST ratio.", learn: { href: "/accounting/explore/provisional-tax", label: "Provisional tax planner" }, make: provQuestion },
 ];

@@ -71,7 +71,7 @@ export function CycleWheel({ current, size = 520 }: { current?: string; size?: n
         return (
           <Link
             key={s.slug}
-            href={`/cycle/${s.slug}`}
+            href={`/accounting/cycle/${s.slug}`}
             style={{ left, top }}
             className={cx(
               "absolute flex w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl border-2 px-1 py-1.5 text-center shadow-sm transition hover:scale-105",

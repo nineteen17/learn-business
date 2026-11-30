@@ -7,7 +7,7 @@ import { seeded } from "@/data/study/core";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { adjustmentPeriods, adjustments, claimOnPurchase, saleAdjustment, underDeMinimis, whichRule } from "@/lib/nz/gstMixedUse";
 import { TOOL_LAW } from "@/lib/nz/law";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 
 describe("the claim on purchase (s 20(3C), (3CB))", () => {
   it("apportions items over $10,000", () => {

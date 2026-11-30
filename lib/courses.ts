@@ -1,0 +1,45 @@
+/**
+ * The courses, in learning order (docs/COURSES.md). Only built courses get a tile on the home page;
+ * the rest are listed as "on the way". Each course lives under its own address (/accounting/...).
+ */
+export interface Course {
+  id: string;
+  icon: string;
+  title: string;
+  /** the one question the course answers */
+  question: string;
+  blurb: string;
+  href: string;
+  built: boolean;
+}
+
+export const COURSES: Course[] = [
+  {
+    id: "accounting", icon: "📒", title: "Accounting", href: "/accounting", built: true,
+    question: "What happened, and what do we owe?",
+    blurb: "Follow Kōwhai Café through two real years of books: recording, the year end, the financial statements, GST, payroll and income tax, all for New Zealand.",
+  },
+  {
+    id: "economics", icon: "🔬", title: "Economics for business", href: "/economics", built: false,
+    question: "Why do markets, prices and the economy behave as they do?",
+    blurb: "Supply and demand, costs, competition, behaviour, and the whole economy, with interactive graphs and a consensus badge on every topic.",
+  },
+  {
+    id: "management", icon: "🧭", title: "Management", href: "/management", built: false,
+    question: "How do we run it well, day to day?",
+    blurb: "Costing and pricing, break-even, budgets, rosters, stock and suppliers, performance and planning.",
+  },
+  {
+    id: "finance", icon: "💰", title: "Business finance", href: "/finance", built: false,
+    question: "Where does the money come from, and is it worth spending?",
+    blurb: "Loans and interest, lease or buy, cash and working capital, investment decisions, debt vs equity, valuing a business.",
+  },
+  {
+    id: "law", icon: "⚖️", title: "Business law", href: "/law", built: false,
+    question: "What are we required, and allowed, to do?",
+    blurb: "Directors' duties, contracts, consumer law, employment law, health and safety, privacy.",
+  },
+];
+
+/** remembered so the home page can offer "Continue" */
+export const LAST_COURSE_KEY = "last-course-v1";

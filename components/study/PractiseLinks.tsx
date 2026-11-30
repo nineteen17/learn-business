@@ -17,31 +17,31 @@ export function PractiseLinks({ href, part }: { href: string; part?: 1 | 2 | 3 |
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {drills.map((d) => (
-          <Link key={d.key} href={`/study?drill=${d.key}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
+          <Link key={d.key} href={`/accounting/study?drill=${d.key}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
             {d.icon} {d.title}
           </Link>
         ))}
-        {href === "/cycle/adjustments" && (
-          <Link href="/study/year-end" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
+        {href === "/accounting/cycle/adjustments" && (
+          <Link href="/accounting/study/year-end" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
             📒 Do the whole year-end yourself
           </Link>
         )}
-        {["/nz/paye", "/nz/kiwisaver", "/nz/holidays"].includes(href) && (
-          <Link href="/study/pay-run" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
+        {["/accounting/nz/paye", "/accounting/nz/kiwisaver", "/accounting/nz/holidays"].includes(href) && (
+          <Link href="/accounting/study/pay-run" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
             💸 Do a pay run yourself
           </Link>
         )}
-        {["/nz/income-tax", "/nz/provisional-tax", "/nz/shareholders"].includes(href) && (
-          <Link href="/study/ir4" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
+        {["/accounting/nz/income-tax", "/accounting/nz/provisional-tax", "/accounting/nz/shareholders"].includes(href) && (
+          <Link href="/accounting/study/ir4" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
             🏛️ Do the company tax return (IR4) yourself
           </Link>
         )}
-        {href === "/nz/gst-return" && (
-          <Link href="/study/gst-return" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
+        {href === "/accounting/nz/gst-return" && (
+          <Link href="/accounting/study/gst-return" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
             🧾 Do the GST return yourself
           </Link>
         )}
-        {part && <Link href={`/study?part=${part}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
+        {part && <Link href={`/accounting/study?part=${part}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
           🃏 Flashcards for Part {part}
         </Link>}
       </div>

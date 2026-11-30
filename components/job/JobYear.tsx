@@ -105,7 +105,7 @@ function StatementsPanel({ b, D }: { b: ReturnType<typeof balances>; D: JobYearD
     <div className="space-y-3">
       <Tabs value={tab} onChange={setTab} tabs={[{ id: "pl", label: "Profit & loss" }, { id: "bs", label: "Balance sheet" }]} />
       {tab === "pl" ? <ProfitAndLossView b={b} period={D.plPeriod} /> : <BalanceSheetView b={b} date={D.yearEndLabel} loanMonthIndex={D.loanMonthIndex} />}
-      {D.year === 2 && <Link href="/on-the-job/year-2-statements" className="inline-block text-sm font-semibold text-kowhai-700 underline">See both years side by side (with comparatives) →</Link>}
+      {D.year === 2 && <Link href="/accounting/on-the-job/year-2-statements" className="inline-block text-sm font-semibold text-kowhai-700 underline">See both years side by side (with comparatives) →</Link>}
     </div>
   );
 }
@@ -312,7 +312,7 @@ export function JobYear({ year = 1 }: { year?: YearNo }) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3">
           <button onClick={() => { setPlaying(false); go(idx - 1); }} disabled={idx === 0} className="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold disabled:opacity-40">← Back</button>
           {year === 1 && idx === N - 1 ? (
-            <Link href="/on-the-job?year=2" scroll className="rounded-xl bg-kowhai-400 px-5 py-2 text-sm font-bold hover:bg-kowhai-300">On to year 2 →</Link>
+            <Link href="/accounting/on-the-job?year=2" scroll className="rounded-xl bg-kowhai-400 px-5 py-2 text-sm font-bold hover:bg-kowhai-300">On to year 2 →</Link>
           ) : (
             <button onClick={() => { setPlaying(false); go(idx + 1); }} disabled={idx === N - 1} className="rounded-xl bg-kowhai-400 px-5 py-2 text-sm font-bold hover:bg-kowhai-300 disabled:opacity-40">Next task →</button>
           )}

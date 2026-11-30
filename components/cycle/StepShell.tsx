@@ -15,9 +15,9 @@ export function StepShell({ slug, children }: { slug: string; children: ReactNod
       <MarkVisited slug={slug} />
       <SectionNav
         ariaLabel="Accounting cycle steps"
-        overview={{ href: "/cycle", label: "Cycle overview" }}
+        overview={{ href: "/accounting/cycle", label: "Cycle overview" }}
         current={i}
-        items={CYCLE_STEPS.map((x) => ({ href: `/cycle/${x.slug}`, n: x.n, label: x.short, title: x.title }))}
+        items={CYCLE_STEPS.map((x) => ({ href: `/accounting/cycle/${x.slug}`, n: x.n, label: x.short, title: x.title }))}
       />
       <header className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">
@@ -27,22 +27,22 @@ export function StepShell({ slug, children }: { slug: string; children: ReactNod
         <p className="mt-2 max-w-3xl text-lg text-stone-600">{s.blurb}</p>
       </header>
       {children}
-      <PractiseLinks href={`/cycle/${slug}`} part={2} />
+      <PractiseLinks href={`/accounting/cycle/${slug}`} part={2} />
       <div className="mt-12 flex items-center justify-between gap-3 border-t border-stone-200 pt-6">
         {prev ? (
-          <Link href={`/cycle/${prev.slug}`} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">
+          <Link href={`/accounting/cycle/${prev.slug}`} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">
             ← Step {prev.n}: {prev.short}
           </Link>
         ) : (
-          <Link href="/foundations" className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← Foundations</Link>
+          <Link href="/accounting/foundations" className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← Foundations</Link>
         )}
-        <Link href="/cycle" className="text-sm text-stone-500 underline">Cycle overview</Link>
+        <Link href="/accounting/cycle" className="text-sm text-stone-500 underline">Cycle overview</Link>
         {next ? (
-          <Link href={`/cycle/${next.slug}`} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">
+          <Link href={`/accounting/cycle/${next.slug}`} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">
             Step {next.n}: {next.short} →
           </Link>
         ) : (
-          <Link href="/nz" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">NZ tax deep dives →</Link>
+          <Link href="/accounting/nz" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">NZ tax deep dives →</Link>
         )}
       </div>
     </div>

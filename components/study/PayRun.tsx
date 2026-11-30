@@ -237,7 +237,7 @@ function Run({ ex, onBack, onDone }: { ex: PayRunExercise; onBack: () => void; o
         <Card>
           <h3 className="font-bold">Your pay run</h3>
           <p className="mt-1 text-sm">{linesRight}/{counted.length} payslip lines · entry {entry ? "right" : "not quite"} · filing {filingRight}/{questions.length}. Your best result is saved on this device.</p>
-          <p className="mt-2 text-sm">See the real entry and payslip in the books: <Link href="/nz/paye" className="underline">PAYE and payday filing</Link>, <Link href="/nz/kiwisaver" className="underline">KiwiSaver and ESCT</Link>, <Link href="/nz/holidays" className="underline">Holidays Act</Link>.</p>
+          <p className="mt-2 text-sm">See the real entry and payslip in the books: <Link href="/accounting/nz/paye" className="underline">PAYE and payday filing</Link>, <Link href="/accounting/nz/kiwisaver" className="underline">KiwiSaver and ESCT</Link>, <Link href="/accounting/nz/holidays" className="underline">Holidays Act</Link>.</p>
           <button onClick={() => { onBack(); top.current?.scrollIntoView(); }} className="mt-3 rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85">Try another pay run</button>
         </Card>
       )}

@@ -118,7 +118,7 @@ export function UsNote({ children }: { children: ReactNode }) {
       </summary>
       <div className="space-y-2 px-4 pb-3 leading-relaxed text-stone-700">
         {children}
-        <Link href="/us-vs-nz" className="inline-block text-sm font-semibold text-sky-700 underline">All US vs NZ differences →</Link>
+        <Link href="/accounting/us-vs-nz" className="inline-block text-sm font-semibold text-sky-700 underline">All US vs NZ differences →</Link>
       </div>
     </details>
   );

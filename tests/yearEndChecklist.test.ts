@@ -7,7 +7,7 @@ import { IR4_EXERCISES } from "@/data/study/ir4";
 import { GST_PERIODS, gstReturn } from "@/lib/engine/gst";
 import { balances } from "@/lib/engine/ledger";
 import { money } from "@/lib/money";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 import { CYCLE_STEPS } from "@/data/cycle";
 import { NZ_TOPICS } from "@/data/topics";
 import { TOOL_LAW } from "@/lib/nz/law";
@@ -70,11 +70,11 @@ describe("dates, links and explanations", () => {
     const tools = new Set(EXPLORE_TOOLS.map((t) => t.slug));
     for (const c of CHECKLISTS) for (const i of c.items) {
       if (!i.link) continue;
-      const [, top, rest] = i.link.href.match(/^\/([^/]+)\/?(.*)$/)!;
+      const [, top, rest] = i.link.href.match(/^\/accounting\/([^/]+)\/?(.*)$/)!;
       if (top === "explore") expect(tools.has(rest), i.link.href).toBe(true);
       else if (top === "nz") expect(NZ_TOPICS.some((t) => t.slug === rest), i.link.href).toBe(true);
       else if (top === "cycle") expect(CYCLE_STEPS.some((t) => t.slug === rest), i.link.href).toBe(true);
-      else expect(existsSync(`app/${top}${rest ? `/${rest}` : ""}`), i.link.href).toBe(true);
+      else expect(existsSync(`app/accounting/${top}${rest ? `/${rest}` : ""}`), i.link.href).toBe(true);
     }
     expect(tools.has("year-end")).toBe(true);
   });

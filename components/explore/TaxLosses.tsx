@@ -122,7 +122,7 @@ export function TaxLossesTool() {
         <Callout kind="nz" title="A loss year has no residual income tax">
           <p>Under the standard method, each year&apos;s provisional tax is last year&apos;s residual income tax plus {pct(PROVISIONAL_TAX.standardUplift, 0)}. Year 3&apos;s RIT is nil, so <strong>year 4 has no provisional tax instalments</strong>, and all of year 4&apos;s tax ({$(s.noChange[1].tax)}) falls due as terminal tax, a year later. With RIT under {money(PROVISIONAL_TAX.safeHarbourRit, { dp: 0 })} on the standard method, there&apos;s no use-of-money interest for waiting.</p>
           <p className="mt-2">In year 3 itself, Kōwhai would have been due to pay instalments based on year 2&apos;s tax. Once the roadworks were announced, it should switch to the <strong>estimation method</strong> and estimate nil, rather than pay tax on a loss and wait for a refund. The scenario assumes it does.</p>
-          <p className="mt-2"><Link href="/explore/provisional-tax" className="font-semibold underline">Provisional tax planner</Link></p>
+          <p className="mt-2"><Link href="/accounting/explore/provisional-tax" className="font-semibold underline">Provisional tax planner</Link></p>
         </Callout>
       </section>
 
@@ -184,7 +184,7 @@ export function TaxLossesTool() {
       <section>
         <h2 className="text-xl font-bold">5. Is the loss an asset?</h2>
         <p className="text-[15px] leading-relaxed">
-          A loss carried forward will cut future tax, so under NZ IAS 12 it can be a <Term k="deferred-tax">deferred tax</Term> asset ({loss ? <>{$(-y3.netIncome * COMPANY_TAX_RATE)} here</> : `the loss × ${RATE}`}), if future profit to use it against is probable. Kōwhai uses the <Term k="taxes-payable-method">taxes payable method</Term>, so it isn&apos;t recorded at all; the unused loss is disclosed in a note instead. See <Link href="/explore/deferred-tax" className="font-semibold underline">Tax: accounts vs return</Link>.
+          A loss carried forward will cut future tax, so under NZ IAS 12 it can be a <Term k="deferred-tax">deferred tax</Term> asset ({loss ? <>{$(-y3.netIncome * COMPANY_TAX_RATE)} here</> : `the loss × ${RATE}`}), if future profit to use it against is probable. Kōwhai uses the <Term k="taxes-payable-method">taxes payable method</Term>, so it isn&apos;t recorded at all; the unused loss is disclosed in a note instead. See <Link href="/accounting/explore/deferred-tax" className="font-semibold underline">Tax: accounts vs return</Link>.
         </p>
       </section>
 
@@ -193,7 +193,7 @@ export function TaxLossesTool() {
       </UsNote>
 
       <p className="text-[15px]">
-        See also: <Link href="/nz/income-tax" className="font-semibold underline">Company income tax</Link> · <Link href="/explore/structures" className="font-semibold underline">Which structure?</Link> (a look-through company passes losses to its owners instead)
+        See also: <Link href="/accounting/nz/income-tax" className="font-semibold underline">Company income tax</Link> · <Link href="/accounting/explore/structures" className="font-semibold underline">Which structure?</Link> (a look-through company passes losses to its owners instead)
       </p>
     </div>
   );

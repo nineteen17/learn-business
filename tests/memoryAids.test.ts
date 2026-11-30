@@ -8,10 +8,10 @@ import { PROVISIONAL_TAX } from "@/lib/nz/rates";
 import * as Y2 from "@/data/books/year2";
 
 const ROUTES = new Set([
-  "/cycle",
-  ...FOUNDATIONS.map((f) => `/foundations/${f.slug}`),
-  ...NZ_TOPICS.map((t) => `/nz/${t.slug}`),
-  ...CYCLE_STEPS.map((s) => `/cycle/${s.slug}`),
+  "/accounting/cycle",
+  ...FOUNDATIONS.map((f) => `/accounting/foundations/${f.slug}`),
+  ...NZ_TOPICS.map((t) => `/accounting/nz/${t.slug}`),
+  ...CYCLE_STEPS.map((s) => `/accounting/cycle/${s.slug}`),
 ]);
 
 describe("memory aids", () => {

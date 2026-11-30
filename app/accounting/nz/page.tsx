@@ -18,7 +18,7 @@ export default function NzPage() {
             <h2 className="mb-3 text-xl font-bold">{g}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {NZ_TOPICS.filter((t) => t.group === g).map((t) => (
-                <Link key={t.slug} href={`/nz/${t.slug}`} className="group rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow">
+                <Link key={t.slug} href={`/accounting/nz/${t.slug}`} className="group rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow">
                   <div className="text-lg font-semibold group-hover:underline">{t.title}</div>
                   <div className="text-sm text-stone-600">{t.blurb}</div>
                 </Link>

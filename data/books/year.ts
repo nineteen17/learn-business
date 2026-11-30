@@ -180,7 +180,7 @@ export const LATER_EVENTS: Transaction[] = [
       { account: "141", debit: 3_000 },
       { account: "100", credit: 3_000 },
     ],
-    deepDives: [{ href: "/nz/provisional-tax", label: "Provisional tax explained" }],
+    deepDives: [{ href: "/accounting/nz/provisional-tax", label: "Provisional tax explained" }],
   },
   {
     id: "F12",

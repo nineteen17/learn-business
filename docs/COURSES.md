@@ -1,6 +1,6 @@
 # Where the app is going: from one course to five
 
-Status: **direction agreed** 2026-12-01. Nothing built yet. Each course gets its own plan doc before it's built.
+Status: **direction agreed** 2026-12-01. Step 1 (the course framework) is built. Each course gets its own plan doc before it's built.
 
 ## The idea
 
@@ -79,7 +79,7 @@ A restructure, with **no new content**. Accounting should look the same to the l
 
 | Step | Status |
 |---|---|
-| Course framework | to plan in detail and build first |
+| Course framework | **built** 2026-12-01: [COURSE-FRAMEWORK.md](COURSE-FRAMEWORK.md) |
 | 📒 Accounting | built |
 | 🔬 Economics for business | planned: [ECONOMICS.md](ECONOMICS.md) |
 | 🧭 Management | idea |

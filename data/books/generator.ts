@@ -197,12 +197,12 @@ export function payrollTxns(cfg: YearConfig, runs: PayRun[]): Transaction[] {
         : undefined,
       deepDives: first
         ? [
-            { href: "/nz/paye", label: "PAYE, tax codes & payday filing" },
-            { href: "/nz/kiwisaver", label: "KiwiSaver & ESCT" },
-            { href: "/nz/holidays", label: "Holidays Act & 8% holiday pay" },
+            { href: "/accounting/nz/paye", label: "PAYE, tax codes & payday filing" },
+            { href: "/accounting/nz/kiwisaver", label: "KiwiSaver & ESCT" },
+            { href: "/accounting/nz/holidays", label: "Holidays Act & 8% holiday pay" },
           ]
         : extra?.leave
-          ? [{ href: "/nz/holidays", label: "Annual leave & the Holidays Act" }]
+          ? [{ href: "/accounting/nz/holidays", label: "Annual leave & the Holidays Act" }]
           : undefined,
       quiz: first
         ? {
@@ -243,7 +243,7 @@ export function payePayments(cfg: YearConfig, payroll: Transaction[]): Transacti
         { account: "215", debit: byMonth[m], why: "Liability to IRD cleared." },
         { account: "100", credit: byMonth[m], why: "Paid from the bank." },
       ],
-      deepDives: first ? [{ href: "/nz/paye", label: "PAYE due dates" }] : undefined,
+      deepDives: first ? [{ href: "/accounting/nz/paye", label: "PAYE due dates" }] : undefined,
     });
     first = false;
   }
@@ -296,7 +296,7 @@ export function monthlyRoutine(cfg: YearConfig): Transaction[] {
         { account: "621", debit: 25 },
         { account: "100", credit: 25 },
       ],
-      deepDives: isLast ? [{ href: "/cycle/bank-reconciliation", label: "Bank reconciliation" }] : undefined,
+      deepDives: isLast ? [{ href: "/accounting/cycle/bank-reconciliation", label: "Bank reconciliation" }] : undefined,
     });
 
     if (cfg.skipRoutineMonths?.includes(ym)) continue;
@@ -550,7 +550,7 @@ export function gstSettlement(p: GstPeriod, r: GstReturn, opts: { id: string; fe
           { account: "210", debit: amt, gst: "settlement", why: "Clears the GST owed to IRD for the period." },
           { account: "100", credit: amt, why: "Paid from the bank." },
         ],
-    deepDives: [{ href: opts.deepHref ?? `/nz/gst-return?period=${p.id}`, label: "See this GST return box by box" }],
+    deepDives: [{ href: opts.deepHref ?? `/accounting/nz/gst-return?period=${p.id}`, label: "See this GST return box by box" }],
   } satisfies Transaction;
 }
 

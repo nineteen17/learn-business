@@ -8,7 +8,7 @@ import { GLOSSARY } from "@/data/glossary";
 import { deferredTax, signedDiff } from "@/lib/nz/deferredTax";
 import { COMPANY_TAX_RATE, LARGE_COMPANY } from "@/lib/nz/rates";
 import { TOOL_LAW } from "@/lib/nz/law";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 
 const [y1, y2] = DEFERRED_YEARS;
 const close = (a: number, b: number, tol = 0.01) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);

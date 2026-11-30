@@ -6,13 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/ui";
 
 const LINKS = [
-  { href: "/foundations", label: "1 · Foundations" },
-  { href: "/cycle", label: "2 · Accounting cycle" },
-  { href: "/nz", label: "3 · NZ tax & rules" },
-  { href: "/on-the-job", label: "4 · A year on the job" },
-  { href: "/explore", label: "Explore the books" },
-  { href: "/study", label: "Study" },
-  { href: "/glossary", label: "Glossary" },
+  { href: "/accounting/foundations", label: "1 · Foundations" },
+  { href: "/accounting/cycle", label: "2 · Accounting cycle" },
+  { href: "/accounting/nz", label: "3 · NZ tax & rules" },
+  { href: "/accounting/on-the-job", label: "4 · A year on the job" },
+  { href: "/accounting/explore", label: "Explore the books" },
+  { href: "/accounting/study", label: "Study" },
+  { href: "/accounting/glossary", label: "Glossary" },
 ];
 
 export function NavLinks() {
@@ -55,7 +55,8 @@ export function NavLinks() {
       {open && (
         <nav id="mobile-menu" aria-label="Main menu" className="absolute inset-x-0 top-full border-b border-stone-200 bg-paper px-4 pb-4 pt-2 shadow-lg xl:hidden">
           <div className="mx-auto grid max-w-7xl gap-1 text-[15px]">
-            <Link href="/" onClick={() => setOpen(false)} className={cx(linkCls("/__home"), path === "/" && "bg-ink text-white")}>Home</Link>
+            <Link href="/" onClick={() => setOpen(false)} className={cx(linkCls("/__courses"), "text-stone-500")}>← All courses</Link>
+            <Link href="/accounting" onClick={() => setOpen(false)} className={cx(linkCls("/__home"), (path === "/accounting" || path === "/accounting/") && "bg-ink text-white")}>Accounting home</Link>
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={path.startsWith(l.href) ? "page" : undefined} className={cx(linkCls(l.href), "py-2.5")}>{l.label}</Link>
             ))}

@@ -273,7 +273,7 @@ export function PayYourselfTool() {
         <UsNote>
           <p>A US <strong>C-corporation</strong>&apos;s profit is taxed twice: corporate tax, then the owner&apos;s dividend tax. So owners lean towards salary. An <strong>S-corporation</strong> owner must take &quot;reasonable compensation&quot; as salary before distributions, the opposite worry to NZ&apos;s s GB 25, which is about salary that&apos;s too <em>high</em>.</p>
           <p>NZ&apos;s imputation removes the second layer of tax, so the choice is about rates and timing.</p>
-          <p>Could they have avoided the company altogether? See <Link href="/explore/structures" className="underline">Which structure?</Link></p>
+          <p>Could they have avoided the company altogether? See <Link href="/accounting/explore/structures" className="underline">Which structure?</Link></p>
         </UsNote>
       </div>
 

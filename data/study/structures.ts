@@ -59,5 +59,5 @@ function structQuestion(rng: Rng): Question {
 }
 
 export const STRUCTURES_DRILLS: Drill[] = [
-  { key: "structures", group: "nz", part: 1, title: "Which structure?", icon: "🏛️", blurb: `${STRUCT.join(", ")}: who's taxed, which returns, losses, liability and ACC.`, learn: { href: "/explore/structures", label: "Which structure?" }, make: structQuestion },
+  { key: "structures", group: "nz", part: 1, title: "Which structure?", icon: "🏛️", blurb: `${STRUCT.join(", ")}: who's taxed, which returns, losses, liability and ACC.`, learn: { href: "/accounting/explore/structures", label: "Which structure?" }, make: structQuestion },
 ];

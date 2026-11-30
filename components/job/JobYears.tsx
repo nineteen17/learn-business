@@ -24,7 +24,7 @@ export function JobYears() {
           return (
             <Link
               key={y}
-              href={y === 1 ? "/on-the-job" : "/on-the-job?year=2"}
+              href={y === 1 ? "/accounting/on-the-job" : "/accounting/on-the-job?year=2"}
               role="tab"
               aria-selected={on}
               scroll={false}

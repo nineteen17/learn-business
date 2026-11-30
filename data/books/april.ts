@@ -56,7 +56,7 @@ export const APRIL: Transaction[] = [
       "Both sides are $100,000, so the [[accounting-equation]] still balances: Assets $100,000 = Liabilities $0 + Equity $100,000.",
       "No GST: issuing shares is not a sale of goods or services.",
     ],
-    deepDives: [{ href: "/foundations/business-structures", label: "Why a company and not a sole trader?" }],
+    deepDives: [{ href: "/accounting/foundations/business-structures", label: "Why a company and not a sole trader?" }],
     quiz: {
       q: "Share capital is equity. Which side makes equity increase?",
       options: ["Debit", "Credit"],
@@ -98,7 +98,7 @@ export const APRIL: Transaction[] = [
       "Each repayment will be split: the interest part is an expense, and the principal part reduces the loan liability.",
       "At year end the loan is split on the balance sheet: the next 12 months' principal is a current liability, the rest is non-current.",
     ],
-    deepDives: [{ href: "/explore/loan", label: "See the full loan repayment schedule" }],
+    deepDives: [{ href: "/accounting/explore/loan", label: "See the full loan repayment schedule" }],
   },
   {
     id: "A03",
@@ -148,7 +148,7 @@ export const APRIL: Transaction[] = [
     }),
     gstNote: "Commercial rent is a taxable supply. The landlord charges 15% GST ($1,350), and the café claims it back in its GST return.",
     notes: ["See transaction A27 at the end of April, where one month of prepaid rent is moved to expense."],
-    deepDives: [{ href: "/foundations/cash-vs-accrual", label: "Cash vs accrual accounting" }],
+    deepDives: [{ href: "/accounting/foundations/cash-vs-accrual", label: "Cash vs accrual accounting" }],
     quiz: {
       q: "Why isn't the $9,000 an expense today?",
       options: ["Because rent isn't tax deductible", "Because the café hasn't used the premises for those months yet", "Because it was paid by bank transfer"],
@@ -179,7 +179,7 @@ export const APRIL: Transaction[] = [
       "Tax bonus: this is a NEW asset bought after 22 May 2025, so it qualifies for [[investment-boost]]: an extra 20% tax deduction in year one. This only affects the tax calculation, not the accounts.",
     ],
     deepDives: [
-      { href: "/nz/depreciation", label: "Depreciation & Investment Boost explained" },
+      { href: "/accounting/nz/depreciation", label: "Depreciation & Investment Boost explained" },
     ],
   },
   {
@@ -230,7 +230,7 @@ export const APRIL: Transaction[] = [
     ], { paid: "PAID – EFTPOS 6/4/26", title: "Tax Invoice / Receipt" }),
     lines: buyLines("625", 690, "100", { memo: "Blender, toaster, scales", why: "Expensed straight away under the low-value asset rule. Expenses go up with a debit.", creditWhy: "Debit card payment, straight out of the bank." }),
     gstNote: "GST claimed as normal ($90).",
-    deepDives: [{ href: "/nz/depreciation", label: "The $1,000 low-value asset rule" }],
+    deepDives: [{ href: "/accounting/nz/depreciation", label: "The $1,000 low-value asset rule" }],
   },
   {
     id: "A09",
@@ -383,7 +383,7 @@ export const APRIL: Transaction[] = [
       { account: "210", credit: gstOf(wk1Incl), gst: "output", memo: "GST on sales (3/23)", why: "GST collected for IRD. It's owed to IRD, so the liability goes up (credit)." },
     ],
     gstNote: "To get the GST out of a GST-inclusive price, multiply by 3/23 (not 15%!). $115 × 3/23 = $15.",
-    deepDives: [{ href: "/nz/gst", label: "GST: how it works for a café" }],
+    deepDives: [{ href: "/accounting/nz/gst", label: "GST: how it works for a café" }],
     quiz: {
       q: "A customer pays $5.75 for a flat white. How much is GST?",
       options: ["$0.86", "$0.75", "$0.58"],
@@ -450,7 +450,7 @@ export const APRIL: Transaction[] = [
       { account: "210", credit: 150, gst: "output", why: "GST is charged on the invoice and owed to IRD." },
     ],
     gstNote: "Invoice basis: the GST goes in this period's GST return even though Tūī hasn't paid yet.",
-    deepDives: [{ href: "/nz/gst", label: "What must be on a tax invoice (taxable supply information)" }],
+    deepDives: [{ href: "/accounting/nz/gst", label: "What must be on a tax invoice (taxable supply information)" }],
   },
   {
     id: "A22",
@@ -462,7 +462,7 @@ export const APRIL: Transaction[] = [
       "Aroha takes the office manager of a law firm to lunch at another restaurant to pitch Christmas catering: $80 + GST, on the business card.\n\nThis is [[entertainment]]. In NZ, food and drink with a social element are generally only 50% tax-deductible. The accounts record the full cost now; the 50% limit is dealt with at year end (in the tax calculation and with a GST adjustment).",
     doc: { kind: "receipt", title: "Tax Invoice / Receipt", issuer: "The Wharf Kitchen", date: "2026-04-24", items: [{ desc: "2 × lunch special", amount: 70 }, { desc: "2 × sparkling water", amount: 10 }], totals: [{ label: "Total incl GST", value: "$92.00", strong: true }, { label: "Includes GST of", value: "$12.00" }], footer: ["Under $200: a simple receipt is enough for the GST claim."] },
     lines: buyLines("623", 92, "100", { memo: "Client lunch", why: "Entertainment expense, recorded at full cost.", creditWhy: "Card payment from the bank." }),
-    deepDives: [{ href: "/nz/income-tax", label: "Entertainment: the 50% rule" }],
+    deepDives: [{ href: "/accounting/nz/income-tax", label: "Entertainment: the 50% rule" }],
   },
   {
     id: "A23",
@@ -613,7 +613,7 @@ export const APRIL: Transaction[] = [
     notes: [
       "If a current account stays overdrawn (the shareholder owes the company) the company should charge interest at IRD's prescribed rate. If it charges less, the shortfall is taxed as a fringe benefit (for a shareholder-employee) or as a dividend.",
     ],
-    deepDives: [{ href: "/nz/shareholders", label: "Shareholder salaries & current accounts" }],
+    deepDives: [{ href: "/accounting/nz/shareholders", label: "Shareholder salaries & current accounts" }],
   },
 ];
 

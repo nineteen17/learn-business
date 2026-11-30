@@ -44,15 +44,15 @@ export default function SecondYearPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-8">
       <div>
-        <Link href="/on-the-job?year=2" className="text-sm text-stone-500 underline">← A year on the job</Link>
+        <Link href="/accounting/on-the-job?year=2" className="text-sm text-stone-500 underline">← A year on the job</Link>
         <div className="mt-3 text-sm font-semibold uppercase tracking-wider text-kowhai-700">Year 2 · 1 April 2027 – 31 March 2028</div>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">The second year, with comparatives</h1>
         <p className="mt-2 max-w-3xl text-lg text-stone-600">
           Kōwhai Café&apos;s second year, built from {Y2.ALL.length} journal entries on top of last year&apos;s closing balances. From now on every statement has two columns: this year and last year, called <Term k="comparatives">comparatives</Term>.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/on-the-job?year=2" className="rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300">Work through year 2 task by task →</Link>
-          <Link href="/on-the-job" className="rounded-xl border border-stone-300 px-5 py-2.5 font-semibold hover:bg-white">Start with year 1</Link>
+          <Link href="/accounting/on-the-job?year=2" className="rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300">Work through year 2 task by task →</Link>
+          <Link href="/accounting/on-the-job" className="rounded-xl border border-stone-300 px-5 py-2.5 font-semibold hover:bg-white">Start with year 1</Link>
         </div>
       </div>
 
@@ -66,14 +66,14 @@ export default function SecondYearPage() {
       <Section id="changed" title="What's new in year 2">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {[
-            ["Opening balances", "Balance sheet accounts carry on from 31 March 2027. Income and expenses start at zero. Inventory now has an opening figure, so cost of sales = opening stock + purchases − closing stock.", "/on-the-job?year=2&step=NEW-YEAR"],
-            ["Reversing entries", "Last year's accrued income, accrued power, accrued wages and prepaid insurance are reversed on 1 April, so the real invoices and pay runs can be entered normally.", "/on-the-job?year=2&step=REVERSALS"],
-            ["Last year's tax falls due", `The final GST return (7 May 2027) and terminal tax (${money(Y2.YEAR2_FACTS.y1Terminal, { dp: 0 })}, due 7 April 2028) belong to year 1 but are paid in year 2.`, "/on-the-job?year=2&step=GST-P6"],
-            ["Provisional tax", `Last year's RIT was over $5,000, so tax is paid during the year: ${money(Y2.PROVISIONAL.total, { dp: 0 })} (RIT + 5%) in three instalments.`, "/on-the-job?year=2&step=B08"],
-            ["Annual leave taken", "Mia takes the leave she earned last year. It's paid out of the holiday pay accrual, not expensed again. For tax, it's deductible now that it's paid.", `/on-the-job?year=2&step=PAY-2027-07-28`],
-            ["Selling an asset", `The old POS system sells for ${money(Y2.DISPOSAL.price, { dp: 0 })}: a ${money(Y2.DISPOSAL.accountingGain, { dp: 0 })} gain in the accounts, ${money(Y2.DISPOSAL.recovered, { dp: 0 })} of depreciation recovery for tax.`, "/on-the-job?year=2&step=B10"],
-            ["A dividend", `${money(Y2.DIVIDEND.cash, { dp: 0 })} cash, fully imputed (${money(Y2.DIVIDEND.ic, { dp: 0 })} of credits), with ${money(Y2.DIVIDEND.rwt, { dp: 0 })} of dividend RWT. The directors sign a solvency certificate first.`, "/on-the-job?year=2&step=B17"],
-            ["Pay rises & new levy rate", `Mia $27/hr and Leo $25.50/hr. The ACC earners' levy rises to ${pct(Y2R.acc.rate, 2)} on 1 April 2027.`, "/on-the-job?year=2&step=PAY-2027-04-21"],
+            ["Opening balances", "Balance sheet accounts carry on from 31 March 2027. Income and expenses start at zero. Inventory now has an opening figure, so cost of sales = opening stock + purchases − closing stock.", "/accounting/on-the-job?year=2&step=NEW-YEAR"],
+            ["Reversing entries", "Last year's accrued income, accrued power, accrued wages and prepaid insurance are reversed on 1 April, so the real invoices and pay runs can be entered normally.", "/accounting/on-the-job?year=2&step=REVERSALS"],
+            ["Last year's tax falls due", `The final GST return (7 May 2027) and terminal tax (${money(Y2.YEAR2_FACTS.y1Terminal, { dp: 0 })}, due 7 April 2028) belong to year 1 but are paid in year 2.`, "/accounting/on-the-job?year=2&step=GST-P6"],
+            ["Provisional tax", `Last year's RIT was over $5,000, so tax is paid during the year: ${money(Y2.PROVISIONAL.total, { dp: 0 })} (RIT + 5%) in three instalments.`, "/accounting/on-the-job?year=2&step=B08"],
+            ["Annual leave taken", "Mia takes the leave she earned last year. It's paid out of the holiday pay accrual, not expensed again. For tax, it's deductible now that it's paid.", `/accounting/on-the-job?year=2&step=PAY-2027-07-28`],
+            ["Selling an asset", `The old POS system sells for ${money(Y2.DISPOSAL.price, { dp: 0 })}: a ${money(Y2.DISPOSAL.accountingGain, { dp: 0 })} gain in the accounts, ${money(Y2.DISPOSAL.recovered, { dp: 0 })} of depreciation recovery for tax.`, "/accounting/on-the-job?year=2&step=B10"],
+            ["A dividend", `${money(Y2.DIVIDEND.cash, { dp: 0 })} cash, fully imputed (${money(Y2.DIVIDEND.ic, { dp: 0 })} of credits), with ${money(Y2.DIVIDEND.rwt, { dp: 0 })} of dividend RWT. The directors sign a solvency certificate first.`, "/accounting/on-the-job?year=2&step=B17"],
+            ["Pay rises & new levy rate", `Mia $27/hr and Leo $25.50/hr. The ACC earners' levy rises to ${pct(Y2R.acc.rate, 2)} on 1 April 2027.`, "/accounting/on-the-job?year=2&step=PAY-2027-04-21"],
             ["Comparatives", "Every statement shows last year beside this year, so the reader can see what changed.", "#statements"],
           ].map(([t, d, href]) => (
             <Link key={t} href={href} className="group rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500">

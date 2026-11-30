@@ -6,7 +6,7 @@ import { seeded } from "@/data/study/core";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { carryLosses, continuity, creditsSurvive, lossSurvives } from "@/lib/nz/taxLosses";
 import { TOOL_LAW } from "@/lib/nz/law";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 
 describe("carrying a loss forward (ss IA 3, IA 4)", () => {
   it("a loss is used first, only as far as net income goes, and the rest carries on with no time limit", () => {

@@ -57,19 +57,19 @@ async function Content({ params }: { params: Promise<{ topic: string }> }) {
     <div className="mx-auto max-w-7xl px-4 py-8">
       <SectionNav
         ariaLabel="Foundations lessons"
-        overview={{ href: "/foundations", label: "Foundations" }}
+        overview={{ href: "/accounting/foundations", label: "Foundations" }}
         current={i}
-        items={FOUNDATIONS.map((x, k) => ({ href: `/foundations/${x.slug}`, n: k + 1, label: x.short, title: x.title }))}
+        items={FOUNDATIONS.map((x, k) => ({ href: `/accounting/foundations/${x.slug}`, n: k + 1, label: x.short, title: x.title }))}
       />
       <PageHeader eyebrow={`Lesson ${i + 1}`} title={f.title}>{f.blurb}</PageHeader>
       {LESSONS[topic]()}
-      <PractiseLinks href={`/foundations/${topic}`} part={1} />
+      <PractiseLinks href={`/accounting/foundations/${topic}`} part={1} />
       <div className="mt-12 flex justify-between border-t border-stone-200 pt-6">
-        {prev ? <Link href={`/foundations/${prev.slug}`} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← {prev.title}</Link> : <span />}
+        {prev ? <Link href={`/accounting/foundations/${prev.slug}`} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← {prev.title}</Link> : <span />}
         {next ? (
-          <Link href={`/foundations/${next.slug}`} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Next: {next.title} →</Link>
+          <Link href={`/accounting/foundations/${next.slug}`} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Next: {next.title} →</Link>
         ) : (
-          <Link href="/cycle" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Start the accounting cycle →</Link>
+          <Link href="/accounting/cycle" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Start the accounting cycle →</Link>
         )}
       </div>
     </div>

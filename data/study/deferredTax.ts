@@ -59,5 +59,5 @@ function question(rng: Rng): Question {
 }
 
 export const DEFERRED_TAX_DRILLS: Drill[] = [
-  { key: "deferred-tax", group: "nz", part: 3, title: "Deferred tax: temporary or permanent?", icon: "⚖️", blurb: "Sort tax reconciliation items, tell a deferred tax asset from a liability, and work out the deferred tax.", learn: { href: "/explore/deferred-tax", label: "Tax: accounts vs return" }, make: question },
+  { key: "deferred-tax", group: "nz", part: 3, title: "Deferred tax: temporary or permanent?", icon: "⚖️", blurb: "Sort tax reconciliation items, tell a deferred tax asset from a liability, and work out the deferred tax.", learn: { href: "/accounting/explore/deferred-tax", label: "Tax: accounts vs return" }, make: question },
 ];

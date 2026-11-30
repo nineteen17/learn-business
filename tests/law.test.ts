@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NZ_TOPICS } from "@/data/topics";
 import { ACTS, LAW, TOOL_LAW, lawUrl } from "@/lib/nz/law";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 
 describe("The law on each NZ topic (lib/nz/law.ts)", () => {
   it("every NZ topic has at least one law reference", () => {

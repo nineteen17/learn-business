@@ -263,7 +263,7 @@ export function EmploymentTopic() {
         <li>Proof of the right to work in NZ.</li>
       </ul>
       <h2>Employee vs contractor</h2>
-      <p>Getting this wrong is expensive. Employees get PAYE, KiwiSaver, leave and minimum wage. Contractors invoice the business (possibly with GST) and pay their own tax, though some contractors have <Link href="/nz/other-taxes" className="underline">schedular payments withholding tax</Link> deducted. The test is the <em>real nature</em> of the relationship, not the label.</p>
+      <p>Getting this wrong is expensive. Employees get PAYE, KiwiSaver, leave and minimum wage. Contractors invoice the business (possibly with GST) and pay their own tax, though some contractors have <Link href="/accounting/nz/other-taxes" className="underline">schedular payments withholding tax</Link> deducted. The test is the <em>real nature</em> of the relationship, not the label.</p>
       <Callout kind="why" title="Where it hits the accounts">Wages, KiwiSaver, holiday pay accruals, ACC levies and payroll liabilities. Every one of these appears in Kōwhai&apos;s accounts. Underpaying employees creates a liability for arrears, often going back years.</Callout>
     </div>
   );

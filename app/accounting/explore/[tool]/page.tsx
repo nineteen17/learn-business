@@ -53,14 +53,14 @@ async function Content({ params }: { params: Promise<{ tool: string }> }) {
     <div className="mx-auto max-w-7xl px-4 py-8">
       <nav className="mb-6 flex flex-wrap gap-1">
         {EXPLORE_TOOLS.map((x) => (
-          <Link key={x.slug} href={`/explore/${x.slug}`} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${x.slug === tool ? "bg-ink text-white" : "bg-white hover:bg-stone-100"}`}>{x.title}</Link>
+          <Link key={x.slug} href={`/accounting/explore/${x.slug}`} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${x.slug === tool ? "bg-ink text-white" : "bg-white hover:bg-stone-100"}`}>{x.title}</Link>
         ))}
       </nav>
       <PageHeader eyebrow="Explore the books" title={t.title}>{t.blurb}</PageHeader>
       <ExploreGuide tool={tool} />
       {TOOLS[tool]()}
       <LawBox tool={tool} />
-      <PractiseLinks href={`/explore/${tool}`} />
+      <PractiseLinks href={`/accounting/explore/${tool}`} />
     </div>
   );
 }

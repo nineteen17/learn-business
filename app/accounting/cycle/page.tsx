@@ -26,7 +26,7 @@ export default function CyclePage() {
         <ol className="space-y-2">
           {CYCLE_STEPS.map((s) => (
             <li key={s.slug}>
-              <Link href={`/cycle/${s.slug}`} className="group flex gap-4 rounded-xl border border-stone-200 bg-white p-4 transition hover:border-kowhai-500 hover:shadow">
+              <Link href={`/accounting/cycle/${s.slug}`} className="group flex gap-4 rounded-xl border border-stone-200 bg-white p-4 transition hover:border-kowhai-500 hover:shadow">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-kowhai-100 font-black text-kowhai-700">{s.n}</span>
                 <span>
                   <span className="block font-semibold group-hover:underline">{s.title}</span>
@@ -38,9 +38,9 @@ export default function CyclePage() {
           ))}
         </ol>
       </div>
-      <PractiseLinks href="/cycle" part={2} />
+      <PractiseLinks href="/accounting/cycle" part={2} />
       <p className="mt-10 border-t border-stone-200 pt-6 text-sm text-stone-600">
-        Once you know the steps, see them all in action in <Link href="/on-the-job" className="font-semibold text-kowhai-700 underline">Part 4 · A year on the job</Link>: every task of two full years, in the order the work is really done.
+        Once you know the steps, see them all in action in <Link href="/accounting/on-the-job" className="font-semibold text-kowhai-700 underline">Part 4 · A year on the job</Link>: every task of two full years, in the order the work is really done.
       </p>
     </div>
   );

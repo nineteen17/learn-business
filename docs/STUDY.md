@@ -1,6 +1,6 @@
 # Study tool: design, coverage and tracker
 
-The single place to track the **Study** section (`/study`): what it's for, how it's built, what it covers, and what's still to do.
+The single place to track the **Study** section (`/accounting/study`): what it's for, how it's built, what it covers, and what's still to do.
 **Update this file whenever study work is done**: tick the checklist, update the coverage map, and add a line to the log at the bottom. The CHANGELOG records each change too; this file holds the current state.
 
 _Last updated: 2026-11-27_
@@ -34,7 +34,7 @@ A learner who finishes the course and keeps up with Study should be able to:
 
 | File | Role |
 |---|---|
-| `app/study/page.tsx` | The route. Static page; renders `<Study />`. |
+| `app/accounting/study/page.tsx` | The route. Static page; renders `<Study />`. |
 | `components/study/Study.tsx` | The dashboard and tabs (client component): Today's review, `CardSession` (term and memory-aid flashcards), the drills list grouped by kind, `Progress` (weakest topics, missed questions, known by Part). |
 | `components/study/DrillRun.tsx` | A run of questions from a list of `{ drill, seed }` items (one drill, Today's review, or missed questions): `ChoiceView`, `NumberView`, `EntryView`, `OrderView`, the end-of-run review. Also `makeSet`. |
 | `components/study/PractiseLinks.tsx` | The "Make it stick" box at the end of each lesson: the drills whose revise link is that lesson, and the Part's flashcards. |
@@ -115,9 +115,9 @@ A learner who finishes the course and keeps up with Study should be able to:
 Bad data loads as empty. **Export / import** (Progress tab): `exportStudy` writes `{ app: "kowhai-cafe-study", exported, study, settings }` as a JSON file; `parseImport` refuses anything that isn't that (or is a different version), drops broken entries, and the settings are checked field by field before anything is replaced. `missed`, `aids` and `typed` were added without a version bump: they're new optional fields, and `loadStudy` / the settings loader fill them with defaults, so older saved progress still loads. **Any change to the shape needs a version bump plus a migration in `loadStudy`**, so learners don't lose progress.
 
 ### URL options
-- `/study?part=2` studies a single Part.
-- `/study?tab=drills` and `/study?tab=progress` open those tabs.
-- `/study?drill=<key>` starts that drill (the lessons' "Make it stick" links).
+- `/accounting/study?part=2` studies a single Part.
+- `/accounting/study?tab=drills` and `/accounting/study?tab=progress` open those tabs.
+- `/accounting/study?drill=<key>` starts that drill (the lessons' "Make it stick" links).
 
 ### Possible next changes
 See the open questions in section 5.
@@ -163,8 +163,8 @@ See the open questions in section 5.
 | Topic | Flashcards | Drills | Gap / planned |
 |---|---|---|---|
 | GST | ✅ | ✅ GST maths, Standard / zero-rated / exempt | |
-| GST return | ✅ | ✅ GST for a period, GST period order, due dates, GST entries in E1, Do the GST return yourself (`/study/gst-return`, all twelve real periods) | |
-| PAYE | ✅ | ✅ Payroll, pay-run entries in E1, Do a pay run yourself (`/study/pay-run`, six real pay runs) | |
+| GST return | ✅ | ✅ GST for a period, GST period order, due dates, GST entries in E1, Do the GST return yourself (`/accounting/study/gst-return`, all twelve real periods) | |
+| PAYE | ✅ | ✅ Payroll, pay-run entries in E1, Do a pay run yourself (`/accounting/study/pay-run`, six real pay runs) | |
 | KiwiSaver | ✅ | ✅ Payroll (employee and employer KS, ESCT) | |
 | Holidays | ✅ | ✅ Holiday pay | |
 | Employment | ✅ | ✅ Employment basics | |
@@ -186,7 +186,7 @@ See the open questions in section 5.
 | Budget vs actual (Explore) | ✅ budget, variance, flexible budget | ✅ Budget vs actual (F/U, size, flexing, fixed or variable, why) | |
 | Cash flow forecast (Explore) | ✅ cash flow forecast | ✅ Cash flow forecast (profit or cash, month-end bank, GST due dates, paydays, why) | |
 | Pay yourself (Explore) | via terms | ✅ Salary or dividend? (credits, dividend RWT, the most the credits cover, company tax after salaries, who should take salary, solvency, s GB 25) | |
-| Year-end, all together | – | ✅ Do the year-end yourself (`/study/year-end`): both years' real adjustments in order, on your own trial balance | |
+| Year-end, all together | – | ✅ Do the year-end yourself (`/accounting/study/year-end`): both years' real adjustments in order, on your own trial balance | |
 
 ### Memory aids (18)
 Shown on matching flashcards, and practised as cards of their own (`a:` cards, on by default).
@@ -199,7 +199,7 @@ Shown on matching flashcards, and practised as cards of their own (`a:` cards, o
 - [x] **G1** Glossary audit: 48 terms added (179 total).
 - [x] **G2** Every term has a level and Part; essential and working terms have a café example; essential terms have a common mistake; every term links to its lesson.
 - [x] **G3** Glossary level filter and badges.
-- [x] **S1** `/study` page, menu link, home page card, 404 link.
+- [x] **S1** `/accounting/study` page, menu link, home page card, 404 link.
 - [x] **S2** Flashcards: Part/level/direction scope, recall → reveal → grade, Leitner scheduler, keyboard shortcuts.
 - [x] **S3** Flashcard back shows the definition, café example, common mistake, memory aid and full explanation.
 - [x] **S4** Drills (multiple choice): debit or credit, which element, current or non-current, which statement, GST maths, due dates, match the term.
@@ -245,18 +245,18 @@ Shown on matching flashcards, and practised as cards of their own (`a:` cards, o
 - [x] **E4** Year 2 entries: reversing last year's accruals, the POS sale and its depreciation, the dividend and its RWT, annual leave, provisional tax.
 - [x] **N9** Balance a T-account.
 - [x] **N10** Cash-basis vs accrual-basis profit for a month.
-- [x] **Y4** Do the company tax return yourself (`/study/ir4`, form in `lib/engine/ir4.ts`, logic in `lib/study/ir4.ts`, returns in `data/study/ir4.ts`): sort the year's items into tax adjustments, work out taxable income, fill in the IR4 and the annual imputation return (each box marked against your own earlier boxes), and the due dates. Both years. Best result per return saved (`ir4-v1`). Plan: `docs/IR4.md`.
-- [x] **Y3** Do a pay run yourself (`/study/pay-run`, logic in `lib/study/payRun.ts`, runs in `data/study/payRun.ts`): the payslips line by line (PAYE as IRD's steps), the entry, payday filing. Best result per pay run saved as `pay-run-v1`. The payroll engine now follows IRD's payroll specification.
+- [x] **Y4** Do the company tax return yourself (`/accounting/study/ir4`, form in `lib/engine/ir4.ts`, logic in `lib/study/ir4.ts`, returns in `data/study/ir4.ts`): sort the year's items into tax adjustments, work out taxable income, fill in the IR4 and the annual imputation return (each box marked against your own earlier boxes), and the due dates. Both years. Best result per return saved (`ir4-v1`). Plan: `docs/IR4.md`.
+- [x] **Y3** Do a pay run yourself (`/accounting/study/pay-run`, logic in `lib/study/payRun.ts`, runs in `data/study/payRun.ts`): the payslips line by line (PAYE as IRD's steps), the entry, payday filing. Best result per pay run saved as `pay-run-v1`. The payroll engine now follows IRD's payroll specification.
 - [x] **B9** GST on mixed use: claim how much? drill, with the GST on mixed use tool (`data/study/gstMixedUse.ts`, rules from `lib/nz/gstMixedUse.ts`): the claim on purchase (apportion, or all or nothing under $10,000), yearly adjustments with the 10-point / $1,000 rule, the sale adjustment, and which rule applies. 50 drills.
 - [x] **B8** Tax losses: does it survive? drill, with the Tax losses tool (`data/study/taxLosses.ts`, rules from `lib/nz/taxLosses.ts`): does a loss survive a share sale (49% or the business continuity test), do the imputation credits (66%), and how much of a loss a year uses. 49 drills.
 - [x] **B7** Deferred tax: temporary or permanent? drill, with the Tax: accounts vs return tool (`data/study/deferredTax.ts`, items from both years' tax reconciliations in `data/books/deferredTax.ts`): temporary or permanent, deferred tax asset or liability, and the deferred tax at 28%. 48 drills.
 - [x] **B6** Provisional tax: methods & interest drill, with the provisional tax planner (`data/study/provisionalTax.ts`, rules from `lib/nz/provisionalTax.ts`). 47 drills.
-- [x] **Y2** Do the GST return yourself (`/study/gst-return`, logic in `lib/study/gstReturn.ts`, periods in `data/study/gstReturn.ts`): sort a real period's transactions, fill in the GST101A from your own sorting, and compare with Kōwhai's return. Best result per period saved as `gst-return-v1`.
+- [x] **Y2** Do the GST return yourself (`/accounting/study/gst-return`, logic in `lib/study/gstReturn.ts`, periods in `data/study/gstReturn.ts`): sort a real period's transactions, fill in the GST101A from your own sorting, and compare with Kōwhai's return. Best result per period saved as `gst-return-v1`.
 - [x] **B5** Which structure? drill, with the Which structure? tool (`data/study/structures.ts`, figures from `lib/nz/structures.ts`). 46 drills.
 - [x] **B4** Salary or dividend? drill, with the pay yourself tool (`data/study/payYourself.ts`, figures from `data/books/payYourself.ts`). 45 drills.
 - [x] **N11** GST payable for a period (output − input, leaving out exempt fees and wages).
 - [x] **N12** Imputation credits (28/72), the gross dividend, dividend RWT and the cash paid.
-- [x] **P1** A "Make it stick" box at the end of every lesson (Foundations, cycle steps and overview, NZ topics, A year on the job, and the ratios tool) with its drills and the Part's flashcards; `/study?drill=` starts a drill.
+- [x] **P1** A "Make it stick" box at the end of every lesson (Foundations, cycle steps and overview, NZ topics, A year on the job, and the ratios tool) with its drills and the Part's flashcards; `/accounting/study?drill=` starts a drill.
 - [x] **P2** Weakest topics on Progress: drills with the lowest last score or open missed questions (each with Practise), cards forgotten most, and "Retry them now" for saved questions.
 - [x] **G4** Drills for the last uncovered lessons: The worksheet, After closing, Employment basics, ACC levies, RWT/FBT/withholding tax. Every lesson now has a drill. Tests check the worksheet columns balance with the real profit, retained earnings after closing, and the adjusted balances asked for.
 - [x] **V1** IR4 due date checked against IRD (company tax return guide 2026 and the 2026–27 tax calendar): 7 July without an agent, 31 March the following year with one.
@@ -284,6 +284,7 @@ Shown on matching flashcards, and practised as cards of their own (`a:` cards, o
 - None open. Decided 2026-11-28: drills don't count towards Known; they have their own "mastered" (X3). Typed recall added as the "Type it" option for meaning → term cards (X4).
 
 ## 6. Log
+- **2026-12-01**: The accounting course moved under `/accounting` (the course framework, `docs/COURSE-FRAMEWORK.md`). Study is now at `/accounting/study`; saved progress is unchanged, and old addresses redirect.
 - **2026-11-29**: Flashcards are chosen by topic (the glossary categories plus memory aids), then studied (browse, unmarked) or tested (spaced repetition). Progress shows terms by topic.
 - **2026-11-29**: Known counts memory aids too; the Memory aids page links each group to the flashcard browser.
 - **2026-11-29**: Flashcards can now be browsed: every card in the chosen set, one at a time, with flip, previous / next, jump and shuffle. Browsing doesn't touch the review schedule.

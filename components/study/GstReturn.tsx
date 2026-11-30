@@ -222,7 +222,7 @@ function Compare({ ex, own, sorted, boxesRight, perfect, keyed }: { ex: Exercise
         {pay
           ? <>Kōwhai files this return and pays by <strong>{nzDate(ex.period.due)}</strong>. Two-monthly GST is due on the 28th of the month after the period ends, except the November period (15 January) and the March period (7 May).</>
           : <>IRD pays the refund once the return is processed: it can check the return first. Kōwhai bought more than it sold this period, so the GST it paid exceeds the GST it collected.</>}
-        {" "}<Link href="/nz/gst-return" className="underline">See the return box by box</Link>.
+        {" "}<Link href="/accounting/nz/gst-return" className="underline">See the return box by box</Link>.
       </Callout>
     </Card>
   );

@@ -101,5 +101,5 @@ function stockQuestion(rng: Rng): Question {
 }
 
 export const STOCK_DRILLS: Drill[] = [
-  { key: "stock-valuation", group: "calculate", part: 3, title: "Valuing stock", icon: "📦", blurb: "FIFO and weighted average, which gives the higher profit, lower of cost and NRV, and IRD's low value stock rule.", learn: { href: "/nz/inventory", label: "Inventory & trading stock" }, make: stockQuestion },
+  { key: "stock-valuation", group: "calculate", part: 3, title: "Valuing stock", icon: "📦", blurb: "FIFO and weighted average, which gives the higher profit, lower of cost and NRV, and IRD's low value stock rule.", learn: { href: "/accounting/nz/inventory", label: "Inventory & trading stock" }, make: stockQuestion },
 ];

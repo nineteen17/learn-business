@@ -54,7 +54,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "debit-credit", group: "record", title: "Debit or credit?", icon: "⚖️", part: 1,
     blurb: "A real line from Kōwhai's journal: is it a debit or a credit?",
-    learn: { href: "/foundations/debits-credits", label: "Debits & credits" },
+    learn: { href: "/accounting/foundations/debits-credits", label: "Debits & credits" },
     make(rng) {
       const { t, l } = pick(rng, LINES);
       const a = ACC[l.account];
@@ -73,7 +73,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "element", group: "classify", title: "Which element?", icon: "🧩", part: 1,
     blurb: "Name the type of account: asset, liability, equity, income or expense.",
-    learn: { href: "/foundations/five-elements", label: "The five elements" },
+    learn: { href: "/accounting/foundations/five-elements", label: "The five elements" },
     make(rng) {
       const a = pick(rng, DRILL_ACCOUNTS);
       const correct = TYPE_LABEL[a.type];
@@ -84,7 +84,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "current", group: "classify", title: "Current or non-current?", icon: "⏳", part: 2,
     blurb: "Will it turn into cash, or have to be paid, within 12 months?",
-    learn: { href: "/cycle/statements", label: "Step 9 · Financial statements" },
+    learn: { href: "/accounting/cycle/statements", label: "Step 9 · Financial statements" },
     make(rng) {
       const a = pick(rng, DRILL_ACCOUNTS.filter((x) => /current/.test(x.subtype)));
       const current = !a.subtype.startsWith("non-");
@@ -98,7 +98,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "statement", group: "classify", title: "Which statement?", icon: "📊", part: 2,
     blurb: "Does the account belong on the profit & loss or the balance sheet?",
-    learn: { href: "/cycle/statements", label: "Step 9 · Financial statements" },
+    learn: { href: "/accounting/cycle/statements", label: "Step 9 · Financial statements" },
     make(rng) {
       const a = pick(rng, DRILL_ACCOUNTS);
       const pl = a.type === "income" || a.type === "expense";
@@ -112,7 +112,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "gst", group: "calculate", title: "GST maths", icon: "🧾", part: 3,
     blurb: "Type the GST in a price, the price with GST added, or the price before GST.",
-    learn: { href: "/nz/gst", label: "GST" },
+    learn: { href: "/accounting/nz/gst", label: "GST" },
     make(rng) {
       const ex = rng() < 0.5 ? pick(rng, [4.5, 5, 6, 8.5, 12, 38.5, 80, 120, 200, 460, 1000, 2400, 3650]) : int(rng, 2, 1200) * 5;
       const inc = r2(ex * 1.15), gst = r2(ex * 0.15);
@@ -132,7 +132,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "deadlines", group: "nz", title: "When is it due?", icon: "📅", part: 3,
     blurb: "The NZ tax calendar: GST, PAYE, payday filing, KiwiSaver, provisional and terminal tax, the IR4, the annual return.",
-    learn: { href: "/glossary/memory-aids?group=nz", label: "Memory aids: NZ dates" },
+    learn: { href: "/accounting/glossary/memory-aids?group=nz", label: "Memory aids: NZ dates" },
     make(rng) {
       const kind = pick(rng, ["gst", "gst", "gst6", "paye", "payday", "kiwisaver", "provisional", "terminal", "ir4", "annual-return", "records"] as const);
       const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -201,7 +201,7 @@ const BASIC_DRILLS: Drill[] = [
   {
     key: "match-term", group: "nz", title: "Match the term", icon: "📖", part: 1,
     blurb: "Pick the right meaning for an essential or working-knowledge term.",
-    learn: { href: "/glossary", label: "Glossary" },
+    learn: { href: "/accounting/glossary", label: "Glossary" },
     make(rng) {
       const pool = GLOSSARY.filter((e) => e.level !== "reference" && e.category !== "us");
       const e = pick(rng, pool);

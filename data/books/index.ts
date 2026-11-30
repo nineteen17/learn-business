@@ -77,7 +77,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "120", credit: 920, party: CUSTOMERS.popup.name, why: "The debtor is removed: it's no longer an asset." },
     ],
     notes: ["For tax, a bad debt is only deductible once it is actually written off in the books before balance date. A 'doubtful debt' provision is NOT deductible."],
-    deepDives: [{ href: "/nz/gst", label: "GST on bad debts" }],
+    deepDives: [{ href: "/accounting/nz/gst", label: "GST on bad debts" }],
   }),
   adj({
     id: "ADJ02",
@@ -88,7 +88,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "623", debit: entAdj, why: "The GST paid back becomes part of the cost of entertainment." },
       { account: "210", credit: entAdj, gst: "adj-output", why: "Extra GST owed to IRD (a debit adjustment in box 9)." },
     ],
-    deepDives: [{ href: "/nz/income-tax", label: "Entertainment rules" }],
+    deepDives: [{ href: "/accounting/nz/income-tax", label: "Entertainment rules" }],
   }),
   adj({
     id: "ADJ03",
@@ -143,7 +143,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "602", debit: holidayAccrual },
       { account: "220", credit: holidayAccrual },
     ],
-    deepDives: [{ href: "/nz/holidays", label: "Holidays Act explained" }],
+    deepDives: [{ href: "/accounting/nz/holidays", label: "Holidays Act explained" }],
   }),
   adj({
     id: "ADJ08",
@@ -164,7 +164,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "626", debit: depTotal, why: "The cost of assets used up this year." },
       ...dep.map((x) => ({ account: x.a.accDepAccount, credit: x.accounting, memo: x.a.name, why: "Builds up accumulated depreciation (reduces the asset's book value)." })),
     ],
-    deepDives: [{ href: "/nz/depreciation", label: "Depreciation methods & rates" }],
+    deepDives: [{ href: "/accounting/nz/depreciation", label: "Depreciation methods & rates" }],
   }),
   adj({
     id: "ADJ09",
@@ -175,7 +175,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "130", debit: closingStock, why: "Stock on hand is an asset." },
       { account: "519", credit: closingStock, why: "Reduces cost of sales: this stock hasn't been sold yet." },
     ],
-    deepDives: [{ href: "/nz/inventory", label: "Inventory methods & trading stock rules" }],
+    deepDives: [{ href: "/accounting/nz/inventory", label: "Inventory methods & trading stock rules" }],
   }),
   adj({
     id: "ADJ10",
@@ -187,7 +187,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "605", debit: salaryTotal, why: "An expense of the company." },
       ...SHAREHOLDERS.map((s) => ({ account: s.currentAccount, credit: s.salary, party: s.name, why: `The company now owes ${s.name.split(" ")[0]} this salary. Credit to the current account.` })),
     ],
-    deepDives: [{ href: "/nz/shareholders", label: "Shareholder salaries & current accounts" }],
+    deepDives: [{ href: "/accounting/nz/shareholders", label: "Shareholder salaries & current accounts" }],
   }),
   adj({
     id: "ADJ-ACC",
@@ -204,7 +204,7 @@ Not included: the **earners' levy** on Aroha's and Ben's salaries (about ${money
       { account: "606", debit: accAccrual, why: "This year's levies on this year's payroll: an expense of this year." },
       { account: "205", credit: accAccrual, why: "Owed to ACC, but not invoiced yet. No GST until the invoice arrives." },
     ],
-    deepDives: [{ href: "/nz/acc", label: "ACC levies explained" }],
+    deepDives: [{ href: "/accounting/nz/acc", label: "ACC levies explained" }],
   }),
 ];
 
@@ -232,7 +232,7 @@ const ADJ_TAX: Transaction[] = [
       { account: "690", debit: TAX.tax, why: "This year's tax is an expense of this year." },
       { account: "230", credit: TAX.tax, why: "Owed to IRD." },
     ],
-    deepDives: [{ href: "/nz/income-tax", label: "Company income tax & the IR4" }],
+    deepDives: [{ href: "/accounting/nz/income-tax", label: "Company income tax & the IR4" }],
   }),
   adj({
     id: "ADJ12",
@@ -243,7 +243,7 @@ const ADJ_TAX: Transaction[] = [
       { account: "140", credit: TAX.rwt },
       { account: "141", credit: TAX.provisional },
     ],
-    deepDives: [{ href: "/nz/provisional-tax", label: "Terminal tax and next year's provisional tax" }],
+    deepDives: [{ href: "/accounting/nz/provisional-tax", label: "Terminal tax and next year's provisional tax" }],
   }),
 ];
 

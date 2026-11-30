@@ -12,7 +12,7 @@ export default function FoundationsPage() {
       </PageHeader>
       <div className="grid gap-3 sm:grid-cols-2">
         {FOUNDATIONS.map((f, i) => (
-          <Link key={f.slug} href={`/foundations/${f.slug}`} className="group flex gap-4 rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow">
+          <Link key={f.slug} href={`/accounting/foundations/${f.slug}`} className="group flex gap-4 rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-kowhai-100 font-black text-kowhai-700">{i + 1}</span>
             <span>
               <span className="block text-lg font-semibold group-hover:underline">{f.title}</span>

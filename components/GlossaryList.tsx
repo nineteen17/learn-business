@@ -71,7 +71,7 @@ export function GlossaryList() {
       {cat === "us" && (
         <p className="mb-4 rounded-xl bg-sky-50 px-4 py-3 text-sm">
           These are terms from American (US GAAP) material. Each one points to its NZ equivalent. For every difference in one place, see{" "}
-          <Link href="/us-vs-nz" className="font-semibold underline">US GAAP vs NZ →</Link>
+          <Link href="/accounting/us-vs-nz" className="font-semibold underline">US GAAP vs NZ →</Link>
         </p>
       )}
       <div className="grid gap-2 sm:grid-cols-2">

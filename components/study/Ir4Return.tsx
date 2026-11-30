@@ -358,7 +358,7 @@ function Compare({ ex, typed, right }: { ex: Ir4Exercise; typed: Partial<Record<
       <Callout kind={perfect ? "tip" : "why"} title={`${money(b["30L"])} of terminal tax`}>
         Kōwhai&apos;s {ex.ret.year} tax was {money(b["30B"])}. {money(r2Sum(b["30I"], b["30K"]))} of it was already paid ({b["30I"] ? "RWT and provisional tax" : "provisional tax"}), so it pays the last {money(b["30L"])} by 7 April {ex.ret.year + 1}.
         Its residual income tax of {money(b["30J"])} sets the {ex.ret.year + 1} year&apos;s provisional tax: {money(b["33B"], { dp: 0 })} on the standard option.{" "}
-        <Link href="/explore/provisional-tax" className="underline">Plan the provisional tax</Link> · <Link href="/nz/income-tax" className="underline">Company income tax</Link>.
+        <Link href="/accounting/explore/provisional-tax" className="underline">Plan the provisional tax</Link> · <Link href="/accounting/nz/income-tax" className="underline">Company income tax</Link>.
       </Callout>
     </Card>
   );

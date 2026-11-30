@@ -3,16 +3,16 @@ import { describe, expect, it } from "vitest";
 import { GLOSSARY, GLOSSARY_MAP } from "@/data/glossary";
 import { FOUNDATIONS, NZ_TOPICS } from "@/data/topics";
 import { CYCLE_STEPS } from "@/data/cycle";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 
 const ROUTES = new Set([
-  "/us-vs-nz", "/on-the-job", "/on-the-job/year-2-statements", "/cycle",
-  ...FOUNDATIONS.map((f) => `/foundations/${f.slug}`),
-  ...NZ_TOPICS.map((t) => `/nz/${t.slug}`),
-  ...CYCLE_STEPS.map((s) => `/cycle/${s.slug}`),
-  ...EXPLORE_TOOLS.map((t) => `/explore/${t.slug}`),
+  "/accounting/us-vs-nz", "/accounting/on-the-job", "/accounting/on-the-job/year-2-statements", "/accounting/cycle",
+  ...FOUNDATIONS.map((f) => `/accounting/foundations/${f.slug}`),
+  ...NZ_TOPICS.map((t) => `/accounting/nz/${t.slug}`),
+  ...CYCLE_STEPS.map((s) => `/accounting/cycle/${s.slug}`),
+  ...EXPLORE_TOOLS.map((t) => `/accounting/explore/${t.slug}`),
   // the "do it yourself" exercises: every folder under app/study with a page
-  ...readdirSync("app/study", { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`app/study/${d.name}/page.tsx`)).map((d) => `/study/${d.name}`),
+  ...readdirSync("app/accounting/study", { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`app/accounting/study/${d.name}/page.tsx`)).map((d) => `/accounting/study/${d.name}`),
 ]);
 
 describe("glossary", () => {

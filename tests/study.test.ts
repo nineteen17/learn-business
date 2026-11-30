@@ -8,7 +8,7 @@ import { ADJUSTMENT_POOL, EVERYDAY_POOL, PART4_POOL, closingQuestion, entryQuest
 import { MEMORY_AIDS, aidPart } from "@/data/memoryAids";
 import { FOUNDATIONS, NZ_TOPICS } from "@/data/topics";
 import { CYCLE_STEPS } from "@/data/cycle";
-import { EXPLORE_TOOLS } from "@/app/explore/tools";
+import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
 import * as Y1 from "@/data/books";
 import * as Y2 from "@/data/books/year2";
 import { CASH_POOL, EQ_POOL } from "@/data/study/classify";
@@ -209,9 +209,9 @@ describe("drills", () => {
   });
 
   it("every drill links to a page that exists", () => {
-    const routes = new Set(["/cycle", "/glossary", "/glossary/memory-aids", "/on-the-job",
-      ...FOUNDATIONS.map((f) => `/foundations/${f.slug}`), ...NZ_TOPICS.map((t) => `/nz/${t.slug}`),
-      ...CYCLE_STEPS.map((s) => `/cycle/${s.slug}`), ...EXPLORE_TOOLS.map((t) => `/explore/${t.slug}`)]);
+    const routes = new Set(["/accounting/cycle", "/accounting/glossary", "/accounting/glossary/memory-aids", "/accounting/on-the-job",
+      ...FOUNDATIONS.map((f) => `/accounting/foundations/${f.slug}`), ...NZ_TOPICS.map((t) => `/accounting/nz/${t.slug}`),
+      ...CYCLE_STEPS.map((s) => `/accounting/cycle/${s.slug}`), ...EXPLORE_TOOLS.map((t) => `/accounting/explore/${t.slug}`)]);
     for (const d of DRILLS) expect(routes.has(d.learn.href.split("?")[0]), `${d.key} → ${d.learn.href}`).toBe(true);
     for (const a of MEMORY_AIDS) expect([1, 2, 3, 4]).toContain(aidPart(a));
   });

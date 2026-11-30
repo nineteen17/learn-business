@@ -119,7 +119,7 @@ function reversal(id: string, title: string, story: string, why: Record<string, 
     book: "general",
     story,
     lines: flip(original.lines).map((l) => ({ ...l, why: why[l.account] })),
-    deepDives: [{ href: "/cycle/adjustments", label: `The original adjustment (${id})` }],
+    deepDives: [{ href: "/accounting/cycle/adjustments", label: `The original adjustment (${id})` }],
   };
 }
 
@@ -179,7 +179,7 @@ const provPayment = (id: string, n: number, story: string): Transaction => {
       { account: "141", debit: i.amount, why: "Tax paid in advance: an asset until it's used against this year's tax bill." },
       { account: "100", credit: i.amount, why: "Paid from the bank." },
     ],
-    deepDives: [{ href: "/nz/provisional-tax", label: "Provisional tax options" }, { href: "/explore/provisional-tax", label: "Plan it: compare the methods" }],
+    deepDives: [{ href: "/accounting/nz/provisional-tax", label: "Provisional tax options" }, { href: "/accounting/explore/provisional-tax", label: "Plan it: compare the methods" }],
   };
 };
 
@@ -312,7 +312,7 @@ const EVENTS: Transaction[] = [
       { account: "626", debit: oldPosYear.accounting, why: "Six months of use this year." },
       { account: "176", credit: oldPosYear.accounting, why: "Accumulated depreciation brought up to the date of sale." },
     ],
-    deepDives: [{ href: "/nz/depreciation", label: "Depreciation & disposals" }],
+    deepDives: [{ href: "/accounting/nz/depreciation", label: "Depreciation & disposals" }],
   },
   {
     id: "B10",
@@ -330,7 +330,7 @@ const EVENTS: Transaction[] = [
       { account: "210", credit: r2(SALE_PRICE * 0.15), gst: "output", why: "GST on selling a business asset." },
     ],
     quiz: { q: "Is the $900 sale price income?", options: ["Yes, all $900", "No: only the gain above book value is income", "No: selling assets never affects profit"], answer: 1, explain: "The asset's book value leaves the balance sheet. Only the difference between the price and book value is a gain (or loss) in the P&L." },
-    deepDives: [{ href: "/nz/depreciation", label: "Depreciation recovery" }],
+    deepDives: [{ href: "/accounting/nz/depreciation", label: "Depreciation recovery" }],
   },
   {
     id: "B11",
@@ -390,7 +390,7 @@ const EVENTS: Transaction[] = [
       { label: "Paid by card", value: money2(annualReturnIncl), strong: true },
     ] },
     lines: buyLines("620", annualReturnIncl, "100", { why: "A business expense, and deductible.", creditWhy: "Paid by card when filing." }),
-    deepDives: [{ href: "/nz/compliance", label: "Compliance: the annual return" }],
+    deepDives: [{ href: "/accounting/nz/compliance", label: "Compliance: the annual return" }],
   },
   {
     id: "B20",
@@ -411,7 +411,7 @@ const EVENTS: Transaction[] = [
       { account: "210", debit: accInvoiceGst, gst: "input", memo: "GST claimable", why: "GST on the levy is claimed back from IRD." },
       { account: "200", credit: r2(accInvoiceEx + accInvoiceGst), party: "ACC", why: "Owed to ACC until it's paid." },
     ],
-    deepDives: [{ href: "/nz/acc", label: "ACC levies explained" }],
+    deepDives: [{ href: "/accounting/nz/acc", label: "ACC levies explained" }],
   },
 ];
 
@@ -431,7 +431,7 @@ const gstSettlements = GST_PERIODS_Y2.slice(0, 5).map((p) =>
   gstSettlement(p, gstReturn(withAp, p), {
     id: `GST-${p.id}`,
     featured: false,
-    deepHref: "/nz/gst-return",
+    deepHref: "/accounting/nz/gst-return",
     story: (r, amt, refund) => `GST return for ${p.label}: GST collected ${money2(r.box10)} − GST claimed ${money2(r.box14)} = ${money2(amt)} ${refund ? "refunded" : "to pay"}.`,
   }),
 );
@@ -520,7 +520,7 @@ const DIVIDEND_TXNS: Transaction[] = [
       `${divShare[1].name.split(" ")[0]}'s side: with his IT salary as well, everything he earns from Kōwhai is taxed at 33%. The credits are exactly 33% of the gross dividend, so he has nothing more to pay on it.`,
       "US contrast: a US C-corporation's dividends are taxed twice (corporate tax, then the shareholder's dividend tax). NZ's imputation system gives shareholders credit for the company's tax.",
     ],
-    deepDives: [{ href: "/nz/shareholders", label: "Dividends, imputation & current accounts" }, { href: "/explore/pay-yourself", label: "Try other salaries and dividends" }],
+    deepDives: [{ href: "/accounting/nz/shareholders", label: "Dividends, imputation & current accounts" }, { href: "/accounting/explore/pay-yourself", label: "Try other salaries and dividends" }],
   },
   {
     id: "B18",
@@ -645,7 +645,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "626", debit: depTotal, why: "The cost of assets used up this year." },
       ...ASSETS_Y2.map((x) => ({ account: x.a.accDepAccount, credit: x.accounting, memo: x.a.name, why: "Builds up accumulated depreciation." })),
     ],
-    deepDives: [{ href: "/nz/depreciation", label: "Depreciation methods & rates" }],
+    deepDives: [{ href: "/accounting/nz/depreciation", label: "Depreciation methods & rates" }],
   }),
   adj({
     id: "Y2-ADJ07",
@@ -658,7 +658,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "130", debit: closingStock, why: "…and replaced by this year's count." },
       { account: "519", credit: closingStock, why: "Unsold stock comes out of cost of sales." },
     ],
-    deepDives: [{ href: "/nz/inventory", label: "Inventory & cost of sales" }],
+    deepDives: [{ href: "/accounting/nz/inventory", label: "Inventory & cost of sales" }],
   }),
   adj({
     id: "Y2-ADJ08",
@@ -669,7 +669,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "605", debit: salaryTotal, why: "An expense of the company." },
       ...SALARIES.map((s) => ({ account: s.currentAccount, credit: s.salary, party: s.name, why: `Owed to ${s.name.split(" ")[0]}: credited to the current account.` })),
     ],
-    deepDives: [{ href: "/explore/pay-yourself", label: "Salary or dividend? Try other choices" }],
+    deepDives: [{ href: "/accounting/explore/pay-yourself", label: "Salary or dividend? Try other choices" }],
   }),
   adj({
     id: "Y2-ADJ-ACC",
@@ -686,7 +686,7 @@ const ADJ_BEFORE_TAX: Transaction[] = [
       { account: "606", debit: accAccrualY2, why: "The rest of this year's levies: this year's expense." },
       { account: "205", credit: accAccrualY2, why: "Owed to ACC, not invoiced yet." },
     ],
-    deepDives: [{ href: "/nz/acc", label: "ACC levies explained" }],
+    deepDives: [{ href: "/accounting/nz/acc", label: "ACC levies explained" }],
   }),
 ];
 
@@ -730,7 +730,7 @@ const ADJ_TAX: Transaction[] = [
       { account: "690", debit: TAX.tax, why: "This year's tax is this year's expense." },
       { account: "230", credit: TAX.tax, why: "Owed to IRD." },
     ],
-    deepDives: [{ href: "/nz/income-tax", label: "Company income tax & the IR4" }],
+    deepDives: [{ href: "/accounting/nz/income-tax", label: "Company income tax & the IR4" }],
   }),
   adj({
     id: "Y2-ADJ10",
@@ -740,7 +740,7 @@ const ADJ_TAX: Transaction[] = [
       { account: "230", debit: provisionalPaid },
       { account: "141", credit: provisionalPaid },
     ],
-    deepDives: [{ href: "/nz/provisional-tax", label: "Provisional & terminal tax" }],
+    deepDives: [{ href: "/accounting/nz/provisional-tax", label: "Provisional & terminal tax" }],
   }),
 ];
 

@@ -7,7 +7,7 @@ import { cx } from "@/lib/ui";
 import { MemoryAid } from "./MemoryAid";
 
 const GROUPS = Object.keys(AID_GROUPS) as AidGroup[];
-export const aidGroupHref = (g: AidGroup) => (g === GROUPS[0] ? "/glossary/memory-aids" : `/glossary/memory-aids?group=${g}`);
+export const aidGroupHref = (g: AidGroup) => (g === GROUPS[0] ? "/accounting/glossary/memory-aids" : `/accounting/glossary/memory-aids?group=${g}`);
 
 /** One tab per group (?group=nz); only the chosen group's aids are rendered. */
 export function MemoryAidGroups() {
@@ -33,7 +33,7 @@ export function MemoryAidGroups() {
         <h2 className="text-xl font-bold">{AID_GROUPS[group].title}</h2>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-sm text-stone-600">{AID_GROUPS[group].blurb}</p>
-          <Link href={`/study?aids=${group}`} className="text-sm font-semibold text-kowhai-700 hover:underline">🃏 Flip through these as flashcards →</Link>
+          <Link href={`/accounting/study?aids=${group}`} className="text-sm font-semibold text-kowhai-700 hover:underline">🃏 Flip through these as flashcards →</Link>
         </div>
         <div className="mt-2 grid items-start gap-x-4 md:grid-cols-2">
           {aids.map((a) => <MemoryAid key={a.key} k={a.key} />)}

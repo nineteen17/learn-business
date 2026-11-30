@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/build-sw.mjs && node --no-warnings --experimental-strip-types scripts/rates-status.mjs --warn-only",
+    "postbuild": "node scripts/build-redirects.mjs && node scripts/check-links.mjs && node scripts/build-sw.mjs && node --no-warnings --experimental-strip-types scripts/rates-status.mjs --warn-only",
     "rates": "node --no-warnings --experimental-strip-types scripts/rates-status.mjs",
     "law": "node scripts/law-check.mjs",
     "start": "next start",

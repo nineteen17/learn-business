@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview, the shared principles and step 1 (the course framework: a home page that picks a course, each course with its own nav, glossary, study and progress, accounting moved under `/accounting` with redirects) are in `docs/COURSES.md`.
+- **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
 - **🔬 Economics for business (planned 2026-12-01).** Mainstream (neoclassical and New Keynesian) in depth; other schools in short sections, except their ideas now in the consensus, which are taught in full; a 🟢🟡🔴 consensus badge on every topic. Eight Parts, interactive graphs, built in five phases. Plan and decisions in `docs/ECONOMICS.md`.
 
@@ -16,6 +16,27 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **2027–28 rates (on or after 1 April 2027)**. Follow README "Updating the rates" (`npm run rates` lists what to check). In short: when IRD, ACC and MBIE announce them, fill in `PAYROLL_2027_28` in `lib/nz/rates.ts` and clear its `toConfirm` list (tax brackets, IETC, student loan threshold and ESCT bands are carried forward for now); update `MINIMUM_WAGE`; then on 1 April 2027 point `CURRENT_PAYROLL` at 2027–28. Year 1's books keep the 2026–27 rates. Also update `ACC_CAFE_LEVIES` (the café work levy and working safer levy) from ACC's 2027/28 Levy Guidebook and clear its `toConfirm`.
 
 ---
+
+## 2026-12-01
+
+### The course framework: room for more courses
+
+The first step towards five courses (`docs/COURSES.md`, `docs/COURSE-FRAMEWORK.md`). There's no new content, and Accounting works as before.
+
+- **A new home page, "What do you want to learn?"** A tile for each built course (just Accounting for now) offers *Start* or *Continue*. The planned courses are listed under "On the way", with the question each one answers. The courses list is `lib/courses.ts`.
+- **Accounting moved under `/accounting/`.** For example, `/nz/gst` is now `/accounting/nz/gst` and Study is `/accounting/study`.
+  - Its header, nav, rates notice, glossary pop-up and footer are now the course's own layout (`app/accounting/layout.tsx`).
+  - The menu has "← All courses" and "Accounting home", and the footer links to all courses.
+- **Old addresses still work.** `scripts/build-redirects.mjs` runs after each build and writes a small page at every old address. That page sends the browser to the new address, keeping any `?tab=…` and `#section`. There are 67 of them, and they work under GitHub Pages' `/<repo-name>/` too.
+- **A link check after every build.** `scripts/check-links.mjs` reads every built page and fails the build on any broken internal link: 2,386 links in 139 pages, none broken.
+- **Saved progress is unchanged:** flashcards, drills, exercises and checklists all keep their keys. A new `last-course-v1` remembers the course for "Continue".
+- **The site is now "Kōwhai – Learn Business"** (page title and the installed app's name). The accounting course keeps "Kōwhai Café · Learn Accounting" in its header.
+- **Tests (`tests/courses.test.ts`):**
+  - every page lives in a course folder;
+  - the courses list is consistent;
+  - redirect pages keep the query and hash;
+  - the link check strips the base path.
+- 326 tests.
 
 ## 2026-11-29
 

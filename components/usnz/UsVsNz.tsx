@@ -322,7 +322,7 @@ function TermsTable() {
         </table>
       </div>
       <Callout kind="nz" title="The elements">US GAAP&apos;s concepts list ten elements, including “investments by owners”, “distributions to owners”, revenues, gains and losses as separate items. NZ IFRS has just five: assets, liabilities, equity, income and expenses. Owner investments and drawings are movements in equity; gains sit inside income and losses inside expenses. Same transactions, grouped differently.</Callout>
-      <p className="text-sm text-stone-600">Every US term here is also in the <Link href="/glossary" className="underline">glossary</Link> under “🇺🇸 US → NZ terms”.</p>
+      <p className="text-sm text-stone-600">Every US term here is also in the <Link href="/accounting/glossary" className="underline">glossary</Link> under “🇺🇸 US → NZ terms”.</p>
     </>
   );
 }

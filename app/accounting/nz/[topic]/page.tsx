@@ -62,21 +62,21 @@ async function Content({ params }: { params: Promise<{ topic: string }> }) {
     <div className="mx-auto max-w-7xl px-4 py-8">
       <SectionNav
         ariaLabel="NZ tax and rules topics"
-        overview={{ href: "/nz", label: "NZ tax & rules" }}
+        overview={{ href: "/accounting/nz", label: "NZ tax & rules" }}
         current={i}
-        items={NZ_TOPICS.map((x, k) => ({ href: `/nz/${x.slug}`, n: k + 1, label: x.short, title: x.title }))}
+        items={NZ_TOPICS.map((x, k) => ({ href: `/accounting/nz/${x.slug}`, n: k + 1, label: x.short, title: x.title }))}
       />
       <PageHeader eyebrow={`🇳🇿 ${t.group}`} title={t.title}>{t.blurb}</PageHeader>
       {PAGES[topic]()}
       <LawBox topic={topic} />
-      <PractiseLinks href={`/nz/${topic}`} part={3} />
+      <PractiseLinks href={`/accounting/nz/${topic}`} part={3} />
       <p className="mt-10 text-xs text-stone-500">Rates as at {RATES_AS_AT}. This is a learning tool, not tax advice. Check ird.govt.nz, employment.govt.nz and acc.co.nz.</p>
       <div className="mt-6 flex justify-between border-t border-stone-200 pt-6">
-        {prev ? <Link href={`/nz/${prev.slug}`} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← {prev.title}</Link> : <span />}
+        {prev ? <Link href={`/accounting/nz/${prev.slug}`} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← {prev.title}</Link> : <span />}
         {next ? (
-          <Link href={`/nz/${next.slug}`} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Next: {next.title} →</Link>
+          <Link href={`/accounting/nz/${next.slug}`} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Next: {next.title} →</Link>
         ) : (
-          <Link href="/explore" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Explore the books →</Link>
+          <Link href="/accounting/explore" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Explore the books →</Link>
         )}
       </div>
     </div>

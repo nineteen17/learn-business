@@ -15,7 +15,7 @@ export default function YearOnTheJobPage() {
       <Suspense fallback={<PageSkeleton />}>
         <JobYears />
       </Suspense>
-      <PractiseLinks href="/on-the-job" part={4} />
+      <PractiseLinks href="/accounting/on-the-job" part={4} />
     </div>
   );
 }

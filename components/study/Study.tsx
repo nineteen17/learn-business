@@ -281,19 +281,19 @@ export function Study() {
         <div className="space-y-8">
           <p className="max-w-3xl text-stone-600">Questions marked straight away, with the reason for every answer. They&apos;re made from Kōwhai&apos;s own books and the NZ rules the course uses, so there&apos;s always a fresh set.</p>
           <p className="text-sm text-stone-600"><strong className="num">{DRILLS.filter((d) => isMastered(data, d.key)).length} of {DRILLS.length}</strong> drills mastered: your last set scored {Math.round(MASTERED_SCORE * 100)}% or more, with no missed questions left to fix.</p>
-          <Link href="/study/year-end" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
+          <Link href="/accounting/study/year-end" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
             <span className="font-bold">📒 Do the year-end yourself</span>
             <span className="mt-0.5 block text-sm text-stone-600">Start from Kōwhai&apos;s real unadjusted trial balance, post every year-end adjustment, and see your profit beside the real one.</span>
           </Link>
-          <Link href="/study/pay-run" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
+          <Link href="/accounting/study/pay-run" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
             <span className="font-bold">💸 Do a pay run yourself</span>
             <span className="mt-0.5 block text-sm text-stone-600">Work out Mia&apos;s and Leo&apos;s real payslips the way IRD tells payroll software to, record the pay run, and do the payday filing.</span>
           </Link>
-          <Link href="/study/gst-return" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
+          <Link href="/accounting/study/gst-return" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
             <span className="font-bold">🧾 Do the GST return yourself</span>
             <span className="mt-0.5 block text-sm text-stone-600">Sort a real two-monthly period&apos;s transactions into the GST101A, fill in the boxes, and compare your return with the one Kōwhai filed.</span>
           </Link>
-          <Link href="/study/ir4" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
+          <Link href="/accounting/study/ir4" className="block rounded-2xl bg-kowhai-50 p-4 ring-1 ring-kowhai-200 hover:ring-kowhai-500">
             <span className="font-bold">🏛️ Do the company tax return yourself</span>
             <span className="mt-0.5 block text-sm text-stone-600">Turn Kōwhai&apos;s profit into taxable income, fill in its real IR4 and imputation return, and know when the tax is due.</span>
           </Link>

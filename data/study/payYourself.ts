@@ -88,5 +88,5 @@ function payQuestion(rng: Rng): Question {
 }
 
 export const PAY_YOURSELF_DRILLS: Drill[] = [
-  { key: "pay-yourself", group: "nz", part: 4, title: "Salary or dividend?", icon: "💸", blurb: "Imputation credits, dividend RWT, company tax after salaries, who should take salary, and the solvency test.", learn: { href: "/explore/pay-yourself", label: "Pay yourself" }, make: payQuestion },
+  { key: "pay-yourself", group: "nz", part: 4, title: "Salary or dividend?", icon: "💸", blurb: "Imputation credits, dividend RWT, company tax after salaries, who should take salary, and the solvency test.", learn: { href: "/accounting/explore/pay-yourself", label: "Pay yourself" }, make: payQuestion },
 ];

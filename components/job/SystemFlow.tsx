@@ -12,19 +12,19 @@ import { cx } from "@/lib/ui";
 export type FlowNode = "doc" | "journal" | "ledger" | "tb" | "adjust" | "statements" | "close" | "bankrec" | "gst" | "payday" | "tax";
 
 const MAIN: { id: FlowNode; icon: string; label: string; sub: string; href: string; tag: string }[] = [
-  { id: "doc", icon: "📄", label: "Source documents", sub: "invoices, Z-reports, payslips", href: "/cycle/identify", tag: "Steps 1–2" },
-  { id: "journal", icon: "✍️", label: "Journal", sub: "debits = credits", href: "/cycle/journalise", tag: "Step 3" },
-  { id: "ledger", icon: "📒", label: "Ledger", sub: "one account each", href: "/cycle/post", tag: "Step 4" },
-  { id: "tb", icon: "⚖️", label: "Trial balance", sub: "does it balance?", href: "/cycle/unadjusted-tb", tag: "Steps 5 & 8" },
-  { id: "adjust", icon: "🔧", label: "Adjustments", sub: "accrual basis at 31 Mar", href: "/cycle/adjustments", tag: "Step 7" },
-  { id: "statements", icon: "📊", label: "Statements", sub: "P&L, balance sheet", href: "/cycle/statements", tag: "Step 9" },
-  { id: "close", icon: "🔒", label: "Close the year", sub: "profit → retained earnings", href: "/cycle/closing", tag: "Steps 10–11" },
+  { id: "doc", icon: "📄", label: "Source documents", sub: "invoices, Z-reports, payslips", href: "/accounting/cycle/identify", tag: "Steps 1–2" },
+  { id: "journal", icon: "✍️", label: "Journal", sub: "debits = credits", href: "/accounting/cycle/journalise", tag: "Step 3" },
+  { id: "ledger", icon: "📒", label: "Ledger", sub: "one account each", href: "/accounting/cycle/post", tag: "Step 4" },
+  { id: "tb", icon: "⚖️", label: "Trial balance", sub: "does it balance?", href: "/accounting/cycle/unadjusted-tb", tag: "Steps 5 & 8" },
+  { id: "adjust", icon: "🔧", label: "Adjustments", sub: "accrual basis at 31 Mar", href: "/accounting/cycle/adjustments", tag: "Step 7" },
+  { id: "statements", icon: "📊", label: "Statements", sub: "P&L, balance sheet", href: "/accounting/cycle/statements", tag: "Step 9" },
+  { id: "close", icon: "🔒", label: "Close the year", sub: "profit → retained earnings", href: "/accounting/cycle/closing", tag: "Steps 10–11" },
 ];
 const SIDE: { id: FlowNode; icon: string; label: string; from: string; when: string; href: string; tag: string }[] = [
-  { id: "bankrec", icon: "🏦", label: "Bank reconciliation", from: "checks the ledger's bank account against the statement", when: "every month end", href: "/cycle/bank-reconciliation", tag: "Step 6" },
-  { id: "payday", icon: "🧾", label: "Payday filing & PAYE", from: "from each pay run; deductions paid to IRD on the 20th", when: "each payday", href: "/nz/paye", tag: "NZ topic" },
-  { id: "gst", icon: "🇳🇿", label: "GST return", from: "from the GST account in the ledger", when: "every 2 months", href: "/nz/gst-return", tag: "NZ topic" },
-  { id: "tax", icon: "🏛️", label: "Income tax (IR4)", from: "from the profit in the statements", when: "after year end", href: "/nz/income-tax", tag: "NZ topic" },
+  { id: "bankrec", icon: "🏦", label: "Bank reconciliation", from: "checks the ledger's bank account against the statement", when: "every month end", href: "/accounting/cycle/bank-reconciliation", tag: "Step 6" },
+  { id: "payday", icon: "🧾", label: "Payday filing & PAYE", from: "from each pay run; deductions paid to IRD on the 20th", when: "each payday", href: "/accounting/nz/paye", tag: "NZ topic" },
+  { id: "gst", icon: "🇳🇿", label: "GST return", from: "from the GST account in the ledger", when: "every 2 months", href: "/accounting/nz/gst-return", tag: "NZ topic" },
+  { id: "tax", icon: "🏛️", label: "Income tax (IR4)", from: "from the profit in the statements", when: "after year end", href: "/accounting/nz/income-tax", tag: "NZ topic" },
 ];
 
 function Shell({ href, className, children }: { href?: string; className: string; children: ReactNode }) {

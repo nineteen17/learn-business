@@ -207,7 +207,7 @@ export function ProvisionalTaxTool() {
 
       <p className="text-xs text-stone-500">
         Interest rates: {pct(PROVISIONAL_TAX.uomiUnderpaid, 2)} charged and {pct(PROVISIONAL_TAX.uomiOverpaid, 2)} paid, from {PROVISIONAL_TAX.uomiFrom}. Terminal tax is due {nzDate(TERMINAL_DATE)} because Kōwhai has a tax agent.
-        See also <Link href="/nz/provisional-tax" className="underline">Provisional tax</Link>.
+        See also <Link href="/accounting/nz/provisional-tax" className="underline">Provisional tax</Link>.
       </p>
     </div>
   );

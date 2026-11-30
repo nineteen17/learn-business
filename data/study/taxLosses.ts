@@ -61,5 +61,5 @@ function question(rng: Rng): Question {
 }
 
 export const TAX_LOSSES_DRILLS: Drill[] = [
-  { key: "tax-losses", group: "nz", part: 3, title: "Tax losses: does it survive?", icon: "📉", blurb: "Does a loss carry forward after a share sale? Do the imputation credits? And how much of a loss a year uses.", learn: { href: "/explore/tax-losses", label: "Tax losses" }, make: question },
+  { key: "tax-losses", group: "nz", part: 3, title: "Tax losses: does it survive?", icon: "📉", blurb: "Does a loss carry forward after a share sale? Do the imputation credits? And how much of a loss a year uses.", learn: { href: "/accounting/explore/tax-losses", label: "Tax losses" }, make: question },
 ];

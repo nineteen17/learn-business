@@ -6,9 +6,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kōwhai Café – Learn NZ Accounting",
-    short_name: "Kōwhai Café",
-    description: "Learn accounting through a year in a small New Zealand café. Works offline once installed.",
+    name: "Kōwhai – Learn Business",
+    short_name: "Kōwhai",
+    description: "Learn business, one course at a time, starting with accounting through a year in a small New Zealand café. Works offline once installed.",
     start_url: "./",
     scope: "./",
     display: "standalone",

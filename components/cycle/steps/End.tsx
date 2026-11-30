@@ -611,9 +611,9 @@ export function PostClosingStep() {
             </li>
           ))}
         </ol>
-        <p className="text-sm text-stone-600">Every job, for both years, with the law and a link to practise each: <Link href="/explore/year-end" className="font-semibold underline">the year-end checklist</Link>.</p>
+        <p className="text-sm text-stone-600">Every job, for both years, with the law and a link to practise each: <Link href="/accounting/explore/year-end" className="font-semibold underline">the year-end checklist</Link>.</p>
         <Callout kind="tip" title="Should the company pay a dividend?">
-          The company has a lot of cash and {money(NET_PROFIT, { dp: 0 })} of retained earnings. It could pay a <Term k="dividend">dividend</Term> with <Term k="imputation-credit">imputation credits</Term> attached for the tax it has paid. Or Aroha and Ben could withdraw the credit balances in their current accounts tax-free (that income has already been taxed as salary). <Link className="underline" href="/nz/shareholders">See shareholders &amp; dividends →</Link>
+          The company has a lot of cash and {money(NET_PROFIT, { dp: 0 })} of retained earnings. It could pay a <Term k="dividend">dividend</Term> with <Term k="imputation-credit">imputation credits</Term> attached for the tax it has paid. Or Aroha and Ben could withdraw the credit balances in their current accounts tax-free (that income has already been taxed as salary). <Link className="underline" href="/accounting/nz/shareholders">See shareholders &amp; dividends →</Link>
         </Callout>
         <Callout kind="why" title="And then…">On 1 April 2027 the cycle starts again at step 1, with opening balances instead of zeros.</Callout>
       </div>

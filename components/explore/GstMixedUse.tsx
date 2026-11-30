@@ -69,7 +69,7 @@ export function GstMixedUseTool() {
           <>Then follow <strong>the car</strong>: the claim when it&apos;s bought, a check every year, and the GST when it&apos;s sold. Change the yearly business use and watch the adjustments.</>,
           <>Try <strong>the laptop</strong> to see the all-or-nothing rule for cheaper items.</>,
         ]}
-        read={<>The car and laptop belong to Aroha in a &ldquo;what if&rdquo;: Aroha running the café as a GST-registered sole trader, as in <Link href="/explore/structures" className="underline">Which structure?</Link>. Kōwhai&apos;s own figures (interest and entertainment) come from its books. Business use means use for making taxable supplies.</>}
+        read={<>The car and laptop belong to Aroha in a &ldquo;what if&rdquo;: Aroha running the café as a GST-registered sole trader, as in <Link href="/accounting/explore/structures" className="underline">Which structure?</Link>. Kōwhai&apos;s own figures (interest and entertainment) come from its books. Business use means use for making taxable supplies.</>}
         terms={[
           { k: "input-tax", says: "GST on what the business buys, claimed back on its GST return." },
           { k: "gst-apportionment", says: "claiming only the business share of the GST." },
@@ -158,7 +158,7 @@ export function GstMixedUseTool() {
         <h2 className="text-xl font-bold">4. Back at Kōwhai, the company</h2>
         <Callout kind="nz" title="Why Kōwhai hardly ever apportions">
           <ul className="list-disc space-y-1 pl-5">
-            <li><strong>A van Ben takes home:</strong> if Kōwhai bought a {$0(VAN.costExcl)} + GST van, it would claim all {$(VAN.costExcl * GST.rate)} of GST. Ben&apos;s private use is a fringe benefit, so the company pays FBT, and GST on the benefit, each quarter or year (s 21I). See <Link href="/nz/other-taxes" className="underline">FBT</Link>.</li>
+            <li><strong>A van Ben takes home:</strong> if Kōwhai bought a {$0(VAN.costExcl)} + GST van, it would claim all {$(VAN.costExcl * GST.rate)} of GST. Ben&apos;s private use is a fringe benefit, so the company pays FBT, and GST on the benefit, each quarter or year (s 21I). See <Link href="/accounting/nz/other-taxes" className="underline">FBT</Link>.</li>
             <li><strong>Its bank interest</strong> is an exempt supply: {$(KOWHAI.interestY1)} in year 1, against {$0(KOWHAI.suppliesY1)} of supplies. Far under the de minimis, so it claims all the GST on its costs (s 20(3D)).</li>
             <li><strong>Entertainment</strong> works like a fringe benefit: GST is claimed in full, and the GST on the non-deductible half is paid back at year end ({$(KOWHAI.entertainmentGstY2)} in year 2; s 21I(4)). It&apos;s already in Kōwhai&apos;s books.</li>
           </ul>
@@ -170,7 +170,7 @@ export function GstMixedUseTool() {
       </UsNote>
 
       <p className="text-[15px]">
-        See also: <Link href="/nz/gst" className="font-semibold underline">GST</Link> · <Link href="/study/gst-return" className="font-semibold underline">Do the GST return yourself</Link>
+        See also: <Link href="/accounting/nz/gst" className="font-semibold underline">GST</Link> · <Link href="/accounting/study/gst-return" className="font-semibold underline">Do the GST return yourself</Link>
       </p>
     </div>
   );

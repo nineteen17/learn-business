@@ -179,9 +179,9 @@ function otherTaxes(rng: Rng): Question {
 }
 
 export const GAP_DRILLS: Drill[] = [
-  { key: "worksheet", group: "classify", part: 2, title: "The worksheet", icon: "🗂️", blurb: "Adjusted balances and where each one goes: profit & loss or balance sheet, debit or credit.", learn: { href: "/cycle/adjusted-tb", label: "Step 8 · Adjusted TB" }, make: worksheet },
-  { key: "post-closing", group: "classify", part: 2, title: "After closing", icon: "🏁", blurb: "What's left on the post-closing trial balance, and retained earnings after the profit goes in.", learn: { href: "/cycle/post-closing", label: "Step 11 · New year" }, make: postClosing },
-  { key: "employment", group: "classify", part: 3, title: "Employment basics", icon: "🤝", blurb: "Minimum wage, deductions, records, employee or contractor, IR330 and KS1.", learn: { href: "/nz/employment", label: "Employment" }, make: employment },
-  { key: "acc", group: "calculate", part: 3, title: "ACC levies", icon: "🩹", blurb: "The earners' levy in PAYE (with its cap) and the work levy invoice.", learn: { href: "/nz/acc", label: "ACC levies" }, make: accLevies },
-  { key: "other-taxes", group: "classify", part: 3, title: "RWT, FBT or withholding tax?", icon: "🧾", blurb: "Which tax applies: interest, dividends, the work van, contractors, directors' fees.", learn: { href: "/nz/other-taxes", label: "Other taxes" }, make: otherTaxes },
+  { key: "worksheet", group: "classify", part: 2, title: "The worksheet", icon: "🗂️", blurb: "Adjusted balances and where each one goes: profit & loss or balance sheet, debit or credit.", learn: { href: "/accounting/cycle/adjusted-tb", label: "Step 8 · Adjusted TB" }, make: worksheet },
+  { key: "post-closing", group: "classify", part: 2, title: "After closing", icon: "🏁", blurb: "What's left on the post-closing trial balance, and retained earnings after the profit goes in.", learn: { href: "/accounting/cycle/post-closing", label: "Step 11 · New year" }, make: postClosing },
+  { key: "employment", group: "classify", part: 3, title: "Employment basics", icon: "🤝", blurb: "Minimum wage, deductions, records, employee or contractor, IR330 and KS1.", learn: { href: "/accounting/nz/employment", label: "Employment" }, make: employment },
+  { key: "acc", group: "calculate", part: 3, title: "ACC levies", icon: "🩹", blurb: "The earners' levy in PAYE (with its cap) and the work levy invoice.", learn: { href: "/accounting/nz/acc", label: "ACC levies" }, make: accLevies },
+  { key: "other-taxes", group: "classify", part: 3, title: "RWT, FBT or withholding tax?", icon: "🧾", blurb: "Which tax applies: interest, dividends, the work van, contractors, directors' fees.", learn: { href: "/accounting/nz/other-taxes", label: "Other taxes" }, make: otherTaxes },
 ];

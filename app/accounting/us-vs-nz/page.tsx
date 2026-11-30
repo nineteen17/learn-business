@@ -13,7 +13,7 @@ export default function UsVsNzPage() {
       <UsVsNz />
       <p className="mt-10 text-xs text-stone-500">
         US figures are general federal positions as a learning comparison; US state rules vary. NZ figures are for the 2026–27 year. This is a learning tool, not tax advice.{" "}
-        <Link href="/foundations" className="underline">Back to Foundations</Link>
+        <Link href="/accounting/foundations" className="underline">Back to Foundations</Link>
       </p>
     </div>
   );
