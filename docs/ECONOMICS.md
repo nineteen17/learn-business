@@ -1,0 +1,276 @@
+# Plan: 🔬 Economics for business (course 2)
+
+Status: **planned** 2026-12-01. Not built. It depends on the course framework ([COURSES.md](COURSES.md), step 1) being built first.
+
+## Why
+
+Accounting tells you what happened. Economics tells you **why markets, prices and the economy behave as they do**:
+- why a price rise loses some customers but not others;
+- why costs per unit fall and then rise;
+- why two rival firms might both keep prices high;
+- why interest rates go up when inflation does;
+- why recessions happen.
+
+It's the "why" underneath the Management and Finance courses.
+
+The aim is **real understanding of business economics**: the concepts a business degree's economics papers cover, taught in plain language and with interactive models. It's not an academic theory course, and not a policy debate club.
+
+## Principles (agreed 2026-12-01)
+
+1. **Mainstream in depth.** Neoclassical micro and New Keynesian macro are the backbone. They're what textbooks, central banks and most economists use, and the shared language you'll meet everywhere.
+2. **Other schools: a short, fair section each.** Post-Keynesian, Austrian, monetarist, MMT, Marxian, behavioural, institutional.
+   - **Except** where one of their ideas is now in the consensus. Then it's taught **fully, in the topic it belongs to**, and credited to the school (see the table below).
+   - Each school is described from its own texts, not from its critics.
+3. **A consensus badge on every topic:**
+   - 🟢 **Settled:** taught as settled.
+   - 🟡 **Mostly agreed, with caveats:** the caveats are stated.
+   - 🔴 **Contested:** the main positions are shown with the evidence for each.
+
+   A badge isn't opinion. 🟡 and 🔴 need a cited source (an economist survey, a central bank or research review), and 🟢 cites a standard textbook. **No false balance either way:** a weak claim doesn't get equal standing, and a real debate isn't presented as settled.
+4. **Models are tools with stated assumptions.** Each major model has a **"Where this model breaks"** box. For example: perfect competition, then why almost no real market is like that, then what to use instead.
+5. **Kōwhai only where it helps.** The café is a good example for elasticity, costs, local competition, a minimum wage rise and interest rates. Elsewhere (trade, monopoly power, crises, platforms) a better example is used.
+6. **NZ only where it applies.** Real NZ cases where they're the best example (the RBNZ and the OCR, the Commerce Commission's grocery and fuel market studies, minimum wage decisions). Otherwise the theory is taught as universal, and the data comes from wherever is clearest (Stats NZ, the RBNZ, OECD, US FRED data).
+7. **Built for a beginner.** Every term explained, every graph explained in words, every model with a worked example. A ToolGuide on each interactive. Common mistakes called out (for example, confusing a *shift* of demand with a *movement along* it).
+
+### Ideas from other schools now in the consensus (taught fully, in place)
+
+| Idea | From | Taught in |
+|---|---|---|
+| Recessions can come from too little demand; wages and prices are sticky; governments can support demand in a slump | Keynesian | Part 7 |
+| Inflation is in the end the central bank's job; no lasting trade-off between inflation and unemployment; rules and credibility matter | Monetarist | Part 7 |
+| Anchoring, loss aversion, defaults, present bias, mental accounting | Behavioural | Part 4 (and used throughout) |
+| Banks create money when they lend (as the Bank of England and other central banks now describe it) | Post-Keynesian | Part 7 |
+| Financial instability builds up in good times (Minsky) | Post-Keynesian | Part 7 |
+| Prices carry information no planner has (Hayek); competition is a discovery process | Austrian | Part 2, Part 3 |
+| Institutions and property rights shape growth | Institutional | Part 7 |
+| A country borrowing in its own currency can't be forced to default | MMT (and others) | Part 7 |
+
+## The course
+
+Eight Parts: Parts 1–6 are micro, Part 7 is macro, and Part 8 covers the schools of thought. Each topic page follows the same pattern:
+1. the badge;
+2. the idea in plain words;
+3. a worked example;
+4. an interactive model;
+5. "Where this model breaks";
+6. common mistakes;
+7. "Practise this".
+
+The badges below are **expected** ones, to be confirmed against sources while building.
+
+### Part 1 · Thinking like an economist
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| Scarcity, choice and opportunity cost | 🟢 | Aroha's Saturday: open the café or cater a wedding? The cost is what she gives up |
+| Thinking at the margin | 🟢 | Is one more hour of opening worth it? The extra sales against the extra wages and power |
+| Incentives | 🟢 | Tipping, loyalty cards, and incentives that backfire |
+| Models, assumptions and evidence | 🟢 | What a model is for; correlation vs cause |
+| Positive vs normative ("what is" vs "what should be") | 🟢 | Sorting statements into each |
+| How the consensus badges work | n/a | What 🟢🟡🔴 mean and where they come from (economist surveys and research reviews) |
+
+### Part 2 · Markets: supply and demand
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| Demand: movements along vs shifts | 🟢 | Flat whites: price changes vs a new office block opening nearby. A **draggable demand curve** |
+| Supply | 🟢 | Coffee beans: a frost in Brazil shifts supply |
+| Equilibrium, shortages and surpluses | 🟢 | A **supply and demand sandbox**: drag either curve and watch price and quantity move |
+| Prices as signals (Hayek) | 🟢 | Why a price rise tells growers to plant more, without anyone telling them |
+| Elasticity of demand: price, income, cross | 🟢 | Kōwhai's price-rise test: revenue on a **price slider**. Why the café's specialty drinks are less elastic than its plain filter coffee |
+| Elasticity of supply | 🟢 | Why rents jump when a city grows |
+| Consumer and producer surplus | 🟢 | The shaded areas on the graph, in dollars |
+| Who really pays a tax (incidence) | 🟢 | GST, or a tax on sugary drinks: the split depends on elasticities, not on who hands over the money |
+| Price ceilings and floors | 🟡 | Rent control (surveys show broad agreement that it reduces supply and quality over time), price gouging rules, minimum prices. Deadweight loss shown on the graph |
+| Tariffs and trade | 🟢 / 🟡 | Gains from trade are settled; who loses and how to help them is 🟡 |
+
+### Part 3 · Firms, costs and production
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| Production: the short and long run, diminishing returns | 🟢 | A third barista on the same machine adds less than the second |
+| Costs: fixed, variable, average, marginal | 🟢 | Kōwhai's real costs: rent and insurance (fixed), milk and beans (variable). **Cost curves** drawn from the books, where accounting genuinely helps |
+| Economies and diseconomies of scale | 🟢 | Why a chain buys beans cheaper; why giant firms slow down |
+| Profit: accounting vs economic | 🟢 | Kōwhai's accounting profit against what Aroha and Ben could earn elsewhere |
+| Maximising profit (marginal revenue = marginal cost) | 🟢 | Taught with tables and sliders, no calculus |
+| Sunk costs | 🟢 | The fit-out is spent either way; it shouldn't drive tomorrow's decision |
+| Why firms exist: make or buy | 🟢 | Bake in-house or buy from a bakery? (transaction costs) |
+| Entry, exit and competition as a process | 🟢 / 🟡 | Why café profits attract new cafés |
+
+### Part 4 · Behaviour and information
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| How real people decide: anchoring, loss aversion, defaults, present bias, mental accounting | 🟢 / 🟡 | Menu design: the $9 item that makes $6 look cheap; "small, medium, large" (the decoy effect). Where the effects are smaller than first claimed (some studies didn't replicate), say so |
+| Choice architecture and nudges | 🟡 | KiwiSaver's automatic enrolment: a real NZ default, used where it's a genuine example |
+| Hidden information: adverse selection | 🟢 | Used cars (the "market for lemons"), insurance |
+| Moral hazard | 🟢 | Insurance and risk-taking |
+| Signalling and screening | 🟢 | Warranties, qualifications, reviews |
+| Principal and agent | 🟢 | Owners and managers; paying staff for effort you can't see |
+
+### Part 5 · Market structures and strategy
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| Perfect competition (the benchmark) | 🟢 | With a large "Where this model breaks" box |
+| Monopoly and market power | 🟢 | Deadweight loss; why monopolies charge more |
+| Monopolistic competition | 🟢 | Cafés themselves: many sellers, slightly different products. Kōwhai fits naturally here |
+| Oligopoly and game theory | 🟢 | A **payoff-matrix game**: two cafés deciding whether to discount. The prisoner's dilemma, repeated games, keeping prices high without agreeing to. NZ example: the Commerce Commission's grocery and fuel market studies |
+| Price discrimination | 🟢 | Student discounts, happy hours, early-bird pricing |
+| Platforms and network effects | 🟡 | Delivery apps taking a cut from cafés; why one platform wins |
+| Competition policy | 🟡 | What regulators look for. Links to the Law course for the legal rules |
+
+### Part 6 · Labour, inequality and market failure
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| Labour demand and supply; wages | 🟢 | Hiring a barista: the value of the extra coffees they make |
+| Employers with market power over wages (monopsony) | 🟡 | Why the textbook minimum-wage prediction can fail |
+| **Minimum wage: what happens to jobs?** | 🔴 | Kōwhai's rosters after a rise. Each position against the evidence: the competitive model's prediction, the monopsony view, the studies (Card and Krueger and those since), and what NZ's own reviews found |
+| Human capital and education | 🟢 | |
+| Inequality: measurement and causes | 🟡 / 🔴 | How it's measured is settled; the causes and remedies are contested |
+| Externalities | 🟢 | Pollution, and the café's noisy late-night neighbour |
+| Fixing externalities: taxes, trading, rules | 🟢 / 🟡 | A carbon price is broadly agreed to be the efficient tool; the right level is debated. NZ's emissions trading scheme is a real example |
+| Public goods and the commons | 🟢 | |
+| Government failure | 🟡 | Why interventions can misfire too |
+
+### Part 7 · The whole economy (macro)
+NZ comes in more here, because the RBNZ and the OCR genuinely affect Kōwhai.
+
+| Topic | Badge | Example / interactive |
+|---|---|---|
+| GDP: measuring the economy | 🟢 | What's counted and what isn't |
+| Unemployment and its kinds | 🟢 | |
+| Inflation: measuring it and why it hurts | 🟢 | CPI; why menu prices keep creeping up |
+| The business cycle | 🟢 | |
+| Demand and supply for the whole economy (AD–AS) | 🟢 | A **demand-shock / supply-shock sandbox** |
+| The New Keynesian model: the Phillips curve, the central bank's rule, demand (the three-equation model) | 🟢 / 🟡 | A **central bank simulator**: set interest rates against an inflation shock |
+| Money and banks: how money is created | 🟢 | Banks create deposits when they lend, shown with **bank balance sheets as T-accounts** (a link to Accounting, where it genuinely helps). The textbook "money multiplier" with its "Where this model breaks" box |
+| Central banks, interest rates and the OCR | 🟢 / 🟡 | The RBNZ and the OCR, and what an OCR rise does to Kōwhai's loan, its customers and its prices |
+| Central bank independence and credibility | 🟡 | |
+| Government spending, tax and the multiplier | 🟡 / 🔴 | That spending boosts the economy is agreed; how much it boosts it is 🔴 |
+| Government debt: when is it a problem? | 🔴 | Positions and evidence, including the MMT view and its critics |
+| What caused the 2021–23 inflation? | 🟡 / 🔴 | Demand, supply chains, energy and profits: the evidence on each |
+| Financial crises (Minsky, the 2008 crisis) | 🟡 | How instability builds up in good times |
+| Exchange rates and trade | 🟢 / 🟡 | Why a falling dollar makes imported coffee beans dearer |
+| Growth: capital, technology, institutions | 🟢 / 🟡 | |
+
+### Part 8 · Schools of thought
+A short, fair page for each school, written from its own texts, all in the same shape:
+1. core ideas;
+2. key thinkers and texts;
+3. how it sees markets, money, the cycle and government;
+4. **what's now part of the consensus** (linking to where that's taught);
+5. where its predictions held up or failed;
+6. its strongest critics.
+
+Pages:
+- **Mainstream:** neoclassical micro and New Keynesian macro, and how they came together.
+- **Keynesian**, from the 1930s to the New Keynesians.
+- **Monetarist.**
+- **Post-Keynesian.**
+- **Austrian.**
+- **MMT.**
+- **Marxian.**
+- **Behavioural.**
+- **Institutional.**
+- **"Where economics came from":** the classical economists (Smith, Ricardo, Mill) as history.
+- **"How to read an economics argument online":** what to look for, the common strawmen of "neoclassical", and checking claims against the consensus.
+
+Optional later: a **"one event, every lens"** tool (2008, the 2021–23 inflation, a minimum wage rise: each school's explanation side by side). Add it only if the short pages feel thin.
+
+## Interactives (the tools)
+
+The interactives are what make this course different from a textbook, so most of the build effort goes here. One reusable **graph engine** (SVG, draggable curves, shaded areas, labelled intersections, phone-friendly) drives:
+1. the supply and demand sandbox: shifts, equilibrium, surplus, taxes, price controls;
+2. elasticity: a price slider with revenue;
+3. cost curves: fixed, variable, average, marginal, with the profit-maximising point;
+4. market structures compared: the same costs under competition, monopoly and monopolistic competition;
+5. a game theory payoff matrix: play against a rival café, one-shot and repeated;
+6. AD–AS shocks;
+7. a central bank simulator (the three-equation model): an inflation shock, then you set the rate;
+8. money creation with T-accounts (bank and borrower balance sheets).
+
+Every interactive explains each line and number in words beside the graph, as the accounting tools do.
+
+## Study
+
+- **A glossary for this course only** (economics terms), using the existing rules: working terms have an example, essential terms have a common mistake, and every link resolves. It links to Accounting's glossary for shared terms (profit, liability, interest) rather than repeating them.
+- **Flashcards** use the same study system, scoped to this course, with its own topics (the Parts) and its own saved progress.
+- **Drills that mark themselves:**
+  - elasticity and revenue;
+  - equilibrium after a shift;
+  - tax incidence;
+  - consumer surplus and deadweight loss;
+  - profit-maximising output;
+  - cost curve readings;
+  - game outcomes;
+  - shift or movement along?;
+  - positive or normative?;
+  - **settled or contested?**;
+  - **which school would argue this?**
+- **Memory aids** where they help (for example, "P.E.D. elastic: price up, revenue down").
+
+## Sources
+
+| Use | Source |
+|---|---|
+| Mainstream micro and macro (main) | CORE Econ, *The Economy* (free, current, and already covers behavioural, institutions and inequality); Mankiw, *Principles of Economics*; Krugman & Wells, *Economics* |
+| New Keynesian macro, banks and the three-equation model | Carlin & Soskice, *Macroeconomics: Institutions, Instability, and the Financial System* |
+| Money creation | Bank of England Quarterly Bulletin 2014 Q1, "Money creation in the modern economy"; the RBNZ's own explainers |
+| The consensus | Clark Center Forum economist surveys (Chicago Booth), central bank and research reviews |
+| Post-Keynesian | Lavoie, *Post-Keynesian Economics: New Foundations*; Minsky, *Stabilizing an Unstable Economy* |
+| MMT | Mitchell, Wray & Watts, *Macroeconomics* |
+| Austrian | Hayek, "The Use of Knowledge in Society" (1945); Mises, *Human Action* |
+| Monetarist | Friedman, "The Role of Monetary Policy" (1968) |
+| Marxian, and schools compared | Wolff & Resnick, *Contending Economic Theories* |
+| Behavioural | Kahneman, *Thinking, Fast and Slow*; Thaler, *Misbehaving*; the later replication studies |
+| Institutional | Acemoglu & Robinson, *Why Nations Fail* (and the 2024 Nobel work) |
+| Minimum wage evidence | Card & Krueger (1994) and the studies since; MBIE's minimum wage reviews |
+| Data | Stats NZ, the RBNZ, OECD, FRED: whichever is clearest for the point |
+
+Theory is checked against these texts. Data is checked against the official source, with an "as at" date. Each 🟡 / 🔴 badge links to its source.
+
+## Build
+
+| Piece | Where |
+|---|---|
+| Course config, nav, home | the course framework (COURSES.md step 1) |
+| Topic pages (one Part at a time) | `app/economics/...` |
+| Graph engine and interactives | shared UI (the graph engine could serve Management and Finance later) |
+| Model maths: equilibrium, elasticity, surplus, incidence, costs, MR = MC, game payoffs, AD–AS, the three-equation model, money creation | pure functions in the economics course's `lib` |
+| Badges and their sources | data, with a type that **requires** a source for 🟡 / 🔴 |
+| Glossary, drills, memory aids | the course's own data files |
+
+**Tests:**
+- the model maths, for example:
+  - equilibrium solves both curves;
+  - elasticity and revenue agree;
+  - incidence shares add to 100%;
+  - MR = MC gives the highest profit in the table;
+  - the three-equation model returns to target after a shock;
+  - money creation balances both sides;
+- every 🟡 / 🔴 topic has a cited source;
+- every school page has its own-text source and a "now in the consensus" section;
+- the glossary rules;
+- drill answers appear in their explanations;
+- no links to Accounting except deliberate glossary links.
+
+**Phases:** each phase is usable on its own.
+1. Parts 1–3: the core of micro, and the graph engine.
+2. Parts 4–5: behaviour, information, market structures, game theory.
+3. Part 6: labour and market failure.
+4. Part 7: macro.
+5. Part 8: the schools.
+
+## Decisions needed
+
+1. **Build order: framework first, then Economics.** Recommended. The alternative, Economics first inside the current app and moved later, means doing the move twice.
+2. **Maths level.** Recommended: **algebra, graphs, tables and sliders, no calculus.** "Marginal" is taught as "the next one" with tables. Optional "with calculus" notes could come later.
+3. **Main mainstream text.** Recommended: **CORE Econ *The Economy*** as the main reference. It's free, current, and already includes behavioural economics, institutions and inequality, which suits this course's honesty about the models. Mankiw and Krugman & Wells check the standard points.
+4. **Badge rule.** Recommended: 🟡 / 🔴 always need a cited source, enforced by a test, and 🟢 cites a textbook. A topic with no clear source is marked 🟡 with a note, never 🟢 by default.
+5. **Phase 1 scope.** Recommended: Parts 1–3 plus the graph engine. That's the micro core, enough to be useful, and it proves the interactives before the bigger Parts.
+
+## Still to verify before building
+
+- That each expected badge holds up against the sources (especially rent control, tariffs, the multiplier, the 2021–23 inflation, nudge effect sizes).
+- The current editions and availability of the texts above (CORE Econ's *The Economy 2.0*; Carlin & Soskice's latest edition).
+- NZ examples only where used: the RBNZ's OCR explainers, the Commerce Commission's market studies, MBIE's minimum wage reviews, the NZ ETS.
+
+## Size
+
+The biggest course yet. About eight Parts and 60 topics, plus the interactives, so it's built in the five phases above. Phase 1 (Parts 1–3 and the graph engine) is a little bigger than the Explore tools built so far, mostly because of the graph engine. Every later phase reuses it.
