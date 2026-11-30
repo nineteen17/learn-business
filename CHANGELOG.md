@@ -19,6 +19,10 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-01
 
+### A way back to all courses from the header
+
+The accounting header now reads **☕ Kōwhai › 📒 Accounting**. "Kōwhai" goes to the all-courses home page, and "Accounting" to the course's home. Before, the only ways back were the phone menu and the footer.
+
 ### Companies Act: new version checked
 
 `npm run law` flagged a new version of the Companies Act 1993 (as at 18 November 2026). All nine sections the app cites are word for word the same as in the version checked before (1 July 2025): ss 4 (the solvency test), 52 (distributions), 135, 136 (reckless trading, obligations), 194, 196, 200, 201 (records and financial statements) and 214 (the annual return). So nothing the app says changes; `versionAsAt` and `LAW_CHECKED` are updated.

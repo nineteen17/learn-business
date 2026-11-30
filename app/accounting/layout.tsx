@@ -13,10 +13,15 @@ export default function AccountingLayout({ children }: LayoutProps<"/accounting"
       <CourseVisit id="accounting" />
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-          <Link href="/accounting" className="flex items-center gap-2 font-bold">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-kowhai-400 text-lg">☕</span>
-            <span>Kōwhai Café <span className="hidden font-normal text-stone-500 sm:inline">· Learn Accounting</span></span>
-          </Link>
+          {/* the site name goes to all courses; the course name to this course's home */}
+          <nav aria-label="You are here" className="flex min-w-0 items-center gap-2 font-bold">
+            <Link href="/" title="All courses" className="flex shrink-0 items-center gap-2 rounded-lg hover:text-kowhai-700">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-kowhai-400 text-lg">☕</span>
+              <span>Kōwhai</span>
+            </Link>
+            <span aria-hidden className="text-stone-300">›</span>
+            <Link href="/accounting" className="truncate rounded-lg hover:text-kowhai-700">📒 Accounting</Link>
+          </nav>
           <NavLinks />
         </div>
       </header>
