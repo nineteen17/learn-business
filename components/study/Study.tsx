@@ -252,7 +252,7 @@ export function Study() {
             <div className="text-sm font-semibold uppercase tracking-wider text-stone-500">Then choose: study or test?</div>
             <div className="rounded-2xl border border-stone-200 bg-white p-5">
               <div className="text-lg font-bold">📖 Study</div>
-              <p className="mt-1 text-sm text-stone-600">Read through the cards you picked, one at a time, in course order: the term, then flip for its meaning, a Kōwhai example and the common mistake. Nothing is marked. Good for a first look, or a refresher before a test.</p>
+              <p className="mt-1 text-sm text-stone-600">Read through the cards you picked, one at a time, topic by topic: the term, then flip for its meaning, a Kōwhai example and the common mistake. Nothing is marked. Good for a first look, or a refresher before a test.</p>
               <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="mt-3 w-full rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85 disabled:opacity-50">
                 {ids.length ? `Study ${ids.length} card${ids.length === 1 ? "" : "s"} →` : "Pick a topic first"}
               </button>
@@ -531,10 +531,29 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
   );
 }
 
-/** every card in the chosen set, one at a time: flip, step back and forward, jump; no marking, so the schedule is untouched */
-function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data: StudyData; today: string; onExit: () => void }) {
-  const [ids, setIds] = useState(start);
+/** every card in the chosen set, one at a time, topic by topic: flip, step back and forward, jump; no marking, so the schedule is untouched */
+/** which sidebar group a card belongs to: its glossary topic, or the memory aids */
+type CardGroup = Topic | "aids";
+const GROUP_ORDER: CardGroup[] = [...TOPIC_ORDER, "aids"];
+const cardGroup = (id: string): CardGroup => (id.startsWith("a:") ? "aids" : GLOSSARY_MAP[cardKey(id)]?.category ?? "basics");
+const groupLabel = (g: CardGroup) => (g === "aids" ? "🧠 Memory aids" : `${TOPICS[g].icon} ${TOPICS[g].title}`);
+
+function CardBrowser({ ids: given, data, today, onExit }: { ids: string[]; data: StudyData; today: string; onExit: () => void }) {
+  // topic by topic (course order within each), so Next follows the sidebar's groups
+  const ids = useMemo(() => [...given].sort((a, b) => GROUP_ORDER.indexOf(cardGroup(a)) - GROUP_ORDER.indexOf(cardGroup(b))), [given]);
   const [i, setI] = useState(0);
+  // groups: one per topic, unless there's only one (then one plain list)
+  const groups = useMemo(() => {
+    const out: { g: CardGroup; items: { x: string; n: number }[] }[] = [];
+    ids.forEach((x, n) => {
+      const g = cardGroup(x);
+      if (out.at(-1)?.g !== g) out.push({ g, items: [] });
+      out.at(-1)!.items.push({ x, n });
+    });
+    return out;
+  }, [ids]);
+  const grouped = groups.length > 1;
+  const [open, setOpen] = useState<Set<CardGroup>>(new Set());
   const [shown, setShown] = useState(false);
   const id = ids[i];
   const aid = id.startsWith("a:") ? AID_MAP[cardKey(id)] : undefined;
@@ -550,28 +569,34 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [i, go]);
+  // moving into a topic opens it and closes the rest (any can still be opened by hand)
+  const g = cardGroup(id);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- follow the reader into the next group
+  useEffect(() => { setOpen(new Set([g])); }, [g]);
+  const toggleGroup = (k: CardGroup) => setOpen((o) => { const s2 = new Set(o); if (s2.has(k)) s2.delete(k); else s2.add(k); return s2; });
   const c = data.cards[id];
   // where this card stands in your reviews
   const status = !c ? "Not seen yet" : isKnown(c) ? "Seen · known" : isDue(c, today) ? "Seen · due for review" : "Seen · learning";
   // keep the current card visible in the sidebar list (scrolls the list only, not the page)
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    const ul = list.current, li = ul?.children[i] as HTMLElement | undefined;
+    const ul = list.current, li = ul?.querySelector<HTMLElement>(`[data-n="${i}"]`);
     if (!ul || !li) return;
     if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop - 8;
     else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight + 8;
-  }, [i, ids]);
+  }, [i, ids, open]);
   const dot = (x: string) => { const k = data.cards[x]; return !k ? "bg-stone-300" : isKnown(k) ? "bg-emerald-500" : "bg-kowhai-400"; };
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-stone-500">
         <button onClick={onExit} className="underline">← Back to study</button>
         <span className="flex flex-wrap items-center gap-3">
-          <button onClick={() => { setIds(ids === start ? shuffled(start) : start); go(0); }} className="underline">{ids === start ? "🔀 Shuffle" : "Course order"}</button>
           <span className="hidden lg:inline">Card {i + 1} of {ids.length}</span>
           <label className="flex items-center gap-1 lg:hidden">Card
             <select aria-label="Jump to a card" value={i} onChange={(ev) => go(Number(ev.target.value))} className="max-w-48 rounded border border-stone-300 bg-white px-1 py-0.5">
-              {ids.map((x, n) => <option key={x} value={n}>{n + 1}. {cardName(x)}{x.startsWith("r:") ? " (meaning → term)" : ""}</option>)}
+              {grouped
+                ? groups.map(({ g: k, items }) => <optgroup key={k} label={groupLabel(k)}>{items.map(({ x, n }) => <option key={x} value={n}>{n + 1}. {cardName(x)}{x.startsWith("r:") ? " (meaning → term)" : ""}</option>)}</optgroup>)
+                : ids.map((x, n) => <option key={x} value={n}>{n + 1}. {cardName(x)}{x.startsWith("r:") ? " (meaning → term)" : ""}</option>)}
             </select>
             of {ids.length}
           </label>
@@ -587,16 +612,23 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
           <span className="ml-3 mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />known
         </div>
         <ol ref={list} className="relative max-h-[calc(100vh-7rem)] overflow-y-auto p-1.5">
-          {ids.map((x, n) => (
-            <li key={x}>
-              <button onClick={() => go(n)} aria-current={n === i ? "true" : undefined}
-                className={cx("flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm", n === i ? "bg-ink font-semibold text-white" : "text-stone-700 hover:bg-stone-100")}>
-                <span className={cx("num w-6 shrink-0 text-right text-xs", n === i ? "text-stone-400" : "text-stone-400")}>{n + 1}</span>
-                <span className={cx("h-2 w-2 shrink-0 rounded-full", dot(x))} />
-                <span className="min-w-0 truncate">{cardName(x)}{x.startsWith("r:") ? " ↩" : ""}</span>
-              </button>
-            </li>
-          ))}
+          {grouped
+            ? groups.map(({ g: k, items }) => {
+                const isOpen = open.has(k);
+                const known = items.filter(({ x }) => isKnown(data.cards[x])).length;
+                return (
+                  <li key={k} className="mb-1">
+                    <button onClick={() => toggleGroup(k)} aria-expanded={isOpen}
+                      className={cx("flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm font-semibold hover:bg-stone-100", k === g && !isOpen && "bg-kowhai-50")}>
+                      <span className={cx("w-3 shrink-0 text-xs text-stone-400 transition", isOpen && "rotate-90")}>▶</span>
+                      <span className="min-w-0 flex-1 truncate">{groupLabel(k)}</span>
+                      <span className="num shrink-0 text-xs font-normal text-stone-500">{known ? `${known}/` : ""}{items.length}</span>
+                    </button>
+                    {isOpen && <ol className="ml-3 border-l border-stone-100 pl-1">{items.map(({ x, n }) => <CardRow key={x} x={x} n={n} on={n === i} dot={dot(x)} go={go} />)}</ol>}
+                  </li>
+                );
+              })
+            : ids.map((x, n) => <CardRow key={x} x={x} n={n} on={n === i} dot={dot(x)} go={go} />)}
         </ol>
       </nav>
       <div className="w-full">
@@ -635,6 +667,19 @@ function CardBrowser({ ids: start, data, today, onExit }: { ids: string[]; data:
       </div>
       </div>
     </div>
+  );
+}
+
+function CardRow({ x, n, on, dot, go }: { x: string; n: number; on: boolean; dot: string; go: (n: number) => void }) {
+  return (
+    <li data-n={n}>
+      <button onClick={() => go(n)} aria-current={on ? "true" : undefined}
+        className={cx("flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm", on ? "bg-ink font-semibold text-white" : "text-stone-700 hover:bg-stone-100")}>
+        <span className="num w-6 shrink-0 text-right text-xs text-stone-400">{n + 1}</span>
+        <span className={cx("h-2 w-2 shrink-0 rounded-full", dot)} />
+        <span className="min-w-0 truncate">{cardName(x)}{x.startsWith("r:") ? " ↩" : ""}</span>
+      </button>
+    </li>
   );
 }
 

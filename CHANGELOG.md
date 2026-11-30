@@ -15,6 +15,13 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-11-29
 
+### Study mode: the sidebar groups cards by topic
+
+- When more than one topic is chosen, the **📖 Study** sidebar has a collapsible section per topic (and one for memory aids). Each section shows its card count and how many are known.
+- Moving into a topic opens its section and closes the others, and any section can still be opened by hand. A single topic is a plain list.
+- Cards now run topic by topic (course order within each), so **Next** follows the sidebar. On phones, the jump selector has the same topic headings.
+- **Shuffle is removed** from Study: it's for reading in order, and testing is where cards get mixed.
+
 ### Study mode: card list sidebar, wider page
 
 - In **📖 Study**, on a laptop or desktop, the cards are listed in a sidebar to click through. The current card is highlighted and kept in view, and each card has a dot for not seen, learning or known. Phones keep the jump-to-card selector.
