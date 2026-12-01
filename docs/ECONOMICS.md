@@ -1,6 +1,6 @@
 # Plan: 🔬 Economics for business (course 2)
 
-Status: **phases 1–4 built** 2026-12-01 (Parts 1–7 and the graph engine, at `/economics`). Phase 5 to come.
+Status: **all five phases built** 2026-12-01 (Parts 1–8 and the graph engine, at `/economics`). The optional "one event, every lens" tool is not built.
 
 ### Built in phase 1
 
@@ -17,6 +17,17 @@ Status: **phases 1–4 built** 2026-12-01 (Parts 1–7 and the graph engine, at 
 - `components/economics/StrategyTools.tsx`: three interactives: the market for second-hand espresso machines (with and without an inspection), the only café at a ski field (monopoly vs many cafés, with the areas shaded), and the café pricing game (once, or 10 weeks against tit for tat, grim trigger, always full price or always discount).
 - Sources added (checked 1 December 2026): CORE 4.4, 4.8, 6.6, 7.8, 7.9, 7.11, 7.12, 8.4, 8.9, 10.8, 10.10; Mankiw's chapters 14–17 and "Frontiers of Microeconomics"; Madrian & Shea (2001), DellaVigna & Linos (2022), Frederick, Lee & Baskin (2014), Ruggeri et al. (2020), Rysman (2009), Shapiro (2018), and the Commerce Commission's grocery (2022) and fuel (2019) market studies; Akerlof, Spence, and Kahneman & Tversky as the originals.
 - Glossary 59 → 92 terms (4 new study topics); drills 23 → 33. The figures each example quotes (ski field, student price, lemons, the game) are tested against the model.
+
+### Built in phase 5
+
+- `data/economics/topics8.ts` (Part 8 · Schools of thought, 11 pages, slug `schools`): the mainstream, Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural and institutional economics, the classical economists as history, and how to read an economics argument online. Header link "8 · Schools", study topic "Schools of thought", and the deck's Part filter cover it.
+- Each school page has the planned shape: core ideas, key thinkers and texts, and how it sees markets, money, the cycle and government (the idea); one event through its lens (the example); what's now in the consensus; and what held up, what didn't, and its strongest critics (the breaks box, retitled with the new `breaksTitle` field).
+- New `taughtIn` field on a topic: each school page lists the ideas it contributed that are now mainstream, each linking to the Part 1–7 topic that teaches it in full (a green box after the idea). A test checks every link resolves and every absorbed idea in the table above is linked.
+- The course home's "On the way" box and `LATER_PARTS` are gone, as all eight Parts exist.
+- Sources added (checked 1 December 2026): Gordon & Dahl (2013), Blanchard (2018), Friedman & Kuttner (1992), Karabarbounis & Neiman (2014). Originals: Smith (1776), Ricardo (1817), Marx (1867), Kelton (2020), North (1990).
+- Glossary 166 → 188 terms (1 new study topic); drills 60 → 63 (which school said it, what made it into the mainstream, spot the problem in an argument).
+
+Phase 5's badges: each page's claims are about what's agreed. 🟢 the ideas each school contributed that are now mainstream (with textbook sources), and the positive/normative distinction. 🟡 the post-2008 critique of mainstream macro (Blanchard), monetarism's money targets being dropped (Friedman & Kuttner), credit booms and crises (Schularick & Taylor) and how few economists hold the Austrian cycle theory (with the Clark stimulus survey), the MMT survey, labour's falling share (Karabarbounis & Neiman), behavioural findings replicating but smaller in practice, institutions, and economists agreeing more than headlines suggest (Gordon & Dahl). 🔴 the fiscal multiplier (Keynesian page). The schools' own distinctive claims are described in their own terms and evaluated in the "what held up" box rather than given a badge each, to avoid false balance either way.
 
 ### Built in phase 4
 

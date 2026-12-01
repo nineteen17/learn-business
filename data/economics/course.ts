@@ -1,6 +1,6 @@
 /**
  * The Economics for business course: its Parts, topics and consensus badges. Plan: docs/ECONOMICS.md.
- * Phases 1–4 build Parts 1–7; the later Parts are listed so the course home can show what's coming.
+ * Phases 1–5 build all eight Parts.
  */
 import { SOURCES, type SourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
@@ -10,6 +10,7 @@ import { TOPICS_4 } from "./topics4";
 import { TOPICS_5 } from "./topics5";
 import { TOPICS_6 } from "./topics6";
 import { TOPICS_7 } from "./topics7";
+import { TOPICS_8 } from "./topics8";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -48,6 +49,10 @@ export interface Topic {
   tryThis?: string[];
   /** "Where this model breaks": the model's assumptions and when they fail */
   breaks: string;
+  /** a different heading for the breaks box (the schools of thought use "What held up, and its critics") */
+  breaksTitle?: string;
+  /** ideas this page credits that are taught in full elsewhere: "part-slug/topic-slug" (Part 8) */
+  taughtIn?: { idea: string; at: string }[];
   mistakes: string[];
   /** drill keys for "Practise this" */
   drills: string[];
@@ -70,11 +75,7 @@ export const PARTS: Part[] = [
   { n: 5, slug: "competition", title: "Market structures and strategy", icon: "♟️", blurb: "From perfect competition to monopoly, cafés as monopolistic competitors, oligopoly and game theory, price discrimination, platforms and competition law.", topics: TOPICS_5 },
   { n: 6, slug: "labour", title: "Labour, inequality and market failure", icon: "👷", blurb: "What sets wages, employers' power over pay, the minimum wage debate, human capital, inequality, externalities, public goods and government failure.", topics: TOPICS_6 },
   { n: 7, slug: "economy", title: "The whole economy", icon: "🌏", blurb: "GDP, unemployment, inflation, the business cycle, central banks and the OCR, money creation, government spending and debt, financial crises, exchange rates and growth.", topics: TOPICS_7 },
-];
-
-/** the Parts still to come (docs/ECONOMICS.md phase 5) */
-export const LATER_PARTS = [
-  { n: 8, title: "Schools of thought", icon: "📚", blurb: "Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural, institutional: a fair page each." },
+  { n: 8, slug: "schools", title: "Schools of thought", icon: "📚", blurb: "A short, fair page for each school: mainstream, Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural and institutional; the classical economists; and how to read an economics argument.", topics: TOPICS_8 },
 ];
 
 export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));

@@ -403,6 +403,37 @@ export const SOURCES = {
     finding: "The seasonally adjusted unemployment rate was 5.7% in the September 2026 quarter.",
   },
 
+  /* Part 8 (checked 1 December 2026) */
+  gordonDahl: {
+    kind: "study",
+    title: "Gordon & Dahl (2013), \"Views among Economists: Professional Consensus or Point-Counterpoint?\", American Economic Review 103(3)",
+    url: "https://www.nber.org/papers/w18728",
+    finding: "Across the Clark Center's (then IGM's) US expert panel, there was close to full consensus on questions with a large research literature, and more disagreement where the evidence was thin. Differences were idiosyncratic, with no sign of liberal and conservative camps.",
+  },
+  blanchardModels: {
+    kind: "review",
+    title: "Blanchard (2018), \"On the future of macroeconomic models\", Oxford Review of Economic Policy 34(1–2)",
+    url: "https://ideas.repec.org/a/oup/oxford/v34y2018i1-2p43-54..html",
+    finding: "After 2008, mainstream macroeconomic (DSGE) models were rightly criticised, notably for leaving out finance, but their foundations are sound: they should be improved, and used alongside simpler policy, forecasting and teaching models, not discarded.",
+  },
+  friedmanKuttner: {
+    kind: "study",
+    title: "Friedman & Kuttner (1992), \"Money, Income, Prices, and Interest Rates\", American Economic Review 82(3)",
+    url: "https://www.nber.org/papers/w2852",
+    finding: "Adding the 1980s to the data sharply weakens the evidence that money growth predicts income or prices; from 1970 onwards the relationship disappears, which undermined targeting the money supply.",
+  },
+  karabarbounisNeiman: {
+    kind: "study",
+    title: "Karabarbounis & Neiman (2014), \"The Global Decline of the Labor Share\", Quarterly Journal of Economics 129(1)",
+    url: "https://www.nber.org/papers/w19136",
+    finding: "The share of corporate income paid to workers fell by about 5 percentage points worldwide over 35 years from the mid-1970s; cheaper investment goods (machines and computers) explain about half. Other explanations (market power, weaker bargaining, globalisation) are argued over.",
+  },
+  smith1776: { kind: "original", title: "Smith (1776), An Inquiry into the Nature and Causes of the Wealth of Nations" },
+  ricardo1817: { kind: "original", title: "Ricardo (1817), On the Principles of Political Economy and Taxation" },
+  marx1867: { kind: "original", title: "Marx (1867), Capital, volume 1" },
+  kelton2020: { kind: "original", title: "Kelton (2020), The Deficit Myth: Modern Monetary Theory and the Birth of the People's Economy" },
+  north1990: { kind: "original", title: "North (1990), Institutions, Institutional Change and Economic Performance" },
+
   keynes1936: { kind: "original", title: "Keynes (1936), The General Theory of Employment, Interest and Money" },
   friedman1968: { kind: "original", title: "Friedman (1968), \"The Role of Monetary Policy\", American Economic Review 58(1)" },
   minsky1986: { kind: "original", title: "Minsky (1986), Stabilizing an Unstable Economy" },

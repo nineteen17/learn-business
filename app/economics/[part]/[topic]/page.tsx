@@ -89,6 +89,19 @@ async function Content({ params }: { params: PageProps<"/economics/[part]/[topic
           <div className="prose-learn text-[17px] leading-relaxed"><RichText text={topic.idea} /></div>
         </section>
 
+        {topic.taughtIn && (
+          <section aria-labelledby="consensus" className="max-w-3xl rounded-2xl border-l-4 border-emerald-300 bg-emerald-50 px-5 py-4">
+            <h2 id="consensus" className="font-bold">✅ Now in the consensus, and taught in full</h2>
+            <ul className="mt-2 space-y-2 text-[16px] leading-relaxed">
+              {topic.taughtIn.map((c) => {
+                const [p, t] = c.at.split("/");
+                const found = ALL_TOPICS.find((x) => x.part.slug === p && x.topic.slug === t)!;
+                return <li key={c.at + c.idea}>{c.idea} <Link href={topicHref(found.part, found.topic)} className="mt-0.5 block font-semibold text-kowhai-700 underline">Part {found.part.n}: {found.topic.title} →</Link></li>;
+              })}
+            </ul>
+          </section>
+        )}
+
         <section aria-labelledby="example" className="max-w-3xl rounded-2xl border border-stone-200 bg-white p-5">
           <h2 id="example" className="text-xs font-semibold uppercase tracking-wider text-sky-700">{topic.example.cafe ? "☕ At Kōwhai Café" : "💡 Worked example"}</h2>
           <div className="mt-1 text-lg font-bold">{topic.example.title}</div>
@@ -110,7 +123,7 @@ async function Content({ params }: { params: PageProps<"/economics/[part]/[topic
         {topic.interactive === "badges" && <AllClaims />}
 
         <section aria-labelledby="breaks" className="max-w-3xl rounded-2xl border-l-4 border-violet-300 bg-violet-50 px-5 py-4">
-          <h2 id="breaks" className="font-bold">🧩 Where this model breaks</h2>
+          <h2 id="breaks" className="font-bold">🧩 {topic.breaksTitle ?? "Where this model breaks"}</h2>
           <div className="prose-learn mt-1 text-[16px] leading-relaxed"><RichText text={topic.breaks} /></div>
         </section>
 

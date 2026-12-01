@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🔬 Economics, phase 5.** Parts 1–7 are built (below). Still to come: Part 8 (the schools of thought: Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural, institutional). Plan in `docs/ECONOMICS.md`.
+- **🔬 Economics: "one event, every lens" (optional).** All eight Parts are built (below). The plan's optional extra is a tool showing each school's explanation of one event side by side (2008, the 2021–23 inflation, a minimum wage rise). Each school page already has one event through its lens, so add it only if those feel thin. Plan in `docs/ECONOMICS.md`.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,19 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🔬 Economics for business: Part 8 (schools of thought), so the course is complete
+
+Phase 5 of `docs/ECONOMICS.md`: 11 more pages, so the course now has 72 in eight Parts.
+- **Part 8 · Schools of thought**: a short, fair page each for the mainstream (and how it came together), Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural and institutional economics, plus the classical economists (Smith, Ricardo, Mill) as history and **how to read an economics argument online** (six checks, and the common strawmen in both directions).
+- Every school page follows one shape: core ideas, key thinkers and texts, how it sees markets, money, the cycle and government; one event through its lens (2008, the 1970s, 2020–23, a minimum wage rise, North and South Korea); **what's now in the consensus**, in a green box linking to the topic that teaches it in full; and what held up, what didn't, and its strongest critics.
+- The course home no longer has an "On the way" box.
+
+**Badges and sources (checked 1 December 2026).** The claims on each page are about what's agreed: the ideas each school gave the mainstream (🟢, textbook sources), and 🟡 for Blanchard (2018) on the post-2008 critique of mainstream macro, Friedman & Kuttner (1992) on why money-supply targets were dropped, Karabarbounis & Neiman (2014) on labour's falling share of income, Gordon & Dahl (2013) on economists agreeing far more than headlines suggest (with no liberal and conservative camps), and the earlier surveys and studies on credit booms, MMT, stimulus, nudges and institutions. The schools' own distinctive claims are set out in their own terms and judged in the "what held up" box, rather than each given a badge.
+
+**Study:** 22 new glossary terms (188 in all, in a new study topic) and 3 new drills (63 in all): which school said it, what made it into the mainstream, and spot the problem in an economics argument. The header now links Part 8.
+
+**Checks:** 368 tests (new: every school page credits at least one consensus idea, every link goes to a real Part 1–7 topic, and every absorbed idea in the plan's table is linked from its school's page); the build checks 5,844 internal links in 222 pages with none broken; no sideways scrolling at phone width on the 15 new or changed pages (the check caught the consensus box's links, now allowed to wrap).
 
 ### 🔬 Economics for business: Part 7 (the whole economy)
 

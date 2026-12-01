@@ -178,7 +178,7 @@ describe("economics: badges and sources", () => {
 
 describe("economics: content", () => {
   it("has Parts 1–6 with the planned number of topics", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7, 9, 15]);
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7, 9, 15, 11]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {
@@ -464,5 +464,30 @@ describe("economics: the whole economy (Part 7)", () => {
     expect(text("ocr")).toContain(pay.toLocaleString("en-NZ", { minimumFractionDigits: 2 }));
     expect(up - pay).toBeGreaterThan(10);
     expect(up - pay).toBeLessThan(15);
+  });
+});
+
+describe("economics: schools of thought (Part 8)", () => {
+  const schools = PARTS.find((p) => p.slug === "schools")!;
+  it("every school page credits what's in the consensus, and every link goes to a real topic in Parts 1–7", () => {
+    for (const t of schools.topics) {
+      expect(t.taughtIn?.length, t.slug).toBeGreaterThan(0);
+      for (const c of t.taughtIn!) {
+        const [p, s] = c.at.split("/");
+        const found = ALL_TOPICS.find((x) => x.part.slug === p && x.topic.slug === s);
+        expect(found, `${t.slug} → ${c.at}`).toBeDefined();
+        expect(found!.part.n, c.at).toBeLessThan(8);
+      }
+    }
+  });
+  it("every idea the plan lists as absorbed is linked from its school's page", () => {
+    const links = (slug: string) => schools.topics.find((t) => t.slug === slug)!.taughtIn!.map((c) => c.at);
+    expect(links("keynesian")).toContain("economy/business-cycle");
+    expect(links("monetarist")).toContain("economy/three-equation-model");
+    expect(links("post-keynesian")).toEqual(expect.arrayContaining(["economy/money-and-banks", "economy/financial-crises"]));
+    expect(links("austrian")).toContain("markets/prices-as-signals");
+    expect(links("institutional")).toContain("economy/growth");
+    expect(links("mmt")).toContain("economy/government-debt");
+    expect(links("behavioural")).toContain("behaviour/how-people-decide");
   });
 });

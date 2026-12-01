@@ -7,7 +7,7 @@
 import type { TermEntry } from "@/lib/terms";
 import { MINIMUM_WAGE } from "@/lib/nz/rates";
 
-export type EconCategory = "thinking" | "markets" | "elasticity" | "welfare" | "costs" | "profit" | "behaviour" | "information" | "structures" | "strategy" | "labour" | "inequality" | "failure" | "macro" | "money" | "policy";
+export type EconCategory = "thinking" | "markets" | "elasticity" | "welfare" | "costs" | "profit" | "behaviour" | "information" | "structures" | "strategy" | "labour" | "inequality" | "failure" | "macro" | "money" | "policy" | "schools";
 
 export interface EconTerm extends TermEntry {
   category: EconCategory;
@@ -20,6 +20,7 @@ const B = (p: string) => `/economics/behaviour/${p}`;
 const C = (p: string) => `/economics/competition/${p}`;
 const L = (p: string) => `/economics/labour/${p}`;
 const E = (p: string) => `/economics/economy/${p}`;
+const SC = (p: string) => `/economics/schools/${p}`;
 
 export const ECON_GLOSSARY: EconTerm[] = [
   /* ───────────── Part 1 · thinking ───────────── */
@@ -778,6 +779,93 @@ export const ECON_GLOSSARY: EconTerm[] = [
     short: "The rules of the game: laws, property rights, courts, and how power is limited.",
     body: "Where people can keep the rewards of investing and innovating, they do more of both; many economists see institutions as a fundamental cause of income differences between countries.",
     example: "Secure property rights let a café owner invest in a fit-out, knowing it can't be taken away." },
+  /* ───────────── Part 8 · schools of thought ───────────── */
+  { key: "mainstream-economics", term: "Mainstream economics", category: "schools", level: "essential", part: 8, href: SC("mainstream"),
+    short: "The economics most economists, textbooks and central banks use: neoclassical micro plus New Keynesian macro.",
+    body: "It's a toolkit that has absorbed ideas from rival schools over 150 years: Keynesian, monetarist, behavioural and institutional among them.",
+    example: "The supply and demand model, the three-equation model of a central bank, and Pigouvian taxes are all mainstream.",
+    mistake: "Thinking it says markets are always efficient. It has whole fields on market failure." },
+  { key: "heterodox-economics", term: "Heterodox economics", category: "schools", level: "working", part: 8, href: SC("mainstream"),
+    short: "Schools outside the mainstream: post-Keynesian, Austrian, Marxian, MMT and others.",
+    body: "They reject parts of the mainstream framework. Some of their ideas (endogenous money, Minsky's instability) have since been absorbed.",
+    example: "A post-Keynesian and an Austrian economist are both heterodox, though they disagree with each other about almost everything." },
+  { key: "neoclassical-synthesis", term: "Neoclassical synthesis", category: "schools", level: "reference", part: 8, href: SC("mainstream"),
+    short: "Paul Samuelson's post-war joining of Keynes's macroeconomics to neoclassical microeconomics.",
+    body: "Keynesian in the short run, classical in the long run. New Keynesian economics is its modern descendant." },
+  { key: "keynesian-economics", term: "Keynesian economics", category: "schools", level: "essential", part: 8, href: SC("keynesian"),
+    short: "The school founded by John Maynard Keynes: total spending drives output and jobs in the short run, and government can support it.",
+    body: "Its core (demand-driven recessions, sticky prices) is now mainstream; the 1960s belief in a lasting inflation–unemployment trade-off failed.",
+    example: "Government spending to replace collapsing private demand in 2009 or 2020 is a Keynesian policy.",
+    mistake: "Thinking Keynesians want deficits always. Keynes's rule was deficits in slumps, surpluses in booms." },
+  { key: "new-keynesian", term: "New Keynesian economics", category: "schools", level: "working", part: 8, href: SC("keynesian"),
+    short: "Mainstream macroeconomics since the 1980s: sticky prices and wages, forward-looking expectations, and a central bank steering inflation.",
+    body: "It explains why prices are sticky and adds the monetarists' expectations. Not the same as post-Keynesian economics.",
+    example: "The three-equation model in Part 7 is New Keynesian." },
+  { key: "paradox-of-thrift", term: "Paradox of thrift", category: "schools", level: "reference", part: 8, href: SC("keynesian"),
+    short: "If everyone tries to save more at once in a slump, spending and incomes fall, and total saving may not rise.",
+    body: "Saving is sensible for one household, but spending by one is income for another." },
+  { key: "liquidity-trap", term: "Liquidity trap", category: "schools", level: "reference", part: 8, href: SC("keynesian"),
+    short: "When interest rates are at or near zero and cutting them further can't boost spending.",
+    body: "Keynes's case for fiscal policy when monetary policy runs out, as it did in many countries after 2008." },
+  { key: "monetarism", term: "Monetarism", category: "schools", level: "essential", part: 8, href: SC("monetarist"),
+    short: "Milton Friedman's school: inflation comes from money growth, there's no lasting inflation–unemployment trade-off, and rules beat discretion.",
+    body: "Its ideas on inflation and expectations are now mainstream; its proposal to target money growth was tried around 1980 and dropped.",
+    example: "A central bank's independence and fixed inflation target owe a lot to monetarism.",
+    mistake: "Thinking central banks today target the money supply. They set interest rates." },
+  { key: "natural-rate-of-unemployment", term: "Natural rate of unemployment", category: "schools", level: "working", part: 8, href: SC("monetarist"),
+    short: "The unemployment rate the economy settles at when inflation is steady: frictional plus structural unemployment.",
+    body: "Friedman argued policy can push unemployment below it only temporarily, at the cost of rising inflation.",
+    example: "If the natural rate is 4.5%, holding unemployment at 3% makes inflation keep rising." },
+  { key: "post-keynesian-economics", term: "Post-Keynesian economics", category: "schools", level: "working", part: 8, href: SC("post-keynesian"),
+    short: "A heterodox school building on Keynes's radical side: fundamental uncertainty, money created by banks, and built-in instability.",
+    body: "Its ideas on money creation and Minsky's financial instability are now mainstream; much of the rest isn't.",
+    example: "Calling 2008 a \"Minsky moment\" is a post-Keynesian diagnosis." },
+  { key: "endogenous-money", term: "Endogenous money", category: "schools", level: "working", part: 8, href: SC("post-keynesian"),
+    short: "The view that the money supply is created by bank lending in response to demand for loans, not fixed by the central bank.",
+    body: "Long argued by post-Keynesians, it's now how central banks describe money creation.",
+    example: "Kōwhai's loan created new money in its account (Part 7)." },
+  { key: "austrian-economics", term: "Austrian economics", category: "schools", level: "working", part: 8, href: SC("austrian"),
+    short: "The school of Menger, Mises and Hayek: knowledge is dispersed, competition is discovery, and cheap credit causes booms and busts.",
+    body: "Its ideas on prices and knowledge are mainstream; its business cycle theory and policy advice are held by few economists.",
+    example: "The argument that central planners can't know enough to set prices is Austrian (Hayek)." },
+  { key: "knowledge-problem", term: "Knowledge problem", category: "schools", level: "reference", part: 8, href: SC("austrian"),
+    short: "Hayek's point that the knowledge an economy runs on is scattered across millions of people, so no planner can gather it.",
+    body: "Prices summarise it. It was the Austrians' main argument against central planning." },
+  { key: "mmt-school", term: "Modern Monetary Theory (as a school)", category: "schools", level: "reference", part: 8, href: SC("mmt"),
+    short: "The school of Mosler, Wray and Kelton: a currency issuer's limit is inflation, not debt; the budget should target full employment.",
+    body: "Its point that a currency issuer can't be forced to default is widely accepted; its policy conclusions are rejected by most economists." },
+  { key: "job-guarantee", term: "Job guarantee", category: "schools", level: "reference", part: 8, href: SC("mmt"),
+    short: "A proposal that government offers a job at a fixed wage to anyone who wants one.",
+    body: "Central to MMT, as an automatic stabiliser and an anchor for wages. Not tried at national scale." },
+  { key: "marxian-economics", term: "Marxian economics", category: "schools", level: "working", part: 8, href: SC("marxian"),
+    short: "Economics in the tradition of Karl Marx: class conflict, profit as unpaid labour, and crises built into capitalism.",
+    body: "Its questions about power and distribution are studied with mainstream tools; the labour theory of value and the prediction of capitalism's collapse are rejected by most economists.",
+    example: "Explaining wages by the bargaining power of workers against employers." },
+  { key: "labour-theory-of-value", term: "Labour theory of value", category: "schools", level: "reference", part: 8, href: SC("marxian"),
+    short: "The classical and Marxian idea that a good's value comes from the labour needed to make it.",
+    body: "Replaced in mainstream economics from the 1870s by explaining prices through scarcity and marginal value." },
+  { key: "institutional-economics", term: "Institutional economics", category: "schools", level: "working", part: 8, href: SC("institutional"),
+    short: "The study of how the rules of the game (laws, property rights, norms, organisations) shape economic life.",
+    body: "The \"new\" institutional economics of Coase, North, Williamson and Ostrom is mainstream; the \"old\" kind (Veblen) faded.",
+    example: "Explaining North and South Korea's different incomes by their institutions." },
+  { key: "conspicuous-consumption", term: "Conspicuous consumption", category: "schools", level: "reference", part: 8, href: SC("institutional"),
+    short: "Veblen's term for buying things to show off status rather than for their use.",
+    body: "It's why some luxury goods sell more when their price rises." },
+  { key: "invisible-hand", term: "Invisible hand", category: "schools", level: "working", part: 8, href: SC("classical"),
+    short: "Adam Smith's image of markets turning people's self-interest into service to others, without anyone planning it.",
+    body: "Smith also set out its limits: collusion, monopoly and public goods.",
+    example: "Kōwhai opens at 6.30am because it profits from early customers, not to be kind, and the early customers get their coffee." },
+  { key: "division-of-labour", term: "Division of labour", category: "schools", level: "working", part: 8, href: SC("classical"),
+    short: "Splitting work into specialised tasks, which makes each worker far more productive.",
+    body: "Smith's pin factory is the famous example. It's limited by the size of the market.",
+    example: "At Kōwhai, one person on the till, one on the machine and one on food make more coffees than three doing everything." },
+  { key: "marginal-revolution", term: "Marginal revolution", category: "schools", level: "reference", part: 8, href: SC("classical"),
+    short: "The 1870s shift (Jevons, Menger, Walras) to explaining prices by marginal value and scarcity rather than labour or cost.",
+    body: "It began neoclassical economics, and the idea of deciding at the margin taught in Part 1." },
+  { key: "steel-man", term: "Steel-manning", category: "schools", level: "working", part: 8, href: SC("reading-arguments"),
+    short: "Stating the strongest version of a view you disagree with, before arguing against it: the opposite of a strawman.",
+    body: "It's the best test of whether you understand a debate.",
+    example: "Describing MMT as \"the limit on spending is inflation, not debt\" rather than \"deficits never matter\"." },
 ];
 
 export const ECON_TERM_MAP: Record<string, EconTerm> = Object.fromEntries(ECON_GLOSSARY.map((e) => [e.key, e]));

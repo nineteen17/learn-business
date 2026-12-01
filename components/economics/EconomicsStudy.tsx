@@ -23,6 +23,7 @@ export const ECON_TOPICS: Record<EconCategory, { icon: string; title: string; ab
   macro: { icon: "🌏", title: "The whole economy", about: "GDP, unemployment, inflation, the business cycle, aggregate demand and supply, exchange rates, growth." },
   money: { icon: "🏦", title: "Money and central banks", about: "Bank money and base money, the money multiplier, the OCR, real interest rates, the Phillips curve, credibility, financial crises." },
   policy: { icon: "🏗️", title: "Fiscal policy and debt", about: "Automatic stabilisers, the fiscal multiplier, crowding out, deficits and government debt, MMT." },
+  schools: { icon: "📚", title: "Schools of thought", about: "The mainstream synthesis, Keynesian, monetarist, post-Keynesian, Austrian, Marxian and institutional economics, the classical economists, and reading economics arguments." },
 };
 
 /** economics' deck: its own save keys, so its progress is separate from Accounting's */
@@ -34,7 +35,7 @@ export const ECON_DECK = makeDeck({
   glossary: ECON_GLOSSARY,
   topics: ECON_TOPICS,
   topicOrder: Object.keys(ECON_TOPICS),
-  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition", 6: "6 · Labour", 7: "7 · Economy" },
+  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition", 6: "6 · Labour", 7: "7 · Economy", 8: "8 · Schools" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

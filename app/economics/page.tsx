@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BadgeChips } from "@/components/economics/Badges";
-import { BADGES, LATER_PARTS, PARTS, topicHref, type Badge } from "@/data/economics/course";
+import { BADGES, PARTS, topicHref, type Badge } from "@/data/economics/course";
 
 export const metadata = { title: "Economics for business – Kōwhai" };
 
@@ -59,14 +59,6 @@ export default function EconomicsHome() {
               </ol>
             </div>
           ))}
-          <div className="rounded-2xl border border-dashed border-stone-300 p-5">
-            <div className="font-bold">On the way</div>
-            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-              {LATER_PARTS.map((p) => (
-                <li key={p.n} className="text-[15px] text-stone-600"><strong className="text-stone-800">Part {p.n} · {p.icon} {p.title}</strong>: {p.blurb}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
     </div>

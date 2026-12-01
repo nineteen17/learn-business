@@ -1130,6 +1130,69 @@ const doubling: Drill = {
   },
 };
 
+/* ───────────── Part 8 ───────────── */
+
+const SCHOOL_VIEWS = [
+  ["\"In a slump, if everyone saves more at once, spending and incomes fall: the government should spend to fill the gap.\"", "Keynesian", "Demand drives output in the short run, and government can support it (the paradox of thrift)."],
+  ["\"Inflation is always and everywhere a monetary phenomenon; the central bank should follow a steady rule.\"", "Monetarist", "Friedman's view: inflation comes from money growth, and rules beat discretion."],
+  ["\"The future is fundamentally uncertain, banks create money when they lend, and stable times breed the next crisis.\"", "Post-Keynesian", "Radical uncertainty, endogenous money and Minsky's instability are post-Keynesian themes."],
+  ["\"Interest rates held artificially low by the central bank cause a false boom; the bust is the correction, and should be allowed to happen.\"", "Austrian", "The Austrian business cycle theory, with its advice against stimulus."],
+  ["\"A government that issues its own currency can't run out of it; the limit on its spending is inflation, not debt.\"", "MMT", "Modern Monetary Theory's central claim."],
+  ["\"Profit is the unpaid labour of workers, and crises are built into capitalism.\"", "Marxian", "The labour theory of value and recurring crises are Marx's."],
+  ["\"People use rules of thumb, losses loom larger than gains, and defaults stick, so policy should be designed for real people.\"", "Behavioural", "Bounded rationality, loss aversion and nudges are behavioural economics."],
+  ["\"The rules of the game (property rights, laws and norms) explain why some countries are rich and others poor.\"", "Institutional", "Institutions as the cause of prosperity is the institutional view (North, Acemoglu)."],
+  ["\"Prices carry knowledge scattered across millions of people, which no central planner could ever gather.\"", "Austrian", "Hayek's knowledge problem, now part of the mainstream."],
+  ["\"Sticky prices make demand matter in the short run; an independent central bank sets interest rates to keep inflation on target.\"", "Mainstream (New Keynesian)", "This is the New Keynesian synthesis that central banks use."],
+] as const;
+
+const whichSchool: Drill = {
+  key: "econ-which-school", title: "Which school said it?", icon: "📚", part: 8, group: "classify", length: 8, learn: learn("schools", "mainstream"),
+  blurb: "Match the view to the school of thought.",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, SCHOOL_VIEWS);
+    const wrong = shuffle(rng, [...new Set(SCHOOL_VIEWS.map((v) => v[1]))].filter((x) => x !== right)).slice(0, 3);
+    return mc(rng, right, wrong, `${s} Which school of thought is this?`, `**${right}.** ${why}`);
+  },
+};
+
+const ABSORBED = [
+  ["Keynesian", "Recessions can come from too little spending, because wages and prices are sticky", ["Deficits should be run in every year", "The economy always returns to full employment quickly", "Inflation can permanently lower unemployment"]],
+  ["Monetarist", "There's no lasting trade-off between inflation and unemployment", ["Central banks should target the growth of the money supply", "Fiscal policy is the main tool against inflation", "Unemployment is always caused by too little demand"]],
+  ["Post-Keynesian", "Banks create money when they lend", ["Interest rates don't affect inflation", "Wage and price controls are the best way to fight inflation", "The money multiplier explains how much banks lend"]],
+  ["Austrian", "Prices carry information that no central planner has", ["Recessions should be left to clear without stimulus", "Low interest rates are the main cause of every business cycle", "Statistics can't test economic theories"]],
+  ["MMT", "A country borrowing in its own currency can't be forced to default", ["Government deficits never need to worry a currency issuer", "Governments can fund unlimited spending by creating money", "Taxes are unnecessary"]],
+  ["Behavioural", "Defaults, loss aversion and present bias change real choices", ["Every published bias replicates at full size", "People can't make sensible choices at all", "Markets always correct biases"]],
+  ["Institutional", "Institutions and property rights shape growth", ["Geography has no effect on income", "Good rules can simply be copied from other countries", "Markets work the same without any laws"]],
+] as const;
+
+const schoolConsensus: Drill = {
+  key: "econ-school-consensus", title: "What made it into the mainstream?", icon: "✅", part: 8, group: "classify", length: 6, learn: learn("schools", "mainstream"),
+  blurb: "Pick the idea from each school that's now part of the consensus.",
+  make: (rng) => {
+    const [school, right, wrong] = pick(rng, ABSORBED);
+    return mc(rng, right, [...wrong], `Which of these ideas from **${school}** economics is now part of the mainstream consensus?`, `**${right}.** That's taught in full in this course and credited to the ${school} school. The others are either minority views or misreadings of the school.`);
+  },
+};
+
+const ARGUMENTS = [
+  ["\"Countries with high government debt grow slowly, so debt causes slow growth.\"", "Correlation isn't cause", "Slow growth also raises debt; the claim needs to rule out cause running the other way."],
+  ["\"The minimum wage should be raised, because it's only fair.\"", "It's a normative claim", "Fairness is a value judgement: evidence can tell you the effects, not whether they're worth it."],
+  ["\"A new study shows nudges double saving, so the debate is over.\"", "One study isn't the weight of evidence", "Single studies can be wrong; reviews of many trials find much smaller effects."],
+  ["\"Mainstream economists think people are perfectly rational robots and markets are always perfect.\"", "It's a strawman", "The mainstream has whole fields on behaviour and market failure."],
+  ["\"Economists agree that raising the minimum wage destroys jobs.\"", "It overstates the consensus", "How much moderate rises cost in jobs is contested (🔴); only very high minimums are agreed to cost jobs."],
+  ["\"This tax has costs, so it's a bad idea.\"", "Compared with what?", "Every policy has costs; the question is whether its benefits are bigger, and how it compares with the alternatives."],
+] as const;
+
+const readArgument: Drill = {
+  key: "econ-read-argument", title: "Spot the problem", icon: "🔎", part: 8, group: "classify", length: 6, learn: learn("schools", "reading-arguments"),
+  blurb: "What's wrong with this economics argument?",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, ARGUMENTS);
+    const wrong = shuffle(rng, ARGUMENTS.map((x) => x[1]).filter((x) => x !== right)).slice(0, 3);
+    return mc(rng, right, wrong, `${s} What's the main problem with this argument?`, `**${right}.** ${why}`);
+  },
+};
+
 export const ECON_DRILLS: Drill[] = [
   opportunityCost, margin, incentives, cause, positiveNormative, badge,
   shiftOrMove, shiftDirection, equilibriumDrill, elasticityDrill, revenueDrill, surplusDrill, incidenceDrill, priceControls, tariffDrill,
@@ -1138,5 +1201,6 @@ export const ECON_DRILLS: Drill[] = [
   structure, monopolyDrill, dominantDrill, repeated, priceDiscrimination, platform, competitionLaw,
   vmp, labourShift, labourModel, monopsonyDrill, minimumWageDrill, payGaps, incomeShare, externalityKind, externalityLoss, pigou, goodsType, failure,
   gdpCounted, realGrowth, unemploymentRate, unemploymentKind, cpiDrill, shockDrill, realRate, policyRule, moneyCreation, ocrEffect, multiplierDrill, debtRatio, leverageDrill, exchangeDrill, doubling,
+  whichSchool, schoolConsensus, readArgument,
 ];
 export const ECON_DRILL_MAP: Record<string, Drill> = Object.fromEntries(ECON_DRILLS.map((d) => [d.key, d]));
