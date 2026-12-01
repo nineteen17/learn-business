@@ -8,6 +8,8 @@ const LINKS = [
   { href: "/economics/thinking", label: "1 · Thinking" },
   { href: "/economics/markets", label: "2 · Markets" },
   { href: "/economics/firms", label: "3 · Firms" },
+  { href: "/economics/behaviour", label: "4 · Behaviour" },
+  { href: "/economics/competition", label: "5 · Competition" },
   { href: "/economics/study", label: "Study" },
   { href: "/economics/glossary", label: "Glossary" },
 ];

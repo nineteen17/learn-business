@@ -37,6 +37,9 @@ const GUIDES: Record<Exclude<Interactive, "badges">, { what: string; terms: stri
   profit: { what: "Kōwhai's coffee demand and costs together: the profit at each output, and the table that finds the best one.", terms: ["marginal-revenue", "marginal-cost", "mr-equals-mc"] },
   "marginal-hour": { what: "What each hour after 2pm adds to Kōwhai's profit, one hour at a time.", terms: ["marginal", "opportunity-cost", "sunk-cost"] },
   baristas: { what: "How many coffees an hour Kōwhai makes with one to six baristas sharing one machine, and what each extra barista adds.", terms: ["marginal-product", "diminishing-returns", "short-run"] },
+  lemons: { what: "A market for second-hand espresso machines where only sellers know each machine's quality, round by round.", terms: ["adverse-selection", "asymmetric-information", "signalling"] },
+  monopoly: { what: "Coffee at a ski field: one café compared with many, with buyers' surplus, profit and the deadweight loss shaded.", terms: ["monopoly", "marginal-revenue", "deadweight-loss"] },
+  game: { what: "Two cafés on the same street each choosing full price or a discount: their profits for each pair of choices, played once or week after week.", terms: ["payoff-matrix", "dominant-strategy", "prisoners-dilemma", "tacit-collusion"] },
   tariff: { what: "A country that imports bikes at the world price, and what a tariff does to prices, imports and who gains or loses.", terms: ["tariff", "deadweight-loss", "comparative-advantage"] },
 };
 
@@ -125,7 +128,7 @@ async function Content({ params }: { params: PageProps<"/economics/[part]/[topic
         {next ? (
           <Link href={topicHref(next.part, next.topic)} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Next: {next.topic.title} →</Link>
         ) : (
-          <Link href="/economics/study" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Practise all of Parts 1–3 →</Link>
+          <Link href="/economics/study" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Practise all of Parts 1–{PARTS.length} →</Link>
         )}
       </div>
     </div>

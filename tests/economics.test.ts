@@ -8,6 +8,8 @@ import { ECON_DRILLS, ECON_DRILL_MAP } from "@/data/economics/drills";
 import { BARISTA_HOUR, FIXED_PER_DAY, INGREDIENT_SHARE, KOWHAI_BOOKS } from "@/data/economics/kowhai";
 import { COFFEE_DEMAND, COST_MODEL } from "@/components/economics/CostCurves";
 import { BIKES_D, BIKES_S, LATE_HOURS, WORLD_PRICE, hourProfit } from "@/components/economics/SmallTools";
+import { CAFE_GAME, competitive, dominant, groupPrice, isDilemma, lemonsRounds, lemonsSettle, monopoly, nash, playRounds, rivalMove } from "@/lib/economics/strategy";
+import { MACHINE_HI, MACHINE_LO, SKI_DEMAND } from "@/components/economics/StrategyTools";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { DRILL_MAP } from "@/data/study/drills";
 import { $, $$, seeded } from "@/data/study/core";
@@ -169,8 +171,8 @@ describe("economics: badges and sources", () => {
 });
 
 describe("economics: content", () => {
-  it("has Parts 1–3 with the planned number of topics", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8]);
+  it("has Parts 1–5 with the planned number of topics", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {
@@ -253,5 +255,71 @@ describe("economics: drills", () => {
       const e = equilibrium({ a, b }, { c, d });
       expect(/price/.test(q.prompt) ? e.p : e.q).toBeCloseTo(q.answer, 1);
     }
+  });
+});
+
+describe("economics: behaviour, information and strategy (Parts 4–5)", () => {
+  it("the lemons market unravels towards where the offer settles, and the good machines leave", () => {
+    const r = lemonsRounds(MACHINE_LO, MACHINE_HI, 1.25, 30);
+    expect(r[0].price).toBe(6250);
+    expect(r[0].onSale).toBe(1);
+    for (let i = 1; i < r.length; i++) {
+      // strictly falling in the rounds the tool shows; later ones round to the same cent
+      const fall = i < 6 ? "toBeLessThan" : "toBeLessThanOrEqual";
+      expect(r[i].price)[fall](r[i - 1].price);
+      expect(r[i].onSale)[fall](r[i - 1].onSale);
+    }
+    const settle = lemonsSettle(MACHINE_LO, MACHINE_HI, 1.25);
+    expect(settle).toBeCloseTo(1666.67, 1);
+    expect(r[29].price).toBeCloseTo(settle, 0);
+    // a premium high enough that even the best seller takes the first offer: nothing unravels
+    expect(lemonsSettle(1000, 9000, 1.8)).toBe(9000);
+    expect(lemonsRounds(1000, 9000, 1.8, 3).every((x) => x.onSale === 1)).toBe(true);
+  });
+
+  it("monopoly: MR = MC, a higher price, fewer units, and the areas add up", () => {
+    const c = competitive(SKI_DEMAND, 2), m = monopoly(SKI_DEMAND, 2);
+    // the figures the ski-field example quotes
+    expect([c.q, c.p, c.cs]).toEqual([400, 2, 1600]);
+    expect([m.q, m.p, m.profit, m.cs, m.deadweight]).toEqual([200, 6, 800, 400, 400]);
+    for (const mc of [1, 2.5, 4]) for (const d of [SKI_DEMAND, { a: 12, b: 0.04 }]) {
+      const cc = competitive(d, mc), mm = monopoly(d, mc);
+      expect(mm.p).toBeGreaterThan(cc.p);
+      expect(mm.q).toBeLessThan(cc.q);
+      expect(mm.cs + mm.profit + mm.deadweight).toBeCloseTo(cc.cs, 1);
+      // MR at the monopoly output equals MC
+      expect(d.a - 2 * d.b * mm.q).toBeCloseTo(mc, 6);
+    }
+    // with straight-line demand a monopoly passes on half of a cost rise
+    expect(monopoly(SKI_DEMAND, 3).p - monopoly(SKI_DEMAND, 2).p).toBeCloseTo(0.5, 6);
+  });
+
+  it("price discrimination: the figures the student-price example quotes", () => {
+    const office = groupPrice({ a: 9, b: 0.05 }, 1.5), students = groupPrice({ a: 5, b: 0.05 }, 1.5);
+    expect([office.p, office.q, office.profit]).toEqual([5.25, 75, 281.25]);
+    expect([students.p, students.q, students.profit]).toEqual([3.25, 35, 61.25]);
+    // one price for both: Q = 280 − 40P below $5, so P = 7 − Q/40 and MR = 7 − Q/20
+    const one = monopoly({ a: 7, b: 1 / 40 }, 1.5);
+    expect([one.p, one.q, one.profit]).toEqual([4.25, 110, 302.5]);
+    expect((9 - one.p) / 0.05).toBe(95);
+    expect((5 - one.p) / 0.05).toBe(15);
+    expect(office.profit + students.profit - one.profit).toBe(40);
+  });
+
+  it("the café game is a prisoner's dilemma with one Nash equilibrium", () => {
+    expect(dominant(CAFE_GAME)).toBe("discount");
+    expect(isDilemma(CAFE_GAME)).toBe(true);
+    expect(nash(CAFE_GAME)).toEqual([["discount", "discount"]]);
+  });
+
+  it("the rival strategies behave as described, and repeated play rewards keeping full price against tit for tat", () => {
+    expect(rivalMove("tit-for-tat", [])).toBe("full");
+    expect(rivalMove("tit-for-tat", ["discount", "full"])).toBe("full");
+    expect(rivalMove("grim", ["discount", "full", "full"])).toBe("discount");
+    const ten = <T,>(x: T) => Array<T>(10).fill(x);
+    expect(playRounds(CAFE_GAME, "tit-for-tat", ten("full")).me).toBe(5000);
+    expect(playRounds(CAFE_GAME, "tit-for-tat", ten("discount")).me).toBe(650 + 9 * 350);
+    expect(playRounds(CAFE_GAME, "grim", ["discount", ...Array(9).fill("full")]).me).toBeLessThan(5000);
+    expect(playRounds(CAFE_GAME, "always-full", ten("discount")).me).toBe(6500);
   });
 });

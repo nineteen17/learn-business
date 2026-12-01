@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🔬 Economics, phases 2–5.** Phase 1 (Parts 1–3) is built (below). Still to come: Parts 4–5 (behaviour, information, market structures and game theory), Part 6 (labour and market failure, including the contested minimum-wage evidence), Part 7 (macro: inflation, the RBNZ and the OCR, money creation) and Part 8 (the schools of thought). Plan in `docs/ECONOMICS.md`.
+- **🔬 Economics, phases 3–5.** Parts 1–5 are built (below). Still to come: Part 6 (labour and market failure, including the contested minimum-wage evidence), Part 7 (macro: inflation, the RBNZ and the OCR, money creation) and Part 8 (the schools of thought). Plan in `docs/ECONOMICS.md`.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,23 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🔬 Economics for business: Parts 4–5 (behaviour, information, market structures and strategy)
+
+Phase 2 of `docs/ECONOMICS.md`: 13 more topics, so the course now has 37 in five Parts.
+- **Part 4 · Behaviour and information** (6 topics): how real people decide (anchoring, loss aversion, defaults, present bias, mental accounting, and which effects hold up), choice architecture and nudges (with KiwiSaver's automatic enrolment), adverse selection, moral hazard, signalling and screening, principal and agent.
+- **Part 5 · Market structures and strategy** (7): perfect competition (with a long "Where this model breaks"), monopoly, monopolistic competition (cafés themselves), oligopoly and game theory (with the Commerce Commission's grocery and fuel studies), price discrimination, platforms and network effects, competition policy.
+
+**Three new interactives:**
+- *The market for lemons*: second-hand espresso machines, round by round, as the good ones leave, and then with an independent inspection;
+- *The only café at a ski field*: monopoly vs many cafés on one graph, with buyers' surplus, profit and the deadweight loss shaded;
+- *The café pricing game*: a payoff matrix played once (find the dominant strategy) or for 10 weeks against a rival's strategy (tit for tat, grim trigger, always full price, always discount).
+
+**Badges and sources (checked 1 December 2026).** The 🟡 claims: how reliable some behavioural findings are (Ruggeri et al. 2020 found the prospect-theory results replicate across 19 countries; Frederick, Lee & Baskin 2014 found the decoy effect mostly vanishes with real products), how big nudges are at scale (DellaVigna & Linos 2022: 1.4 percentage points across 126 nudge-unit trials), whether platform dominance lasts (Rysman 2009), and how strict competition enforcement should be (Shapiro 2018, Syverson 2019, the Commerce Commission's grocery study). Defaults are 🟢, with Madrian & Shea (2001): automatic enrolment took retirement-plan membership of new staff from about 37% to 86%. NZ facts: KiwiSaver's opt-out window (day 14 to day 56, per IRD) and the criminal cartel offence (from 8 April 2021).
+
+**Study:** 33 new glossary terms (92 in all, in 4 new study topics) and 10 new drills (33 in all), including monopoly price and deadweight loss, a dominant-strategy question built from a fresh payoff matrix each time, and setting a student price. The header now links Parts 4 and 5.
+
+**Checks:** 355 tests (new: the lemons market unravels to where it settles, monopoly's areas add up and MR = MC, the student-price example's figures, the café game is a prisoner's dilemma with one Nash equilibrium, and the rival strategies behave as described); the build checks 3,989 internal links with none broken; no sideways scrolling at phone width on the 18 new or changed pages.
 
 ### 🔬 Economics for business: Parts 1–3 are live
 

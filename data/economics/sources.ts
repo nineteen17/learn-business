@@ -46,6 +46,19 @@ export const SOURCES = {
   coreTax: core("08-supply-demand-12-effect-of-tax", "8.12", "The effect of a tax"),
   corePriceControls: core("08-supply-demand-13-price-controls", "8.13", "Price controls"),
 
+  /* Parts 4–5 (checked 1 December 2026) */
+  coreDominant: core("04-strategic-interactions-04-dominant-strategy-equilibrium", "4.4", "Dominant strategy equilibrium and the prisoners' dilemma"),
+  coreRepeated: core("04-strategic-interactions-08-repeated-interaction", "4.8", "Repeated interaction: Social norms, reciprocity, and peer punishment in public good games"),
+  coreContracts: core("06-firm-and-employees-06-contracts-principals-agents", "6.6", "Getting the work done: Contracts, principals, and agents"),
+  corePriceSetting: core("07-firm-and-customers-08-price-setting-competition-market", "7.8", "Price setting, competition, and the market"),
+  coreDifferentiate: core("07-firm-and-customers-09-firms-differentiate-products", "7.9", "How firms differentiate their products"),
+  coreDecreasing: core("07-firm-and-customers-11-decreasing-long-run-costs", "7.11", "Firms and markets with decreasing long-run average costs"),
+  coreMarketPower: core("07-firm-and-customers-12-influencing-market-power", "7.12", "Influencing market power, and competition policy"),
+  corePriceTaking: core("08-supply-demand-04-firms-in-competitive-equilibrium", "8.4", "Firms in competitive equilibrium"),
+  coreCompetition: core("08-supply-demand-09-how-competition-works", "8.9", "How competition works: Transforming a cartel coordination game into a competitive prisoners' dilemma"),
+  corePrincipalAgent: core("10-market-successes-failures-08-principal-agent-relationships", "10.8", "Asymmetric information: Principal–agent relationships, hidden actions, and incomplete contracts"),
+  coreHidden: core("10-market-successes-failures-10-hidden-attributes", "10.10", "Asymmetric information: Hidden attributes and adverse selection"),
+
   mankiwThinking: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 2 \"Thinking Like an Economist\" (positive and normative analysis)" },
   mankiwElasticity: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 5 \"Elasticity and Its Application\" (the price elasticity of supply)" },
   mankiwTrade: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 9 \"Application: International Trade\" (the effects of a tariff)" },
@@ -99,7 +112,64 @@ export const SOURCES = {
     title: "Gneezy & Rustichini (2000), \"A Fine Is a Price\", Journal of Legal Studies 29(1)",
     finding: "Israeli day-care centres that started fining parents for late pick-ups saw more late pick-ups, not fewer: the fine turned a moral obligation into a price.",
   },
-  hayek1945: { kind: "original", title: "Hayek (1945), \"The Use of Knowledge in Society\", American Economic Review 35(4)" },
+  mankiwCompetitive: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 14 \"Firms in Competitive Markets\"" },
+  mankiwMonopoly: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 15 \"Monopoly\" (including price discrimination and public policy toward monopolies)" },
+  mankiwMonopolistic: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 16 \"Monopolistic Competition\"" },
+  mankiwOligopoly: { kind: "textbook", title: "Mankiw, Principles of Economics, chapter 17 \"Oligopoly\" (game theory, the prisoners' dilemma, competition law)" },
+  mankiwFrontiers: { kind: "textbook", title: "Mankiw, Principles of Economics, \"Frontiers of Microeconomics\" chapter (asymmetric information and behavioural economics)" },
+
+  madrianShea: {
+    kind: "study",
+    title: "Madrian & Shea (2001), \"The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior\", Quarterly Journal of Economics 116(4)",
+    url: "https://www.nber.org/papers/w7682",
+    finding: "When a large US firm switched its retirement plan from opt-in to automatic enrolment, the share of new employees in the plan rose from about 37% to 86%, and most stayed at the default contribution rate and fund.",
+  },
+  dellavignaLinos: {
+    kind: "study",
+    title: "DellaVigna & Linos (2022), \"RCTs to Scale: Comprehensive Evidence From Two Nudge Units\", Econometrica 90(1)",
+    url: "https://www.nber.org/papers/w27594",
+    finding: "Across 126 trials run by two government nudge units, covering 23 million people, the average nudge raised take-up by 1.4 percentage points: real, but far smaller than the average in published academic papers. About 70% of the gap is explained by selective publication.",
+  },
+  frederickDecoy: {
+    kind: "study",
+    title: "Frederick, Lee & Baskin (2014), \"The Limits of Attraction\", Journal of Marketing Research 51(4)",
+    url: "https://business.columbia.edu/faculty/research/limits-attraction",
+    finding: "The decoy (attraction) effect appeared when options were described with numbers, but in a series of studies with realistic products and pictures it mostly didn't appear at all. (The original authors replied in the same issue, accepting some limits but defending its value.)",
+  },
+  ruggeriProspect: {
+    kind: "study",
+    title: "Ruggeri et al. (2020), \"Replicating patterns of prospect theory for decision under risk\", Nature Human Behaviour 4",
+    url: "https://ideas.repec.org/a/nat/nathum/v4y2020i6d10.1038_s41562-020-0886-x.html",
+    finding: "Kahneman and Tversky's 1979 questions, re-run with 4,098 people in 19 countries: about 94% of the items replicated, though with somewhat smaller effects than the original.",
+  },
+  rysmanPlatforms: {
+    kind: "review",
+    title: "Rysman (2009), \"The Economics of Two-Sided Markets\", Journal of Economic Perspectives 23(3)",
+    url: "https://www.aeaweb.org/articles?id=10.1257/jep.23.3.125",
+    finding: "Platforms serve two groups that each value the other's presence; pricing, competition and policy work differently from ordinary markets, and whether one platform wins depends on things like whether users can easily use several at once.",
+  },
+  shapiroAntitrust: {
+    kind: "review",
+    title: "Shapiro (2018), \"Antitrust in a Time of Populism\", International Journal of Industrial Organization 61",
+    finding: "Evidence of rising concentration and markups in some US industries supports stronger merger control and enforcement, but antitrust is a poor tool for wider worries such as inequality or political power; economists disagree on how much stricter it should be.",
+  },
+  comcomGrocery: {
+    kind: "study",
+    title: "Commerce Commission (8 March 2022), Market study into the retail grocery sector: final report",
+    url: "https://comcom.govt.nz/news-and-media/media-releases/2022/grocery-market-study-recommends-changes-to-improve-competition-and-benefit-consumers",
+    finding: "Competition isn't working well for consumers: the two major grocery retailers (Foodstuffs and Woolworths NZ) face muted competition from each other, and new rivals face significant barriers, including restrictions on land for new supermarkets. Prices and profits appeared high by international standards.",
+  },
+  comcomFuel: {
+    kind: "study",
+    title: "Commerce Commission (5 December 2019), Market study into the retail fuel sector: final report",
+    url: "https://comcom.govt.nz/news-and-media/media-releases/2019/retail-fuel-market-study-recommends-changes-to-benefit-competition-and-consumers",
+    finding: "Fuel companies had earned persistently higher profits over the previous decade than would be expected in a workably competitive market, with the wholesale market the main problem.",
+  },
+
+  akerlof1970: { kind: "original", title: "Akerlof (1970), \"The Market for 'Lemons': Quality Uncertainty and the Market Mechanism\", Quarterly Journal of Economics 84(3)" },
+  spence1973: { kind: "original", title: "Spence (1973), \"Job Market Signaling\", Quarterly Journal of Economics 87(3)" },
+  kahnemanTversky1979: { kind: "original", title: "Kahneman & Tversky (1979), \"Prospect Theory: An Analysis of Decision under Risk\", Econometrica 47(2)" },
+  hayek1945:{ kind: "original", title: "Hayek (1945), \"The Use of Knowledge in Society\", American Economic Review 35(4)" },
   coase1937: { kind: "original", title: "Coase (1937), \"The Nature of the Firm\", Economica 4(16)" },
 } satisfies Record<string, Source>;
 

@@ -4,6 +4,7 @@
  */
 import { $, $$, int, mc, num, pick, r2, shuffle, type Drill, type Rng } from "@/data/study/core";
 import { ALL_TOPICS, BADGES, topicHref, type Badge } from "./course";
+import { bestResponse, competitive, dominant, groupPrice, lemonsRounds, monopoly, type Move, type Payoffs } from "@/lib/economics/strategy";
 
 export const ECON_DRILL_GROUPS = {
   calculate: { title: "Work it out", blurb: "Type the answer. The working is shown afterwards." },
@@ -450,9 +451,199 @@ const entry: Drill = {
   },
 };
 
+/* ───────────── Part 4 ───────────── */
+
+const BIASES = [
+  ["A wine list puts a $120 bottle at the top, and the $55 bottle starts selling better.", "Anchoring", "The first, high number shifts what feels like a reasonable price."],
+  ["Customers switch to keep-cups more when told they'll avoid a 50c charge than when told they'll save 50c.", "Loss aversion", "The same money feels bigger as a loss avoided than as a gain."],
+  ["Most new staff stay on whatever KiwiSaver rate they were enrolled at.", "Default effect", "Whatever happens if you do nothing is what most people end up with."],
+  ["A barista means to start saving for a holiday next month, every month.", "Present bias", "Rewards now outweigh the same rewards later, so saving keeps getting put off."],
+  ["A customer pays with a gift voucher and adds a cake they'd never buy with their own cash.", "Mental accounting", "Voucher money sits in a different mental account from wages, so it's spent more freely."],
+  ["A café adds a $6.30 medium next to a $6.50 large, hoping the large looks like a bargain.", "Decoy effect", "A slightly worse option is added to make another look better. (The evidence for it with real products is weak.)"],
+  ["A $16 big breakfast at the top of the menu makes the $11 toast look cheap.", "Anchoring", "The high first price is the anchor that the others are judged against."],
+  ["Gym members keep paying for memberships they rarely use, because cancelling takes a phone call.", "Default effect", "Doing nothing keeps the membership going, so many people do nothing."],
+] as const;
+
+const bias: Drill = {
+  key: "econ-bias", title: "Name the bias", icon: "🧩", part: 4, group: "classify", length: 6, learn: learn("behaviour", "how-people-decide"),
+  blurb: "Which pattern of real decision-making is this?",
+  make: (rng) => fromBank(rng, BIASES, ["Anchoring", "Loss aversion", "Default effect", "Present bias", "Mental accounting", "Decoy effect"], (s) => `${s} Which pattern is this?`),
+};
+
+const INFO = [
+  ["Second-hand espresso machines on sale are mostly the ones with problems, because owners of good ones won't sell at an average price.", "Adverse selection", "A hidden quality before the deal drives the good items out."],
+  ["After taking out full theft insurance, a café stops bothering to set its alarm.", "Moral hazard", "A hidden action after the deal: the insured takes less care."],
+  ["A grinder maker offers a five-year warranty that an unreliable maker couldn't afford.", "Signalling", "The informed side shows quality with something costly to fake."],
+  ["An insurer offers a cheap policy with a high excess and a dear one with a low excess, and careful drivers pick the high excess.", "Screening", "The uninformed side designs choices so types reveal themselves."],
+  ["Shareholders can't see whether the manager is working hard or building an empire.", "Principal–agent problem", "Someone acting for others has different interests and can't be fully watched."],
+  ["Only people who expect big dental bills buy dental insurance, so its price keeps rising.", "Adverse selection", "Buyers know their own risk; the low-risk ones drop out."],
+  ["A worker paid a fixed wage with no supervision takes long breaks.", "Principal–agent problem", "Effort the employer can't see, from someone whose interests differ."],
+  ["A job applicant lists a hard-won barista qualification.", "Signalling", "A qualification is believable because it's harder for weaker candidates to get."],
+  ["Kōwhai offers new staff a paid trial shift before hiring.", "Screening", "Kōwhai (the uninformed side) sets up a test that good baristas are happy to take."],
+  ["A delivery driver with full vehicle cover drives faster between orders.", "Moral hazard", "Insured against the cost of a crash, the driver takes more risk."],
+] as const;
+
+const infoProblem: Drill = {
+  key: "econ-info-problem", title: "Which information problem?", icon: "🔍", part: 4, group: "classify", length: 6, learn: learn("behaviour", "adverse-selection"),
+  blurb: "Adverse selection, moral hazard, signalling, screening, or principal and agent?",
+  make: (rng) => fromBank(rng, INFO, ["Adverse selection", "Moral hazard", "Signalling", "Screening", "Principal–agent problem"], (s) => `${s} Which is this?`),
+};
+
+const lemons: Drill = {
+  key: "econ-lemons", title: "The market for lemons", icon: "🍋", part: 4, group: "calculate", learn: learn("behaviour", "adverse-selection"),
+  blurb: "Work out what buyers offer once the best machines leave.",
+  make: (rng) => {
+    const lo = pick(rng, [500, 1000, 2000]);
+    const hi = pick(rng, [6000, 8000, 10000]);
+    const k = pick(rng, [1.1, 1.2, 1.25]);
+    const [r1, r2nd] = lemonsRounds(lo, hi, k, 2);
+    return num(
+      `Sellers of second-hand espresso machines value them anywhere from **${$$(lo)}** to **${$$(hi)}**, evenly spread. Only each seller knows their machine's value. Buyers would pay **${Math.round((k - 1) * 100)}% more** than a machine's value to its seller, but can't tell machines apart, so they offer ${Math.round((k - 1) * 100)}% more than the **average** value of the machines on sale.\n\nIn round 1 every machine is on sale. In round 2 only the sellers who'd accept round 1's offer are left. What do buyers offer in round 2?`,
+      r2nd.price,
+      `Round 1: the average value is (${$$(lo)} + ${$$(hi)}) ÷ 2 = ${$$(r1.avgValue)}, so buyers offer ${$$(r1.avgValue)} × ${k} = ${$(r1.price)}. Sellers whose machines are worth more than that keep them. Round 2: the machines left run from ${$$(lo)} to ${$(r1.price)}, an average of ${$(r2nd.avgValue)}, so buyers offer ${$(r2nd.avgValue)} × ${k} = **${$(r2nd.price)}**. Each round the best machines leave and the offer falls: adverse selection.`,
+    );
+  },
+};
+
+/* ───────────── Part 5 ───────────── */
+
+const STRUCTURES = [
+  ["Thousands of farms sell identical wheat at a price set on world markets.", "Perfect competition", "Many sellers, an identical product, and no control over price."],
+  ["The only petrol station on a remote island.", "Monopoly", "One seller with no close substitutes nearby."],
+  ["Dozens of cafés in a city, each with its own style, menu and location.", "Monopolistic competition", "Many sellers, differentiated products, easy entry."],
+  ["Two supermarket groups sell most of a country's groceries.", "Oligopoly", "A few large sellers, each watching the others."],
+  ["Three mobile phone networks serve the whole country.", "Oligopoly", "A few big firms whose pricing depends on each other's."],
+  ["Hairdressers in a town: many of them, each a bit different, and anyone qualified can open one.", "Monopolistic competition", "Many sellers of differentiated services with easy entry."],
+  ["The single company allowed to run the national power lines.", "Monopoly", "One seller, usually regulated because one network is cheaper than several (a natural monopoly)."],
+  ["Thousands of sellers of identical government bonds, at prices set by the market.", "Perfect competition", "Identical products and many traders: each takes the price."],
+] as const;
+
+const structure: Drill = {
+  key: "econ-structure", title: "Which market structure?", icon: "🏪", part: 5, group: "classify", length: 6, learn: learn("competition", "perfect-competition"),
+  blurb: "Perfect competition, monopolistic competition, oligopoly or monopoly?",
+  make: (rng) => fromBank(rng, STRUCTURES, ["Perfect competition", "Monopolistic competition", "Oligopoly", "Monopoly"], (s) => `${s} Which market structure is this closest to?`),
+};
+
+const monopolyDrill: Drill = {
+  key: "econ-monopoly", title: "Monopoly price and deadweight loss", icon: "👑", part: 5, group: "calculate", learn: learn("competition", "monopoly"),
+  blurb: "Find a monopoly's price, output or deadweight loss with straight-line demand.",
+  make: (rng) => {
+    const a = pick(rng, [8, 9, 10, 12]);
+    const b = pick(rng, [0.01, 0.02, 0.04]);
+    const c = pick(rng, [1, 2, 3, 4]);
+    const m = monopoly({ a, b }, c);
+    const comp = competitive({ a, b }, c);
+    const ask = pick(rng, ["price", "quantity", "deadweight"] as const);
+    const setup = `The only café at a ski field faces demand **P = ${a} − ${b}Q** (Q = coffees a day). Each coffee has a marginal cost of **${$$(c)}**. Its marginal revenue is MR = ${a} − ${2 * b}Q.`;
+    const work = `MR = MC: ${a} − ${2 * b}Q = ${c}, so Q = ${a - c} ÷ ${2 * b} = ${m.q}. The price from the demand curve: ${a} − ${b} × ${m.q} = ${$(m.p)}.`;
+    if (ask === "price") return num(`${setup} What price maximises its profit?`, m.p, `${work} So **${$(m.p)}**, well above the ${$$(c)} marginal cost.`);
+    if (ask === "quantity") return num(`${setup} How many coffees a day maximise its profit?`, m.q, `${work} So **${m.q}** coffees a day. With competition the price would fall to ${$$(c)} and ${comp.q} would be sold.`, { unit: "" });
+    return num(
+      `${setup} How big is the deadweight loss a day, compared with competition (where price would equal marginal cost)?`,
+      m.deadweight,
+      `${work} With competition: ${a} − ${b}Q = ${c}, so Q = ${comp.q}. The deadweight loss is the triangle between ${m.q} and ${comp.q} coffees, from the price ${$(m.p)} down to MC ${$$(c)}: ½ × (${comp.q} − ${m.q}) × (${$(m.p)} − ${$$(c)}) = **${$(m.deadweight)}** a day.`,
+    );
+  },
+};
+
+const dominantDrill: Drill = {
+  key: "econ-dominant", title: "Dominant strategy?", icon: "♟️", part: 5, group: "classify", length: 6, learn: learn("competition", "oligopoly-and-game-theory"),
+  blurb: "Read a payoff matrix: is there a move that's best whatever the rival does?",
+  make: (rng) => {
+    // profit a day (you, rival) for each pair; symmetric game
+    // no ties, so each best reply is clear-cut
+    const ff = int(rng, 8, 12) * 50, dd = int(rng, 4, 8) * 50;
+    const df = ff + pick(rng, [-2, -1, 1, 2, 3, 4]) * 50;
+    const fd = dd + pick(rng, [-3, -2, -1, 1, 2]) * 50;
+    const g: Payoffs = { full: { full: ff, discount: fd }, discount: { full: df, discount: dd } };
+    const d = dominant(g);
+    const right = d === "discount" ? "Discount: it's dominant" : d === "full" ? "Full price: it's dominant" : "Neither: the best move depends on the rival";
+    const ans = (t: Move) => `${bestResponse(g, t) === "discount" ? "discount" : "full price"} (${$$(g[bestResponse(g, t)][t])} vs ${$$(g[bestResponse(g, t) === "full" ? "discount" : "full"][t])})`;
+    return mc(
+      rng, right,
+      ["Discount: it's dominant", "Full price: it's dominant", "Neither: the best move depends on the rival"],
+      `Two cafés choose full price or a discount. Your profit a day:\n\n• both full price: ${$$(ff)}\n• you discount, the rival keeps full price: ${$$(df)}\n• you keep full price, the rival discounts: ${$$(fd)}\n• both discount: ${$$(dd)}\n\nThe rival faces the same numbers. Do you have a dominant strategy?`,
+      `**${right}.** If the rival keeps full price, your best reply is ${ans("full")}. If the rival discounts, it's ${ans("discount")}. ${d ? "The same move wins in both cases, so it's dominant." : "Different moves win, so there's no dominant strategy."}${d === "discount" && ff > dd ? ` Both discounting gives ${$$(dd)} each, less than ${$$(ff)} each at full price: a prisoner's dilemma.` : ""}`,
+    );
+  },
+};
+
+const REPEATED = [
+  ["Two cafés on one street meet every day for years. One discounts for a week. What does the repeated-game model predict the other will do?", "Match the discount, to show undercutting doesn't pay", "In repeated games, rivals respond to price cuts; the threat of a price war is what keeps prices up."],
+  ["Two cafés keep prices high for years without ever talking to each other. What is this?", "Tacit collusion: legal, as nothing is agreed", "High prices sustained by repeated play, without an agreement, aren't illegal."],
+  ["Two café owners agree over a beer to both charge $5.80. What is this?", "A cartel: an illegal agreement to fix prices", "Agreeing prices with a rival is cartel conduct, even informally."],
+  ["A food truck parks at a festival for one day only, next to another truck. What's most likely?", "Both undercut: with no tomorrow, the one-shot dilemma wins", "Without repeated play there's no future punishment, so the dominant move (discounting) takes over."],
+  ["A rival announces it will match any price cut within a day. What does that do?", "Makes discounting less tempting, so prices tend to stay higher", "If a cut is matched at once, it wins no customers, so nobody cuts."],
+] as const;
+
+const repeated: Drill = {
+  key: "econ-repeated", title: "Repeated games", icon: "🔁", part: 5, group: "classify", length: 5, learn: learn("competition", "oligopoly-and-game-theory"),
+  blurb: "What happens when rivals meet again and again?",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, REPEATED);
+    return mc(rng, right, REPEATED.map((r) => r[1]).filter((x) => x !== right).slice(0, 3), s, `**${right}.** ${why}`);
+  },
+};
+
+const priceDiscrimination: Drill = {
+  key: "econ-price-discrimination", title: "Price discrimination", icon: "🎟️", part: 5, group: "calculate", learn: learn("competition", "price-discrimination"),
+  blurb: "Set the best price for each group of customers.",
+  make: (rng) => {
+    const c = pick(rng, [1, 1.5, 2]);
+    const office = { a: pick(rng, [8, 9, 10]), b: 0.05 };
+    const students = { a: pick(rng, [4.5, 5, 5.5]), b: 0.05 };
+    const who = pick(rng, ["students", "office workers"] as const);
+    const d = who === "students" ? students : office;
+    const g = groupPrice(d, c);
+    return num(
+      `Kōwhai can charge students (with ID) a different price from office workers. Each coffee costs **${$(c)}** at the margin. Demand a day:\n\n• office workers: P = ${office.a} − 0.05Q\n• students: P = ${students.a} − 0.05Q\n\nWhat price should it charge **${who}**? (For each group, MR = a − 0.1Q.)`,
+      g.p,
+      `For ${who}: MR = ${d.a} − 0.1Q = ${$(c)}, so Q = ${r2(d.a - c)} ÷ 0.1 = ${g.q}. Price: ${d.a} − 0.05 × ${g.q} = **${$(g.p)}**. Each group's price is halfway between its top price (${$$(d.a)}) and the marginal cost: the more price-sensitive group, students, gets the lower price.`,
+    );
+  },
+};
+
+const platform: Drill = {
+  key: "econ-platform", title: "A delivery app's cut", icon: "📱", part: 5, group: "calculate", learn: learn("competition", "platforms"),
+  blurb: "What's left of an order after the app's commission and the ingredients?",
+  make: (rng) => {
+    const order = int(rng, 5, 12) * 5;
+    const com = pick(rng, [0.2, 0.25, 0.3, 0.35]);
+    const ing = 0.3;
+    const left = r2(order * (1 - com - ing));
+    return num(
+      `A delivery app takes **${Math.round(com * 100)}%** of each order as commission. Ingredients are **30%** of the menu price. On a **${$$(order)}** order, how much does Kōwhai have left to cover packaging, staff and its other costs?`,
+      left,
+      `Commission: ${$$(order)} × ${Math.round(com * 100)}% = ${$(r2(order * com))}. Ingredients: ${$$(order)} × 30% = ${$(r2(order * ing))}. Left: ${$$(order)} − ${$(r2(order * com))} − ${$(r2(order * ing))} = **${$(left)}**, against ${$(r2(order * (1 - ing)))} for the same food eaten in. Kōwhai pays that because the app has the customers: the network effect.`,
+    );
+  },
+};
+
+const LAW = [
+  ["Two cafés agree to charge the same price for flat whites.", "Illegal: a cartel (price fixing)", "Agreeing prices with a rival is cartel conduct."],
+  ["A café raises its prices after seeing a rival raise theirs, without any contact.", "Legal: deciding your own prices", "Following a rival's public prices isn't an agreement."],
+  ["Two builders agree who will put in the lowest bid for each council job.", "Illegal: a cartel (bid rigging)", "Rigging bids is one of the core kinds of cartel conduct."],
+  ["A firm becomes the biggest in its market by offering better products.", "Legal: being big isn't an offence", "The law targets conduct and mergers, not size or success."],
+  ["Two bakeries agree that one supplies the north of the city and the other the south.", "Illegal: a cartel (market sharing)", "Sharing out customers or areas is cartel conduct."],
+  ["A dominant supplier refuses to supply a small rival, to drive it out of business.", "Possibly illegal: misuse of market power", "A firm with substantial market power can't use it to harm competition."],
+  ["One of three cafés on a strip buys out a second.", "Could be reviewed: a merger that may lessen competition", "Regulators can block mergers that substantially lessen competition."],
+] as const;
+
+const competitionLaw: Drill = {
+  key: "econ-competition-law", title: "Legal or not?", icon: "🏛️", part: 5, group: "classify", length: 6, learn: learn("competition", "competition-policy"),
+  blurb: "Spot cartels, mergers and legal competition.",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, LAW);
+    const wrong = shuffle(rng, [...new Set(LAW.map((l) => l[1]))].filter((x) => x !== right)).slice(0, 3);
+    return mc(rng, right, wrong, `${s} Under competition law, which is it?`, `**${right}.** ${why}`);
+  },
+};
+
 export const ECON_DRILLS: Drill[] = [
   opportunityCost, margin, incentives, cause, positiveNormative, badge,
   shiftOrMove, shiftDirection, equilibriumDrill, elasticityDrill, revenueDrill, surplusDrill, incidenceDrill, priceControls, tariffDrill,
   diminishing, costsDrill, profitMax, economicProfit, sunk, makeOrBuy, scale, entry,
+  bias, infoProblem, lemons,
+  structure, monopolyDrill, dominantDrill, repeated, priceDiscrimination, platform, competitionLaw,
 ];
 export const ECON_DRILL_MAP: Record<string, Drill> = Object.fromEntries(ECON_DRILLS.map((d) => [d.key, d]));

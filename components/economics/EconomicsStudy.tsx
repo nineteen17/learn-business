@@ -13,6 +13,10 @@ export const ECON_TOPICS: Record<EconCategory, { icon: string; title: string; ab
   welfare: { icon: "🎁", title: "Surplus, taxes, price rules and trade", about: "Consumer and producer surplus, deadweight loss, who pays a tax, price controls, tariffs." },
   costs: { icon: "🏭", title: "Production and costs", about: "Short and long run, diminishing returns, fixed, variable, average and marginal cost, scale." },
   profit: { icon: "💰", title: "Profit and competition", about: "Economic vs accounting profit, MR = MC, sunk costs, make or buy, entry and exit." },
+  behaviour: { icon: "🧩", title: "How people decide", about: "Anchoring, loss aversion, defaults, present bias, mental accounting, nudges." },
+  information: { icon: "🔍", title: "Hidden information", about: "Asymmetric information, adverse selection, moral hazard, signalling and screening, principal and agent." },
+  structures: { icon: "🏪", title: "Market structures", about: "Perfect competition, monopoly, monopolistic competition, oligopoly." },
+  strategy: { icon: "♟️", title: "Strategy and competition policy", about: "Game theory, the prisoner's dilemma, price discrimination, platforms, cartels and mergers." },
 };
 
 /** economics' deck: its own save keys, so its progress is separate from Accounting's */
@@ -24,7 +28,7 @@ export const ECON_DECK = makeDeck({
   glossary: ECON_GLOSSARY,
   topics: ECON_TOPICS,
   topicOrder: Object.keys(ECON_TOPICS),
-  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms" },
+  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

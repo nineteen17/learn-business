@@ -5,6 +5,7 @@ import { MarketSandbox } from "./MarketSandbox";
 import { ElasticityLab } from "./ElasticityLab";
 import { CostCurves } from "./CostCurves";
 import { BaristaProduct, MarginalHour, TariffGraph } from "./SmallTools";
+import { CafeGame, LemonsMarket, MonopolyGraph } from "./StrategyTools";
 
 /** the interactive model for a topic page */
 export function TopicInteractive({ kind }: { kind: Exclude<Interactive, "badges"> }) {
@@ -21,5 +22,8 @@ export function TopicInteractive({ kind }: { kind: Exclude<Interactive, "badges"
     case "marginal-hour": return <MarginalHour />;
     case "baristas": return <BaristaProduct />;
     case "tariff": return <TariffGraph />;
+    case "lemons": return <LemonsMarket />;
+    case "monopoly": return <MonopolyGraph />;
+    case "game": return <CafeGame />;
   }
 }
