@@ -19,6 +19,10 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-02
 
+### 🐛 Management header fixed
+
+- Adding "8 · Strategy" made the Management nav wrap onto a second line on wide screens. Part 6's nav label is now "6 · KPIs", and nav links in every course have slightly less padding and never break mid-label, so the row fits on one line from 1280px up (checked at 1280 and 1536px, Management and Economics).
+
 ### 🧭 Management, phase 5: Part 8 (planning and strategy). The course is complete
 
 9 more topics, so Management now has 57 in eight Parts; 5 have a tool.

@@ -22,7 +22,7 @@ export function NavLinks({ links: LINKS, home }: { links: NavLink[]; home: NavLi
   }, [open]);
   const current = LINKS.find((l) => path.startsWith(l.href));
   const linkCls = (href: string) =>
-    cx("rounded-lg px-3 py-1.5 font-medium transition", path.startsWith(href) ? "bg-ink text-white" : "text-stone-700 hover:bg-stone-200/60");
+    cx("whitespace-nowrap rounded-lg px-2.5 py-1.5 font-medium transition", path.startsWith(href) ? "bg-ink text-white" : "text-stone-700 hover:bg-stone-200/60");
 
   return (
     <>
