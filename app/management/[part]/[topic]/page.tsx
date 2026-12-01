@@ -62,6 +62,11 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   turnover: { what: "Every cost of replacing a barista like Leo, item by item, against what he earned and what a pay rise would cost.", terms: ["cost-of-turnover", "staff-turnover"] },
   hiring: { what: "How well five hiring methods predict job performance: the classic 1998 estimates and the 2022 revision.", terms: ["predictive-validity", "structured-interview", "work-sample"] },
   training: { what: "A training session's cost up front, the weekly saving from fewer remade drinks, and when it pays back.", terms: ["onboarding"] },
+  "five-forces": { what: "Kōwhai's street rated on each of the five forces, and how the picture changes for the only café in a small town.", terms: ["five-forces"] },
+  growth: { what: "Three ways for Kōwhai to grow: the extra profit at each level of extra sales, the break-even, the payback, and what happens at half the forecast.", terms: ["contribution-margin-ratio", "cost-volume-profit"] },
+  scenarios: { what: "Year 3 under three stories, starting from year 2's actual results, and the risk register sorted by score.", terms: ["scenario-planning", "risk-register", "margin-of-safety"] },
+  survival: { what: "Stats NZ's survival rates for NZ businesses born in 2015: hospitality against all industries, year by year.", terms: ["business-survival-rate"] },
+  "fad-check": { what: "Six checks for any new management idea, tried on four examples: how many it passes, and how big a bet it deserves.", terms: ["management-fad"] },
 };
 
 export default function Page({ params }: PageProps<"/management/[part]/[topic]">) {

@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phases 1–4 (Parts 1–7) are built (below); next is phase 5: Part 8, planning and strategy (business models, competitive strategy, the five forces, growth, risk, why small businesses fail) and "How to spot a management fad".
+- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below). Next in the plan of courses: 💰 Business finance.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,22 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 🧭 Management, phase 5: Part 8 (planning and strategy). The course is complete
+
+9 more topics, so Management now has 57 in eight Parts; 5 have a tool.
+
+- **Mission, goals and plans** (🟢 / 🟡): how a mission, goals, plans and measures connect, with Kōwhai's plan for year 3. A meta-analysis (Brinckmann et al., 2010) finds business planning helps small firms, but modestly, and less for brand-new ones.
+- **The business model** (🟢): Kōwhai on one page, and the two weak points it shows (the lease, and Mia's skill on the machine).
+- **Competitive strategy** (🟢 / 🔴): Porter's cost, difference and focus. His claim that firms "stuck in the middle" do worse wasn't supported when the studies were combined (Campbell-Hunt, 2000).
+- **The five forces** (🟢): a tool rates Kōwhai's street on each force, against the only café in a small town; links to Economics' market structures.
+- **SWOT and other frameworks** (🔴): a study of company SWOTs found long, vague lists nobody used (Hill & Westbrook, 1997). Shows how to do a short one with actions, owners and dates.
+- **Growth** (🟢): a tool for more catering, wholesale baking and a second site, each with its break-even, payback and result at half the forecast. Catering pays back in about 1.4 years; wholesale baking loses money at its forecast; the second site needs 78% of its hoped-for sales just to break even.
+- **Risk and scenarios** (🟢): three year-3 scenarios from year 2's actual books (sales $470,400, a 68.7% margin, $251,386 of fixed costs, profit $72,111), and a risk register sorted by score. The busy year earns slightly less than the steady one, because the extra sales need another barista.
+- **Why small businesses fail (and survive)** (🟡): Stats NZ's survival rates (business demography at February 2025, Table 11). Of NZ businesses born in 2015, 44% were operating after five years and 27% after ten; hospitality 40% and 23%. And closing isn't always failing (Headd, 2003).
+- **How to spot a management fad** (🟡): six checks for any new idea, tried in a tool on four examples. Firms associated with popular techniques were more admired and paid their bosses more, but didn't perform better (Staw & Epstein, 2000).
+- 11 glossary terms (106 in all, in a new "Planning and strategy" study topic) and 8 drills (52 in all): mission, goal, plan or measure; which box of the business model; cost, difference or focus; which force; which check fails; a scenario's profit; a growth option; and survival rates.
+- Every DOI was checked to resolve, and the Stats NZ figures were read from Stats NZ's own workbook. 414 tests.
 
 ### 🧭 Management, phase 4: Parts 6–7 (measuring performance; people)
 

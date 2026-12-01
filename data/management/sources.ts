@@ -77,6 +77,46 @@ export const SOURCES = {
     title: "OpenStax, Organizational Behavior, 8.5 \"Individual and Group Incentive Plans\"",
     url: "https://openstax.org/books/organizational-behavior/pages/8-5-individual-and-group-incentive-plans",
   },
+  osmSwot: {
+    kind: "textbook",
+    title: "OpenStax, Principles of Management, 8.2 \"Using SWOT for Strategic Analysis\"",
+    url: "https://openstax.org/books/principles-management/pages/8-2-using-swot-for-strategic-analysis",
+  },
+  osmFiveForces: {
+    kind: "textbook",
+    title: "OpenStax, Principles of Management, 8.4 \"A Firm's Micro Environment: Porter's Five Forces\"",
+    url: "https://openstax.org/books/principles-management/pages/8-4-a-firms-micro-environment-porters-five-forces",
+  },
+  osmCompetitive: {
+    kind: "textbook",
+    title: "OpenStax, Principles of Management, 8.6 \"Competition, Strategy, and Competitive Advantage\"",
+    url: "https://openstax.org/books/principles-management/pages/8-6-competition-strategy-and-competitive-advantage",
+  },
+  osmMission: {
+    kind: "textbook",
+    title: "OpenStax, Principles of Management, 9.2 \"Firm Vision and Mission\"",
+    url: "https://openstax.org/books/principles-management/pages/9-2-firm-vision-and-mission",
+  },
+  osmPlanning: {
+    kind: "textbook",
+    title: "OpenStax, Principles of Management, 17.1 \"Is Planning Important?\"",
+    url: "https://openstax.org/books/principles-management/pages/17-1-is-planning-important",
+  },
+  oseModel: {
+    kind: "textbook",
+    title: "OpenStax, Entrepreneurship, 11.2 \"Designing the Business Model\"",
+    url: "https://openstax.org/books/entrepreneurship/pages/11-2-designing-the-business-model",
+  },
+  oseGrowth: {
+    kind: "textbook",
+    title: "OpenStax, Entrepreneurship, 10.5 \"Growth: Signs, Pains, and Cautions\"",
+    url: "https://openstax.org/books/entrepreneurship/pages/10-5-growth-signs-pains-and-cautions",
+  },
+  oseRisk: {
+    kind: "textbook",
+    title: "OpenStax, Entrepreneurship, 13.7 \"Mitigating and Managing Risks\"",
+    url: "https://openstax.org/books/entrepreneurship/pages/13-7-mitigating-and-managing-risks",
+  },
   druryBudgeting: {
     kind: "textbook",
     title: "Drury, Management and Cost Accounting (Cengage), the chapters on budgeting: incremental, zero-based and activity-based budgeting, and rolling budgets",
@@ -318,6 +358,46 @@ export const SOURCES = {
     title: "Barrick & Mount (1991), \"The Big Five Personality Dimensions and Job Performance: A Meta-Analysis\", Personnel Psychology 44(1), 1–26",
     url: "https://doi.org/10.1111/j.1744-6570.1991.tb00688.x",
     finding: "Of the Big Five personality traits, conscientiousness was the one consistent (if modest) predictor of job performance across job types.",
+  },
+  porterStrategy: {
+    kind: "original",
+    title: "Porter (1979), \"How Competitive Forces Shape Strategy\", Harvard Business Review 57(2), 137–145; and Porter (1980), Competitive Strategy (Free Press)",
+  },
+  brinckmannPlanning: {
+    kind: "review",
+    title: "Brinckmann, Grichnik & Kapsa (2010), \"Should entrepreneurs plan or just storm the castle? A meta-analysis on contextual factors impacting the business planning–performance relationship in small firms\", Journal of Business Venturing 25(1), 24–40",
+    url: "https://doi.org/10.1016/j.jbusvent.2008.10.007",
+    finding: "A meta-analysis of small firms: business planning is positively related to performance, but modestly, and the link depends on the setting (it is weaker for brand-new firms than established ones, and varies with the culture). The authors suggest combining planning with learning as you go.",
+  },
+  campbellHuntStrategy: {
+    kind: "review",
+    title: "Campbell-Hunt (2000), \"What have we learned about generic competitive strategy? A meta-analysis\", Strategic Management Journal 21(2), 127–154",
+    url: "https://doi.org/10.1002/(SICI)1097-0266(200002)21:2%3C127::AID-SMJ75%3E3.0.CO;2-1",
+    finding: "Cost and differentiation do describe how firms compete, but the prediction that firms must pick one or perform worse ('stuck in the middle') was not supported by the combined studies.",
+  },
+  hillWestbrookSwot: {
+    kind: "study",
+    title: "Hill & Westbrook (1997), \"SWOT analysis: It's time for a product recall\", Long Range Planning 30(1), 46–52",
+    url: "https://doi.org/10.1016/S0024-6301(96)00095-7",
+    finding: "Over 20 UK manufacturers' SWOT analyses, made with 14 consulting firms: long lists (over 40 factors on average), vague descriptions, no priorities and no checking, and nobody used the results in the later stages of planning.",
+  },
+  stawBandwagons: {
+    kind: "study",
+    title: "Staw & Epstein (2000), \"What Bandwagons Bring: Effects of Popular Management Techniques on Corporate Performance, Reputation, and CEO Pay\", Administrative Science Quarterly 45(3), 523–556",
+    url: "https://doi.org/10.2307/2667108",
+    finding: "Large US firms associated with popular techniques (quality programmes, empowerment, teams) did not perform better economically, but they were more admired, rated as better managed, and paid their chief executives more.",
+  },
+  statsNzSurvival: {
+    kind: "survey",
+    title: "Stats NZ, New Zealand business demography statistics: At February 2025, Table 11 (survival rates of enterprise births by industry)",
+    url: "https://www.stats.govt.nz/information-releases/new-zealand-business-demography-statistics-at-february-2025/",
+    finding: "Of New Zealand enterprises born in 2015, 84% were still operating a year later, 44% after five years and 27% after ten (provisional). In accommodation and food services: 86%, 40% and 23%.",
+  },
+  headdClosure: {
+    kind: "study",
+    title: "Headd (2003), \"Redefining Business Success: Distinguishing Between Closure and Failure\", Small Business Economics 21(1), 51–61",
+    url: "https://doi.org/10.1023/A:1024433630958",
+    finding: "US Census data: about half of new employer firms survived beyond four years, and about a third of the owners of closed businesses said the business was successful when it closed. Closure isn't the same as failure.",
   },
   kasavanaSmith: { kind: "original", title: "Kasavana & Smith (1982), Menu Engineering: A Practical Guide to Menu Analysis (Hospitality Publications)" },
   kaplanAnderson: {

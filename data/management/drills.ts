@@ -5,6 +5,7 @@
 import { $, $$, int, mc, num, pick, r2, shuffle, type Drill, type Rng } from "@/data/study/core";
 import { ALL_TOPICS, topicHref } from "./course";
 import { menuMatrix, type MenuClass } from "@/lib/management/costing";
+import { SURVIVAL } from "./strategy";
 
 export const MGMT_DRILL_GROUPS = {
   calculate: { title: "Work it out", blurb: "Type the answer. The working is shown afterwards." },
@@ -765,6 +766,137 @@ const claimCheck: Drill = {
   make: (rng) => fromBank(rng, CLAIMS, ["🟡 Works, with caveats", "🔴 Contested or unsupported"], (s) => `Which badge fits this claim? **${s}.**`),
 };
 
+/* ───────────── Part 8 ───────────── */
+
+const PLAN_LEVELS = [
+  ["Good coffee and simple fresh food, fast, for the people who work and live on the street", "Mission", "What the business is for, in a sentence: no number, no date."],
+  ["Sales of $490,000 in year 3, with prime cost under 68%", "Goal", "A specific, measurable result for a period."],
+  ["Average wait at 8am under 3 minutes by June", "Goal", "A measurable result to reach by a date."],
+  ["A new lunch menu in March, and a second barista on Saturday mornings", "Plan", "Actions that should get to the goals."],
+  ["Negotiate a right of renewal on the lease this year", "Plan", "An action, with a time, to deal with a risk."],
+  ["The weekly dashboard of customers a day, average spend and wage cost %", "Measure", "The numbers that show whether the plan is working."],
+  ["Comparing each month's actual results with the budget", "Measure", "Budget against actual checks progress (Part 4)."],
+] as const;
+
+const planLevel: Drill = {
+  key: "mgmt-plan-level", title: "Mission, goal, plan or measure?", icon: "🗺️", part: 8, group: "classify", length: 6, learn: learn("strategy", "mission-and-plans"),
+  blurb: "Where does each statement sit in the plan?",
+  make: (rng) => fromBank(rng, PLAN_LEVELS, ["Mission", "Goal", "Plan", "Measure"], (s) => `In Kōwhai's plan, what is this? **${s}**`),
+};
+
+const MODEL_BOXES = [
+  ["Office workers on weekday mornings and families at weekend brunch", "Customers", "Who pays."],
+  ["Good coffee, fast, in the morning rush", "What they get", "Why customers choose Kōwhai: the value proposition."],
+  ["Foot traffic, Google reviews and word of mouth", "How they're reached", "The channels that bring customers in."],
+  ["Café sales and catering, keeping about 69c of each dollar after ingredients and card fees", "How it makes money", "The revenue and the margin on it."],
+  ["The lease on a good street, the espresso machine and skilled baristas", "What it needs", "The key resources and people."],
+  ["Wages, rent, power and depreciation, mostly fixed", "What it costs", "The cost structure (Part 1)."],
+  ["Local businesses ordering platters for meetings", "Customers", "A second customer group, with different needs."],
+] as const;
+
+const businessModelDrill: Drill = {
+  key: "mgmt-business-model", title: "Which box?", icon: "🧩", part: 8, group: "classify", length: 6, learn: learn("strategy", "business-model"),
+  blurb: "Place each part of Kōwhai's business model.",
+  make: (rng) => fromBank(rng, MODEL_BOXES, ["Customers", "What they get", "How they're reached", "How it makes money", "What it needs", "What it costs"], (s) => `Which box of the [[business-model|business model]] is this? **${s}**`),
+};
+
+const STRATEGIES = [
+  ["A coffee cart with no seating, one person and a $3.50 flat white", "Cost leadership", "Lower costs than rivals let it charge less."],
+  ["A café roasting its own single-origin beans, at $6.50 a cup", "Differentiation", "Something customers value and pay more for, across a broad market."],
+  ["A fully vegan café for the city's vegans", "Focus", "Aimed at one narrow group."],
+  ["A café serving only the staff of one office park", "Focus", "A narrow market served well."],
+  ["A café chain buying in bulk and running lean rosters to undercut everyone", "Cost leadership", "Competing by having the lowest costs."],
+  ["A café known for the best brunch in town, with queues on Sundays", "Differentiation", "A difference customers will pay and wait for."],
+] as const;
+
+const strategyDrill: Drill = {
+  key: "mgmt-generic-strategy", title: "Cost, difference or focus?", icon: "♟️", part: 8, group: "classify", length: 5, learn: learn("strategy", "competitive-strategy"),
+  blurb: "Which of Porter's generic strategies is each café following?",
+  make: (rng) => fromBank(rng, STRATEGIES, ["Cost leadership", "Differentiation", "Focus"], (s) => `Which [[generic-strategies|generic strategy]]? **${s}**`),
+};
+
+const FORCE_BANK = [
+  ["Three other cafés within 300 metres cut their prices", "Rivalry", "Existing competitors fighting on price."],
+  ["A new café is fitting out across the road", "New entrants", "A business joining the market; easy because barriers to entry are low."],
+  ["The office upstairs installs a bean-to-cup coffee machine", "Substitutes", "A different product doing the same job."],
+  ["A big office asks for 20% off its weekly catering order, or it'll go elsewhere", "Buyers' power", "A large customer pushing the price down."],
+  ["The landlord raises the rent at review, knowing a move would cost the fit-out", "Suppliers' power", "A supplier that's hard to replace can push its price up."],
+  ["The only local dairy raises milk prices 15%", "Suppliers' power", "Few alternatives give the supplier power."],
+  ["Supermarkets start selling cold brew for $3", "Substitutes", "Another product meeting the same need."],
+] as const;
+
+const forcesDrill: Drill = {
+  key: "mgmt-five-forces", title: "Which force?", icon: "🖐️", part: 8, group: "classify", length: 6, learn: learn("strategy", "five-forces"),
+  blurb: "Name the force behind each pressure on Kōwhai's profits.",
+  make: (rng) => fromBank(rng, FORCE_BANK, ["Rivalry", "New entrants", "Substitutes", "Buyers' power", "Suppliers' power"], (s) => `Which of the [[five-forces|five forces]] is this? **${s}**`),
+};
+
+const FAD_BANK = [
+  ["Twelve cafés say the system transformed their business", "What's the evidence?", "Testimonials are chosen because they worked; there's no comparison with cafés that didn't adopt it."],
+  ["The only study of the method was paid for by the company selling it", "Who's selling it?", "The source profits if you believe it."],
+  ["It \"works for any business, any size, anywhere\"", "Does it claim to work everywhere?", "Real effects usually depend on the setting."],
+  ["Nobody can explain how a new mission poster would change the 8am queue", "Is there a plausible reason it would work here?", "If you can't say how it changes what happens, it probably won't."],
+  ["It needs a $15,000 system and a year's contract before you can see results", "What does it cost to try, and can you undo it?", "Expensive and hard to reverse: no way to try it small."],
+  ["Six months in, nobody can say whether it helped, because nothing was measured before", "How will you know if it worked?", "Decide the measure, and record the 'before', at the start."],
+] as const;
+
+const fadDrill: Drill = {
+  key: "mgmt-fad-check", title: "Which check fails?", icon: "🔎", part: 8, group: "classify", length: 6, learn: learn("strategy", "spotting-fads"),
+  blurb: "A new idea sounds great. Which of the six checks does it fail?",
+  make: (rng) => fromBank(rng, FAD_BANK, FAD_BANK.map((f) => f[1]), (s) => `Spotting a [[management-fad|fad]]: **${s}.** Which check does it fail?`),
+};
+
+const scenarioDrill: Drill = {
+  key: "mgmt-scenario", title: "A scenario's profit", icon: "🌦️", part: 8, group: "calculate", learn: learn("strategy", "risk-and-scenarios"),
+  blurb: "Sales change, margin change: what's the profit in this scenario?",
+  make: (rng) => {
+    const sales = int(rng, 40, 60) * 10_000;
+    const ratio = int(rng, 60, 72);
+    const fixed = Math.round((sales * ratio) / 100 * int(rng, 75, 90) / 100 / 1000) * 1000;
+    const change = pick(rng, [-15, -10, -8, -5, 5, 8, 10]);
+    const pts = change < 0 ? pick(rng, [0, -1, -2]) : 0;
+    const newSales = sales * (1 + change / 100);
+    const newRatio = ratio + pts;
+    const ans = Math.round((newSales * newRatio) / 100 - fixed);
+    return num(`A café's sales last year were **${$$(sales)}**, with a contribution margin of **${ratio}%** and fixed costs of **${$$(fixed)}**. In a scenario, sales ${change < 0 ? "fall" : "rise"} **${Math.abs(change)}%**${pts ? ` and the margin falls **${-pts} points** to ${newRatio}%` : ""}, and fixed costs stay the same. What's the profit in this [[scenario-planning|scenario]]?`, ans,
+      `Sales: ${$$(sales)} × ${(1 + change / 100).toFixed(2)} = ${$$(newSales)}. Contribution: ${$$(newSales)} × ${newRatio}% = ${$$(r2((newSales * newRatio) / 100))}. Profit = contribution − fixed costs = ${$$(r2((newSales * newRatio) / 100))} − ${$$(fixed)} = **${$$(ans)}**.`, { tolerance: 1 });
+  },
+};
+
+const growthDrill: Drill = {
+  key: "mgmt-growth", title: "A growth option", icon: "🌱", part: 8, group: "calculate", learn: learn("strategy", "growth"),
+  blurb: "Break-even sales and payback for a way to grow.",
+  make: (rng) => {
+    const ratio = int(rng, 40, 70);
+    const fixed = int(rng, 8, 40) * 1000;
+    const invest = int(rng, 5, 30) * 1000;
+    const breakEven = Math.round(fixed / (ratio / 100));
+    if (rng() < 0.5) {
+      return num(`Kōwhai is thinking about a new line of business. The extra sales would earn a contribution margin of **${ratio}%**, and it would add **${$$(fixed)}** a year of fixed costs. What extra sales a year would it need to break even?`, breakEven,
+        `Break-even = extra fixed costs ÷ contribution margin = ${$$(fixed)} ÷ ${ratio}% = **${$$(breakEven)}** of extra sales a year.`, { tolerance: 2 });
+    }
+    const sales = breakEven + int(rng, 5, 30) * 1000;
+    const profit = (sales * ratio) / 100 - fixed;
+    const ans = p1(invest / profit);
+    return num(`A growth option needs **${$$(invest)}** up front. It would bring **${$$(sales)}** of extra sales a year at a **${ratio}%** contribution margin, and **${$$(fixed)}** a year of extra fixed costs. How many years would it take to pay back the money up front? (To one decimal place.)`, ans,
+      `Extra profit: ${$$(sales)} × ${ratio}% − ${$$(fixed)} = ${$(r2(profit))} a year. Payback = ${$$(invest)} ÷ ${$(r2(profit))} = **${ans.toFixed(1)} years**.`, { unit: "", tolerance: 0.1, hint: "Years, one decimal place" });
+  },
+};
+
+const survivalDrill: Drill = {
+  key: "mgmt-survival", title: "Survival rates", icon: "🏁", part: 8, group: "calculate", learn: learn("strategy", "business-survival"),
+  blurb: "Turn Stats NZ's survival rates into numbers of businesses.",
+  make: (rng) => {
+    const which = rng() < 0.5 ? "hospitality" : "all";
+    const n = pick(rng, [200, 300, 400, 500, 1000]);
+    const a = int(rng, 1, 5), b = a + int(rng, 2, 5);
+    const ra = SURVIVAL[which][a - 1], rb = SURVIVAL[which][b - 1];
+    const ans = Math.round((n * (ra - rb)) / 100);
+    return num(`Stats NZ's [[business-survival-rate|survival rates]] for ${which === "hospitality" ? "accommodation and food businesses" : "all NZ businesses"} born in 2015: **${ra}%** were still operating after **${a} year${a === 1 ? "" : "s"}**, and **${rb}%** after **${b} years**. Out of **${n}** such businesses starting together, how many would you expect to close between year ${a} and year ${b}?`, ans,
+      `Still operating after ${a}: ${n} × ${ra}% = ${(n * ra) / 100}. After ${b}: ${n} × ${rb}% = ${(n * rb) / 100}. Closed in between: **${ans}**. (Some of them will have been sold or wound up successfully, not failed.)`, { unit: "", tolerance: 1, hint: "A whole number of businesses" });
+  },
+};
+
 export const MGMT_DRILLS: Drill[] = [
   finOrMgmt, costType, highLowDrill, contributionDrill, directIndirect, relevant,
   foodCost, abc, jobQuoteDrill, markupMargin, priceTarget, menuClass, discount, appOrderDrill,
@@ -772,6 +904,7 @@ export const MGMT_DRILLS: Drill[] = [
   budgetApproach, flexDrill, volumeDrill, materialDrill, budgetGames,
   forecastDrill, rosterDrill, breaksDrill, queueDrill, parDrill, eoqDrill, usageDrill, earlyPayDrill, valueStep,
   leadLag, primeCostDrill, goodhartDrill, npsDrill, turnoverDrill, hiringDrill, trainingDrill, incentiveDrill, claimCheck,
+  planLevel, businessModelDrill, strategyDrill, forcesDrill, fadDrill, scenarioDrill, growthDrill, survivalDrill,
 ];
 
 export const MGMT_DRILL_MAP: Record<string, Drill> = Object.fromEntries(MGMT_DRILLS.map((d) => [d.key, d]));

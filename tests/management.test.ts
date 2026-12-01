@@ -10,6 +10,8 @@ import * as F from "@/data/management/figures";
 import { allocate, appOrder, extraSalesNeeded, highLow, jobQuote, leastSquares, menuMatrix, priceForTarget } from "@/lib/management/costing";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
 import * as D from "@/data/management/decisions";
+import * as S from "@/data/management/strategy";
+import { STATIC } from "@/data/management/budgets";
 import * as BG from "@/data/management/budgets";
 import { cvp, makeOrBuy, materialVariances, mixRatio, rankByLimit, specialOrder } from "@/lib/management/decisions";
 import { GLOSSARY_MAP } from "@/data/glossary";
@@ -360,10 +362,39 @@ describe("management: badges and sources", () => {
   });
 });
 
+describe("management: Part 8, planning and strategy", () => {
+  it("splits year 2's actual results into variable and fixed, and the profit adds back", () => {
+    expect(S.Y2.sales).toBe(STATIC.actual.revenue);
+    expect(S.Y2.sales * S.Y2.ratio - S.Y2.fixed + S.Y2.otherIncome).toBeCloseTo(STATIC.actual.profitBeforeTax, 2);
+    expect(S.Y2.profit).toBeCloseTo(72_111.25, 2);
+  });
+  it("scenarios: the downturn still makes a profit, and the busy year earns less than the steady one", () => {
+    const [down, base, up] = S.SCENARIOS.map(S.scenarioResult);
+    expect(down.profit).toBeGreaterThan(0);
+    expect(down.profit).toBeLessThan(base.profit);
+    expect(up.profit).toBeLessThan(base.profit);
+    expect(base.profit).toBeCloseTo(base.sales * base.ratio - base.fixed, 6);
+  });
+  it("growth: catering pays back fastest; wholesale loses money at its forecast", () => {
+    const [cat, whole, second] = S.GROWTH.map((g) => S.growthResult(g, g.sales.start));
+    expect(cat.payback).toBeLessThan(second.payback);
+    expect(whole.profit).toBeLessThan(0);
+    expect(whole.payback).toBe(Infinity);
+    expect(S.growthResult(S.GROWTH[2], S.GROWTH[2].sales.start / 2).profit).toBeLessThan(0);
+  });
+  it("survival rates fall year by year, from Stats NZ's table", () => {
+    for (const k of ["hospitality", "all"] as const) {
+      expect(S.SURVIVAL[k]).toHaveLength(10);
+      S.SURVIVAL[k].slice(1).forEach((v, i) => expect(v).toBeLessThan(S.SURVIVAL[k][i]));
+    }
+    expect([S.SURVIVAL.all[4], S.SURVIVAL.all[9], S.SURVIVAL.hospitality[4], S.SURVIVAL.hospitality[9]]).toEqual([44, 27, 40, 23]);
+  });
+});
+
 describe("management: content", () => {
-  it("has Parts 1–7 built and Part 8 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8, 6, 7]);
-    expect(LATER_PARTS.map((p) => p.n)).toEqual([8]);
+  it("has all eight Parts built", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8, 6, 7, 9]);
+    expect(LATER_PARTS).toEqual([]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {

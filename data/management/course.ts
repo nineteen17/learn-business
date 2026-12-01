@@ -1,6 +1,6 @@
 /**
  * The Management course: its Parts, topics and evidence badges. Plan: docs/MANAGEMENT.md.
- * Built so far: Parts 1–4 (phases 1–2); Parts 5–8 are listed as "on the way".
+ * All eight Parts are built (phases 1–5).
  */
 import { SOURCES, type SourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
@@ -10,6 +10,7 @@ import { TOPICS_4 } from "./topics4";
 import { TOPICS_5 } from "./topics5";
 import { TOPICS_6 } from "./topics6";
 import { TOPICS_7 } from "./topics7";
+import { TOPICS_8 } from "./topics8";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -31,7 +32,8 @@ export type Interactive =
   | "cvp" | "sales-mix" | "leverage" | "special-order" | "make-or-buy" | "keep-or-drop" | "bottleneck"
   | "master-budget" | "flex" | "waterfall" | "standard-cost"
   | "demand" | "roster" | "queue" | "stock" | "stocktake" | "supplier" | "process"
-  | "dashboard" | "prime-cost" | "goodhart" | "nps" | "turnover" | "hiring" | "training";
+  | "dashboard" | "prime-cost" | "goodhart" | "nps" | "turnover" | "hiring" | "training"
+  | "five-forces" | "growth" | "scenarios" | "survival" | "fad-check";
 
 export interface Topic {
   slug: string;
@@ -67,12 +69,11 @@ export const PARTS: Part[] = [
   { n: 5, slug: "operations", title: "Operations: rosters, queues and stock", icon: "📦", blurb: "Forecasting demand by the hour, rosters and labour cost, stable schedules, queues, par levels and reorder points, waste and suppliers, and lean.", topics: TOPICS_5 },
   { n: 6, slug: "performance", title: "Measuring performance", icon: "📈", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, the balanced scorecard, and customer measures.", topics: TOPICS_6 },
   { n: 7, slug: "people", title: "People", icon: "🧑‍🍳", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback, management practices, and popular theories with weak evidence.", topics: TOPICS_7 },
+  { n: 8, slug: "strategy", title: "Planning and strategy", icon: "🧭", blurb: "Mission and plans, the business model, competitive strategy, the five forces, SWOT, growth, risk and scenarios, why small businesses fail, and spotting a management fad.", topics: TOPICS_8 },
 ];
 
 /** the Parts still to come (docs/MANAGEMENT.md), shown on the course home */
-export const LATER_PARTS = [
-  { n: 8, title: "Planning and strategy", icon: "🧭", blurb: "Business models, competitive strategy, the five forces, growth, risk, why small businesses fail, and spotting a management fad." },
-];
+export const LATER_PARTS: { n: number; title: string; icon: string; blurb: string }[] = [];
 
 export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));
 export const topicHref = (part: Part, t: Topic) => `/management/${part.slug}/${t.slug}`;

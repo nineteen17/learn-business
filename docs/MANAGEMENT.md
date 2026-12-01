@@ -1,6 +1,6 @@
 # Plan: 🧭 Management (course 3)
 
-Status: **phases 1–4 built** (framework and Parts 1–4 on 2026-12-01, Parts 5–7 on 2026-12-02). Next: phase 5, Part 8 (planning and strategy, and how to spot a management fad).
+Status: **all five phases built** (framework and Parts 1–4 on 2026-12-01, Parts 5–8 on 2026-12-02).
 
 ## Why
 
@@ -231,5 +231,13 @@ As in Economics: a Management glossary (its own study topics, linking to Account
 - Figures: `data/management/performance.ts`. From the books: monthly sales, purchases (31% of sales each month), staff cost, the owners' salaries, hours worked, Leo's hours and rate; the year's prime cost split adds back to the books' profit exactly (tested). Assumed and labelled: the average order, a regular's visits, the hiring and training figures, and the remake rates.
 - Tools: `components/management/PeopleTools.tsx` (7): the weekly KPI dashboard, prime cost, Goodhart's law (five targets, gamed and honest), NPS, the cost of replacing Leo, hiring methods (1998 against 2022), and training payback.
 - Pay and incentives, goals and feedback, management practices and the popular theories have no tool; their drills sort claims by evidence badge.
+
+### Built in phase 5 (2026-12-02)
+
+- Topics: `topics8.ts` (Part 8, slug `strategy`, 9 topics); 11 glossary terms in a new study topic (strategy) and 8 drills.
+- Sources: OpenStax *Principles of Management* 8.2, 8.4, 8.6, 9.2 and 17.1, and *Entrepreneurship* 10.5, 11.2 and 13.7; Porter (original); and, for the 🟡 and 🔴 claims, Brinckmann et al. (2010) on planning, Campbell-Hunt (2000) on generic strategies, Hill & Westbrook (1997) on SWOT, Stats NZ's business demography (Table 11) and Headd (2003) on survival, and Staw & Epstein (2000) on management fashions. Every DOI was checked to resolve; the survival rates were read from Stats NZ's own workbook.
+- Figures: `data/management/strategy.ts`. From the books: year 2's actual results split into variable (cost of sales, merchant fees) and fixed, adding back to the books' profit (tested). From Stats NZ: the 2015 cohort's survival rates. Assumed and labelled: the scenarios, the growth options, the risk ratings and the five-forces ratings.
+- Tools: `components/management/StrategyTools.tsx` (5): the five forces, growth options, scenarios and the risk register, survival rates, and the fad check.
+- "How to spot a management fad" was planned without a badge; it has 🟡, because its one claim (fashion, not performance, drives adoption) cites a study.
 
 Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.

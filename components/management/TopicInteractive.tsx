@@ -7,6 +7,7 @@ import { BottleneckTool, CvpTool, KeepOrDropTool, LeverageTool, MakeOrBuyTool, S
 import { FlexTool, MasterBudgetTool, StandardCostTool, WaterfallTool } from "./BudgetTools";
 import { DemandTool, ProcessTool, QueueTool, RosterTool, StockTool, StocktakeTool, SupplierTool } from "./OperationsTools";
 import { DashboardTool, GoodhartTool, HiringTool, NpsTool, PrimeCostTool, TrainingTool, TurnoverTool } from "./PeopleTools";
+import { FadCheckTool, FiveForcesTool, GrowthTool, ScenariosTool, SurvivalTool } from "./StrategyTools";
 
 /** the interactive tool for a Management topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -47,5 +48,10 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "turnover": return <TurnoverTool />;
     case "hiring": return <HiringTool />;
     case "training": return <TrainingTool />;
+    case "five-forces": return <FiveForcesTool />;
+    case "growth": return <GrowthTool />;
+    case "scenarios": return <ScenariosTool />;
+    case "survival": return <SurvivalTool />;
+    case "fad-check": return <FadCheckTool />;
   }
 }

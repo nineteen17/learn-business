@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock" | "kpis" | "people";
+export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock" | "kpis" | "people" | "strategy";
 
 export interface MgmtTerm extends TermEntry {
   category: MgmtCategory;
@@ -19,6 +19,7 @@ const B = (p: string) => `/management/budgets/${p}`;
 const O = (p: string) => `/management/operations/${p}`;
 const K = (p: string) => `/management/performance/${p}`;
 const H = (p: string) => `/management/people/${p}`;
+const S = (p: string) => `/management/strategy/${p}`;
 
 export const MGMT_GLOSSARY: MgmtTerm[] = [
   /* ───────────── Part 1 ───────────── */
@@ -440,6 +441,54 @@ export const MGMT_GLOSSARY: MgmtTerm[] = [
   { key: "maslows-hierarchy", term: "Maslow's hierarchy of needs", category: "people", level: "reference", part: 7, href: H("weak-theories"),
     short: "A pyramid of needs, from physical to self-actualisation, met in order; widely taught but little supported by tests.",
     body: "Reviews of the studies that tested it found little evidence for the ranking or the order." },
+  { key: "mission-statement", term: "Mission statement", category: "strategy", level: "working", part: 8, href: S("mission-and-plans"),
+    short: "A sentence saying what the business is for: who it serves and how.",
+    body: "Useful when it helps choose between options; useless when it could belong to any business.",
+    example: "Kōwhai: good coffee and simple fresh food, fast, for the people who work and live on the street." },
+  { key: "business-plan", term: "Business plan", category: "strategy", level: "essential", part: 8, href: S("mission-and-plans"),
+    short: "A written plan for a business: its goals, how it will reach them, and forecasts of the numbers.",
+    body: "Planning is linked to better small-firm performance, but modestly; it works best treated as guesses to test and update.",
+    example: "Kōwhai's year 3 plan: sales up 4%, a lunch menu refresh, a right of renewal on the lease, and a quarterly review.",
+    mistake: "Writing it once for the bank and never looking at it again." },
+  { key: "business-model", term: "Business model", category: "strategy", level: "essential", part: 8, href: S("business-model"),
+    short: "How a business creates value for customers and earns money from it: customers, offer, channels, revenue, resources and costs.",
+    body: "Fits on a page. Writing it down shows what the business depends on.",
+    example: "Kōwhai: fast good coffee for office workers and brunch for weekenders; about 69c left from each dollar of sales; mostly fixed costs.",
+    mistake: "Describing the product but not why customers choose it, or leaving out the costs." },
+  { key: "generic-strategies", term: "Generic strategies", category: "strategy", level: "essential", part: 8, href: S("competitive-strategy"),
+    short: "Porter's ways to compete: lower cost than rivals, or a difference customers pay for, across a broad market or a narrow focus.",
+    body: "A useful description of how firms compete; the claim that you must pick only one is contested.",
+    example: "A coffee cart competes on cost; a specialty roaster's café on difference; a vegan café on focus.",
+    mistake: "Competing on price without lower costs." },
+  { key: "stuck-in-the-middle", term: "Stuck in the middle", category: "strategy", level: "reference", part: 8, href: S("competitive-strategy"),
+    short: "Porter's claim that firms which don't choose between low cost and differentiation perform worse.",
+    body: "A meta-analysis didn't support it: many successful firms keep costs tight and offer something different." },
+  { key: "five-forces", term: "Five forces", category: "strategy", level: "essential", part: 8, href: S("five-forces"),
+    short: "Porter's five pressures on an industry's profits: rivalry, new entrants, substitutes, buyers' power and suppliers' power.",
+    body: "The stronger the forces, the harder it is to earn more than a normal return. It describes an industry, not one business.",
+    example: "On Kōwhai's street, rivalry and easy entry are the strongest forces; the landlord is the one powerful supplier.",
+    mistake: "Listing the forces without saying which matters most and what to do about it." },
+  { key: "swot-analysis", term: "SWOT analysis", category: "strategy", level: "working", part: 8, href: S("swot"),
+    short: "A list of a business's strengths and weaknesses (inside) and opportunities and threats (outside).",
+    body: "Widely used, with little evidence it improves decisions as usually done. Short, specific, prioritised and turned into actions, it can be a useful prompt.",
+    example: "Weakness: Mia is the only fully trained barista. Action: train Leo two hours a week (Mia)." },
+  { key: "risk-register", term: "Risk register", category: "strategy", level: "working", part: 8, href: S("risk-and-scenarios"),
+    short: "A list of what could go wrong, each rated by likelihood and impact, with a response and an owner.",
+    body: "Score = likelihood × impact (each 1–5), to decide what to deal with first. Review it regularly.",
+    example: "The landlord won't renew: likelihood 2, impact 5, score 10; response: negotiate a right of renewal now." },
+  { key: "scenario-planning", term: "Scenario planning", category: "strategy", level: "essential", part: 8, href: S("risk-and-scenarios"),
+    short: "Working out the numbers for a few different stories about the future, rather than one forecast.",
+    body: "The point is to test whether the business survives the bad case and to decide responses in advance, not to guess which will happen.",
+    example: "Kōwhai's downturn scenario: sales down 8% and the margin down 2 points cuts profit from about $72,000 to about $30,000.",
+    mistake: "Making the 'bad' scenario only slightly worse than the budget." },
+  { key: "business-survival-rate", term: "Business survival rate", category: "strategy", level: "working", part: 8, href: S("business-survival"),
+    short: "The % of businesses started in a year that are still operating a given number of years later.",
+    body: "Stats NZ publishes them by industry. Closures include businesses sold or wound up successfully.",
+    example: "NZ accommodation and food businesses born in 2015: 40% still operating after five years, 23% after ten." },
+  { key: "management-fad", term: "Management fad", category: "strategy", level: "working", part: 8, href: S("spotting-fads"),
+    short: "A management idea that spreads quickly on reputation and fashion, then fades, whether or not it works.",
+    body: "Check the evidence, who's selling it, where it works, how it would work here, what it costs to try, and how you'll measure it.",
+    example: "A $4,000 'proven' service system backed only by testimonials." },
 ];
 
 export const MGMT_TERM_MAP = Object.fromEntries(MGMT_GLOSSARY.map((e) => [e.key, e])) as Record<string, MgmtTerm>;
