@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/management/costing", label: "2 · Costing" },
   { href: "/management/decisions", label: "3 · Decisions" },
   { href: "/management/budgets", label: "4 · Budgets" },
+  { href: "/management/operations", label: "5 · Operations" },
   { href: "/management/study", label: "Study" },
   { href: "/management/glossary", label: "Glossary" },
 ];

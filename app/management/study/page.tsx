@@ -8,7 +8,7 @@ export default function StudyPage() {
     <div className="mx-auto max-w-7xl px-4 py-8">
       <PageHeader eyebrow="Practise" title="Study">
         Make it stick. <strong>Flashcards</strong> test you on the management terms and bring each one back just before you&apos;d forget it.{" "}
-        <strong>Drills</strong> are marked straight away: split mixed costs, work out contribution, food cost %, markups and margins, quotes and discounts, and sort costs by behaviour and relevance; break-even, special orders, make or buy, keep or drop and the bottleneck; flexed budgets and variances. Your management progress is saved separately from the other courses&apos;.
+        <strong>Drills</strong> are marked straight away: split mixed costs, work out contribution, food cost %, markups and margins, quotes and discounts, and sort costs by behaviour and relevance; break-even, special orders, make or buy, keep or drop and the bottleneck; flexed budgets and variances; rosters, queues, par levels, reorder points, EOQ, stocktake variances and supplier discounts. Your management progress is saved separately from the other courses&apos;.
       </PageHeader>
       <ManagementStudy />
     </div>

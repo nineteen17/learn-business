@@ -1,13 +1,13 @@
 /**
  * Every source a Management evidence badge can cite. The badge rule (docs/MANAGEMENT.md):
- * - 🟢 standard technique cites a textbook;
+ * - 🟢 standard technique cites a textbook (or, for a legal rule, the Act);
  * - 🟡 works with caveats and 🔴 contested cite a review, meta-analysis or study.
  * tests/management.test.ts enforces it.
  *
  * Checked 1 December 2026 (Parts 3–4's added the same day): the OpenStax sections from the book's own contents; the studies from their
  * publishers' records (Crossref) and abstracts.
  */
-export type SourceKind = "textbook" | "survey" | "review" | "study" | "original";
+export type SourceKind = "textbook" | "law" | "survey" | "review" | "study" | "original";
 
 export interface Source {
   kind: SourceKind;
@@ -57,6 +57,35 @@ export const SOURCES = {
   druryBudgeting: {
     kind: "textbook",
     title: "Drury, Management and Cost Accounting (Cengage), the chapters on budgeting: incremental, zero-based and activity-based budgeting, and rolling budgets",
+  },
+  osfTradeCredit: {
+    kind: "textbook",
+    title: "OpenStax, Principles of Finance, 19.2 \"What Is Trade Credit?\"",
+    url: "https://openstax.org/books/principles-finance/pages/19-2-what-is-trade-credit",
+  },
+  osbResources: {
+    kind: "textbook",
+    title: "OpenStax, Introduction to Business, 10.4 \"Pulling It Together: Resource Planning\"",
+    url: "https://openstax.org/books/introduction-business/pages/10-4-pulling-it-together-resource-planning",
+  },
+  osbImproving: {
+    kind: "textbook",
+    title: "OpenStax, Introduction to Business, 10.6 \"Looking for a Better Way: Improving Production and Operations\"",
+    url: "https://openstax.org/books/introduction-business/pages/10-6-looking-for-a-better-way-improving-production-and-operations",
+  },
+  slackOps: {
+    kind: "textbook",
+    title: "Slack, Brandon-Jones & Burgess, Operations Management (Pearson): the chapters on capacity and demand forecasting, queues (including Little's law), inventory (EOQ and reorder points), scheduling, and lean",
+  },
+  eraBreaks: {
+    kind: "law",
+    title: "Employment Relations Act 2000, section 69ZD: rest breaks and meal breaks",
+    url: "https://www.legislation.govt.nz/act/public/2000/0024/latest/DLM6803508.html",
+  },
+  holidaysAct: {
+    kind: "law",
+    title: "Holidays Act 2003, sections 50 (at least time and a half for working on a public holiday) and 56 (an alternative holiday)",
+    url: "https://www.legislation.govt.nz/act/public/2003/0129/latest/whole.html",
   },
   kotlerPricing: {
     kind: "textbook",
@@ -111,6 +140,36 @@ export const SOURCES = {
     url: "https://doi.org/10.1111/1468-036X.00226",
   },
   hopeFraser: { kind: "original", title: "Hope & Fraser (2003), Beyond Budgeting: How Managers Can Break Free from the Annual Performance Trap (Harvard Business School Press)" },
+  gapScheduling: {
+    kind: "study",
+    title: "Williams, Lambert, Kesavan et al. (2018), Stable Scheduling Increases Productivity and Sales: The Stable Scheduling Study (WorkLife Law, University of California Hastings)",
+    url: "https://worklifelaw.org/wp-content/uploads/2018/03/Stable-Scheduling-Study-Report.pdf",
+    finding: "A randomised experiment in 28 Gap stores over 10 months: stores given more stable, predictable schedules (and staff input into them) saw median sales rise 7% and labour productivity 5% against the control stores.",
+  },
+  bloomIndia: {
+    kind: "study",
+    title: "Bloom, Eifert, Mahajan, McKenzie & Roberts (2013), \"Does Management Matter? Evidence from India\", Quarterly Journal of Economics 128(1), 1–51",
+    url: "https://doi.org/10.1093/qje/qjs044",
+    finding: "A randomised experiment in Indian textile plants: free consulting on standard management practices (quality checks, inventory control, maintenance, records) raised productivity by 17% in the first year, through better quality, efficiency and less inventory.",
+  },
+  haynesChecklist: {
+    kind: "study",
+    title: "Haynes et al. (2009), \"A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population\", New England Journal of Medicine 360, 491–499",
+    url: "https://pubmed.ncbi.nlm.nih.gov/19144931/",
+    finding: "In eight hospitals, deaths after surgery fell from 1.5% before a 19-item checklist was introduced to 0.8% after (a before-and-after comparison, not a randomised trial).",
+  },
+  urbachChecklist: {
+    kind: "study",
+    title: "Urbach et al. (2014), \"Introduction of Surgical Safety Checklists in Ontario, Canada\", New England Journal of Medicine 370, 1029–1038",
+    url: "https://doi.org/10.1056/NEJMsa1308261",
+    finding: "When checklists were made compulsory across 101 Ontario hospitals, deaths and complications after surgery didn't fall significantly (0.71% before, 0.65% after).",
+  },
+  morarosLean: {
+    kind: "review",
+    title: "Moraros, Lemstra & Nwankwo (2016), \"Lean interventions in healthcare: do they actually work? A systematic literature review\", International Journal for Quality in Health Care (2016)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4833201",
+    finding: "A systematic review of 22 studies: lean improved some process measures (such as patient flow), but the evidence did not support claims that it improves quality of care, staff or patient satisfaction, or health outcomes.",
+  },
   kasavanaSmith: { kind: "original", title: "Kasavana & Smith (1982), Menu Engineering: A Practical Guide to Menu Analysis (Hospitality Publications)" },
   kaplanAnderson: {
     kind: "original",

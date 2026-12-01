@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances";
+export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock";
 
 export interface MgmtTerm extends TermEntry {
   category: MgmtCategory;
@@ -16,6 +16,7 @@ const N = (p: string) => `/management/numbers/${p}`;
 const C = (p: string) => `/management/costing/${p}`;
 const D = (p: string) => `/management/decisions/${p}`;
 const B = (p: string) => `/management/budgets/${p}`;
+const O = (p: string) => `/management/operations/${p}`;
 
 export const MGMT_GLOSSARY: MgmtTerm[] = [
   /* ───────────── Part 1 ───────────── */
@@ -272,6 +273,85 @@ export const MGMT_GLOSSARY: MgmtTerm[] = [
   { key: "beyond-budgeting", term: "Beyond Budgeting", category: "budgets", level: "reference", part: 4, href: B("beyond-budgeting"),
     short: "A movement arguing for replacing fixed annual budgets with rolling forecasts, relative targets and decentralised decisions.",
     body: "Started in the late 1990s. A few firms run without budgets, but surveys find most organisations keep budgets and add forecasts; evidence that dropping budgets improves performance is limited." },
+  /* ───────────── Part 5 ───────────── */
+  { key: "demand-forecast", term: "Demand forecast", category: "operations", level: "essential", part: 5, href: O("forecasting-demand"),
+    short: "An estimate of how busy the business will be, and when: by month, day and hour.",
+    body: "The starting point for rosters, stock orders and capacity. Usually built from a level (an average), a trend, and repeating patterns ([[seasonality]]), then checked against what actually happened.",
+    example: "Kōwhai expects about $1,260 of sales on a December weekday, 15% of it between 8 and 9am.",
+    mistake: "Forecasting the day's total and rostering from it, when the queue is made by the busiest hour." },
+  { key: "seasonality", term: "Seasonality", category: "operations", level: "working", part: 5, href: O("forecasting-demand"),
+    short: "A pattern that repeats: by hour of the day, day of the week, or time of year.",
+    body: "Forecasts layer these on top of the average: the 8am rush, busier weekends, a summer peak.",
+    example: "Kōwhai's December sells about half as much again as July; its weekend days sell about 1.5 times a weekday." },
+  { key: "moving-average", term: "Moving average", category: "operations", level: "working", part: 5, href: O("forecasting-demand"),
+    short: "The average of the last few periods, recalculated each period: a simple forecast that follows changes in the level.",
+    body: "Fewer periods follow changes faster but jump about more; more periods are smoother but slower to react.",
+    example: "The average of the last three months' sales, used as next month's forecast before adjusting for the season." },
+  { key: "roster", term: "Roster", category: "operations", level: "essential", part: 5, href: O("rosters"),
+    short: "The plan of who works which hours, built to match staff to forecast demand.",
+    body: "Built from an hourly forecast and a staffing rule, then fitted to people's availability and the rules on breaks, public holidays and minimum pay.",
+    example: "Two people from 7am to 1pm on a December weekday, one for the rest of the day.",
+    mistake: "Rostering the same hours every day, whatever the forecast, or for the average hour instead of the peak." },
+  { key: "wage-percentage", term: "Wage cost %", category: "operations", level: "essential", part: 5, href: O("rosters"),
+    short: "Labour cost ÷ sales: the share of each dollar of sales spent on wages.",
+    body: "A common control figure for hospitality. Compare like with like: check whether owners' pay, KiwiSaver and holiday pay are included.",
+    example: "A December weekday at Kōwhai: rostered labour of about a third of the day's sales.",
+    mistake: "Cutting hours to hit the % in the rush, losing more sales than the wages saved." },
+  { key: "sales-per-labour-hour", term: "Sales per labour hour", category: "operations", level: "working", part: 5, href: O("rosters"),
+    short: "Sales ÷ hours worked: how much each rostered hour brings in.",
+    body: "A productivity measure that can be checked hour by hour, showing where the roster is too thin or too thick.",
+    example: "A December weekday at Kōwhai: about $1,264 of sales ÷ 15 hours rostered = about $84 a labour hour." },
+  { key: "stable-scheduling", term: "Stable scheduling", category: "operations", level: "working", part: 5, href: O("stable-schedules"),
+    short: "Rosters posted well ahead, with similar shifts each week and few last-minute changes.",
+    body: "The opposite of just-in-time scheduling, where shifts follow each day's demand closely and change at short notice. A randomised experiment at Gap stores found stable schedules raised sales and productivity.",
+    example: "Posting Kōwhai's roster two weeks ahead, with Leo on the same days each week." },
+  { key: "utilisation", term: "Utilisation", category: "operations", level: "essential", part: 5, href: O("queues"),
+    short: "The share of time a resource is busy: demand ÷ capacity.",
+    body: "When arrivals and service times vary, waits grow steeply as utilisation nears 100%: roughly service time × utilisation ÷ (1 − utilisation) with one server.",
+    example: "38 orders an hour for one barista who can serve 40: 95% busy, and a queue that keeps growing.",
+    mistake: "Aiming for 100% utilisation. It means long queues and walk-outs." },
+  { key: "littles-law", term: "Little's law", category: "operations", level: "working", part: 5, href: O("queues"),
+    short: "Average number in a system = arrival rate × average time each spends in it.",
+    body: "It holds for almost any steady system: a queue, a café, a stockroom. Shorten the time and the crowd shrinks.",
+    example: "30 customers an hour each spending 10 minutes: 30 × 10 ÷ 60 = 5 in the café on average." },
+  { key: "par-level", term: "Par level", category: "stock", level: "essential", part: 5, href: O("stock-levels"),
+    short: "The amount of an item to have on hand after each delivery; you order the difference between it and what's left.",
+    body: "Used for fresh stock delivered often. It should cover use until the next delivery plus a little [[safety-stock|safety stock]], and no more than can be used before it goes off.",
+    example: "A milk par of 100 litres: if 35 are left on Wednesday morning, order 65.",
+    mistake: "Setting the par too high to be safe, and pouring the extra down the sink after its use-by date." },
+  { key: "safety-stock", term: "Safety stock", category: "stock", level: "working", part: 5, href: O("stock-levels"),
+    short: "Extra stock held to cover a busier day or a late delivery.",
+    body: "More safety stock means fewer stock-outs but more cash tied up and, for fresh goods, more waste.",
+    example: "Three days' worth of takeaway cups on top of what's used while waiting for a delivery." },
+  { key: "reorder-point", term: "Reorder point", category: "stock", level: "working", part: 5, href: O("stock-levels"),
+    short: "The stock level that triggers a new order: use during the delivery time plus safety stock.",
+    body: "Daily use × (days to deliver + days of safety stock).",
+    example: "78 cups a day × (5 days' delivery + 3 days' buffer) ≈ 625 cups." },
+  { key: "economic-order-quantity", term: "Economic order quantity (EOQ)", category: "stock", level: "working", part: 5, href: O("stock-levels"),
+    short: "The order size that balances the cost of ordering against the cost of holding stock: √(2 × yearly use × cost per order ÷ yearly holding cost per unit).",
+    body: "Assumes steady demand, a fixed price and stock that doesn't spoil. Total cost is flat near the EOQ, so a rough figure rounded to cartons is fine.",
+    example: "Kōwhai's takeaway cups: about 6,000 per order, every 11 weeks." },
+  { key: "theoretical-usage", term: "Theoretical usage", category: "stock", level: "working", part: 5, href: O("waste-and-stocktake"),
+    short: "What the recorded sales should have used, from the standard recipes.",
+    body: "Items sold × the recipe quantity. Compared with actual usage (opening stock + deliveries − closing stock) to find the [[stocktake-variance|stocktake variance]].",
+    example: "868 coffees × 20g = 17.36 kg of beans in a week." },
+  { key: "stocktake-variance", term: "Stocktake variance", category: "stock", level: "essential", part: 5, href: O("waste-and-stocktake"),
+    short: "Actual usage − theoretical usage: stock that went somewhere other than into recorded sales.",
+    body: "Some is normal (spills, test shots, staff drinks). A rising variance points to over-portioning, waste, unrecorded sales or theft.",
+    example: "19 kg of beans used in a week against 17.36 kg the sales needed: 1.64 kg, about 8.6%.",
+    mistake: "Comparing usage with purchases alone, ignoring the change in stock on the shelf." },
+  { key: "early-payment-discount", term: "Early-payment discount", category: "stock", level: "working", part: 5, href: O("suppliers"),
+    short: "A discount a supplier offers for paying before the usual due date.",
+    body: "Turning it down is borrowing from the supplier. As a yearly rate: discount ÷ (1 − discount) × 365 ÷ the days paid early. Usually far above bank rates.",
+    example: "2% off for paying 28 days early: about 27% a year." },
+  { key: "stock-out", term: "Stock-out", category: "stock", level: "working", part: 5, href: O("suppliers"),
+    short: "Running out of an item customers want.",
+    body: "Its cost is the contribution lost on sales that don't happen, plus customers who don't come back. That's what safety stock and backup suppliers insure against.",
+    example: "Running out of milk in the morning rush: every flat white not sold loses its contribution." },
+  { key: "lean", term: "Lean", category: "operations", level: "working", part: 5, href: O("lean"),
+    short: "An approach from Toyota's factories: look at a process through the customer's eyes and remove the steps that don't add value.",
+    body: "Waste includes waiting, unnecessary movement, rework and excess stock. Strong in repetitive manufacturing; outside factories the evidence on quality and outcomes is weaker.",
+    example: "Restocking lids before the rush so the barista doesn't walk to the back mid-order." },
 ];
 
 export const MGMT_TERM_MAP = Object.fromEntries(MGMT_GLOSSARY.map((e) => [e.key, e])) as Record<string, MgmtTerm>;

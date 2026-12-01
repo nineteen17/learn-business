@@ -465,11 +465,167 @@ const budgetGames: Drill = {
   make: (rng) => fromBank(rng, GAMES, ["Building in slack", "Use it or lose it spending", "Moving results between periods", "Hitting the number, not the goal", "A fair target"], (s) => `What's going on? **${s}**`),
 };
 
+/* ───────────── Part 5 ───────────── */
+
+const forecastDrill: Drill = {
+  key: "mgmt-forecast", title: "Forecast next month", icon: "🔮", part: 5, group: "calculate", learn: learn("operations", "forecasting-demand"),
+  blurb: "A three-month moving average, or last year's month plus growth.",
+  make: (rng) => {
+    if (rng() < 0.5) {
+      const v = [int(rng, 30, 40), int(rng, 30, 42), int(rng, 32, 44)].map((x) => x * 1000);
+      const ans = r2((v[0] + v[1] + v[2]) / 3);
+      return num(`A café's sales for the last three months were **${$$(v[0])}**, **${$$(v[1])}** and **${$$(v[2])}**. Using a three-month [[moving-average|moving average]], what's the forecast for next month?`, ans,
+        `Add the three months and divide by three: (${$$(v[0])} + ${$$(v[1])} + ${$$(v[2])}) ÷ 3 = **${$(ans)}**. Next month, drop the oldest month and add the newest.`);
+    }
+    const last = int(rng, 30, 45) * 1000;
+    const g = int(rng, 2, 10);
+    const ans = r2(last * (1 + g / 100));
+    return num(`Last December a café sold **${$$(last)}**. Sales are running **${g}%** above last year. What's the forecast for this December?`, ans,
+      `Same month last year, adjusted for growth: ${$$(last)} × ${(1 + g / 100).toFixed(2)} = **${$(ans)}**. Using last year's same month keeps the seasonal pattern in the forecast.`);
+  },
+};
+
+const rosterDrill: Drill = {
+  key: "mgmt-roster", title: "Wage cost % and sales per labour hour", icon: "📅", part: 5, group: "calculate", learn: learn("operations", "rosters"),
+  blurb: "Labour cost ÷ sales, and sales ÷ hours rostered.",
+  make: (rng) => {
+    const hours = int(rng, 24, 44) / 2;
+    const rate = int(rng, 2600, 3000) / 100;
+    const sales = int(rng, 90, 180) * 10;
+    const cost = r2(hours * rate);
+    if (rng() < 0.5) {
+      const ans = p1((cost / sales) * 100);
+      return num(`A café rosters **${hours} hours** at **${$(rate)}** an hour (including KiwiSaver and holiday pay) on a day it sells **${$$(sales)}**. What's the [[wage-percentage|wage cost %]]? (To one decimal place.)`, ans,
+        `Labour cost = ${hours} × ${$(rate)} = ${$(cost)}. Wage cost % = ${$(cost)} ÷ ${$$(sales)} = **${ans.toFixed(1)}%**.`, { unit: "%", tolerance: 0.1, hint: "One decimal place" });
+    }
+    const ans = r2(sales / hours);
+    return num(`A café rosters **${hours} hours** on a day it sells **${$$(sales)}**. What are its [[sales-per-labour-hour|sales per labour hour]]?`, ans,
+      `Sales per labour hour = ${$$(sales)} ÷ ${hours} = **${$(ans)}**.`);
+  },
+};
+
+const BREAKS = [
+  ["3 hours", "One 10-minute paid rest break", "2 to 4 hours: one paid rest break."],
+  ["4 hours exactly", "One 10-minute paid rest break", "Up to and including 4 hours is one paid rest break; the meal break starts above 4 hours."],
+  ["5 hours", "One rest break and one 30-minute meal break", "More than 4 and up to 6 hours: one paid rest break and one meal break."],
+  ["6 hours", "One rest break and one 30-minute meal break", "More than 4 and up to 6 hours: one paid rest break and one meal break."],
+  ["7 hours", "Two rest breaks and one 30-minute meal break", "More than 6 and up to 8 hours: two paid rest breaks and a meal break."],
+  ["8 hours", "Two rest breaks and one 30-minute meal break", "More than 6 and up to 8 hours: two paid rest breaks and a meal break."],
+  ["1½ hours", "No break required", "The entitlement starts at 2 hours of work."],
+] as const;
+const breaksDrill: Drill = {
+  key: "mgmt-breaks", title: "Rest and meal breaks", icon: "☕", part: 5, group: "classify", length: 6, learn: learn("operations", "rosters"),
+  blurb: "What the Employment Relations Act gives for each shift length.",
+  make: (rng) => fromBank(rng, BREAKS, ["No break required", "One 10-minute paid rest break", "One rest break and one 30-minute meal break", "Two rest breaks and one 30-minute meal break"],
+    (s) => `Under NZ's Employment Relations Act, what breaks is an employee entitled to in a work period of **${s}**?`),
+};
+
+const queueDrill: Drill = {
+  key: "mgmt-queue", title: "Queues and Little's law", icon: "🚶", part: 5, group: "calculate", learn: learn("operations", "queues"),
+  blurb: "People in the café = arrivals × time; and how utilisation drives the wait.",
+  make: (rng) => {
+    if (rng() < 0.5) {
+      const arrivals = int(rng, 12, 48);
+      const mins = int(rng, 4, 20);
+      const ans = p1((arrivals * mins) / 60);
+      return num(`**${arrivals}** customers an hour arrive at a café, and each spends **${mins} minutes** queuing, ordering and waiting. Using [[littles-law|Little's law]], how many are in the café on average? (To one decimal place.)`, ans,
+        `Number in the system = arrival rate × time in the system. With the time in hours: ${arrivals} × ${mins} ÷ 60 = **${ans}**.`, { unit: "", tolerance: 0.1, hint: "One decimal place" });
+    }
+    const service = pick(rng, [1, 1.5, 2]);
+    const capacity = 60 / service;
+    const arrivals = int(rng, Math.ceil(capacity * 0.4), Math.floor(capacity * 0.95));
+    const u = arrivals / capacity;
+    const ans = p1((service * u) / (1 - u));
+    return num(`One barista takes **${service} minutes** an order, on average, and **${arrivals}** orders arrive an hour at random. Using wait ≈ service time × utilisation ÷ (1 − utilisation), how long is the average wait in the queue, in minutes? (To one decimal place.)`, ans,
+      `The barista can serve 60 ÷ ${service} = ${capacity} an hour, so [[utilisation]] = ${arrivals} ÷ ${capacity} = ${(u * 100).toFixed(1)}%. Wait ≈ ${service} × ${u.toFixed(3)} ÷ ${(1 - u).toFixed(3)} = **${ans}** minutes.`, { unit: "", tolerance: 0.15, hint: "Minutes, one decimal place" });
+  },
+};
+
+const parDrill: Drill = {
+  key: "mgmt-par", title: "Par levels and reorder points", icon: "🥛", part: 5, group: "calculate", learn: learn("operations", "stock-levels"),
+  blurb: "How much to order to reach par, and when to reorder.",
+  make: (rng) => {
+    if (rng() < 0.5) {
+      const par = int(rng, 8, 16) * 10;
+      const left = int(rng, 5, Math.floor(par * 0.6));
+      const ans = par - left;
+      return num(`A café's milk [[par-level|par level]] is **${par} litres**. On delivery morning there are **${left} litres** in the chiller. How many litres should it order?`, ans,
+        `Order up to par: ${par} − ${left} = **${ans}** litres.`, { unit: "", tolerance: 0, hint: "Litres" });
+    }
+    const daily = int(rng, 50, 120);
+    const lead = int(rng, 3, 7);
+    const safety = int(rng, 1, 4);
+    const ans = daily * (lead + safety);
+    return num(`A café uses **${daily}** takeaway cups a day. Deliveries take **${lead} days**, and it keeps **${safety} days'** use as safety stock. What's the [[reorder-point|reorder point]]?`, ans,
+      `Reorder point = daily use × (delivery days + safety days) = ${daily} × (${lead} + ${safety}) = **${ans}** cups.`, { unit: "", tolerance: 0, hint: "Cups" });
+  },
+};
+
+const eoqDrill: Drill = {
+  key: "mgmt-eoq", title: "Economic order quantity", icon: "📦", part: 5, group: "calculate", learn: learn("operations", "stock-levels"),
+  blurb: "√(2 × yearly use × cost per order ÷ holding cost per unit).",
+  make: (rng) => {
+    const demand = int(rng, 10, 40) * 1000;
+    const order = int(rng, 2, 8) * 10;
+    const hold = int(rng, 2, 10) / 100;
+    const ans = Math.round(Math.sqrt((2 * demand * order) / hold));
+    return num(`A café uses **${demand.toLocaleString("en-NZ")}** lids a year. Each order costs **${$$(order)}** to place and receive, and holding one lid for a year costs **${$(hold)}**. What's the [[economic-order-quantity|economic order quantity]]? (To the nearest lid.)`, ans,
+      `EOQ = √(2 × ${demand.toLocaleString("en-NZ")} × ${order} ÷ ${hold}) = **${ans}** lids. In practice, round to the nearest carton.`, { unit: "", tolerance: 2, hint: "Nearest whole lid" });
+  },
+};
+
+const usageDrill: Drill = {
+  key: "mgmt-usage-variance", title: "Stocktake variance", icon: "⚖️", part: 5, group: "calculate", learn: learn("operations", "waste-and-stocktake"),
+  blurb: "Actual usage (opening + deliveries − closing) against what the sales should have used.",
+  make: (rng) => {
+    const opening = int(rng, 8, 16);
+    const delivered = int(rng, 15, 25);
+    const grams = pick(rng, [18, 20, 22]);
+    const cap = ((opening + delivered) * 1000) / grams;
+    const drinks = int(rng, Math.round(cap * 0.55), Math.round(cap * 0.8));
+    const theory = (drinks * grams) / 1000;
+    const closing = Math.max(1, Math.round(opening + delivered - theory * (1 + int(rng, 2, 15) / 100)));
+    const actual = opening + delivered - closing;
+    const ans = r2(actual - theory);
+    return num(`A café starts the week with **${opening} kg** of beans, receives **${delivered} kg**, and counts **${closing} kg** on Sunday night. The till shows **${drinks}** coffees at **${grams}g** each. What's the [[stocktake-variance|stocktake variance]], in kg? (Actual − theoretical, to two decimal places.)`, ans,
+      `Actual usage = ${opening} + ${delivered} − ${closing} = ${actual} kg. [[theoretical-usage|Theoretical usage]] = ${drinks} × ${grams}g = ${theory.toFixed(2)} kg. Variance = ${actual} − ${theory.toFixed(2)} = **${ans.toFixed(2)} kg** (${((ans / actual) * 100).toFixed(1)}% of what was used).`, { unit: "", tolerance: 0.01, hint: "kg, two decimal places" });
+  },
+};
+
+const earlyPayDrill: Drill = {
+  key: "mgmt-early-pay", title: "Early-payment discounts", icon: "🚚", part: 5, group: "calculate", learn: learn("operations", "suppliers"),
+  blurb: "The yearly interest rate of turning down a discount.",
+  make: (rng) => {
+    const d = pick(rng, [1, 1.5, 2, 2.5, 3]);
+    const days = int(rng, 15, 40);
+    const ans = p1((d / (100 - d)) * (365 / days) * 100);
+    return num(`A supplier offers **${d}%** off for paying **${days} days** earlier than usual. What yearly interest rate is the café effectively paying if it turns the [[early-payment-discount|discount]] down? (To one decimal place.)`, ans,
+      `Rate = discount ÷ (1 − discount) × 365 ÷ days = ${d / 100} ÷ ${(1 - d / 100).toFixed(3)} × 365 ÷ ${days} = **${ans.toFixed(1)}%** a year. Compare that with what the café pays on its loan or overdraft.`, { unit: "%", tolerance: 0.1, hint: "One decimal place" });
+  },
+};
+
+const STEPS = [
+  ["Pulling the espresso shot", "Value-adding", "The customer is paying for the coffee itself."],
+  ["Steaming and pouring the milk", "Value-adding", "It's part of what the customer is buying."],
+  ["Taking the customer's payment", "Necessary, not value-adding", "The customer doesn't pay for it, but it can't be dropped; make it quick."],
+  ["Taking the order at the counter", "Necessary, not value-adding", "Needed, but it doesn't change the coffee; make it quick and accurate."],
+  ["Walking to the storeroom for lids mid-order", "Waste", "Unnecessary movement: restock before the rush."],
+  ["Remaking a drink made with the wrong milk", "Waste", "Rework: fix the cause (mark the cup) rather than the drink."],
+  ["Waiting for the grinder to finish another order", "Waste", "Waiting: a bottleneck to plan around or pre-grind for."],
+  ["Searching the chiller for the oat milk", "Waste", "Searching is waste: a fixed place for everything removes it."],
+] as const;
+const valueStep: Drill = {
+  key: "mgmt-value-step", title: "Value or waste?", icon: "🔧", part: 5, group: "classify", length: 6, learn: learn("operations", "lean"),
+  blurb: "Sort steps in making a coffee the lean way.",
+  make: (rng) => fromBank(rng, STEPS, ["Value-adding", "Necessary, not value-adding", "Waste"], (s) => `In lean terms, which kind of step is **${s}**?`),
+};
+
 export const MGMT_DRILLS: Drill[] = [
   finOrMgmt, costType, highLowDrill, contributionDrill, directIndirect, relevant,
   foodCost, abc, jobQuoteDrill, markupMargin, priceTarget, menuClass, discount, appOrderDrill,
   breakEvenDrill, mixDrill, mosDrill, specialOrderDrill, makeOrBuyDrill, keepDropDrill, bottleneckDrill,
   budgetApproach, flexDrill, volumeDrill, materialDrill, budgetGames,
+  forecastDrill, rosterDrill, breaksDrill, queueDrill, parDrill, eoqDrill, usageDrill, earlyPayDrill, valueStep,
 ];
 
 export const MGMT_DRILL_MAP: Record<string, Drill> = Object.fromEntries(MGMT_DRILLS.map((d) => [d.key, d]));

@@ -48,6 +48,13 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   flex: { what: "Kōwhai's year 2 budget against its actual results, line by line, as set or flexed to the sales it actually made.", terms: ["static-budget", "sales-volume-variance"] },
   waterfall: { what: "A step-by-step walk from the profit Kōwhai budgeted for year 2 to the profit it made.", terms: ["sales-volume-variance", "static-budget"] },
   "standard-cost": { what: "Southern Roasters' green beans for a month: the standard cost of what it roasted, the actual cost, and the price and usage variances.", terms: ["standard-cost", "price-variance", "usage-variance"] },
+  demand: { what: "Kōwhai's sales hour by hour on an average weekday or weekend day of any month, adding up to the month's sales in the books.", terms: ["demand-forecast", "seasonality"] },
+  roster: { what: "A day's roster built from the hourly forecast. Add or remove a person in any hour and watch the wage cost % and sales per labour hour.", terms: ["roster", "wage-percentage", "sales-per-labour-hour"] },
+  queue: { what: "How long customers wait as orders arrive faster, with one, two or three baristas.", terms: ["utilisation", "littles-law"] },
+  stock: { what: "Four weeks of Kōwhai's milk at any par level, and the order size for takeaway cups that costs least.", terms: ["par-level", "safety-stock", "economic-order-quantity", "reorder-point"] },
+  stocktake: { what: "A week's coffee beans: what the count says was used, against what the coffees sold should have used.", terms: ["theoretical-usage", "stocktake-variance"] },
+  supplier: { what: "What turning down an early-payment discount really costs, and what running out of milk in the rush costs.", terms: ["early-payment-discount", "stock-out"] },
+  process: { what: "A takeaway flat white in the rush, step by step: which steps add value, which are necessary, and which are waste you can fix.", terms: ["lean"] },
 };
 
 export default function Page({ params }: PageProps<"/management/[part]/[topic]">) {

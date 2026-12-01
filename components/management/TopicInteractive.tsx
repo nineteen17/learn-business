@@ -5,6 +5,7 @@ import { ContributionTool, CostSorter, HighLowTool, RelevantCosts } from "./Cost
 import { AbcTool, CommissionTool, DiscountTool, JobQuoteTool, MenuMatrixTool, PricingTool, RecipeTool } from "./PricingTools";
 import { BottleneckTool, CvpTool, KeepOrDropTool, LeverageTool, MakeOrBuyTool, SalesMixTool, SpecialOrderTool } from "./DecisionTools";
 import { FlexTool, MasterBudgetTool, StandardCostTool, WaterfallTool } from "./BudgetTools";
+import { DemandTool, ProcessTool, QueueTool, RosterTool, StockTool, StocktakeTool, SupplierTool } from "./OperationsTools";
 
 /** the interactive tool for a Management topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -31,5 +32,12 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "flex": return <FlexTool />;
     case "waterfall": return <WaterfallTool />;
     case "standard-cost": return <StandardCostTool />;
+    case "demand": return <DemandTool />;
+    case "roster": return <RosterTool />;
+    case "queue": return <QueueTool />;
+    case "stock": return <StockTool />;
+    case "stocktake": return <StocktakeTool />;
+    case "supplier": return <SupplierTool />;
+    case "process": return <ProcessTool />;
   }
 }

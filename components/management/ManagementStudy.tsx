@@ -16,6 +16,8 @@ export const MGMT_TOPICS: Record<MgmtCategory, { icon: string; title: string; ab
   breakeven: { icon: "⚖️", title: "Break-even", about: "Cost–volume–profit, the sales mix and weighted margin, margin of safety, operating leverage." },
   budgets: { icon: "🗂️", title: "Budgets", about: "The master budget, incremental and zero-based budgeting, rolling forecasts, budget slack, participation, Beyond Budgeting." },
   variances: { icon: "🌊", title: "Variances", about: "Static and flexed budgets, the sales volume variance, standard costs, price and usage variances." },
+  operations: { icon: "📅", title: "Operations", about: "Demand forecasts, seasonality, rosters, wage cost %, stable schedules, utilisation, queues, Little's law, lean." },
+  stock: { icon: "📦", title: "Stock and suppliers", about: "Par levels, safety stock, reorder points, EOQ, theoretical usage, stocktake variance, early-payment discounts, stock-outs." },
 };
 
 /** Management's deck: its own save keys, so its progress is separate from the other courses' */
@@ -27,7 +29,7 @@ export const MGMT_DECK = makeDeck({
   glossary: MGMT_GLOSSARY,
   topics: MGMT_TOPICS,
   topicOrder: Object.keys(MGMT_TOPICS),
-  parts: { 1: "1 · Numbers", 2: "2 · Costing", 3: "3 · Decisions", 4: "4 · Budgets" },
+  parts: { 1: "1 · Numbers", 2: "2 · Costing", 3: "3 · Decisions", 4: "4 · Budgets", 5: "5 · Operations" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

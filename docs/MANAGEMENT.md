@@ -1,6 +1,6 @@
 # Plan: 🧭 Management (course 3)
 
-Status: **phases 1–2 built** 2026-12-01 (framework and Parts 1–4). Next: phase 3, Part 5 (operations).
+Status: **phases 1–3 built** (framework and Parts 1–4 on 2026-12-01, Part 5 on 2026-12-02). Next: phase 4, Parts 6–7 (KPIs and people).
 
 ## Why
 
@@ -213,5 +213,14 @@ As in Economics: a Management glossary (its own study topics, linking to Account
 - Figures: `data/management/decisions.ts` (Part 3; the conference order, bakery price, machine times and pie buyers' drinks are assumed) and `budgets.ts` (Part 4: the year 2 budget from `data/books/budget.ts`, flexed, the waterfall, and an assumed roaster month).
 - Tools: `components/management/DecisionTools.tsx` (7) and `BudgetTools.tsx` (4).
 - The plan's "variance by price, usage, volume and mix" is covered as volume (the waterfall) and price and usage (standard costing); a separate mix variance was left out because Kōwhai's budget isn't set by product.
+
+### Built in phase 3 (2026-12-02)
+
+- Topics: `topics5.ts` (Part 5, slug `operations`, 8 topics); 18 glossary terms in two new study topics (operations, stock) and 9 drills.
+- Sources: Slack, Brandon-Jones & Burgess's *Operations Management* (textbook, no link); OpenStax *Introduction to Business* 10.4 and 10.6 and *Principles of Finance* 19.2; the Gap stable scheduling experiment; Bloom et al. (2013); the surgical checklist studies (Haynes 2009, Urbach 2014); the Moraros (2016) review of lean in healthcare. A new source kind, `law`, lets a 🟢 legal rule cite the Act: the Employment Relations Act 2000 s 69ZD (rest and meal breaks) and the Holidays Act 2003 ss 50 and 56, both read from legislation.govt.nz.
+- Maths: `lib/management/operations.ts` (Little's law, the M/M/c queue wait, EOQ, reorder point, a par-level milk simulation with use-by dates and FIFO, the early-payment discount rate, process lead time).
+- Figures: `data/management/operations.ts`. From the books: monthly sales, Mia's, Leo's and the shareholders' hours, beans bought ($39,303) and left at year end ($1,368). Assumed and labelled: opening hours 6.30am–5pm, the shape of the day, the weekend weighting (each month still adds up to the books exactly, tested), the staffing rule ($115 of sales an hour a person), order time, the milk deliveries and use-by, the cup order and holding costs, one week's bean count, and the early-payment offer.
+- Tools: `components/management/OperationsTools.tsx` (7): demand by hour, the roster builder, the queue (wait against arrivals for 1–3 baristas, worked out with the standard queueing formula rather than a random simulation, so it's the same each visit), stock (milk par level over four weeks; cups EOQ), the stocktake, suppliers (discount rate and the cost of a stock-out) and the order-to-cup process.
+- Suppliers is 🟢 for both claims (the discount maths and the one-or-two-suppliers trade-off are textbook); the plan's 🟡 option wasn't needed.
 
 Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.

@@ -26,6 +26,8 @@ export const BOOKS = {
   /** interest on a term deposit: not from trading, so it's left out of contribution */
   interestIncome: 369.86,
   profitBeforeTax: 63_331.33,
+  /** coffee beans bought in the year (account 510), for the stocktake check in Part 5 */
+  coffeePurchases: 39_303,
 };
 
 export const REVENUE = BOOKS.cafeSales + BOOKS.cateringSales;

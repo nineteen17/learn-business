@@ -9,13 +9,29 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phases 1–2 (Parts 1–4) are built (below); next is phase 3: Part 5, operations (hourly sales and roster data, the roster builder, the queue and stock simulators).
+- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phases 1–3 (Parts 1–5) are built (below); next is phase 4: Parts 6–7, measuring performance (KPIs, a weekly dashboard, Goodhart's law) and people (turnover, hiring, training, pay, goals and feedback).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
 - **2027–28 rates (on or after 1 April 2027)**. Follow README "Updating the rates" (`npm run rates` lists what to check). In short: when IRD, ACC and MBIE announce them, fill in `PAYROLL_2027_28` in `lib/nz/rates.ts` and clear its `toConfirm` list (tax brackets, IETC, student loan threshold and ESCT bands are carried forward for now); update `MINIMUM_WAGE`; then on 1 April 2027 point `CURRENT_PAYROLL` at 2027–28. Year 1's books keep the 2026–27 rates. Also update `ACC_CAFE_LEVIES` (the café work levy and working safer levy) from ACC's 2027/28 Levy Guidebook and clear its `toConfirm`.
 
 ---
+
+## 2026-12-02
+
+### 🧭 Management, phase 3: Part 5 (operations: rosters, queues and stock)
+
+8 more topics, each with an evidence badge, a tool, "Where this technique breaks", common mistakes and drills.
+
+- **Forecasting demand:** Kōwhai's sales hour by hour on an average weekday or weekend day of any month. The shape of the day is assumed, but every month adds up exactly to the books (December: 23 weekdays × $1,264 + 8 weekend days × $1,867 = $44,000).
+- **Rosters and labour cost:** a roster builder. Add or remove a person in any hour and watch the wage cost % and sales per labour hour. A December weekday needs 15 person-hours (about 32% of sales); in July the rule asks for about 16 fewer hours a week than the books show, because Mia's 40 hours are fixed. NZ rest and meal breaks and public holiday pay are stated briefly, checked against the Employment Relations Act (s 69ZD) and the Holidays Act (ss 50 and 56).
+- **Stable schedules** (🟡): the randomised Gap experiment, where more stable shifts raised sales 7% and productivity 5%.
+- **Capacity and queues:** wait against arrivals for one, two or three baristas, and Little's law. At December's 8am burst, one barista means a 28-minute average wait; two bring it under half a minute.
+- **Stock:** four weeks of milk at any par level (par 90 runs short; par 100 never does and wastes 7 litres; par 120 wastes 71), and the EOQ for takeaway cups (about 6,000 an order).
+- **Waste and stock control:** year 1's beans from the books: $37,935 used against $34,398 the drinks needed, a 9.3% gap, close to the 10% the recipe cards allow. Plus a week's count to try.
+- **Suppliers:** turning down 2% for paying 28 days early is borrowing at 26.6% a year, against the loan's rate; and the cost of running out of milk in the rush.
+- **Lean** (🟡): the order-to-cup process (41% of the wait adds value), with the Indian textile experiment, the lean-in-healthcare review, and the two surgical checklist studies that disagree.
+- 18 glossary terms and 9 drills; the study deck's Part filter now covers Parts 1–5. Sources can now be an Act (a new `law` kind) for 🟢 legal rules.
 
 ## 2026-12-01
 

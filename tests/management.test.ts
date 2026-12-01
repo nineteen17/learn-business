@@ -21,6 +21,8 @@ import { PAY_RUNS } from "@/data/books/year";
 import { balances } from "@/lib/engine/ledger";
 import { profitAndLoss } from "@/lib/engine/statements";
 import { EMPLOYEES, MONTHLY_SALES } from "@/data/business";
+import * as O from "@/data/management/operations";
+import { discountRate, eoq, littlesLaw, processTime, queueWait, simulatePar, stockCost } from "@/lib/management/operations";
 
 const links = (s: string) => [...s.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1]);
 const resolves = (k: string) =>
@@ -228,6 +230,85 @@ describe("management: Part 4, budgets and variances", () => {
   });
 });
 
+describe("management: Part 5, operations", () => {
+  it("every month's hourly profile adds up to the books' monthly sales", () => {
+    expect(O.MONTHS.length).toBe(Object.keys(MONTHLY_SALES).length);
+    for (const ym of O.MONTHS) {
+      const p = O.monthProfile(ym);
+      for (const t of ["weekday", "weekend"] as const) {
+        expect(O.SHAPE[t].reduce((s, x) => s + x, 0)).toBeCloseTo(1, 10);
+        expect(p.slots(t).reduce((s, x) => s + x.sales, 0)).toBeCloseTo(p.day[t], 6);
+      }
+      expect(p.weekdays * p.day.weekday + p.weekends * p.day.weekend).toBeCloseTo(MONTHLY_SALES[ym], 4);
+    }
+    expect(5 * O.DAY_WEIGHT.weekday + 2 * O.DAY_WEIGHT.weekend).toBeCloseTo(7, 10);
+    expect(O.OPEN_HOURS_A_DAY).toBe(10.5);
+  });
+  it("the staffing rule's hours are close to the books' in December, and below them in winter", () => {
+    const dec = O.bookHoursAWeek("2026-12");
+    expect(dec.mia).toBe(40);
+    expect(dec.owners).toBe(59);
+    expect(Math.abs(O.ruleHoursAWeek("2026-12") - dec.total)).toBeLessThan(10);
+    expect(O.bookHoursAWeek("2026-07").total - O.ruleHoursAWeek("2026-07")).toBeGreaterThan(10);
+    // the glossary quotes a December weekday: 15 hours, about $84 a labour hour, about a third of sales on wages
+    const p = O.monthProfile("2026-12");
+    const hours = O.rosterHours(p.slots("weekday").map((x) => O.staffNeeded(x.perHour)));
+    expect(hours).toBe(15);
+    expect(Math.round(p.day.weekday / hours)).toBe(84);
+    expect((hours * O.STAFF_HOUR) / p.day.weekday).toBeGreaterThan(0.3);
+    expect((hours * O.STAFF_HOUR) / p.day.weekday).toBeLessThan(0.36);
+  });
+  it("queues: Little's law, the one-server formula and Erlang C", () => {
+    expect(littlesLaw(30, 10)).toBe(5);
+    // one server: Wq = ρ / (μ − λ)
+    const one = queueWait({ arrivalsPerHour: 30, minutesPerOrder: 1.5, servers: 1 });
+    expect(one.utilisation).toBeCloseTo(0.75, 10);
+    expect(one.waitMinutes).toBeCloseTo(1.5 * 0.75 / 0.25, 8);
+    // two servers, a = 1, ρ = 0.5: P(wait) = 1/3, Wq = (1/3) / (2μ − λ)
+    const two = queueWait({ arrivalsPerHour: 40, minutesPerOrder: 1.5, servers: 2 });
+    expect(two.probWait).toBeCloseTo(1 / 3, 8);
+    expect(two.waitMinutes).toBeCloseTo((1 / 3) / (80 - 40) * 60, 8);
+    expect(queueWait({ arrivalsPerHour: 40, minutesPerOrder: 1.5, servers: 1 }).waitMinutes).toBe(Infinity);
+    expect(O.PEAK_ONE.waitMinutes).toBeGreaterThan(20);
+    expect(O.PEAK_TWO.waitMinutes).toBeLessThan(1);
+  });
+  it("stock: EOQ minimises the yearly cost, and the milk par trade-off holds", () => {
+    const args = { annualDemand: O.CUPS_A_YEAR, orderCost: O.CUPS.orderCost, holdingCostPerUnit: O.CUPS.price * O.CUPS.holdingRate };
+    const q = eoq(args);
+    const tot = (n: number) => { const c = stockCost({ ...args, orderSize: n }); return c.ordering + c.holding; };
+    expect(tot(q)).toBeLessThan(tot(q * 0.8));
+    expect(tot(q)).toBeLessThan(tot(q * 1.25));
+    const c = stockCost({ ...args, orderSize: q });
+    expect(c.ordering).toBeCloseTo(c.holding, 6);
+    expect(Math.round(O.CUP_EOQ / 100) * 100).toBe(6000);
+    const low = O.milkRun(80), mid = O.milkRun(100), high = O.milkRun(140);
+    expect(low.short).toBeGreaterThan(0);
+    expect(mid.short).toBe(0);
+    expect(high.wasted).toBeGreaterThan(mid.wasted);
+    // what's used + short + wasted + what's left = demand bought + short
+    for (const r of [low, mid, high]) {
+      const used = r.days.reduce((s, d) => s + d.used, 0);
+      expect(used + r.wasted + r.days[r.days.length - 1].closing).toBeCloseTo(r.bought, 6);
+    }
+    expect(simulatePar({ par: 10, demand: [5, 5, 5], deliveryDays: [0], shelfLife: 9 }).short).toBe(5);
+  });
+  it("the stocktake: beans used match the books, and the gap is about the 10% waste allowance", () => {
+    expect(O.BEANS_YEAR.used).toBe(BOOKS.coffeePurchases - 1_368);
+    expect(Math.round(O.BEANS_YEAR.theoreticalKg)).toBe(905);
+    expect(O.BEANS_YEAR.gapShare).toBeGreaterThan(0.08);
+    expect(O.BEANS_YEAR.gapShare).toBeLessThan(0.11);
+    const bal = balances([...DURING_YEAR, ...ADJUSTMENTS]);
+    expect(bal["510"]).toBe(BOOKS.coffeePurchases);
+  });
+  it("suppliers and the process", () => {
+    expect(discountRate(0.02, 28)).toBeCloseTo((0.02 / 0.98) * (365 / 28), 10);
+    expect(O.EARLY_PAY_RATE).toBeGreaterThan(0.25);
+    expect(O.EARLY_PAY_RATE).toBeGreaterThan(O.LOAN_RATE);
+    const p = processTime([{ seconds: 60, kind: "value" }, { seconds: 40, kind: "waste" }]);
+    expect(p.valueShare).toBeCloseTo(0.6, 10);
+  });
+});
+
 describe("management: badges and sources", () => {
   it("every 🟡 and 🔴 claim cites a review or study; every 🟢 a textbook", () => {
     for (const { topic } of ALL_TOPICS) for (const c of topic.claims) expect(claimProblems(c), `${topic.slug}: ${c.claim}`).toBeNull();
@@ -244,9 +325,9 @@ describe("management: badges and sources", () => {
 });
 
 describe("management: content", () => {
-  it("has Parts 1–4 built and Parts 5–8 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7]);
-    expect(LATER_PARTS.map((p) => p.n)).toEqual([5, 6, 7, 8]);
+  it("has Parts 1–5 built and Parts 6–8 on the way", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8]);
+    expect(LATER_PARTS.map((p) => p.n)).toEqual([6, 7, 8]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {
