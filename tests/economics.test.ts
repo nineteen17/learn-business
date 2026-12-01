@@ -13,13 +13,16 @@ import { MACHINE_HI, MACHINE_LO, SKI_DEMAND } from "@/components/economics/Strat
 import { STREET_FUND, hiresAtWage, labourCompetitive, labourMonopsony, payoff, playPublicGoods, withCap, withPigouTax } from "@/lib/economics/labour";
 import { DYE_WORKS, TOWN_DEMAND, TOWN_SUPPLY } from "@/components/economics/LabourTools";
 import { MINIMUM_WAGE } from "@/lib/nz/rates";
+import { POTENTIAL, THREE_EQ, adas, beansPerCup, followRule, moneySteps, nzdCost, ruleRate, simulate, total } from "@/lib/economics/macro";
+import { BASE_RATE, BEANS_USD_PER_KG, BEAN_GRAMS, MONEY_LOAN } from "@/components/economics/MacroTools";
+import { amortise } from "@/lib/nz/loan";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { DRILL_MAP } from "@/data/study/drills";
 import { $, $$, seeded } from "@/data/study/core";
 import { ADJUSTMENTS, DURING_YEAR } from "@/data/books";
 import { balances } from "@/lib/engine/ledger";
 import { profitAndLoss } from "@/lib/engine/statements";
-import { EMPLOYEES, SHAREHOLDERS } from "@/data/business";
+import { EMPLOYEES, LOAN, SHAREHOLDERS } from "@/data/business";
 
 const D: Demand = { a: 9, b: 0.009 };
 const S: Supply = { c: 1, d: 0.007 };
@@ -175,7 +178,7 @@ describe("economics: badges and sources", () => {
 
 describe("economics: content", () => {
   it("has Parts 1–6 with the planned number of topics", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7, 9]);
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7, 9, 15]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {
@@ -399,5 +402,67 @@ describe("economics: labour and market failure (Part 6)", () => {
     expect(text("labour-markets")).toContain(`$${BARISTA_HOUR}`);
     // Leo's $1 rise with employer KiwiSaver and 8% holiday pay: about $1.12
     expect(r2c(1 + KOWHAI_BOOKS.employerKiwiSaver + 0.08)).toBeCloseTo(1.12, 1);
+  });
+});
+
+describe("economics: the whole economy (Part 7)", () => {
+  it("AD-AS: demand shocks move output and prices together, supply shocks apart, and the long run returns to potential", () => {
+    expect(adas(0, 0)).toEqual({ y: 100, p: 100 });
+    const up = adas(6, 0), cost = adas(0, 6);
+    expect(up.y).toBeGreaterThan(100); expect(up.p).toBeGreaterThan(100);
+    expect(cost.y).toBeLessThan(100); expect(cost.p).toBeGreaterThan(100);
+    expect(adas(6, 6)).toEqual({ y: 100, p: 106 }); // the tryThis: they cancel on output and add on prices
+    expect(adas(6, 0, true)).toEqual({ y: POTENTIAL, p: 106 });
+    expect(adas(0, 6, true)).toEqual({ y: POTENTIAL, p: 100 });
+    // both curves pass through the point found
+    for (const [d, s] of [[3, -4.5], [-9, 1.5], [7.5, 9]]) { const o = adas(d, s); expect(o.p).toBeCloseTo(50 + 0.5 * o.y + s, 1); }
+  });
+
+  it("the central bank simulator: the rule brings 5% inflation back to 2% with a downturn, as the page describes", () => {
+    const rows = followRule(THREE_EQ, 5, 8);
+    expect(ruleRate(THREE_EQ, 5)).toBe(9);
+    expect(rows[1]).toMatchObject({ gap: -3, inflation: 3.8 });
+    expect(rows[2].rate).toBe(5.25);
+    expect(rows[1].rate).toBe(6.5);
+    expect(rows[5].inflation).toBeCloseTo(2.2, 1);
+    expect(Math.abs(rows[7].inflation - 2)).toBeLessThan(0.05);
+    expect(rows[7].rate).toBe(3);
+    for (let i = 1; i < 8; i++) expect(rows[i].gap).toBeLessThanOrEqual(0.05);
+    // holding the old rate with 5% inflation: a negative real rate, so inflation spirals
+    const held = simulate(THREE_EQ, 5, Array(8).fill(3));
+    for (let i = 1; i < held.length; i++) expect(held[i].inflation).toBeGreaterThan(held[i - 1].inflation);
+  });
+
+  it("money creation: every T-account balances at every step, and money is created then destroyed", () => {
+    const steps = moneySteps(MONEY_LOAN);
+    expect(MONEY_LOAN).toBe(LOAN.principal);
+    for (const s of steps) {
+      expect(total(s.bank.assets), s.title).toBe(total(s.bank.liabilities));
+      expect(total(s.kowhai.assets), s.title).toBe(total(s.kowhai.liabilities));
+    }
+    expect(steps.map((s) => s.newMoney)).toEqual([0, LOAN.principal, LOAN.principal, 0]);
+  });
+
+  it("exchange rates: the bean figures the page quotes", () => {
+    expect(nzdCost(BEANS_USD_PER_KG, 0.6)).toBe(11.67);
+    expect(nzdCost(BEANS_USD_PER_KG, 0.5)).toBe(14);
+    expect(beansPerCup(BEANS_USD_PER_KG, BASE_RATE, BEAN_GRAMS)).toBe(0.23);
+    expect(beansPerCup(BEANS_USD_PER_KG, 0.5, BEAN_GRAMS)).toBe(0.28);
+    expect(Math.round((BASE_RATE / 0.5 - 1) * 100)).toBe(20);
+  });
+
+  it("the NZ and worked figures the pages quote", () => {
+    const text = (slug: string) => { const t = ALL_TOPICS.find((x) => x.part.slug === "economy" && x.topic.slug === slug)!.topic; return [t.idea, t.example.text].join(" "); };
+    expect(text("inflation")).toContain("3.7%");
+    expect(text("unemployment")).toContain("5.7%");
+    expect(r2c((400 / 7000) * 100)).toBeCloseTo(5.71, 2);
+    expect(r2c(5 * 1.04 * 1.037)).toBe(5.39);
+    expect(r2c(0.2 + 0.15 + 0.4 + 3.9)).toBe(4.65);
+    expect(r2c(168 / 416 * 100)).toBeCloseTo(40.38, 2);
+    const pay = amortise(LOAN.principal, LOAN.rate, LOAN.months).payment;
+    const up = amortise(LOAN.principal, LOAN.rate + 0.005, LOAN.months).payment;
+    expect(text("ocr")).toContain(pay.toLocaleString("en-NZ", { minimumFractionDigits: 2 }));
+    expect(up - pay).toBeGreaterThan(10);
+    expect(up - pay).toBeLessThan(15);
   });
 });

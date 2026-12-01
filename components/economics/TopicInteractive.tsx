@@ -7,6 +7,7 @@ import { CostCurves } from "./CostCurves";
 import { BaristaProduct, MarginalHour, TariffGraph } from "./SmallTools";
 import { CafeGame, LemonsMarket, MonopolyGraph } from "./StrategyTools";
 import { ExternalityGraph, LabourMarket, MinimumWageGraph, PublicGoodsGame } from "./LabourTools";
+import { AdAsGraph, CentralBankSim, ExchangeRateTool, MoneyCreation } from "./MacroTools";
 
 /** the interactive model for a topic page */
 export function TopicInteractive({ kind }: { kind: Exclude<Interactive, "badges"> }) {
@@ -31,5 +32,9 @@ export function TopicInteractive({ kind }: { kind: Exclude<Interactive, "badges"
     case "externality": return <ExternalityGraph mode="problem" />;
     case "pollution-fix": return <ExternalityGraph mode="fix" />;
     case "public-goods": return <PublicGoodsGame />;
+    case "ad-as": return <AdAsGraph />;
+    case "central-bank": return <CentralBankSim />;
+    case "money-creation": return <MoneyCreation />;
+    case "exchange-rate": return <ExchangeRateTool />;
   }
 }

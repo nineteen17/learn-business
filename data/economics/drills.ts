@@ -861,6 +861,275 @@ const failure: Drill = {
   },
 };
 
+/* ───────────── Part 7 ───────────── */
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+const IN_GDP = [
+  ["Kōwhai sells a flat white to a customer.", "Counted in GDP", "It's a final good, produced and sold in New Zealand."],
+  ["A roaster sells beans to Kōwhai, which uses them in its coffees.", "Not counted separately", "The beans are an intermediate good: their value is already inside the price of the coffee, so counting them again would count them twice."],
+  ["Aroha cooks dinner for her family at home.", "Not counted", "Unpaid work at home isn't sold, so GDP leaves it out, though it's real production."],
+  ["Kōwhai buys a new espresso machine made in Italy.", "Not counted", "Investment counts as spending, but an imported machine was produced in Italy, so it adds to Italy's GDP. The import is taken off."],
+  ["A builder in Hamilton builds a new house.", "Counted in GDP", "A new house is new production (investment)."],
+  ["Someone sells a 1990s house to a new owner.", "Not counted", "The house was counted when it was built; a resale is a swap of an existing asset. The agent's fee, a service produced now, is counted."],
+  ["The government pays a pension to a retiree.", "Not counted", "It's a transfer: no good or service is produced in return. It's counted later if the retiree spends it on something produced."],
+  ["A New Zealand farmer sells milk powder to China.", "Counted in GDP", "It's produced in New Zealand; exports count, wherever the buyer is."],
+] as const;
+
+const gdpCounted: Drill = {
+  key: "econ-gdp-counted", title: "Is it in GDP?", icon: "📊", part: 7, group: "classify", length: 6, learn: learn("economy", "gdp"),
+  blurb: "Decide whether each item adds to New Zealand's GDP.",
+  make: (rng) => fromBank(rng, IN_GDP, ["Counted in GDP", "Not counted", "Not counted separately"], (s) => `${s} Does it add to New Zealand's GDP?`),
+};
+
+const realGrowth: Drill = {
+  key: "econ-real-growth", title: "Real growth", icon: "📈", part: 7, group: "calculate", learn: learn("economy", "gdp"),
+  blurb: "Take inflation out of nominal GDP growth.",
+  make: (rng) => {
+    const base = int(rng, 30, 45) * 10;
+    const nominal = pick(rng, [3, 4, 5, 6, 7, 8]);
+    const prices = pick(rng, [1, 2, 3, 4, 5]);
+    const now = r2(base * (1 + nominal / 100));
+    const real = r1(((1 + nominal / 100) / (1 + prices / 100) - 1) * 100);
+    return num(
+      `GDP rose from **$${base} billion** to **$${now} billion** in a year (in each year's own prices). Prices in general rose **${prices}%**. By how much did real GDP grow? (To one decimal place.)`,
+      real,
+      `Nominal growth: ${now} ÷ ${base} = ${nominal}%. Taking out prices: (1 + ${nominal / 100}) ÷ (1 + ${prices / 100}) − 1 = **${real}%** (close to the quick estimate ${nominal}% − ${prices}% = ${nominal - prices}%). The rest of the rise was just higher prices.`,
+      { unit: "%", tolerance: 0.15 },
+    );
+  },
+};
+
+const unemploymentRate: Drill = {
+  key: "econ-unemployment-rate", title: "The unemployment rate", icon: "🧑‍💼", part: 7, group: "calculate", learn: learn("economy", "unemployment"),
+  blurb: "Work out the unemployment rate from a town's numbers.",
+  make: (rng) => {
+    const employed = int(rng, 50, 80) * 100;
+    const unemployed = int(rng, 2, 7) * 100;
+    const out = int(rng, 20, 40) * 100;
+    const rate = r1((unemployed / (employed + unemployed)) * 100);
+    return num(
+      `A town has **${employed.toLocaleString("en-NZ")}** adults in work, **${unemployed}** without work who are available and looking, and **${out.toLocaleString("en-NZ")}** who are studying, retired or not looking. What is the unemployment rate? (To one decimal place.)`,
+      rate,
+      `The labour force is the employed plus the unemployed: ${employed.toLocaleString("en-NZ")} + ${unemployed} = ${(employed + unemployed).toLocaleString("en-NZ")}. The rate is ${unemployed} ÷ ${(employed + unemployed).toLocaleString("en-NZ")} = **${rate}%**. The ${out.toLocaleString("en-NZ")} not looking aren't in the labour force, so they don't count either way.`,
+      { unit: "%", tolerance: 0.1 },
+    );
+  },
+};
+
+const KINDS = [
+  ["A barista quits to look for a café closer to home, and takes three weeks to find one.", "Frictional", "Searching and moving between jobs takes time, even when jobs are there."],
+  ["A recession cuts spending everywhere, and cafés across the country cut staff.", "Cyclical", "Too little spending in the whole economy: the kind that rises in a downturn."],
+  ["A factory closes after automating, and its machine operators' skills don't fit the jobs in town.", "Structural", "A mismatch between skills (or places) and the jobs available, which lasts longer."],
+  ["A graduate spends two months applying for jobs after finishing a degree.", "Frictional", "New entrants searching for their first job are part of normal job search."],
+  ["Construction slows sharply when interest rates rise, and builders across the country lose work.", "Cyclical", "A fall in demand across the economy: when spending recovers, so do the jobs."],
+  ["Online shopping closes many small shops in town centres, and shop staff lack the skills the new warehouse jobs need.", "Structural", "The economy's structure has changed; the old jobs won't come back."],
+] as const;
+
+const unemploymentKind: Drill = {
+  key: "econ-unemployment-kind", title: "Which kind of unemployment?", icon: "🔎", part: 7, group: "classify", length: 6, learn: learn("economy", "unemployment"),
+  blurb: "Frictional, structural or cyclical?",
+  make: (rng) => fromBank(rng, KINDS, ["Frictional", "Structural", "Cyclical"], (s) => `${s} Which kind of unemployment is this?`),
+};
+
+const cpiDrill: Drill = {
+  key: "econ-cpi", title: "Inflation from the CPI", icon: "🎈", part: 7, group: "calculate", learn: learn("economy", "inflation"),
+  blurb: "Work out annual inflation from two CPI readings.",
+  make: (rng) => {
+    const start = int(rng, 1100, 1300);
+    const rate = pick(rng, [1.5, 2, 2.5, 3, 3.7, 4.5, 6, 7.3]);
+    const end = Math.round(start * (1 + rate / 100));
+    const got = r1(((end - start) / start) * 100);
+    return num(
+      `The CPI was **${start}** a year ago and is **${end}** now. What is annual inflation? (To one decimal place.)`,
+      got,
+      `(${end} − ${start}) ÷ ${start} = ${end - start} ÷ ${start} = **${got}%**. The CPI's level means nothing on its own; only the change does.`,
+      { unit: "%", tolerance: 0.1 },
+    );
+  },
+};
+
+const SHOCKS = [
+  ["Oil prices double after a war in the Middle East.", "Prices up, output down", "A supply (cost) shock: dearer energy raises costs at every level of output. Stagflation."],
+  ["Business and household confidence surges, and spending rises.", "Prices up, output up", "A demand shock: more spending raises output and prices together."],
+  ["Overseas buyers cut their orders of New Zealand dairy and meat.", "Prices down, output down", "A fall in demand (exports): output and inflation both fall."],
+  ["A new technology lets firms produce more with the same inputs.", "Prices down, output up", "A good supply shock: costs fall, so output rises and prices fall (or rise more slowly)."],
+  ["A drought cuts farm output and pushes up food prices.", "Prices up, output down", "A bad supply shock: less is produced, at higher prices."],
+  ["The government cuts income tax across the board in a slump.", "Prices up, output up", "More after-tax income means more spending: a demand shock, pushing output and prices up."],
+  ["Interest rates rise sharply and households cut spending.", "Prices down, output down", "Less spending is a negative demand shock: output falls and inflation eases."],
+  ["Shipping costs fall back to normal after a supply-chain jam clears.", "Prices down, output up", "Lower costs are a good supply shock."],
+] as const;
+
+const shockDrill: Drill = {
+  key: "econ-shock", title: "Demand or supply shock?", icon: "⚡", part: 7, group: "classify", length: 8, learn: learn("economy", "ad-as"),
+  blurb: "Predict what a shock does to output and prices in the short run.",
+  make: (rng) => fromBank(rng, SHOCKS, ["Prices up, output up", "Prices up, output down", "Prices down, output down", "Prices down, output up"], (s) => `${s} In the short run, what happens to the price level and output?`),
+};
+
+const realRate: Drill = {
+  key: "econ-real-rate", title: "The real interest rate", icon: "🎛️", part: 7, group: "calculate", learn: learn("economy", "three-equation-model"),
+  blurb: "Interest rate minus inflation: is policy tight or loose?",
+  make: (rng) => {
+    const rate = pick(rng, [1, 2, 3, 3.5, 4.5, 5.5, 6, 7]);
+    const infl = pick(rng, [1.5, 2, 3, 4, 5, 6, 7]);
+    const real = r1(rate - infl);
+    const neutral = 1;
+    return num(
+      `The policy rate is **${rate}%** and inflation is **${infl}%**. What is the real interest rate? (Type a negative number if it's below zero.)`,
+      real,
+      `Real rate = interest rate − inflation = ${rate} − ${infl} = **${real}%**. ${real > neutral ? `That's above a neutral rate of about ${neutral}%, so policy is slowing the economy.` : real < neutral ? `That's below a neutral rate of about ${neutral}%, so policy is still speeding the economy up, even if the rate sounds high.` : "That's about neutral."}`,
+      { unit: "%", tolerance: 0.05 },
+    );
+  },
+};
+
+const policyRule: Drill = {
+  key: "econ-policy-rule", title: "What would the rule say?", icon: "📐", part: 7, group: "calculate", learn: learn("economy", "three-equation-model"),
+  blurb: "Set the policy rate with the simulator's rule.",
+  make: (rng) => {
+    const infl = pick(rng, [1, 1.5, 2.5, 3, 4, 5, 6, 7]);
+    const rate = r2(infl + 1 + (infl - 2));
+    return num(
+      `In the central bank simulator the target is **2%**, the neutral real rate is **1%**, and the rule is: rate = inflation + neutral rate + (inflation − target). Inflation is **${infl}%**. What rate does the rule set?`,
+      rate,
+      `${infl} + 1 + (${infl} − 2) = **${rate}%**. The real rate is then ${rate} − ${infl} = ${r2(rate - infl)}%, ${infl > 2 ? "above neutral, to slow the economy and bring inflation down" : infl < 2 ? "below neutral, to speed the economy up and lift inflation" : "neutral, because inflation is on target"}.`,
+      { unit: "%", tolerance: 0.05 },
+    );
+  },
+};
+
+const MONEY_Q = [
+  ["A bank lends $20,000 to a business, crediting its account.", "Money created", "The loan (the bank's asset) and the new deposit (its liability) appear together: new bank money."],
+  ["A business repays $5,000 of its loan from its bank account.", "Money destroyed", "The deposit and the loan both fall: repaying a loan cancels bank money."],
+  ["Kōwhai pays a supplier who banks with a different bank.", "Money moves, total unchanged", "One deposit falls and another rises by the same amount; the banks settle with reserves."],
+  ["A customer withdraws $200 in cash from an ATM.", "Money moves, total unchanged", "A deposit turns into notes: the form of money changes, not the total."],
+  ["A homeowner takes out a $400,000 mortgage to buy a house.", "Money created", "The bank creates a new deposit when it lends, and it's paid to the seller: new bank money."],
+  ["Kōwhai pays off its overdraft from its takings.", "Money destroyed", "Paying down an overdraft is repaying a loan: deposits and lending fall together."],
+] as const;
+
+const moneyCreation: Drill = {
+  key: "econ-money-creation", title: "Created, moved or destroyed?", icon: "🏦", part: 7, group: "classify", length: 6, learn: learn("economy", "money-and-banks"),
+  blurb: "What happens to the amount of money?",
+  make: (rng) => fromBank(rng, MONEY_Q, ["Money created", "Money destroyed", "Money moves, total unchanged"], (s) => `${s} What happens to the total amount of money in the economy?`),
+};
+
+const OCR_Q = [
+  ["The Reserve Bank raises the OCR. What happens to floating mortgage rates?", "They rise", "Banks' funding costs follow the OCR, and they pass it on to floating rates within days."],
+  ["The Reserve Bank raises the OCR. What tends to happen to the NZ dollar?", "It rises", "Higher New Zealand interest rates attract overseas money, which pushes the dollar up."],
+  ["The Reserve Bank raises the OCR. What happens to term deposit rates?", "They rise", "Banks pay more for deposits when their other funding costs rise."],
+  ["The Reserve Bank cuts the OCR. What happens to the incentive to borrow for a new espresso machine?", "It rises", "Cheaper loans make investment more attractive."],
+  ["The Reserve Bank cuts the OCR. What tends to happen to the NZ dollar?", "It falls", "Lower rates make New Zealand less attractive to overseas savers, so the dollar falls."],
+  ["The Reserve Bank raises the OCR. What tends to happen to house prices?", "They fall", "Dearer mortgages mean buyers can borrow less, so prices fall or rise more slowly."],
+] as const;
+
+const ocrEffect: Drill = {
+  key: "econ-ocr-effect", title: "An OCR change", icon: "🏛️", part: 7, group: "classify", length: 6, learn: learn("economy", "ocr"),
+  blurb: "Follow an OCR change through the economy.",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, OCR_Q);
+    const opts = right.startsWith("They") ? ["They rise", "They fall", "They don't change"] : ["It rises", "It falls", "It doesn't change"];
+    return mc(rng, right, opts.filter((o) => o !== right), s, `**${right}.** ${why}`);
+  },
+};
+
+const multiplierDrill: Drill = {
+  key: "econ-multiplier", title: "The multiplier", icon: "🏗️", part: 7, group: "calculate", learn: learn("economy", "fiscal-policy"),
+  blurb: "How much does GDP rise, for a given multiplier?",
+  make: (rng) => {
+    const spend = pick(rng, [1, 2, 4, 5, 10]);
+    const ask = pick(rng, ["estimate", "simple"] as const);
+    if (ask === "simple") {
+      const mpc = pick(rng, [0.5, 0.6, 0.75, 0.8]);
+      const m = r2(1 / (1 - mpc));
+      const total = r2(spend * m);
+      return num(
+        `In the simplest model, people spend **${mpc * 100}c** of each extra dollar they earn, so the multiplier is 1 ÷ (1 − ${mpc}). The government spends an extra **$${spend} billion**. By how many billion dollars does GDP rise, in this model?`,
+        total,
+        `1 ÷ (1 − ${mpc}) = ${m}, so ${spend} × ${m} = **${total}** billion. Real multipliers are much smaller, because some spending goes on imports, tax and saving, and the central bank may raise rates.`,
+        { unit: "", tolerance: 0.05, hint: "Billions of dollars" },
+      );
+    }
+    const m = pick(rng, [0.6, 0.8, 1, 1.5]);
+    const total = r2(spend * m);
+    return num(
+      `The government spends an extra **$${spend} billion** on roads. If the multiplier is **${m}**, by how many billion dollars does GDP rise?`,
+      total,
+      `${spend} × ${m} = **${total}** billion. ${m < 1 ? "A multiplier below 1 means some private spending is crowded out." : m === 1 ? "Each dollar adds a dollar." : "Above 1, extra rounds of spending add more than the first dollar, which is more likely in a deep slump."} Most average estimates are 0.6–1.`,
+      { unit: "", tolerance: 0.05, hint: "Billions of dollars" },
+    );
+  },
+};
+
+const debtRatio: Drill = {
+  key: "econ-debt-ratio", title: "Debt as a share of GDP", icon: "🧾", part: 7, group: "calculate", learn: learn("economy", "government-debt"),
+  blurb: "Work out the debt ratio after a year of growth and a deficit.",
+  make: (rng) => {
+    const gdp = int(rng, 30, 50) * 10;
+    const debt = r2(gdp * pick(rng, [0.3, 0.4, 0.5]));
+    const growth = pick(rng, [3, 4, 5]);
+    const deficit = pick(rng, [4, 6, 8, 10, 15]);
+    const gdp2 = r2(gdp * (1 + growth / 100));
+    const debt2 = r2(debt + deficit);
+    const ratio = r1((debt2 / gdp2) * 100);
+    return num(
+      `GDP is **$${gdp} billion** and government debt **$${debt} billion**. Next year GDP grows **${growth}%** (in dollars) and the government runs a **$${deficit} billion** deficit. What is debt as a percentage of GDP next year? (To one decimal place.)`,
+      ratio,
+      `GDP: ${gdp} × ${1 + growth / 100} = $${gdp2} billion. Debt: ${debt} + ${deficit} = $${debt2} billion. Ratio: ${debt2} ÷ ${gdp2} = **${ratio}%** (it was ${r1((debt / gdp) * 100)}%). Growth shrinks the ratio; the deficit adds to it.`,
+      { unit: "%", tolerance: 0.1 },
+    );
+  },
+};
+
+const leverageDrill: Drill = {
+  key: "econ-leverage", title: "How big a loss can a bank take?", icon: "💥", part: 7, group: "calculate", learn: learn("economy", "financial-crises"),
+  blurb: "Find the loss that wipes out a bank's capital.",
+  make: (rng) => {
+    const loans = pick(rng, [100, 200, 500, 1000]);
+    const capPct = pick(rng, [4, 5, 8, 10, 12]);
+    const capital = r2((loans * capPct) / 100);
+    const lossPct = pick(rng, [2, 3, 6, 9, 15]);
+    const loss = r2((loans * lossPct) / 100);
+    const left = r2(capital - loss);
+    return num(
+      `A bank has **$${loans} million** of loans, funded by deposits and borrowing plus **$${capital} million** of its own capital. **${lossPct}%** of its loans go bad and are lost. How much capital (in $ millions) is left? (Type a negative number if it's wiped out.)`,
+      left,
+      `Loss: ${lossPct}% × ${loans} = $${loss} million. Capital left: ${capital} − ${loss} = **${left}** million. ${left < 0 ? "Negative: the bank is insolvent and can't repay all its depositors." : "Still solvent."} With capital of ${capPct}% of its loans, any loss above ${capPct}% wipes it out.`,
+      { unit: "", tolerance: 0.05, hint: "$ millions" },
+    );
+  },
+};
+
+const exchangeDrill: Drill = {
+  key: "econ-exchange-rate", title: "Imports and the dollar", icon: "💱", part: 7, group: "calculate", learn: learn("economy", "exchange-rates"),
+  blurb: "Convert a US-dollar price into New Zealand dollars.",
+  make: (rng) => {
+    const usd = pick(rng, [6, 7, 8, 9, 12, 450, 2400]);
+    const rate = pick(rng, [0.5, 0.55, 0.58, 0.6, 0.62, 0.65, 0.7]);
+    const nzd = r2(usd / rate);
+    const item = usd < 20 ? "a kilo of green coffee beans" : usd < 1000 ? "a coffee grinder" : "an espresso machine";
+    return num(
+      `${item[0].toUpperCase()}${item.slice(1)} costs **US$${usd}**. NZ$1 buys **US$${rate.toFixed(2)}**. What does it cost in New Zealand dollars? (To the cent.)`,
+      nzd,
+      `Divide by the rate: US$${usd} ÷ ${rate} = **${$(nzd)}**. When the NZ dollar falls (buys fewer US dollars), you divide by a smaller number, so imports cost more.`,
+    );
+  },
+};
+
+const doubling: Drill = {
+  key: "econ-doubling", title: "The rule of 70", icon: "🌱", part: 7, group: "calculate", learn: learn("economy", "growth"),
+  blurb: "How long does it take to double at a growth rate?",
+  make: (rng) => {
+    const g = pick(rng, [0.5, 1, 1.4, 2, 2.5, 3.5, 5, 7]);
+    const years = r1(70 / g);
+    return num(
+      `Income per person grows **${g}%** a year. Using the rule of 70, about how many years until it doubles?`,
+      years,
+      `70 ÷ ${g} = **${years}** years. Small differences in growth rates add up: at 1% it takes 70 years, at 2% only 35.`,
+      { unit: "", tolerance: 0.5, hint: "Years" },
+    );
+  },
+};
+
 export const ECON_DRILLS: Drill[] = [
   opportunityCost, margin, incentives, cause, positiveNormative, badge,
   shiftOrMove, shiftDirection, equilibriumDrill, elasticityDrill, revenueDrill, surplusDrill, incidenceDrill, priceControls, tariffDrill,
@@ -868,5 +1137,6 @@ export const ECON_DRILLS: Drill[] = [
   bias, infoProblem, lemons,
   structure, monopolyDrill, dominantDrill, repeated, priceDiscrimination, platform, competitionLaw,
   vmp, labourShift, labourModel, monopsonyDrill, minimumWageDrill, payGaps, incomeShare, externalityKind, externalityLoss, pigou, goodsType, failure,
+  gdpCounted, realGrowth, unemploymentRate, unemploymentKind, cpiDrill, shockDrill, realRate, policyRule, moneyCreation, ocrEffect, multiplierDrill, debtRatio, leverageDrill, exchangeDrill, doubling,
 ];
 export const ECON_DRILL_MAP: Record<string, Drill> = Object.fromEntries(ECON_DRILLS.map((d) => [d.key, d]));

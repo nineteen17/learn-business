@@ -45,6 +45,10 @@ const GUIDES: Record<Exclude<Interactive, "badges">, { what: string; terms: stri
   externality: { what: "A dye works upstream of a swimming spot: the works' own costs, the full cost including the harm downstream, and the deadweight loss.", terms: ["externality", "negative-externality", "social-cost"] },
   "pollution-fix": { what: "The same dye works, with a tax per batch or a cap with permits to trade, and what each does to output and the deadweight loss.", terms: ["pigouvian-tax", "cap-and-trade", "externality"] },
   "public-goods": { what: "Four cafés each deciding how much to put into a shared street fund, week by week, with or without fines for free-riders.", terms: ["public-good", "free-rider-problem", "tragedy-of-the-commons"] },
+  "ad-as": { what: "The whole economy as aggregate demand and short-run aggregate supply: add a demand shock or a cost shock and see output and prices, in the short run and the long run.", terms: ["aggregate-demand", "aggregate-supply", "potential-output", "stagflation"] },
+  "central-bank": { what: "You run the central bank: inflation has jumped to 5%, and each year you set the policy rate to bring it back to 2%, watching inflation and the output gap.", terms: ["real-interest-rate", "output-gap", "phillips-curve", "inflation-expectations"] },
+  "money-creation": { what: "Kōwhai's loan as T-accounts for the bank and the café: money created when the loan is made, moved when it's spent, destroyed when it's repaid.", terms: ["bank-money", "base-money", "reserves", "money-multiplier"] },
+  "exchange-rate": { what: "Move the New Zealand dollar against the US dollar and see what imported coffee beans cost a roaster, and the beans in each cup.", terms: ["exchange-rate", "purchasing-power-parity"] },
   tariff: { what: "A country that imports bikes at the world price, and what a tariff does to prices, imports and who gains or loses.", terms: ["tariff", "deadweight-loss", "comparative-advantage"] },
 };
 

@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🔬 Economics, phases 4–5.** Parts 1–6 are built (below). Still to come: Part 7 (macro: inflation, the RBNZ and the OCR, money creation) and Part 8 (the schools of thought). Plan in `docs/ECONOMICS.md`.
+- **🔬 Economics, phase 5.** Parts 1–7 are built (below). Still to come: Part 8 (the schools of thought: Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural, institutional). Plan in `docs/ECONOMICS.md`.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,23 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🔬 Economics for business: Part 7 (the whole economy)
+
+Phase 4 of `docs/ECONOMICS.md`: 15 more topics, so the course now has 61 in seven Parts.
+- **Part 7 · The whole economy**: GDP (what's counted and what isn't), unemployment and its kinds, inflation and the CPI, the business cycle, aggregate demand and supply, **the three-equation model** (how central banks think), **money and banks** (banks create money when they lend), the Reserve Bank and the OCR, central bank independence and credibility, government spending and the multiplier, government debt (with MMT and its critics), what caused the 2021–23 inflation, financial crises (Minsky and 2008), exchange rates, and growth (capital, technology, institutions). The ideas other schools contributed to the consensus are credited where they're taught.
+
+**Four new interactives:**
+- *Demand and supply shocks*: shift aggregate demand or supply and see output and prices, in the short run and the long run;
+- *Run the central bank*: inflation has jumped to 5%; set the policy rate each year and bring it back to 2% (or hold the old rate and watch it spiral);
+- *Kōwhai's loan as T-accounts*: the bank's and the café's balance sheets as the loan is made, spent and repaid (money created, moved, destroyed), with "Where this model breaks" on the money multiplier;
+- *Imported beans and the dollar*: move the NZ dollar and see what green beans cost a roaster, and the beans in each cup.
+
+**Badges and sources (checked 1 December 2026).** 🔴 the size of the fiscal multiplier (Ramey 2019: most averages 0.6–1), whether high debt slows growth (Reinhart & Rogoff 2010, and the 2014 critique by Herndon, Ash & Pollin), how cheap debt is when rates are low (Blanchard 2019), and how much profits drove inflation (an IMF study attributing about 45% of euro area inflation in 2022–23 to profits, and its critics). 🟡 a flat Phillips curve (Hazell et al. 2022), the money multiplier's backwards causation (Bank of England 2014), policy lags of about two years (Havránek & Rusnák 2013), central bank independence (Alesina & Summers 1993), stimulus in a slump (the Clark Center's 2014 survey: 97% agreed), MMT (the 2019 survey: 100% rejected "should not worry about deficits", with MMT economists' reply), the causes of the 2021–23 inflation (Bernanke & Blanchard), credit booms and crises (Schularick & Taylor 2012), slow purchasing-power parity (Rogoff 1996) and institutions (Acemoglu, Johnson & Robinson 2001). NZ facts: the Reserve Bank's price-stability objective from the Reserve Bank of New Zealand Act 2021 (read on legislation.govt.nz), the 1–3% target, Stats NZ's 3.7% inflation and 5.7% unemployment for the September 2026 quarter, and 7.3% inflation in the year to June 2022. No current OCR is quoted, because the Reserve Bank's site can't be read automatically to check it: the OCR example uses an assumed 0.5-point rise on Kōwhai's real $50,000 loan at 8.5%.
+
+**Study:** 45 new glossary terms (166 in all, in 3 new study topics) and 15 new drills (60 in all), including real growth, the unemployment rate, inflation from the CPI, the real interest rate, money created or destroyed, the multiplier, debt as a share of GDP, a bank's leverage and the rule of 70. The header now links Part 7.
+
+**Checks:** 366 tests (new: the AD–AS shocks move output and prices as described, the simulator's rule brings 5% inflation back to 2% and holding 3% makes it spiral, every T-account balances at every step of the loan, the bean prices, and the worked and NZ figures the pages quote, including Kōwhai's loan repayment); the build checks 5,230 internal links in 210 pages with none broken; no sideways scrolling at phone width on the 19 new or changed pages.
 
 ### 🔬 Economics for business: Part 6 (labour, inequality and market failure)
 

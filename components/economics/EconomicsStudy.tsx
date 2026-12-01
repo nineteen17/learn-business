@@ -20,6 +20,9 @@ export const ECON_TOPICS: Record<EconCategory, { icon: string; title: string; ab
   labour: { icon: "👷", title: "Labour markets", about: "Labour demand and supply, monopsony, the minimum wage, human capital, pay gaps." },
   inequality: { icon: "📊", title: "Inequality", about: "Lorenz curves, the Gini coefficient, income shares, redistribution." },
   failure: { icon: "🏭", title: "Market failure and government failure", about: "Externalities, Pigouvian taxes, cap and trade, public goods, the commons, regulatory capture." },
+  macro: { icon: "🌏", title: "The whole economy", about: "GDP, unemployment, inflation, the business cycle, aggregate demand and supply, exchange rates, growth." },
+  money: { icon: "🏦", title: "Money and central banks", about: "Bank money and base money, the money multiplier, the OCR, real interest rates, the Phillips curve, credibility, financial crises." },
+  policy: { icon: "🏗️", title: "Fiscal policy and debt", about: "Automatic stabilisers, the fiscal multiplier, crowding out, deficits and government debt, MMT." },
 };
 
 /** economics' deck: its own save keys, so its progress is separate from Accounting's */
@@ -31,7 +34,7 @@ export const ECON_DECK = makeDeck({
   glossary: ECON_GLOSSARY,
   topics: ECON_TOPICS,
   topicOrder: Object.keys(ECON_TOPICS),
-  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition", 6: "6 · Labour" },
+  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition", 6: "6 · Labour", 7: "7 · Economy" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,
