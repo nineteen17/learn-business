@@ -1,6 +1,6 @@
 # Plan: 🔬 Economics for business (course 2)
 
-Status: **all five phases built** 2026-12-01 (Parts 1–8 and the graph engine, at `/economics`). The optional "one event, every lens" tool is not built.
+Status: **all five phases built** 2026-12-01 (Parts 1–8 and the graph engine, at `/economics`). The optional "one event, every lens" tool is built too (on the reading-arguments page).
 
 ### Built in phase 1
 
@@ -239,7 +239,7 @@ Pages:
 - **"Where economics came from":** the classical economists (Smith, Ricardo, Mill) as history.
 - **"How to read an economics argument online":** what to look for, the common strawmen of "neoclassical", and checking claims against the consensus.
 
-Optional later: a **"one event, every lens"** tool (2008, the 2021–23 inflation, a minimum wage rise: each school's explanation side by side). Add it only if the short pages feel thin.
+Optional extra, **built 2026-12-01**: a **"one event, every lens"** tool (2008, the 2021–23 inflation, a minimum wage rise: each school's explanation side by side), the "Try it" on the reading-arguments page, with a guess-the-school mode. Data in `data/economics/lenses.ts`.
 
 ## Interactives (the tools)
 

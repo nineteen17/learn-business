@@ -9,8 +9,6 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🔬 Economics: "one event, every lens" (optional).** All eight Parts are built (below). The plan's optional extra is a tool showing each school's explanation of one event side by side (2008, the 2021–23 inflation, a minimum wage rise). Each school page already has one event through its lens, so add it only if those feel thin. Plan in `docs/ECONOMICS.md`.
-
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
 - **2027–28 rates (on or after 1 April 2027)**. Follow README "Updating the rates" (`npm run rates` lists what to check). In short: when IRD, ACC and MBIE announce them, fill in `PAYROLL_2027_28` in `lib/nz/rates.ts` and clear its `toConfirm` list (tax brackets, IETC, student loan threshold and ESCT bands are carried forward for now); update `MINIMUM_WAGE`; then on 1 April 2027 point `CURRENT_PAYROLL` at 2027–28. Year 1's books keep the 2026–27 rates. Also update `ACC_CAFE_LEVIES` (the café work levy and working safer levy) from ACC's 2027/28 Levy Guidebook and clear its `toConfirm`.
@@ -18,6 +16,16 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🔬 Economics: "one event, every lens"
+
+The plan's optional extra, now on **How to read an economics argument online** (Part 8) as its "Try it" tool.
+- Pick an event (**the 2008 financial crisis**, **the 2021–23 inflation**, or **a 10% rise in the minimum wage**) and see all nine schools side by side: why it happened, and what to do, each put as its supporters would. Each card links to that school's page.
+- A green box above the cards says what most of them (and the evidence) agree on, linking to the Part 6 or 7 topic that teaches it.
+- **Hide the names: guess the school** shuffles the cards and hides who said what; match each view to its school and see your score.
+- The views are each school's own case, not agreed facts, so they carry no badges; the page says so under the cards. Data in `data/economics/lenses.ts`.
+
+**Checks:** 369 tests (new: every event has all nine schools' views, each school has a page, and the evidence link works). The build checked 5,854 links in 222 pages, none broken.
 
 ### 🔬 Economics for business: Part 8 (schools of thought), so the course is complete
 

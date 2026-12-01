@@ -31,7 +31,8 @@ export type Interactive =
   | "elasticity" | "costs" | "profit" | "marginal-hour" | "baristas" | "tariff" | "badges"
   | "lemons" | "monopoly" | "game"
   | "labour" | "minimum-wage" | "externality" | "pollution-fix" | "public-goods"
-  | "ad-as" | "central-bank" | "money-creation" | "exchange-rate";
+  | "ad-as" | "central-bank" | "money-creation" | "exchange-rate"
+  | "lenses";
 
 export interface Topic {
   slug: string;

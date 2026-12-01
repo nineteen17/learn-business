@@ -578,6 +578,13 @@ His limits are visible too. Kōwhai and the café next door competing keeps pric
 A fair version: "A very high minimum wage would cost jobs; how much moderate rises cost is debated, and the evidence is mixed." Less shareable, but true.`,
     },
     breaks: `**These checks have limits too.** Surveys measure what economists think, not what's true, and a panel of mostly US economists from a few universities can share blind spots. Consensus has been wrong before (the 1960s faith in a stable inflation–unemployment trade-off). A heterodox claim isn't wrong because it's heterodox, and a mainstream one isn't right because it's mainstream: what matters is the evidence, which is why every badge on these pages cites it.`,
+    interactive: "lenses",
+    tryThis: [
+      "Pick **the 2008 financial crisis** and read the green box first: what most of the schools agree on. Then find the two schools whose remedies are furthest apart (try Austrian and MMT).",
+      "Switch to **the 2021–23 inflation** and compare the mainstream with the post-Keynesian card: they agree on the supply shocks, and disagree on the fix.",
+      "Pick **a minimum wage rise** and press **Hide the names**. Use what you've read in Part 8 to match each view to its school, then check which ones you mixed up.",
+      "For any card you disagree with, try saying its case in your own words before arguing back: that's [[steel-man|steel-manning]].",
+    ],
     breaksTitle: "Where these checks break",
     taughtIn: [
       { idea: "Positive and normative statements.", at: "thinking/positive-and-normative" },

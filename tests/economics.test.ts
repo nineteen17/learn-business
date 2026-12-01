@@ -16,6 +16,7 @@ import { MINIMUM_WAGE } from "@/lib/nz/rates";
 import { POTENTIAL, THREE_EQ, adas, beansPerCup, followRule, moneySteps, nzdCost, ruleRate, simulate, total } from "@/lib/economics/macro";
 import { BASE_RATE, BEANS_USD_PER_KG, BEAN_GRAMS, MONEY_LOAN } from "@/components/economics/MacroTools";
 import { amortise } from "@/lib/nz/loan";
+import { LENS_EVENTS, LENS_SCHOOLS } from "@/data/economics/lenses";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { DRILL_MAP } from "@/data/study/drills";
 import { $, $$, seeded } from "@/data/study/core";
@@ -489,5 +490,19 @@ describe("economics: schools of thought (Part 8)", () => {
     expect(links("institutional")).toContain("economy/growth");
     expect(links("mmt")).toContain("economy/government-debt");
     expect(links("behavioural")).toContain("behaviour/how-people-decide");
+  });
+  it("one event, every lens: each event has every school's view, each school has a page, and the evidence link works", () => {
+    expect(LENS_EVENTS.length).toBe(3);
+    for (const k of LENS_SCHOOLS) expect(schools.topics.some((t) => t.slug === k), k).toBe(true);
+    for (const e of LENS_EVENTS) {
+      expect(Object.keys(e.views).sort(), e.key).toEqual([...LENS_SCHOOLS].sort());
+      for (const k of LENS_SCHOOLS) {
+        expect(e.views[k].cause.length, `${e.key} ${k}`).toBeGreaterThan(40);
+        expect(e.views[k].fix.length, `${e.key} ${k}`).toBeGreaterThan(30);
+      }
+      const [p, t] = e.at.split("/");
+      expect(ALL_TOPICS.find((x) => x.part.slug === p && x.topic.slug === t), e.at).toBeDefined();
+    }
+    expect(schools.topics.find((t) => t.slug === "reading-arguments")!.interactive).toBe("lenses");
   });
 });

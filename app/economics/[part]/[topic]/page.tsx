@@ -49,6 +49,7 @@ const GUIDES: Record<Exclude<Interactive, "badges">, { what: string; terms: stri
   "central-bank": { what: "You run the central bank: inflation has jumped to 5%, and each year you set the policy rate to bring it back to 2%, watching inflation and the output gap.", terms: ["real-interest-rate", "output-gap", "phillips-curve", "inflation-expectations"] },
   "money-creation": { what: "Kōwhai's loan as T-accounts for the bank and the café: money created when the loan is made, moved when it's spent, destroyed when it's repaid.", terms: ["bank-money", "base-money", "reserves", "money-multiplier"] },
   "exchange-rate": { what: "Move the New Zealand dollar against the US dollar and see what imported coffee beans cost a roaster, and the beans in each cup.", terms: ["exchange-rate", "purchasing-power-parity"] },
+  lenses: { what: "One event (the 2008 crisis, the 2021–23 inflation, or a minimum wage rise) through the eyes of each school: why it happened and what to do, side by side, with what most of them agree on.", terms: ["steel-man", "mainstream-economics", "heterodox-economics"] },
   tariff: { what: "A country that imports bikes at the world price, and what a tariff does to prices, imports and who gains or loses.", terms: ["tariff", "deadweight-loss", "comparative-advantage"] },
 };
 
