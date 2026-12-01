@@ -4,7 +4,7 @@
  * - 🟡 works with caveats and 🔴 contested cite a review, meta-analysis or study.
  * tests/management.test.ts enforces it.
  *
- * Checked 1 December 2026: the OpenStax sections from the book's own contents; the studies from their
+ * Checked 1 December 2026 (Parts 3–4's added the same day): the OpenStax sections from the book's own contents; the studies from their
  * publishers' records (Crossref) and abstracts.
  */
 export type SourceKind = "textbook" | "survey" | "review" | "study" | "original";
@@ -39,6 +39,25 @@ export const SOURCES = {
   osAbc: os("6-3-calculate-activity-based-product-costs", "6.3", "Calculate Activity-Based Product Costs"),
   osAbcCompare: os("6-4-compare-and-contrast-traditional-and-activity-based-costing-systems", "6.4", "Compare and Contrast Traditional and Activity-Based Costing Systems"),
   osRelevant: os("10-1-identify-relevant-information-for-decision-making", "10.1", "Identify Relevant Information for Decision-Making"),
+  osBreakEven: os("3-2-calculate-a-break-even-point-in-units-and-dollars", "3.2", "Calculate a Break-Even Point in Units and Dollars"),
+  osMultiProduct: os("3-4-perform-break-even-sensitivity-analysis-for-a-multi-product-environment-under-changing-business-situations", "3.4", "Perform Break-Even Sensitivity Analysis for a Multi-Product Environment under Changing Business Situations"),
+  osMarginOfSafety: os("3-5-calculate-and-interpret-a-companys-margin-of-safety-and-operating-leverage", "3.5", "Calculate and Interpret a Company's Margin of Safety and Operating Leverage"),
+  osSpecialOrder: os("10-2-evaluate-and-determine-whether-to-accept-or-reject-a-special-order", "10.2", "Evaluate and Determine Whether to Accept or Reject a Special Order"),
+  osMakeOrBuy: os("10-3-evaluate-and-determine-whether-to-make-or-buy-a-component", "10.3", "Evaluate and Determine Whether to Make or Buy a Component"),
+  osKeepOrDrop: os("10-4-evaluate-and-determine-whether-to-keep-or-discontinue-a-segment-or-product", "10.4", "Evaluate and Determine Whether to Keep or Discontinue a Segment or Product"),
+  osConstrained: os("10-6-evaluate-and-determine-how-to-make-decisions-when-resources-are-constrained", "10.6", "Evaluate and Determine How to Make Decisions When Resources Are Constrained"),
+  osBudgets: os("7-1-describe-how-and-why-managers-use-budgets", "7.1", "Describe How and Why Managers Use Budgets"),
+  osOperatingBudgets: os("7-2-prepare-operating-budgets", "7.2", "Prepare Operating Budgets"),
+  osFinancialBudgets: os("7-3-prepare-financial-budgets", "7.3", "Prepare Financial Budgets"),
+  osFlexible: os("7-4-prepare-flexible-budgets", "7.4", "Prepare Flexible Budgets"),
+  osBudgetGoals: os("7-5-explain-how-budgets-are-used-to-evaluate-goals", "7.5", "Explain How Budgets Are Used to Evaluate Goals"),
+  osStandard: os("8-1-explain-how-and-why-a-standard-cost-is-developed", "8.1", "Explain How and Why a Standard Cost Is Developed"),
+  osMaterials: os("8-2-compute-and-evaluate-materials-variances", "8.2", "Compute and Evaluate Materials Variances"),
+  osVarianceUse: os("8-5-describe-how-companies-use-variance-analysis", "8.5", "Describe How Companies Use Variance Analysis"),
+  druryBudgeting: {
+    kind: "textbook",
+    title: "Drury, Management and Cost Accounting (Cengage), the chapters on budgeting: incremental, zero-based and activity-based budgeting, and rolling budgets",
+  },
   kotlerPricing: {
     kind: "textbook",
     title: "Kotler & Armstrong, Principles of Marketing (Pearson), the chapters on pricing: customer value-based, cost-based and competition-based pricing",
@@ -63,6 +82,35 @@ export const SOURCES = {
     finding: "Using weekly scanner data for two grocery products, permanent effects of price promotions were \"virtually absent\": sales rose during the promotion and then returned to where they were.",
   },
 
+  libbyLindsay: {
+    kind: "survey",
+    title: "Libby & Lindsay (2010), \"Beyond budgeting or budgeting reconsidered? A survey of North-American budgeting practice\", Management Accounting Research 21(1), 56–75",
+    url: "https://doi.org/10.1016/j.mar.2009.10.003",
+    finding: "Surveys of mid-sized and large North-American organisations found most still used annual budgets and weren't planning to drop them; rather than abandon budgets, they were adding forward-looking forecasts, and some used rolling budgets alongside the annual one.",
+  },
+  derfussParticipation: {
+    kind: "review",
+    title: "Derfuss (2016), \"Reconsidering the participative budgeting–performance relation: A meta-analysis\", The British Accounting Review 48(1), 17–37",
+    url: "https://doi.org/10.1016/j.bar.2015.07.001",
+    finding: "A meta-analysis of the studies found involving managers in setting their budgets is linked to better departmental, budget and managerial performance across settings; the link with the whole organisation's performance was mixed and didn't hold everywhere.",
+  },
+  lockeLatham: {
+    kind: "review",
+    title: "Locke & Latham (2002), \"Building a practically useful theory of goal setting and task motivation: A 35-year odyssey\", American Psychologist 57(9), 705–717",
+    url: "https://doi.org/10.1037/0003-066X.57.9.705",
+    finding: "A review of decades of studies: specific, difficult goals lead to higher performance than easy or \"do your best\" goals, provided people are committed, get feedback and have the ability; the effect is weaker for complex tasks people don't yet know how to do.",
+  },
+  ordonezGoals: {
+    kind: "original",
+    title: "Ordóñez, Schweitzer, Galinsky & Bazerman (2009), \"Goals Gone Wild: The Systematic Side Effects of Overprescribing Goal Setting\", Academy of Management Perspectives 23(1), 6–16",
+    url: "https://repository.upenn.edu/mgmt_papers/325",
+  },
+  jensenBudgets: {
+    kind: "original",
+    title: "Jensen (2003), \"Paying People to Lie: the Truth about the Budgeting Process\", European Financial Management 9(3), 379–406",
+    url: "https://doi.org/10.1111/1468-036X.00226",
+  },
+  hopeFraser: { kind: "original", title: "Hope & Fraser (2003), Beyond Budgeting: How Managers Can Break Free from the Annual Performance Trap (Harvard Business School Press)" },
   kasavanaSmith: { kind: "original", title: "Kasavana & Smith (1982), Menu Engineering: A Practical Guide to Menu Analysis (Hospitality Publications)" },
   kaplanAnderson: {
     kind: "original",

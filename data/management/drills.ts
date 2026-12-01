@@ -257,9 +257,219 @@ const appOrderDrill: Drill = {
   },
 };
 
+/* ───────────── Part 3 ───────────── */
+
+const breakEvenDrill: Drill = {
+  key: "mgmt-break-even", title: "Break-even sales", icon: "⚖️", part: 3, group: "calculate", learn: learn("decisions", "break-even"),
+  blurb: "Fixed costs ÷ the contribution margin ratio, and the sales for a target profit.",
+  make: (rng) => {
+    const fixed = int(rng, 12, 30) * 10_000;
+    const ratio = int(rng, 55, 75) / 100;
+    const target = rng() < 0.5 ? 0 : int(rng, 2, 8) * 10_000;
+    const ans = Math.round((fixed + target) / ratio);
+    const ask = target ? `What sales would give a profit of **${$$(target)}**? (To the dollar.)` : "What are its break-even sales? (To the dollar.)";
+    const working = target
+      ? `Each dollar of sales contributes ${(ratio * 100).toFixed(0)}c. To cover the fixed costs **and** earn the profit: (${$$(fixed)} + ${$$(target)}) ÷ ${(ratio * 100).toFixed(0)}% = **${$$(ans)}**.`
+      : `Each dollar of sales contributes ${(ratio * 100).toFixed(0)}c towards the fixed costs. Break-even = ${$$(fixed)} ÷ ${(ratio * 100).toFixed(0)}% = **${$$(ans)}**.`;
+    return num(`A café's fixed costs are **${$$(fixed)}** a year and its contribution margin ratio is **${(ratio * 100).toFixed(0)}%**. ${ask}`, ans, working, { tolerance: 1, hint: "To the dollar" });
+  },
+};
+
+const mixDrill: Drill = {
+  key: "mgmt-mix", title: "Break-even with a sales mix", icon: "🥧", part: 3, group: "calculate", learn: learn("decisions", "sales-mix"),
+  blurb: "Weight each product's margin by its share of sales.",
+  make: (rng) => {
+    const drinkShare = int(rng, 50, 70);
+    const dr = int(rng, 68, 80), fr = int(rng, 50, 65);
+    const weighted = p1((drinkShare * dr + (100 - drinkShare) * fr) / 100);
+    const askBe = rng() < 0.5;
+    const working = `Weighted ratio = ${drinkShare}% × ${dr}% + ${100 - drinkShare}% × ${fr}% = **${weighted.toFixed(1)}%**. Weight by share of sales, not a simple average.`;
+    if (!askBe) return num(`A café's sales are **${drinkShare}% drinks** (contribution margin ratio **${dr}%**) and **${100 - drinkShare}% food** (ratio **${fr}%**). What's its weighted contribution margin ratio, as a %? (One decimal place.)`, weighted, working, { unit: "%" });
+    const fixed = int(rng, 15, 30) * 10_000;
+    const ans = Math.round(fixed / (weighted / 100));
+    return num(`A café's sales are **${drinkShare}% drinks** (contribution margin ratio **${dr}%**) and **${100 - drinkShare}% food** (ratio **${fr}%**). Fixed costs are **${$$(fixed)}**. What are its break-even sales? (Round the weighted ratio to one decimal place first; answer to the dollar.)`, ans,
+      `${working} Break-even = ${$$(fixed)} ÷ ${weighted.toFixed(1)}% = **${$$(ans)}**.`, { tolerance: 2, hint: "To the dollar" });
+  },
+};
+
+const mosDrill: Drill = {
+  key: "mgmt-margin-of-safety", title: "Margin of safety and leverage", icon: "🛟", part: 3, group: "calculate", learn: learn("decisions", "margin-of-safety"),
+  blurb: "How far sales can fall, and how much profit moves when they do.",
+  make: (rng) => {
+    const sales = int(rng, 30, 60) * 10_000;
+    const ratio = int(rng, 55, 75) / 100;
+    const fixed = Math.round(sales * ratio * int(rng, 60, 85) / 100 / 1000) * 1000;
+    const cm = sales * ratio, profit = cm - fixed, be = fixed / ratio;
+    if (rng() < 0.5) {
+      const ans = p1((sales - be) / sales * 100);
+      return num(`A café sells **${$$(sales)}** a year. Its fixed costs are **${$$(fixed)}** and its contribution margin ratio **${(ratio * 100).toFixed(0)}%**. What's its margin of safety, as a % of sales? (One decimal place.)`, ans,
+        `Break-even = ${$$(fixed)} ÷ ${(ratio * 100).toFixed(0)}% = ${$$(Math.round(be))}. Margin of safety = (${$$(sales)} − ${$$(Math.round(be))}) ÷ ${$$(sales)} = **${ans.toFixed(1)}%**.`, { unit: "%" });
+    }
+    const fall = int(rng, 5, 15);
+    const lev = cm / profit;
+    const ans = p1(lev * fall);
+    return num(`A café sells **${$$(sales)}** a year with fixed costs of **${$$(fixed)}** and a contribution margin ratio of **${(ratio * 100).toFixed(0)}%**. If sales fall by **${fall}%**, by what % does profit fall? (One decimal place.)`, ans,
+      `Contribution = ${$$(sales)} × ${(ratio * 100).toFixed(0)}% = ${$$(Math.round(cm))}; profit = ${$$(Math.round(cm))} − ${$$(fixed)} = ${$$(Math.round(profit))}. Operating leverage = contribution ÷ profit = ${lev.toFixed(2)}. Profit falls by ${lev.toFixed(2)} × ${fall}% = **${ans.toFixed(1)}%**: the fixed costs don't fall with sales.`, { unit: "%", tolerance: 0.3 });
+  },
+};
+
+const specialOrderDrill: Drill = {
+  key: "mgmt-special-order", title: "A special order", icon: "📦", part: 3, group: "calculate", learn: learn("decisions", "special-orders"),
+  blurb: "What a one-off order adds to profit, counting only what changes.",
+  make: (rng) => {
+    const qty = int(rng, 10, 40) * 10;
+    const price = int(rng, 30, 45) / 10;
+    const vc = int(rng, 110, 160) / 100;
+    const fixedShare = int(rng, 250, 380) / 100;
+    const hours = int(rng, 2, 6), rate = 28;
+    const displaced = rng() < 0.4 ? int(rng, 10, 30) : 0;
+    const lostEach = 3.7;
+    const ans = r2(qty * (price - vc) - hours * rate - displaced * lostEach);
+    const rush = displaced ? ` It falls in the morning rush, and **${displaced} regulars** would walk out (each would have left **${$(lostEach)}** of contribution).` : " The café has spare capacity at that time.";
+    return num(`A conference wants **${qty} coffees** at **${$(price)}** each (before GST). Each coffee's ingredients and cup cost **${$(vc)}**; its share of fixed costs is **${$(fixedShare)}**. The order needs **${hours} extra staff hours** at **${$(rate)}** an hour.${rush} By how much does the order change profit?`, ans,
+      `Count only what changes. Contribution: ${qty} × (${$(price)} − ${$(vc)}) = ${$(r2(qty * (price - vc)))}. Extra hours: ${hours} × ${$(rate)} = ${$(hours * rate)}.${displaced ? ` Lost regulars: ${displaced} × ${$(lostEach)} = ${$(r2(displaced * lostEach))}.` : ""} The ${$(fixedShare)} share of fixed costs is paid either way, so it's left out. Change in profit: **${$(ans)}**.`);
+  },
+};
+
+const makeOrBuyDrill: Drill = {
+  key: "mgmt-make-or-buy", title: "Make or buy", icon: "🍞", part: 3, group: "calculate", learn: learn("decisions", "make-or-buy"),
+  blurb: "Compare the outside price with the costs that would really stop.",
+  make: (rng) => {
+    const units = int(rng, 5, 15) * 10;
+    const ing = int(rng, 90, 160) / 100;
+    const buy = r2(ing + int(rng, 60, 140) / 100);
+    const hours = int(rng, 2, 5), rate = 29;
+    const paid = rng() < 0.5;
+    const rent = int(rng, 3, 8) * 10;
+    const make = r2(units * ing + (paid ? hours * rate : 0));
+    const ans = r2(units * buy - make);
+    return num(`A café bakes **${units} slices** a week. Ingredients cost **${$(ing)}** a slice, and the baker spends **${hours} hours** at **${$(rate)}** an hour ${paid ? "**paid as extra hours** (they'd be cut if the café bought in)" : "**in quiet time they're paid for anyway**"}. A share of rent of **${$$(rent)}** a week is charged to the kitchen. A bakery would supply the slices at **${$(buy)}** each. How much a week does **making** save compared with buying? (Negative if buying is cheaper.)`, ans,
+      `Buying costs ${units} × ${$(buy)} = ${$(r2(units * buy))}. Making costs the ingredients, ${units} × ${$(ing)} = ${$(r2(units * ing))}${paid ? `, plus the extra hours, ${hours} × ${$(rate)} = ${$(hours * rate)}` : " (the baker's hours are paid either way, so they don't count)"}: ${$(make)}. The rent is paid either way. Making saves **${$(ans)}** a week.`);
+  },
+};
+
+const keepDropDrill: Drill = {
+  key: "mgmt-keep-drop", title: "Keep or drop?", icon: "✂️", part: 3, group: "calculate", learn: learn("decisions", "keep-or-drop"),
+  blurb: "What dropping a product really does to profit.",
+  make: (rng) => {
+    const contribution = int(rng, 30, 90);
+    const allocated = contribution + int(rng, 5, 30);
+    const avoidable = int(rng, 0, 10);
+    const linked = int(rng, 0, 15);
+    const ans = r2(avoidable - contribution - linked);
+    return num(`A report says a café's pies lose money: they contribute **${$$(contribution)}** a day but are charged **${$$(allocated)}** a day of shared rent and salaries. Dropping them would save **${$$(avoidable)}** a day of pie-warmer power, and lose **${$$(linked)}** a day of contribution from drinks pie buyers also buy. By how much would dropping pies change profit per day? (Negative if profit falls.)`, ans,
+      `Lost: the pies' contribution, ${$$(contribution)}, and the linked drinks, ${$$(linked)}. Saved: the avoidable ${$$(avoidable)}. The ${$$(allocated)} of shared costs stays and is charged to everything else. Change: ${$$(avoidable)} − ${$$(contribution)} − ${$$(linked)} = **${$(ans)}** a day.`);
+  },
+};
+
+const bottleneckDrill: Drill = {
+  key: "mgmt-bottleneck", title: "The bottleneck", icon: "⏱️", part: 3, group: "classify", learn: learn("decisions", "bottleneck"),
+  blurb: "Which product earns most per minute of the scarce resource?",
+  make: (rng) => {
+    const names = shuffle(rng, ["Flat white", "Long black", "Mocha", "Chai latte", "Iced latte", "Hot chocolate"]).slice(0, 3);
+    const items = names.map((n) => ({ n, c: int(rng, 30, 45) / 10, s: int(rng, 25, 70) }));
+    const per = (i: { c: number; s: number }) => r2(i.c / (i.s / 60));
+    // one clear winner: if two tie, give the first a little more contribution
+    const order = [...items].sort((a, b) => per(b) - per(a));
+    if (per(order[0]) === per(order[1])) order[0].c = r2(order[0].c + 0.1);
+    const win = [...items].sort((a, b) => per(b) - per(a))[0];
+    const list = items.map((i) => `• **${i.n}**: ${$(i.c)} contribution, ${i.s} seconds of machine time`).join("\n");
+    return mc(rng, win.n, items.filter((i) => i.n !== win.n).map((i) => i.n),
+      `In the morning rush the espresso machine is the bottleneck.\n\n${list}\n\nWhich drink earns the most per minute of machine time?`,
+      `**${win.n}.** Per machine minute = contribution ÷ (seconds ÷ 60): ${items.map((i) => `${i.n} ${$(i.c)} ÷ ${(i.s / 60).toFixed(2)} = ${$(per(i))}`).join("; ")}. When a resource is scarce, rank by contribution per unit of it.`);
+  },
+};
+
+/* ───────────── Part 4 ───────────── */
+
+const APPROACHES = [
+  ["Next year's budget is this year's figures plus 3% for price rises and the agreed pay rises", "Incremental budgeting", "It starts from last year and adjusts for known changes."],
+  ["Every cost must be justified from nothing: what it's for, and what would happen without it", "Zero-based budgeting", "Nothing carries forward automatically."],
+  ["Each month the plan is updated so it always covers the next twelve months", "Rolling forecast", "The period just ended drops off and a new one is added."],
+  ["Sales are budgeted first; purchases, wages, overheads, profit and cash follow from them", "Master budget", "The linked set of budgets, built in order from the sales budget."],
+  ["No fixed annual targets: rolling forecasts, targets relative to competitors, decisions pushed down", "Beyond Budgeting", "It replaces the fixed annual budget rather than improving it."],
+  ["The café's marketing spend is rebuilt from scratch this year, asking what each item achieves", "Zero-based budgeting", "Justifying the cost from zero, even for one area."],
+  ["A new quarter is added to the cash forecast at the end of each quarter", "Rolling forecast", "It rolls forward so the horizon stays the same length."],
+] as const;
+
+const budgetApproach: Drill = {
+  key: "mgmt-budget-approach", title: "Which way of budgeting?", icon: "🔄", part: 4, group: "classify", length: 6, learn: learn("budgets", "budgeting-approaches"),
+  blurb: "Incremental, zero-based, rolling, the master budget, or Beyond Budgeting?",
+  make: (rng) => fromBank(rng, APPROACHES, ["Incremental budgeting", "Zero-based budgeting", "Rolling forecast", "Master budget", "Beyond Budgeting"], (s) => `Which is this? **${s}**`),
+};
+
+const flexDrill: Drill = {
+  key: "mgmt-flex", title: "Flex the budget", icon: "🪗", part: 4, group: "calculate", learn: learn("budgets", "flexible-budgets"),
+  blurb: "Re-work a variable cost for the sales actually made, then find the real variance.",
+  make: (rng) => {
+    const budgetSales = int(rng, 40, 60) * 1000;
+    const actualSales = budgetSales + int(rng, -8, 8) * 500;
+    const rate = int(rng, 28, 35) / 100;
+    const budgetCost = Math.round(budgetSales * rate);
+    const flexed = r2(budgetCost * actualSales / budgetSales);
+    const actualCost = Math.round(flexed + int(rng, -12, 12) * 50);
+    const askVar = rng() < 0.5;
+    const working = `Flexed budget = ${$$(budgetCost)} × ${$$(actualSales)} ÷ ${$$(budgetSales)} = ${$(flexed)}.`;
+    if (!askVar) return num(`A café budgeted **${$$(budgetSales)}** of sales and **${$$(budgetCost)}** of cost of sales for the month. It actually sold **${$$(actualSales)}**. What's the flexed budget for cost of sales?`, flexed, `Cost of sales moves with sales, so scale it to the actual sales. ${working.replace(`= ${$(flexed)}`, `= **${$(flexed)}**`)}`);
+    const v = r2(flexed - actualCost);
+    return num(`A café budgeted **${$$(budgetSales)}** of sales and **${$$(budgetCost)}** of cost of sales for the month. It actually sold **${$$(actualSales)}**, and cost of sales was **${$$(actualCost)}**. What's the cost of sales variance against the **flexed** budget? (Positive if favourable, negative if unfavourable.)`, v,
+      `${working} Variance = flexed − actual = ${$(flexed)} − ${$$(actualCost)} = **${$(v)}** (${v >= 0 ? "favourable: less than the sales justified" : "unfavourable: more than the sales justified"}).`);
+  },
+};
+
+const volumeDrill: Drill = {
+  key: "mgmt-volume-variance", title: "Sales volume variance", icon: "🌊", part: 4, group: "calculate", learn: learn("budgets", "variance-analysis"),
+  blurb: "The profit effect of selling more or less, at the budget's margins.",
+  make: (rng) => {
+    const budget = int(rng, 30, 50) * 1000;
+    const actual = budget + int(rng, -10, 10) * 500 || budget + 1500;
+    const ratio = int(rng, 60, 75) / 100;
+    const ans = r2((actual - budget) * ratio);
+    return num(`A café budgeted sales of **${$$(budget)}** with a contribution margin ratio of **${(ratio * 100).toFixed(0)}%**. It actually sold **${$$(actual)}**. What's the sales volume variance? (Positive if favourable.)`, ans,
+      `Volume variance = (actual − budgeted sales) × the budgeted margin ratio = (${$$(actual)} − ${$$(budget)}) × ${(ratio * 100).toFixed(0)}% = **${$(ans)}**: the extra (or missing) contribution, before asking whether anything cost more than it should.`);
+  },
+};
+
+const materialDrill: Drill = {
+  key: "mgmt-material-variance", title: "Price and usage variances", icon: "📏", part: 4, group: "calculate", learn: learn("budgets", "standard-costing"),
+  blurb: "Split a materials overspend into paying more and using more.",
+  make: (rng) => {
+    const units = int(rng, 20, 40) * 100;
+    const stdQty = pick(rng, [1.2, 1.25, 1.1]);
+    const stdPrice = int(rng, 8, 12);
+    const actualPrice = r2(stdPrice + int(rng, -6, 8) / 10);
+    const standardQty = Math.round(units * stdQty);
+    const actualQty = standardQty + int(rng, -10, 15) * 10;
+    const askPrice = rng() < 0.5;
+    const price = r2((actualPrice - stdPrice) * actualQty), usage = r2((actualQty - standardQty) * stdPrice);
+    const facts = `A roaster's standard is **${stdQty} kg** of green beans per roasted kg, at **${$$(stdPrice)}/kg**. This month it roasted **${units.toLocaleString("en-NZ")} kg**, using **${actualQty.toLocaleString("en-NZ")} kg** of green beans bought at **${$(actualPrice)}/kg**.`;
+    if (askPrice) return num(`${facts} What's the **price** variance? (Positive if unfavourable: more cost than the standard.)`, price,
+      `Price variance = (actual price − standard price) × actual quantity = (${$(actualPrice)} − ${$$(stdPrice)}) × ${actualQty.toLocaleString("en-NZ")} = **${$(price)}** (${price > 0 ? "unfavourable" : price < 0 ? "favourable" : "none"}).`);
+    return num(`${facts} What's the **usage** variance? (Positive if unfavourable: more cost than the standard.)`, usage,
+      `Standard quantity for what was made = ${units.toLocaleString("en-NZ")} × ${stdQty} = ${standardQty.toLocaleString("en-NZ")} kg. Usage variance = (actual − standard quantity) × standard price = (${actualQty.toLocaleString("en-NZ")} − ${standardQty.toLocaleString("en-NZ")}) × ${$$(stdPrice)} = **${$(usage)}** (${usage > 0 ? "unfavourable" : usage < 0 ? "favourable" : "none"}). It uses the standard price, so it isn't mixed up with the price variance.`);
+  },
+};
+
+const GAMES = [
+  ["Asked for next year's sales forecast, a manager on a bonus for beating it suggests 5% below what she expects", "Building in slack", "Padding the target so it's easy to beat."],
+  ["In March, with budget left over, a manager orders new chairs the café doesn't need, so next year's budget isn't cut", "Use it or lose it spending", "Spending to protect next year's budget, not because it's needed."],
+  ["With this month's target already met, a manager asks a catering client to pay next month instead", "Moving results between periods", "Shifting sales to whichever period helps the target."],
+  ["A barista and the owner agree a food cost target together from last quarter's recipe cards and supplier prices", "A fair target", "Set together, from evidence, and not padded."],
+  ["A chef on a food cost bonus quietly cuts portion sizes", "Hitting the number, not the goal", "The target is met in a way that harms what it was meant to protect."],
+  ["Near the end of the month, a manager rushes sales through so they count towards this month's bonus target", "Moving results between periods", "Pulling sales forward into the period that's measured."],
+] as const;
+
+const budgetGames: Drill = {
+  key: "mgmt-budget-games", title: "Budget games", icon: "🎲", part: 4, group: "classify", length: 6, learn: learn("budgets", "human-side"),
+  blurb: "Spot slack, gaming and fair targets.",
+  make: (rng) => fromBank(rng, GAMES, ["Building in slack", "Use it or lose it spending", "Moving results between periods", "Hitting the number, not the goal", "A fair target"], (s) => `What's going on? **${s}**`),
+};
+
 export const MGMT_DRILLS: Drill[] = [
   finOrMgmt, costType, highLowDrill, contributionDrill, directIndirect, relevant,
   foodCost, abc, jobQuoteDrill, markupMargin, priceTarget, menuClass, discount, appOrderDrill,
+  breakEvenDrill, mixDrill, mosDrill, specialOrderDrill, makeOrBuyDrill, keepDropDrill, bottleneckDrill,
+  budgetApproach, flexDrill, volumeDrill, materialDrill, budgetGames,
 ];
 
 export const MGMT_DRILL_MAP: Record<string, Drill> = Object.fromEntries(MGMT_DRILLS.map((d) => [d.key, d]));

@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing";
+export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances";
 
 export interface MgmtTerm extends TermEntry {
   category: MgmtCategory;
@@ -14,6 +14,8 @@ export interface MgmtTerm extends TermEntry {
 
 const N = (p: string) => `/management/numbers/${p}`;
 const C = (p: string) => `/management/costing/${p}`;
+const D = (p: string) => `/management/decisions/${p}`;
+const B = (p: string) => `/management/budgets/${p}`;
 
 export const MGMT_GLOSSARY: MgmtTerm[] = [
   /* ───────────── Part 1 ───────────── */
@@ -172,6 +174,104 @@ export const MGMT_GLOSSARY: MgmtTerm[] = [
     short: "A fee charged as a share of each sale, such as a delivery app's cut.",
     body: "It's a variable cost, so judge it against the item's contribution, not its price.",
     example: "A 30% app commission on a $15 sandwich takes $4.50, about half of its contribution." },
+  /* ───────────── Part 3 ───────────── */
+  { key: "cost-volume-profit", term: "Cost–volume–profit (CVP) analysis", category: "breakeven", level: "essential", part: 3, href: D("break-even"),
+    short: "Working out how profit changes with sales, from the fixed costs and the contribution margin ratio.",
+    body: "Drawn as a chart: revenue rising from zero, total cost rising from the fixed costs. They cross at the [[accounting:break-even|break-even point]] = fixed costs ÷ contribution margin ratio. It answers what-ifs: a rent rise, a price change, the sales needed for a target profit.",
+    example: "Kōwhai's year 1: fixed costs $244,466 ÷ a 69.4% margin ratio = break-even sales of about $352,000.",
+    mistake: "Using it far from today's sales. Its straight lines only hold within the relevant range." },
+  { key: "sales-mix", term: "Sales mix", category: "breakeven", level: "working", part: 3, href: D("sales-mix"),
+    short: "The share of sales that comes from each product or product group.",
+    body: "Products leave different margins, so a shift in the mix changes the overall margin and break-even even when no price or cost changes.",
+    example: "Kōwhai's sales are about 58% drinks, 41% food and 1% catering." },
+  { key: "weighted-contribution-margin", term: "Weighted contribution margin", category: "breakeven", level: "working", part: 3, href: D("sales-mix"),
+    short: "The average contribution margin ratio of several products, weighted by each one's share of sales.",
+    body: "Multiply each product's ratio by its share of sales and add them up. Break-even for the whole business = fixed costs ÷ the weighted ratio.",
+    example: "Kōwhai: drinks at about 74% and food at about 64%, weighted by sales, give 69.4%." },
+  { key: "margin-of-safety", term: "Margin of safety", category: "breakeven", level: "essential", part: 3, href: D("margin-of-safety"),
+    short: "How far sales can fall before the business makes a loss: sales minus break-even sales.",
+    body: "Often shown as a % of sales. The bigger it is, the more of a bad patch the business can take.",
+    example: "Kōwhai's year 1: $442,700 − $352,034 = about $90,700, or 20% of sales.",
+    mistake: "Reading it as profit. It's sales, not profit: the sales cushion above break-even." },
+  { key: "operating-leverage", term: "Operating leverage", category: "breakeven", level: "working", part: 3, href: D("margin-of-safety"),
+    short: "How much profit swings for a change in sales, because fixed costs don't move: contribution ÷ profit.",
+    body: "A leverage of 5 means a 10% change in sales changes profit by about 50%. High fixed costs mean high leverage. It equals 1 ÷ the margin of safety ratio.",
+    example: "Kōwhai's is about 4.9: a 10% fall in sales would cut its profit by about half." },
+  { key: "special-order", term: "Special order", category: "decisions", level: "working", part: 3, href: D("special-orders"),
+    short: "A one-off order at a price below the usual one.",
+    body: "With spare capacity, accept it if the extra revenue beats the extra costs it causes. If it pushes out regular sales, their lost contribution counts too ([[economics:opportunity-cost|opportunity cost]]).",
+    example: "200 flat whites for a conference at $3.50 each: about $317 better off, even though that's below the full cost." },
+  { key: "full-cost", term: "Full cost", category: "decisions", level: "essential", part: 3, href: D("special-orders"),
+    short: "A product's variable costs plus a share of the fixed costs.",
+    body: "Useful for long-run pricing (prices must cover everything in the end), but misleading for one-off decisions, because the shared fixed costs don't change with them.",
+    example: "A Kōwhai flat white: $1.37 of ingredients and cup plus $3.37 of fixed costs = $4.74.",
+    mistake: "Rejecting a one-off order, or dropping a product, because it doesn't cover its full cost." },
+  { key: "make-or-buy", term: "Make-or-buy decision", category: "decisions", level: "working", part: 3, href: D("make-or-buy"),
+    short: "Choosing between doing something in-house and paying someone else to do it.",
+    body: "Compare the outside price with the costs that would really stop. Labour counts only if the hours would really be cut or used elsewhere. Then weigh quality, reliability and control.",
+    example: "Kōwhai's banana bread: baking saves about $80 a week if Mia bakes in paid spare time, but costs more if she's paid extra hours." },
+  { key: "keep-or-drop", term: "Keep-or-drop decision", category: "decisions", level: "working", part: 3, href: D("keep-or-drop"),
+    short: "Whether to stop selling a product or close a part of the business.",
+    body: "Drop it only if the [[avoidable-cost|avoidable costs]] saved beat the contribution lost, including sales of other things that go with it. Shared fixed costs stay either way.",
+    example: "Kōwhai's pies show a loss once shared costs are charged, but dropping them would cut profit by about $50 a day." },
+  { key: "limiting-factor", term: "Limiting factor (bottleneck)", category: "decisions", level: "essential", part: 3, href: D("bottleneck"),
+    short: "The scarce resource that caps how much can be sold, such as machine time in the rush.",
+    body: "When one exists, rank products by contribution per unit of it (per machine minute, per oven hour), not per item sold.",
+    example: "In Kōwhai's 8am rush a long black earns $6.76 a machine minute, a mocha $3.68.",
+    mistake: "Ranking by contribution per item when a resource is scarce, or applying the ranking all day when the constraint only binds in the rush." },
+
+  /* ───────────── Part 4 ───────────── */
+  { key: "master-budget", term: "Master budget", category: "budgets", level: "essential", part: 4, href: B("master-budget"),
+    short: "The full set of budgets for a period, linked together: sales, purchases, labour, overheads, profit and cash.",
+    body: "Built in order, starting with the sales budget, because everything else depends on it. The operating budgets add up to a budgeted profit and loss; the cash budget and budgeted balance sheet follow.",
+    example: "Kōwhai's year 2 budget: sales of $458,500 (year 1 plus 5%), the costs that follow from them, and a budgeted profit of about $80,000.",
+    mistake: "Building the cost budgets before the sales budget they depend on." },
+  { key: "incremental-budgeting", term: "Incremental budgeting", category: "budgets", level: "working", part: 4, href: B("budgeting-approaches"),
+    short: "Building a budget from last year's figures, adjusted for known changes.",
+    body: "Quick, and what most small businesses do. Its weakness: last year's waste and one-offs carry forward unquestioned.",
+    example: "Kōwhai's year 2 budget: year 1 plus 5% sales growth, pay rises and 3% on some costs." },
+  { key: "zero-based-budgeting", term: "Zero-based budgeting", category: "budgets", level: "working", part: 4, href: B("budgeting-approaches"),
+    short: "Building a budget from nothing, with every cost justified each time.",
+    body: "Finds waste that incremental budgets hide, but takes much longer. Doing it every few years, or for one area at a time, gets most of the benefit.",
+    example: "Asking \"what will the accountant actually do for us this year?\" would have caught Kōwhai's $2,000 rise in accounting fees." },
+  { key: "rolling-forecast", term: "Rolling forecast (rolling budget)", category: "budgets", level: "working", part: 4, href: B("budgeting-approaches"),
+    short: "A forecast updated regularly so it always covers the next twelve months or so.",
+    body: "Each month or quarter, the period just ended drops off and a new one is added. It keeps the plan current; most firms that use one keep their annual budget too.",
+    example: "A three-month cash forecast Kōwhai updates at the start of each month." },
+  { key: "static-budget", term: "Static budget", category: "variances", level: "working", part: 4, href: B("flexible-budgets"),
+    short: "The budget as originally set, for one level of sales.",
+    body: "Comparing it with actual results mixes up the effect of selling more or less with real overspending. Flexing it to actual sales separates them ([[accounting:flexible-budget|flexible budget]]).",
+    example: "Kōwhai's year 2 budget, set in March 2027 for $458,500 of café sales." },
+  { key: "sales-volume-variance", term: "Sales volume variance", category: "variances", level: "essential", part: 4, href: B("flexible-budgets"),
+    short: "The profit effect of selling more or less than budgeted, at the budget's own margins: flexed budget profit minus static budget profit.",
+    body: "It's the first step of the variance waterfall. What's left after it compares actual results with the flexed budget: spending and efficiency.",
+    example: "Kōwhai's year 2 café sales were $4,500 over budget, worth about $3,100 of profit at the budget's margins.",
+    mistake: "Leaving it out, so a busy month makes every variable cost look over budget." },
+  { key: "standard-cost", term: "Standard cost", category: "variances", level: "essential", part: 4, href: B("standard-costing"),
+    short: "What one unit should cost: the standard quantity of each input × its standard price.",
+    body: "Used where the same product is made over and over. Actual costs are compared with the standard for what was actually made, split into price and usage variances.",
+    example: "Southern Roasters: 1.176 kg of green beans at $9/kg for each roasted kilo, so $10.59 of beans a kilo.",
+    mistake: "Comparing with the standard for the budgeted output instead of for what was actually made." },
+  { key: "price-variance", term: "Price variance", category: "variances", level: "working", part: 4, href: B("standard-costing"),
+    short: "Paying more or less than the standard price: (actual price − standard price) × actual quantity.",
+    body: "Usually purchasing's question: a supplier's price rise, a missed bulk discount. The labour version is the rate variance.",
+    example: "Green beans bought at $9.40 instead of $9: $0.40 × 4,080 kg = $1,632 unfavourable." },
+  { key: "usage-variance", term: "Usage (quantity) variance", category: "variances", level: "working", part: 4, href: B("standard-costing"),
+    short: "Using more or less than the standard allows for what was made: (actual quantity − standard quantity) × standard price.",
+    body: "Usually production's question: waste, spills, yield. It uses the standard price so it isn't mixed up with the price variance. The labour version is the efficiency variance.",
+    example: "4,080 kg of green beans used where the standard allowed 4,000: 80 × $9 = $720 unfavourable." },
+  { key: "budget-slack", term: "Budget slack", category: "budgets", level: "essential", part: 4, href: B("human-side"),
+    short: "Padding in a budget: costs set higher, or sales lower, than expected, so the target is easy to beat.",
+    body: "Rational when people are rewarded for beating the budget, and it makes the budget less useful for planning. Less likely when targets aren't tied to big rewards.",
+    example: "Asked to suggest next year's food cost target, a chef on a bonus suggests 32% while expecting 30%.",
+    mistake: "Tying big rewards to a budget people help set, then trusting the numbers they suggest." },
+  { key: "participative-budgeting", term: "Participative budgeting", category: "budgets", level: "working", part: 4, href: B("human-side"),
+    short: "Letting the people who'll run a budget help set it.",
+    body: "A meta-analysis found it's linked to better performance in the managers' own areas; the link to the whole organisation's performance is mixed. It can also invite slack.",
+    example: "Aroha agrees the kitchen's food cost target with Leo instead of setting it alone." },
+  { key: "beyond-budgeting", term: "Beyond Budgeting", category: "budgets", level: "reference", part: 4, href: B("beyond-budgeting"),
+    short: "A movement arguing for replacing fixed annual budgets with rolling forecasts, relative targets and decentralised decisions.",
+    body: "Started in the late 1990s. A few firms run without budgets, but surveys find most organisations keep budgets and add forecasts; evidence that dropping budgets improves performance is limited." },
 ];
 
 export const MGMT_TERM_MAP = Object.fromEntries(MGMT_GLOSSARY.map((e) => [e.key, e])) as Record<string, MgmtTerm>;

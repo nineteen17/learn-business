@@ -10,9 +10,12 @@ export const MGMT_TOPICS: Record<MgmtCategory, { icon: string; title: string; ab
   basics: { icon: "🔭", title: "Management accounting basics", about: "Management vs financial accounting, cost objects, direct and indirect costs, overheads." },
   behaviour: { icon: "📐", title: "How costs behave", about: "Fixed, variable, mixed and stepped costs, the relevant range, the high-low method and regression." },
   contribution: { icon: "➕", title: "Contribution", about: "Contribution, the contribution margin ratio and the contribution format." },
-  decisions: { icon: "🧭", title: "Costs for decisions", about: "Relevant, committed and avoidable costs." },
+  decisions: { icon: "🧭", title: "Costs for decisions", about: "Relevant, committed and avoidable costs; full cost; special orders, make or buy, keep or drop, and the limiting factor." },
   costing: { icon: "🧾", title: "Costing", about: "Recipe cards, food cost %, waste, overhead rates, activity-based costing, job and process costing." },
   pricing: { icon: "🏷️", title: "Pricing and the menu", about: "Markup and margin, cost-plus, competitor and value-based pricing, price endings, menu engineering, promotions, commissions." },
+  breakeven: { icon: "⚖️", title: "Break-even", about: "Cost–volume–profit, the sales mix and weighted margin, margin of safety, operating leverage." },
+  budgets: { icon: "🗂️", title: "Budgets", about: "The master budget, incremental and zero-based budgeting, rolling forecasts, budget slack, participation, Beyond Budgeting." },
+  variances: { icon: "🌊", title: "Variances", about: "Static and flexed budgets, the sales volume variance, standard costs, price and usage variances." },
 };
 
 /** Management's deck: its own save keys, so its progress is separate from the other courses' */
@@ -24,7 +27,7 @@ export const MGMT_DECK = makeDeck({
   glossary: MGMT_GLOSSARY,
   topics: MGMT_TOPICS,
   topicOrder: Object.keys(MGMT_TOPICS),
-  parts: { 1: "1 · Numbers", 2: "2 · Costing" },
+  parts: { 1: "1 · Numbers", 2: "2 · Costing", 3: "3 · Decisions", 4: "4 · Budgets" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

@@ -9,6 +9,9 @@ import { ROASTER_ACTIVITIES } from "@/data/management/roaster";
 import * as F from "@/data/management/figures";
 import { allocate, appOrder, extraSalesNeeded, highLow, jobQuote, leastSquares, menuMatrix, priceForTarget } from "@/lib/management/costing";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
+import * as D from "@/data/management/decisions";
+import * as BG from "@/data/management/budgets";
+import { cvp, makeOrBuy, materialVariances, mixRatio, rankByLimit, specialOrder } from "@/lib/management/decisions";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { DRILL_MAP } from "@/data/study/drills";
 import { ECON_DRILL_MAP } from "@/data/economics/drills";
@@ -143,6 +146,88 @@ describe("management: the maths", () => {
 });
 const r = (n: number) => Math.round(n * 100) / 100;
 
+describe("management: Part 3, break-even and decisions", () => {
+  it("CVP: break-even is fixed ÷ ratio, profit matches the trading profit, leverage is 1 ÷ the margin of safety", () => {
+    expect(D.CVP.profit).toBeCloseTo(F.TRADING_PROFIT, 2);
+    expect(D.CVP.breakEven * F.CONTRIBUTION.ratio).toBeCloseTo(F.FIXED_COSTS, 2);
+    expect(D.CVP.leverage).toBeCloseTo(1 / D.CVP.marginOfSafetyRatio, 10);
+    expect(Math.round(D.CVP.breakEven)).toBe(352_034);
+    expect(D.CVP.marginOfSafetyRatio).toBeGreaterThan(0.2);
+    expect(D.CVP.leverage).toBeGreaterThan(4.8);
+    expect(D.CVP.leverage).toBeLessThan(4.9);
+    // the stall earns the same, with far less leverage
+    expect(D.STALL_CVP.profit).toBeCloseTo(D.CVP.profit, 6);
+    expect(D.STALL_CVP.leverage).toBeLessThan(D.CVP.leverage / 2);
+    const c = cvp(100, 30, 0.6);
+    expect(c.breakEven).toBe(50);
+    expect(c.profit).toBe(30);
+  });
+  it("the sales mix reproduces the books' margin, and more food raises break-even", () => {
+    expect(D.MIX_RATIO).toBeCloseTo(F.CONTRIBUTION.ratio, 6);
+    expect(D.MIX.reduce((s, m) => s + m.share, 0)).toBeCloseTo(1, 10);
+    expect(D.MIX[0].ratio).toBeGreaterThan(D.MIX[1].ratio);
+    expect(D.breakEvenAtFoodShare(D.FOOD_SHARE_NOW).breakEven).toBeCloseTo(D.CVP.breakEven, 2);
+    expect(D.breakEvenAtFoodShare(0.5).breakEven).toBeGreaterThan(D.CVP.breakEven);
+    expect(mixRatio([{ share: 1, ratio: 0.8 }, { share: 3, ratio: 0.4 }])).toBeCloseTo(0.5, 10);
+  });
+  it("the conference order: a loss at full cost, a gain on what changes, less if it lands in the rush", () => {
+    expect(D.CONFERENCE_FULL_COST).toBeGreaterThan(D.CONFERENCE.price);
+    expect(D.CONFERENCE_RESULT.gain).toBeCloseTo(316.72, 2);
+    expect(D.CONFERENCE_IN_RUSH.gain).toBeGreaterThan(0);
+    expect(D.CONFERENCE_IN_RUSH.gain).toBeLessThan(D.CONFERENCE_RESULT.gain);
+    expect(specialOrder({ qty: 10, price: 5, varCost: 2, extraCosts: 10 }).gain).toBe(20);
+  });
+  it("banana bread: make if Mia's time is spare, buy if she's paid extra", () => {
+    expect(D.makeBake(false).saving).toBeGreaterThan(0);
+    expect(D.makeBake(true).saving).toBeLessThan(0);
+    expect(makeOrBuy({ units: 10, makeVariable: 1, makeFixed: 5, labour: 20, labourRelevant: false, buyPrice: 2 }).saving).toBe(5);
+  });
+  it("the pies: a loss in the report, but dropping them cuts profit", () => {
+    expect(D.PIE_FULL_COST_RESULT).toBeLessThan(0);
+    expect(D.PIE_DROP.change).toBeLessThan(-40);
+    // every food item is worth keeping at the defaults: none passes the drop test
+    for (const c of F.COSTED.filter((x) => x.item.kind === "food")) expect(c.contribution * c.item.sold, c.item.id).toBeGreaterThan(D.PIES.avoidable);
+  });
+  it("the bottleneck: per minute ranks differently from per drink", () => {
+    expect(D.DRINKS[0].id).toBe("long-black");
+    expect(D.DRINKS[D.DRINKS.length - 1].id).toBe("mocha");
+    const perDrink = [...D.DRINKS].sort((a, b) => b.contribution - a.contribution)[0];
+    expect(perDrink.id).not.toBe(D.DRINKS[0].id);
+    expect(rankByLimit([{ contribution: 4, minutes: 1 }, { contribution: 3, minutes: 0.5 }])[0].contribution).toBe(3);
+  });
+});
+
+describe("management: Part 4, budgets and variances", () => {
+  it("the master budget at 5% growth is the Accounting course's budget", () => {
+    expect(BG.masterBudget(0.05).profitBeforeTax).toBeCloseTo(BG.STATIC.budget.profitBeforeTax, 2);
+    expect(BG.masterBudget(0.1).profitBeforeTax).toBeGreaterThan(BG.masterBudget(0).profitBeforeTax);
+  });
+  it("the waterfall's steps add up exactly from budget profit to actual profit", () => {
+    const total = BG.WATERFALL.steps.reduce((s, x) => s + x.amount, 0);
+    expect(BG.WATERFALL.start + total).toBeCloseTo(BG.WATERFALL.end, 2);
+    expect(BG.WATERFALL.end).toBeCloseTo(BG.STATIC.actual.profitBeforeTax, 2);
+    const vol = BG.WATERFALL.steps.find((s) => s.flexing)!;
+    expect(vol.amount).toBeGreaterThan(0);
+    const sal = BG.WATERFALL.steps.find((s) => s.label === "Shareholder salaries")!;
+    expect(sal.amount).toBe(-10_000);
+  });
+  it("flexing changes only the lines that move with sales", () => {
+    for (const l of BG.FLEXED.lines) {
+      const s = BG.STATIC.lines.find((x) => x.code === l.code)!;
+      if (!l.variable) expect(l.budget, l.code).toBe(s.budget);
+    }
+  });
+  it("standard costing: price and usage add up to the total, and match the page", () => {
+    const v = BG.ROAST_VARIANCES;
+    expect(v.price + v.usage).toBeCloseTo(v.actualCost - v.standardCost, 6);
+    expect(v.standardQty).toBeCloseTo(4_000, 6);
+    expect(Math.round(v.price)).toBe(1_632);
+    expect(Math.round(v.usage)).toBe(720);
+    const z = materialVariances({ units: 10, stdQtyPerUnit: 2, stdPrice: 5, actualQty: 20, actualPrice: 5 });
+    expect(z.total).toBe(0);
+  });
+});
+
 describe("management: badges and sources", () => {
   it("every 🟡 and 🔴 claim cites a review or study; every 🟢 a textbook", () => {
     for (const { topic } of ALL_TOPICS) for (const c of topic.claims) expect(claimProblems(c), `${topic.slug}: ${c.claim}`).toBeNull();
@@ -159,9 +244,9 @@ describe("management: badges and sources", () => {
 });
 
 describe("management: content", () => {
-  it("has Parts 1–2 built and Parts 3–8 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7]);
-    expect(LATER_PARTS.map((p) => p.n)).toEqual([3, 4, 5, 6, 7, 8]);
+  it("has Parts 1–4 built and Parts 5–8 on the way", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7]);
+    expect(LATER_PARTS.map((p) => p.n)).toEqual([5, 6, 7, 8]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {

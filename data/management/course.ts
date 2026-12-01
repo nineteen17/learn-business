@@ -1,10 +1,12 @@
 /**
  * The Management course: its Parts, topics and evidence badges. Plan: docs/MANAGEMENT.md.
- * Phase 1 builds Parts 1–2; Parts 3–8 are listed as "on the way".
+ * Built so far: Parts 1–4 (phases 1–2); Parts 5–8 are listed as "on the way".
  */
 import { SOURCES, type SourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
 import { TOPICS_2 } from "./topics2";
+import { TOPICS_3 } from "./topics3";
+import { TOPICS_4 } from "./topics4";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -22,7 +24,9 @@ export interface Claim {
 
 export type Interactive =
   | "cost-sorter" | "high-low" | "contribution" | "relevant"
-  | "recipe" | "abc" | "job-quote" | "pricing" | "menu-matrix" | "discount" | "commission";
+  | "recipe" | "abc" | "job-quote" | "pricing" | "menu-matrix" | "discount" | "commission"
+  | "cvp" | "sales-mix" | "leverage" | "special-order" | "make-or-buy" | "keep-or-drop" | "bottleneck"
+  | "master-budget" | "flex" | "waterfall" | "standard-cost";
 
 export interface Topic {
   slug: string;
@@ -53,12 +57,12 @@ export interface Part {
 export const PARTS: Part[] = [
   { n: 1, slug: "numbers", title: "The manager's numbers", icon: "🔢", blurb: "The same books, asked different questions: how costs behave, contribution, and which costs matter for a decision.", topics: TOPICS_1 },
   { n: 2, slug: "costing", title: "Costing and pricing", icon: "🏷️", blurb: "What each item really costs, spreading the costs that aren't in a recipe, quoting a job, setting prices, the menu matrix, discounts and delivery apps.", topics: TOPICS_2 },
+  { n: 3, slug: "decisions", title: "Break-even and short-term decisions", icon: "⚖️", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, keep or drop, and the bottleneck.", topics: TOPICS_3 },
+  { n: 4, slug: "budgets", title: "Budgets and control", icon: "🎯", blurb: "The master budget, ways to budget, flexible budgets, variances from budget to actual, standard costing, and the human side of budgets.", topics: TOPICS_4 },
 ];
 
 /** the Parts still to come (docs/MANAGEMENT.md), shown on the course home */
 export const LATER_PARTS = [
-  { n: 3, title: "Break-even and short-term decisions", icon: "⚖️", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, and the bottleneck." },
-  { n: 4, title: "Budgets and control", icon: "🎯", blurb: "The master budget, flexible budgets, variances by cause, standard costing, and the human side of budgets." },
   { n: 5, title: "Operations: rosters, queues and stock", icon: "📦", blurb: "Forecasting demand by the hour, rosters and labour cost, queues, par levels and reorder points, waste and suppliers." },
   { n: 6, title: "Measuring performance", icon: "📈", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, and customer measures." },
   { n: 7, title: "People", icon: "🧑‍🍳", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback." },

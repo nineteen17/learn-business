@@ -7,6 +7,8 @@ import { CourseVisit } from "@/components/CourseVisit";
 const LINKS = [
   { href: "/management/numbers", label: "1 · Numbers" },
   { href: "/management/costing", label: "2 · Costing" },
+  { href: "/management/decisions", label: "3 · Decisions" },
+  { href: "/management/budgets", label: "4 · Budgets" },
   { href: "/management/study", label: "Study" },
   { href: "/management/glossary", label: "Glossary" },
 ];

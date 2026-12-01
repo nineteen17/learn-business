@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phase 1 (the framework and Parts 1–2) is built (below); next is phase 2: Parts 3–4, break-even and decisions, then budgets and variances.
+- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phases 1–2 (Parts 1–4) are built (below); next is phase 3: Part 5, operations (hourly sales and roster data, the roster builder, the queue and stock simulators).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,31 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🧭 Management, phase 2: Parts 3–4 (decisions, budgets and variances)
+
+14 more topics, each with an evidence badge, a tool, "Where this technique breaks", common mistakes and drills.
+
+- **Part 3 · Break-even and short-term decisions** (7 topics):
+  - **Cost–volume–profit:** Kōwhai's year 1 break-even is $352,034 (fixed costs ÷ its 69.4% margin). A CVP chart lets you change the fixed costs, the margin and the sales.
+  - **The sales mix:** drinks, food and catering margins, weighted; more food raises break-even.
+  - **Margin of safety (20.5%) and operating leverage (4.88):** Kōwhai's profit against a coffee stall's as sales rise and fall.
+  - **A special order:** 200 flat whites for a conference "lose" $1.24 a cup at full cost but add $317 counting only what changes.
+  - **Make or buy:** baking the banana bread saves $80 a week if Mia's hours are spare, but costs more if they're paid extra.
+  - **Keep or drop:** a product report says the pies lose $8.53 a day, but dropping them would cut profit by about $50 a day.
+  - **The bottleneck:** per minute of espresso machine time, the long black earns most and the mocha least.
+- **Part 4 · Budgets and control** (7 topics):
+  - **The master budget,** from Kōwhai's real year 2 budget, with a sales growth slider.
+  - **Incremental, zero-based and rolling budgets** (🟡 for the survey evidence).
+  - **Flexible budgets:** year 2 static against flexed.
+  - **A variance waterfall** from year 2's budgeted profit ($80,021) to actual ($72,111): volume +$3,106, shareholder salaries −$10,000 and the rest. The steps add up exactly.
+  - **Standard costing:** Southern Roasters' price and usage variances on green beans.
+  - **The human side of budgets:** slack, gaming, participation and goal-setting, with 🟡 badges citing a meta-analysis and a review.
+  - **Beyond Budgeting (🔴):** surveys find most firms keep their budgets.
+- **Glossary and study:** 22 new terms (57 in all), linking to Accounting's break-even, budget, variance and flexible budget terms rather than repeating them. 12 new drills (26 in all), and the study deck's Part filter covers Parts 1–4.
+- **Sources:** new OpenStax sections (3.2–3.5, 7.1–7.5, 8.1–8.5, 10.2–10.6), Drury, Libby & Lindsay (2010), Derfuss (2016), Locke & Latham (2002), plus Ordóñez et al. (2009), Jensen (2003) and Hope & Fraser (2003) as originals. All were checked on 1 December 2026.
+
+**Checks:** 401 tests (new: CVP, the sales mix reconciling to the books, each decision's answer, the waterfall adding up to actual profit, flexing only variable lines, and the variances). The build checked 6,891 links in 256 pages, none broken; no page scrolls sideways at 390px.
 
 ### 🧭 Management, phase 1: the course opens with Parts 1–2
 

@@ -82,6 +82,6 @@ A restructure, with **no new content**. Accounting should look the same to the l
 | Course framework | **built** 2026-12-01: [COURSE-FRAMEWORK.md](COURSE-FRAMEWORK.md) |
 | 📒 Accounting | built |
 | 🔬 Economics for business | **All 8 Parts built** 2026-12-01 (phases 1–5): [ECONOMICS.md](ECONOMICS.md) |
-| 🧭 Management | **phase 1 of 5 built** 2026-12-01 (Parts 1–2): [MANAGEMENT.md](MANAGEMENT.md) |
+| 🧭 Management | **phases 1–2 of 5 built** 2026-12-01 (Parts 1–4): [MANAGEMENT.md](MANAGEMENT.md) |
 | 💰 Business finance | idea (outline in the 2026-12-01 discussion: funding, interest, lease vs buy, cash, investment decisions, gearing, valuation) |
 | ⚖️ Business law | idea |

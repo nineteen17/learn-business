@@ -1,6 +1,6 @@
 # Plan: 🧭 Management (course 3)
 
-Status: **phase 1 built** 2026-12-01 (framework and Parts 1–2). Next: phase 2, Parts 3–4.
+Status: **phases 1–2 built** 2026-12-01 (framework and Parts 1–4). Next: phase 3, Part 5 (operations).
 
 ## Why
 
@@ -205,5 +205,13 @@ As in Economics: a Management glossary (its own study topics, linking to Account
 - Kōwhai's figures: `kowhai.ts` (P&L lines, monthly staff cost, supplier prices, pay rates; all tested against the books), `menu.ts` (13 items, assumed, reconciled to the books within 2% of sales and 1.5 points of food cost), `roaster.ts` (Southern Roasters, assumed apart from its prices), `figures.ts` (every number the pages quote).
 - Maths: `lib/management/costing.ts`. Tools: `components/management/CostTools.tsx` (Part 1) and `PricingTools.tsx` (Part 2). A `VLine` was added to the shared graph engine.
 - Pages: `app/management/` (home, Part, topic, study, glossary). Tests: `tests/management.test.ts`.
+
+### Built in phase 2 (2026-12-01)
+
+- Topics: `topics3.ts` (Part 3, slug `decisions`) and `topics4.ts` (Part 4, slug `budgets`); 22 glossary terms and 12 drills; sources for OpenStax chapters 3, 7, 8 and 10, Drury, and the budgeting studies.
+- Maths: `lib/management/decisions.ts` (CVP, mix, special order, make or buy, drop, bottleneck, materials variances).
+- Figures: `data/management/decisions.ts` (Part 3; the conference order, bakery price, machine times and pie buyers' drinks are assumed) and `budgets.ts` (Part 4: the year 2 budget from `data/books/budget.ts`, flexed, the waterfall, and an assumed roaster month).
+- Tools: `components/management/DecisionTools.tsx` (7) and `BudgetTools.tsx` (4).
+- The plan's "variance by price, usage, volume and mix" is covered as volume (the waterfall) and price and usage (standard costing); a separate mix variance was left out because Kōwhai's budget isn't set by product.
 
 Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.

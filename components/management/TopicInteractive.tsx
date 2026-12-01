@@ -3,6 +3,8 @@
 import type { Interactive } from "@/data/management/course";
 import { ContributionTool, CostSorter, HighLowTool, RelevantCosts } from "./CostTools";
 import { AbcTool, CommissionTool, DiscountTool, JobQuoteTool, MenuMatrixTool, PricingTool, RecipeTool } from "./PricingTools";
+import { BottleneckTool, CvpTool, KeepOrDropTool, LeverageTool, MakeOrBuyTool, SalesMixTool, SpecialOrderTool } from "./DecisionTools";
+import { FlexTool, MasterBudgetTool, StandardCostTool, WaterfallTool } from "./BudgetTools";
 
 /** the interactive tool for a Management topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -18,5 +20,16 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "menu-matrix": return <MenuMatrixTool />;
     case "discount": return <DiscountTool />;
     case "commission": return <CommissionTool />;
+    case "cvp": return <CvpTool />;
+    case "sales-mix": return <SalesMixTool />;
+    case "leverage": return <LeverageTool />;
+    case "special-order": return <SpecialOrderTool />;
+    case "make-or-buy": return <MakeOrBuyTool />;
+    case "keep-or-drop": return <KeepOrDropTool />;
+    case "bottleneck": return <BottleneckTool />;
+    case "master-budget": return <MasterBudgetTool />;
+    case "flex": return <FlexTool />;
+    case "waterfall": return <WaterfallTool />;
+    case "standard-cost": return <StandardCostTool />;
   }
 }

@@ -37,6 +37,17 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   "menu-matrix": { what: "Every item on Kōwhai's menu: how many sell a day (across) and the contribution each earns (up), sorted into the four groups.", terms: ["menu-engineering", "menu-matrix", "contribution"] },
   discount: { what: "How much more must sell for a discount to earn the same contribution, at any margin.", terms: ["price-promotion", "contribution-margin-ratio"] },
   commission: { what: "A menu item sold at the counter and through a delivery app, side by side: what each sale leaves Kōwhai.", terms: ["commission", "contribution"] },
+  cvp: { what: "Kōwhai's year on a cost–volume–profit chart: revenue, total cost, and where they cross. Change the fixed costs, the margin or the sales.", terms: ["cost-volume-profit", "contribution-margin-ratio", "margin-of-safety"] },
+  "sales-mix": { what: "Kōwhai's drinks, food and catering, each with its own margin. Change the mix and watch the weighted margin and break-even move.", terms: ["sales-mix", "weighted-contribution-margin"] },
+  leverage: { what: "Kōwhai's profit and a coffee stall's as sales rise and fall. They earn the same at year 1's sales, but most of Kōwhai's costs are fixed.", terms: ["operating-leverage", "margin-of-safety"] },
+  "special-order": { what: "A one-off order for flat whites, costed two ways: the full cost, and only what changes if Kōwhai says yes.", terms: ["special-order", "full-cost", "relevant-cost"] },
+  "make-or-buy": { what: "Kōwhai's banana bread: what a week costs if Mia bakes it, against buying it from a bakery.", terms: ["make-or-buy", "relevant-cost"] },
+  "keep-or-drop": { what: "A food item as a product report shows it (with shared fixed costs), against what really changes if Kōwhai drops it.", terms: ["keep-or-drop", "avoidable-cost", "full-cost"] },
+  bottleneck: { what: "Kōwhai's drinks, ranked by contribution per drink or per minute of espresso machine time.", terms: ["limiting-factor", "contribution"] },
+  "master-budget": { what: "Kōwhai's year 2 budget, built in order from the sales budget. Change the sales growth assumption and see what follows.", terms: ["master-budget", "incremental-budgeting"] },
+  flex: { what: "Kōwhai's year 2 budget against its actual results, line by line, as set or flexed to the sales it actually made.", terms: ["static-budget", "sales-volume-variance"] },
+  waterfall: { what: "A step-by-step walk from the profit Kōwhai budgeted for year 2 to the profit it made.", terms: ["sales-volume-variance", "static-budget"] },
+  "standard-cost": { what: "Southern Roasters' green beans for a month: the standard cost of what it roasted, the actual cost, and the price and usage variances.", terms: ["standard-cost", "price-variance", "usage-variance"] },
 };
 
 export default function Page({ params }: PageProps<"/management/[part]/[topic]">) {
