@@ -1,0 +1,239 @@
+import { describe, expect, it } from "vitest";
+import { ALL_TOPICS, LATER_PARTS, PARTS, claimProblems, topicHref } from "@/data/management/course";
+import { SOURCES } from "@/data/management/sources";
+import { MGMT_GLOSSARY, MGMT_TERM_MAP } from "@/data/management/glossary";
+import { MGMT_DRILLS, MGMT_DRILL_MAP } from "@/data/management/drills";
+import { BOOKS, FIXED_COSTS, REVENUE, STAFF_BY_MONTH, SUPPLIER_PRICES, VARIABLE_COSTS, hourCost, RATES } from "@/data/management/kowhai";
+import { MENU, averageDay, itemCost } from "@/data/management/menu";
+import { ROASTER_ACTIVITIES } from "@/data/management/roaster";
+import * as F from "@/data/management/figures";
+import { allocate, appOrder, extraSalesNeeded, highLow, jobQuote, leastSquares, menuMatrix, priceForTarget } from "@/lib/management/costing";
+import { ECON_TERM_MAP } from "@/data/economics/glossary";
+import { GLOSSARY_MAP } from "@/data/glossary";
+import { DRILL_MAP } from "@/data/study/drills";
+import { ECON_DRILL_MAP } from "@/data/economics/drills";
+import { $, $$, seeded } from "@/data/study/core";
+import { ADJUSTMENTS, DURING_YEAR } from "@/data/books";
+import { PAY_RUNS } from "@/data/books/year";
+import { balances } from "@/lib/engine/ledger";
+import { profitAndLoss } from "@/lib/engine/statements";
+import { EMPLOYEES, MONTHLY_SALES } from "@/data/business";
+
+const links = (s: string) => [...s.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1]);
+const resolves = (k: string) =>
+  k.startsWith("accounting:") ? GLOSSARY_MAP[k.slice(11)] : k.startsWith("economics:") ? ECON_TERM_MAP[k.slice(10)] : MGMT_TERM_MAP[k];
+const TOPIC_HREFS = new Set(ALL_TOPICS.map(({ part, topic }) => topicHref(part, topic)));
+
+describe("management: Kōwhai's figures match its books", () => {
+  const pl = profitAndLoss(balances([...DURING_YEAR, ...ADJUSTMENTS]));
+  const line = (label: string) => pl.expenseGroups.flatMap((g) => g.lines).find((l) => l.label === label)?.amount ?? 0;
+  it("every P&L figure the course quotes", () => {
+    expect(pl.revenue.find((l) => l.label === "Café sales")?.amount).toBe(BOOKS.cafeSales);
+    expect(pl.revenue.find((l) => l.label === "Catering sales")?.amount).toBe(BOOKS.cateringSales);
+    expect(pl.cogs).toBe(BOOKS.costOfSales);
+    expect(line("Merchant fees")).toBeCloseTo(BOOKS.merchantFees, 2);
+    expect(line("Wages")).toBeCloseTo(BOOKS.staffWages, 2);
+    expect(line("KiwiSaver employer contributions")).toBeCloseTo(BOOKS.staffKiwiSaver, 2);
+    expect(line("Holiday pay expense")).toBeCloseTo(BOOKS.staffHolidayPay, 2);
+    expect(line("Shareholder salaries")).toBe(BOOKS.shareholderSalaries);
+    expect(line("ACC levies")).toBeCloseTo(BOOKS.accLevies, 2);
+    expect(line("Rent")).toBe(BOOKS.rent);
+    expect(line("Power & gas")).toBe(BOOKS.power);
+    expect(line("Insurance")).toBe(BOOKS.insurance);
+    expect(line("Depreciation")).toBe(BOOKS.depreciation);
+    expect(line("Interest expense")).toBeCloseTo(BOOKS.interest, 2);
+    expect(pl.profitBeforeTax).toBeCloseTo(BOOKS.profitBeforeTax, 2);
+  });
+  it("the contribution format adds back to the books' profit", () => {
+    const allExpenses = pl.expenseGroups.flatMap((g) => g.lines).reduce((s, l) => s + l.amount, 0);
+    expect(VARIABLE_COSTS - BOOKS.costOfSales + FIXED_COSTS).toBeCloseTo(allExpenses, 2);
+    expect(REVENUE - VARIABLE_COSTS - FIXED_COSTS + BOOKS.interestIncome).toBeCloseTo(BOOKS.profitBeforeTax, 2);
+    expect(F.TRADING_PROFIT + BOOKS.interestIncome).toBeCloseTo(BOOKS.profitBeforeTax, 2);
+  });
+  it("each month's staff cost is the year 1 pay runs (average fortnight × 26 ÷ 12)", () => {
+    const byMonth: Record<string, number[]> = {};
+    for (const r of PAY_RUNS) (byMonth[r.date.slice(0, 7)] ??= []).push(r.results.reduce((s, x) => s + x.employerCost, 0));
+    const ym = (label: string) => { const [m, y] = label.split(" "); return `${y}-${String(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(m) + 1).padStart(2, "0")}`; };
+    for (const m of STAFF_BY_MONTH) {
+      const runs = byMonth[ym(m.month)];
+      expect(Math.round((runs.reduce((a, b) => a + b, 0) / runs.length) * 26 / 12), m.month).toBe(m.staff);
+      expect(MONTHLY_SALES[ym(m.month)], m.month).toBe(m.sales);
+    }
+  });
+  it("supplier prices and pay rates are the ones in the books", () => {
+    const desc = (d: string) => DURING_YEAR.flatMap((t) => (t.doc && "items" in t.doc ? (t.doc.items as { desc: string; unit: number }[]) : [])).find((i) => i.desc === d)?.unit;
+    expect(desc("Kōwhai House Blend – 1kg bags")).toBe(SUPPLIER_PRICES.beansPerKg);
+    expect(desc("Single origin Ethiopia – 1kg bags")).toBe(SUPPLIER_PRICES.singleOriginPerKg);
+    expect(desc("Blue top milk 2L")! / 2).toBe(SUPPLIER_PRICES.milkPerLitre);
+    expect(desc("Free-range eggs (30 doz)")! / 12).toBe(SUPPLIER_PRICES.eggEach);
+    expect(desc("Sourdough loaves")).toBe(SUPPLIER_PRICES.sourdoughLoaf);
+    expect(desc("Streaky bacon 5kg")! / 5).toBe(SUPPLIER_PRICES.baconPerKg);
+    expect(EMPLOYEES.find((e) => e.id === "mia")?.rate).toBe(RATES.mia);
+    expect(EMPLOYEES.find((e) => e.id === "leo")?.rate).toBe(RATES.leo);
+  });
+  it("the menu's average day adds up to the year's books", () => {
+    const d = averageDay();
+    expect(Math.abs(d.sales * 365 - BOOKS.cafeSales) / BOOKS.cafeSales).toBeLessThan(0.02);
+    expect(Math.abs(d.cost / d.sales - BOOKS.costOfSales / BOOKS.cafeSales)).toBeLessThan(0.015);
+  });
+});
+
+describe("management: the maths", () => {
+  it("high-low and least squares recover a straight line exactly", () => {
+    const pts = [10, 20, 30, 45].map((x) => ({ x, y: 100 + 3 * x }));
+    expect(highLow(pts).variable).toBeCloseTo(3, 10);
+    expect(highLow(pts).fixed).toBeCloseTo(100, 10);
+    expect(leastSquares(pts).variable).toBeCloseTo(3, 10);
+    expect(leastSquares(pts).fixed).toBeCloseTo(100, 10);
+  });
+  it("Kōwhai's staff cost: about 8.5c per dollar of sales, as the glossary says", () => {
+    expect((F.HIGH_LOW.variable * 100).toFixed(1)).toBe("8.5");
+    expect(F.HIGH_LOW.high.label).toBe("Dec 2026");
+    expect(F.HIGH_LOW.low.label).toBe("Jul 2026");
+  });
+  it("a discount's hurdle: 10% off a 70% margin needs a sixth more sales; a cut at or above the margin never pays", () => {
+    expect(extraSalesNeeded(0.7, 0.1)).toBeCloseTo(1 / 6, 10);
+    expect(extraSalesNeeded(0.4, 0.1)).toBeCloseTo(1 / 3, 10);
+    expect(extraSalesNeeded(0.4, 0.4)).toBe(Infinity);
+    expect((F.DISCOUNT_10 * 100).toFixed(0)).toBe("17");
+  });
+  it("an app order: 30% of a $15 sandwich is $4.50", () => {
+    expect(F.BACON_APP.fee).toBe(4.5);
+    const o = appOrder({ priceIncl: 11.5, commission: 0.2, foodCost: 3, packaging: 0.5 });
+    expect(o.ex).toBe(10);
+    expect(o.left).toBe(r(10 - 2.3 - 3 - 0.5));
+  });
+  it("ABC shares out exactly the same overhead as one rate", () => {
+    const total = ROASTER_ACTIVITIES.reduce((s, a) => s + a.cost, 0);
+    const kg = F.ALLOCATED.reduce((s, a) => s + a.product.kg, 0);
+    const abcTotal = F.ALLOCATED.reduce((s, a) => s + a.abc.overheadPerKg * a.product.kg, 0);
+    const tradTotal = F.ALLOCATED.reduce((s, a) => s + a.traditional.overheadPerKg * a.product.kg, 0);
+    expect(abcTotal).toBeCloseTo(total, 6);
+    expect(tradTotal).toBeCloseTo(total, 6);
+    expect(kg).toBe(44_000);
+    // the lesson: single origin looks profitable under one rate and loses money under ABC
+    const single = F.ALLOCATED.find((a) => a.product.id === "single")!;
+    expect(single.traditional.profitPerKg).toBeGreaterThan(0);
+    expect(single.abc.profitPerKg).toBeLessThan(0);
+    expect(allocate([], [])).toEqual([]);
+  });
+  it("the menu matrix puts the example's items where the page says", () => {
+    const c = F.MATRIX.classes;
+    expect(c["bacon-egg"]).toBe("star");
+    for (const k of ["flat-white", "latte", "cappuccino", "long-black", "pie"]) expect(c[k], k).toBe("plowhorse");
+    for (const k of ["eggs-toast", "wrap"]) expect(c[k], k).toBe("puzzle");
+    for (const k of ["mocha", "hot-chocolate", "chai", "banana-bread", "scone"]) expect(c[k], k).toBe("dog");
+    expect(menuMatrix([{ id: "a", sold: 10, contribution: 5 }, { id: "b", sold: 10, contribution: 5 }]).classes.a).toBe("star");
+  });
+  it("the flat white, the job quote and the pricing figures the pages quote", () => {
+    expect(F.FLAT_WHITE.ex).toBe(5);
+    expect(F.FLAT_WHITE.cost).toBe(1.26);
+    expect(F.FLAT_WHITE.contribution).toBe(3.74);
+    expect(F.CATERING.hourly).toBe(hourCost(RATES.leo));
+    expect(Math.round(F.CATERING_QUOTE.price)).toBe(1005);
+    expect(F.CATERING_QUOTE.cost).toBeLessThan(F.CATERING.invoiced);
+    expect(jobQuote({ food: 100, hours: 2, hourly: 25, delivery: 0, overheadPerHour: 5, markup: 0.5 }).price).toBe(240);
+    expect(priceForTarget(1.8, 0.28)).toBe(7.4);
+    // the value price earns more than the cost-plus or competitor price, which is the page's point
+    expect(F.icedContribution(6)).toBeGreaterThan(F.icedContribution(7.4));
+    expect(F.icedContribution(6)).toBeGreaterThan(F.icedContribution(7));
+    for (const p of [5.5, 5.9, 6.1, 6.5]) expect(F.icedContribution(6)).toBeGreaterThanOrEqual(F.icedContribution(p) - 0.5);
+    expect(itemCost(MENU[0]).foodCostPct).toBeGreaterThan(0.2);
+  });
+});
+const r = (n: number) => Math.round(n * 100) / 100;
+
+describe("management: badges and sources", () => {
+  it("every 🟡 and 🔴 claim cites a review or study; every 🟢 a textbook", () => {
+    for (const { topic } of ALL_TOPICS) for (const c of topic.claims) expect(claimProblems(c), `${topic.slug}: ${c.claim}`).toBeNull();
+  });
+  it("every topic makes at least one claim", () => {
+    for (const { topic } of ALL_TOPICS) expect(topic.claims.length, topic.slug).toBeGreaterThan(0);
+  });
+  it("sources: links are https, and studies state their finding", () => {
+    for (const [id, s] of Object.entries(SOURCES)) {
+      if ("url" in s && s.url) expect(s.url, id).toMatch(/^https:\/\//);
+      if (s.kind === "survey" || s.kind === "study" || s.kind === "review") expect("finding" in s && s.finding, id).toBeTruthy();
+    }
+  });
+});
+
+describe("management: content", () => {
+  it("has Parts 1–2 built and Parts 3–8 on the way", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7]);
+    expect(LATER_PARTS.map((p) => p.n)).toEqual([3, 4, 5, 6, 7, 8]);
+    expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
+  });
+  it("every topic has the full pattern, and every link and drill resolves", () => {
+    for (const { topic } of ALL_TOPICS) {
+      expect(topic.idea.length, topic.slug).toBeGreaterThan(200);
+      expect(topic.breaks.length, topic.slug).toBeGreaterThan(100);
+      expect(topic.mistakes.length, topic.slug).toBeGreaterThanOrEqual(2);
+      expect(topic.drills.length, topic.slug).toBeGreaterThan(0);
+      for (const k of topic.drills) expect(MGMT_DRILL_MAP[k], `${topic.slug} → ${k}`).toBeDefined();
+      const text = [topic.idea, topic.example.text, topic.breaks, ...topic.mistakes, ...(topic.tryThis ?? [])].join(" ");
+      for (const k of links(text)) expect(resolves(k), `${topic.slug} → [[${k}]]`).toBeDefined();
+      expect(text, topic.slug).not.toMatch(/\/(accounting|economics)\//);
+      expect(text, topic.slug).not.toMatch(/\*\*\[\[/);
+      expect(text, topic.slug).not.toMatch(/NaN|undefined|Infinity/);
+      for (const para of [topic.idea, topic.example.text, topic.breaks].flatMap((f) => f.split(/\n\s*\n/))) {
+        const lines = para.split("\n").filter((l) => l.trim());
+        if (lines.some((l) => l.trim().startsWith("•"))) expect(lines.every((l) => l.trim().startsWith("•")), `${topic.slug}: ${para.slice(0, 60)}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("management: glossary", () => {
+  it("has unique keys and terms, none clashing with the other courses' keys", () => {
+    expect(new Set(MGMT_GLOSSARY.map((e) => e.key)).size).toBe(MGMT_GLOSSARY.length);
+    expect(new Set(MGMT_GLOSSARY.map((e) => e.term.toLowerCase())).size).toBe(MGMT_GLOSSARY.length);
+    for (const e of MGMT_GLOSSARY) expect(ECON_TERM_MAP[e.key], `${e.key} is already an Economics term: link it instead`).toBeUndefined();
+  });
+  it("is ready for study: every term links to its page, essential and working terms have an example, essential terms a common mistake", () => {
+    for (const e of MGMT_GLOSSARY) {
+      expect(TOPIC_HREFS.has(e.href!), `${e.key} → ${e.href}`).toBe(true);
+      if (e.level !== "reference") expect(e.example, `${e.key} has no example`).toBeTruthy();
+      if (e.level === "essential") expect(e.mistake, `${e.key} has no common mistake`).toBeTruthy();
+      for (const k of links(`${e.short} ${e.body} ${e.example ?? ""} ${e.mistake ?? ""}`)) expect(resolves(k), `${e.key} → [[${k}]]`).toBeDefined();
+    }
+  });
+  it("every term is taught in the Part it says", () => {
+    for (const e of MGMT_GLOSSARY) {
+      const t = ALL_TOPICS.find(({ part, topic }) => topicHref(part, topic) === e.href)!;
+      expect(t.part.n, e.key).toBe(e.part);
+    }
+  });
+});
+
+describe("management: drills", () => {
+  it("keys are unique, start mgmt- and don't clash with the other courses'", () => {
+    expect(new Set(MGMT_DRILLS.map((d) => d.key)).size).toBe(MGMT_DRILLS.length);
+    for (const d of MGMT_DRILLS) {
+      expect(d.key).toMatch(/^mgmt-/);
+      expect(DRILL_MAP[d.key]).toBeUndefined();
+      expect(ECON_DRILL_MAP[d.key]).toBeUndefined();
+      expect(TOPIC_HREFS.has(d.learn.href), `${d.key} → ${d.learn.href}`).toBe(true);
+    }
+  });
+  it("every drill makes valid questions, and the working arrives at the answer", () => {
+    for (const d of MGMT_DRILLS) {
+      for (let seed = 1; seed <= 150; seed++) {
+        const q = d.make(seeded(seed * 7919 + d.key.length));
+        expect(q.explain.length, d.key).toBeGreaterThan(20);
+        expect(`${q.prompt} ${q.explain}`, d.key).not.toMatch(/NaN|undefined|Infinity/);
+        for (const k of links(`${q.prompt} ${q.explain}`)) expect(resolves(k), `${d.key} → [[${k}]]`).toBeDefined();
+        if (q.kind === "choice") {
+          expect(q.answer).toBeGreaterThanOrEqual(0);
+          expect(q.answer).toBeLessThan(q.options.length);
+          expect(new Set(q.options).size, `${d.key}: ${q.prompt}`).toBe(q.options.length);
+          expect(q.explain, d.key).toContain(q.options[q.answer]);
+        } else if (q.kind === "number") {
+          expect(Number.isFinite(q.answer), q.prompt).toBe(true);
+          const shown = q.unit === "$" ? [$(q.answer), $$(q.answer)] : [`${q.answer}`, q.answer.toFixed(2), q.answer.toFixed(1)];
+          expect(shown.some((x) => q.explain.includes(x)), `${q.prompt}\n→ ${q.answer} not in: ${q.explain}`).toBe(true);
+        }
+      }
+    }
+  });
+});

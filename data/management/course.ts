@@ -1,0 +1,84 @@
+/**
+ * The Management course: its Parts, topics and evidence badges. Plan: docs/MANAGEMENT.md.
+ * Phase 1 builds Parts 1–2; Parts 3–8 are listed as "on the way".
+ */
+import { SOURCES, type SourceId } from "./sources";
+import { TOPICS_1 } from "./topics1";
+import { TOPICS_2 } from "./topics2";
+
+export type Badge = "settled" | "mostly" | "contested";
+export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
+  settled: { icon: "🟢", label: "Standard technique", means: "Taught in every management accounting or operations textbook; the method is agreed.", cls: "bg-emerald-50 text-emerald-900 ring-emerald-200" },
+  mostly: { icon: "🟡", label: "Works, with caveats", means: "Good evidence it helps, but less, or less often, than its fans claim. The caveats are stated.", cls: "bg-amber-50 text-amber-900 ring-amber-200" },
+  contested: { icon: "🔴", label: "Contested or weak evidence", means: "The evidence is mixed, or the idea is popular without much support. What the studies show is set out.", cls: "bg-rose-50 text-rose-900 ring-rose-200" },
+};
+
+/** one claim a topic makes, how well supported it is, and what says so */
+export interface Claim {
+  badge: Badge;
+  claim: string;
+  sources: SourceId[];
+}
+
+export type Interactive =
+  | "cost-sorter" | "high-low" | "contribution" | "relevant"
+  | "recipe" | "abc" | "job-quote" | "pricing" | "menu-matrix" | "discount" | "commission";
+
+export interface Topic {
+  slug: string;
+  title: string;
+  icon: string;
+  blurb: string;
+  claims: Claim[];
+  /** the idea in plain words (RichText: paragraphs, **bold**, [[glossary]] links, • lists) */
+  idea: string;
+  example: { title: string; text: string; cafe?: boolean };
+  interactive?: Interactive;
+  tryThis?: string[];
+  /** "Where this technique breaks" */
+  breaks: string;
+  mistakes: string[];
+  drills: string[];
+}
+
+export interface Part {
+  n: number;
+  slug: string;
+  title: string;
+  icon: string;
+  blurb: string;
+  topics: Topic[];
+}
+
+export const PARTS: Part[] = [
+  { n: 1, slug: "numbers", title: "The manager's numbers", icon: "🔢", blurb: "The same books, asked different questions: how costs behave, contribution, and which costs matter for a decision.", topics: TOPICS_1 },
+  { n: 2, slug: "costing", title: "Costing and pricing", icon: "🏷️", blurb: "What each item really costs, spreading the costs that aren't in a recipe, quoting a job, setting prices, the menu matrix, discounts and delivery apps.", topics: TOPICS_2 },
+];
+
+/** the Parts still to come (docs/MANAGEMENT.md), shown on the course home */
+export const LATER_PARTS = [
+  { n: 3, title: "Break-even and short-term decisions", icon: "⚖️", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, and the bottleneck." },
+  { n: 4, title: "Budgets and control", icon: "🎯", blurb: "The master budget, flexible budgets, variances by cause, standard costing, and the human side of budgets." },
+  { n: 5, title: "Operations: rosters, queues and stock", icon: "📦", blurb: "Forecasting demand by the hour, rosters and labour cost, queues, par levels and reorder points, waste and suppliers." },
+  { n: 6, title: "Measuring performance", icon: "📈", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, and customer measures." },
+  { n: 7, title: "People", icon: "🧑‍🍳", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback." },
+  { n: 8, title: "Planning and strategy", icon: "🧭", blurb: "Business models, competitive strategy, the five forces, growth, risk, why small businesses fail, and spotting a management fad." },
+];
+
+export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));
+export const topicHref = (part: Part, t: Topic) => `/management/${part.slug}/${t.slug}`;
+export const partOf = (slug: string) => PARTS.find((p) => p.slug === slug);
+export const findTopic = (partSlug: string, slug: string) => partOf(partSlug)?.topics.find((t) => t.slug === slug);
+
+export function topicBadges(t: Topic): Badge[] {
+  return (["settled", "mostly", "contested"] as Badge[]).filter((b) => t.claims.some((c) => c.badge === b));
+}
+
+/** the badge rule: 🟢 needs a textbook; 🟡 and 🔴 need a review, meta-analysis or study */
+export function claimProblems(c: Claim): string | null {
+  const kinds = c.sources.map((s) => SOURCES[s].kind);
+  if (!c.sources.length) return "no source";
+  if (c.badge === "settled" && !kinds.includes("textbook")) return "standard technique, but no textbook cited";
+  if (c.badge !== "settled" && !kinds.some((k) => k === "survey" || k === "review" || k === "study")) return `${c.badge}, but no review or study cited`;
+  return null;
+}

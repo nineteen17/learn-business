@@ -116,6 +116,17 @@ export function HLine({ y, color, label, dashed = true }: { y: number; color: st
   );
 }
 
+/** a vertical line up the plot (a threshold, a quantity) */
+export function VLine({ x, color, label, dashed = true }: { x: number; color: string; label?: string; dashed?: boolean }) {
+  const { sx, sy, y } = useG();
+  return (
+    <g>
+      <line x1={sx(x)} x2={sx(x)} y1={sy(y.min)} y2={sy(y.max)} stroke={color} strokeWidth={2} strokeDasharray={dashed ? "8 5" : undefined} />
+      {label && <Tag x={x} y={y.max} color={color} dy={18}>{label}</Tag>}
+    </g>
+  );
+}
+
 export function Dot({ x, y, color = INK.text, label, r = 5.5 }: { x: number; y: number; color?: string; label?: string; r?: number }) {
   const { sx, sy } = useG();
   return (

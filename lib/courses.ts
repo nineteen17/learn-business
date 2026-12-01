@@ -25,7 +25,7 @@ export const COURSES: Course[] = [
     blurb: "Supply and demand, costs, competition, behaviour, and the whole economy, with interactive graphs and a consensus badge on every topic.",
   },
   {
-    id: "management", icon: "🧭", title: "Management", href: "/management", built: false,
+    id: "management", icon: "🧭", title: "Management", href: "/management", built: true,
     question: "How do we run it well, day to day?",
     blurb: "Costing and pricing, break-even, budgets, rosters, stock and suppliers, performance and planning.",
   },

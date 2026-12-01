@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phase 1: the framework and Parts 1–2.
+- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phase 1 (the framework and Parts 1–2) is built (below); next is phase 2: Parts 3–4, break-even and decisions, then budgets and variances.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,18 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🧭 Management, phase 1: the course opens with Parts 1–2
+
+The third course, **Management** (*How do we run it well, day to day?*), is live with its first two Parts, 13 topics in all. Every topic has the idea, a Kōwhai example, a "Try it" tool, a **Where this technique breaks** box, common mistakes and drills, plus an **evidence badge**: 🟢 standard technique (a textbook), 🟡 works with caveats or 🔴 contested (each citing a study or review).
+
+- **Part 1 · The manager's numbers** (6 topics): management vs financial accounting, how costs behave, the high-low method, contribution, direct and indirect costs, relevant costs. Tools: sort Kōwhai's ten costs by behaviour; split its monthly staff cost with the high-low line (and the best-fit line); its year 1 P&L in the usual and contribution layouts; mark the relevant costs of a Saturday catering job.
+- **Part 2 · Costing and pricing** (7 topics): recipe costing, overheads and activity-based costing, job and process costing, pricing methods, menu engineering, discounts, delivery app commissions. Tools: a recipe card for every menu item; Southern Roasters' coffees costed with one overhead rate vs ABC (single origin turns from profit to a $1.46/kg loss); a job cost sheet for the Tūī Consulting breakfast; three ways to price a new iced latte; Kōwhai's menu matrix; the extra sales a discount needs; a sandwich at the counter vs through an app.
+- **Kōwhai's real figures:** the P&L, monthly staff cost (from the year 1 pay runs), supplier prices (from the April invoices) and pay rates all come from the books, and tests check each one. The 13-item menu is assumed, set so an average day adds up to the year's sales and cost of sales.
+- A Management glossary (35 terms, linking to Accounting and Economics terms rather than repeating them) and its own study deck: flashcards and 14 drills, saved separately (`mgmt-study-v1`).
+- Parts 3–8 are listed on the home page as "On the way".
+
+**Checks:** 391 tests (new: every quoted figure against the books, the costing maths, the badge rule, glossary and drill rules). The build checked 6,348 links in 240 pages, none broken; no page scrolls sideways at 390px.
 
 ### 🔬 Economics: "one event, every lens"
 

@@ -1,0 +1,16 @@
+import { PageHeader } from "@/components/learn/bits";
+import { ManagementStudy } from "@/components/management/ManagementStudy";
+
+export const metadata = { title: "Study – Kōwhai Management" };
+
+export default function StudyPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8">
+      <PageHeader eyebrow="Practise" title="Study">
+        Make it stick. <strong>Flashcards</strong> test you on the management terms and bring each one back just before you&apos;d forget it.{" "}
+        <strong>Drills</strong> are marked straight away: split mixed costs, work out contribution, food cost %, markups and margins, quotes and discounts, and sort costs by behaviour and relevance. Your management progress is saved separately from the other courses&apos;.
+      </PageHeader>
+      <ManagementStudy />
+    </div>
+  );
+}

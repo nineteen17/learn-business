@@ -1,0 +1,43 @@
+"use client";
+
+import { MGMT_GLOSSARY, type MgmtCategory } from "@/data/management/glossary";
+import { MGMT_DRILLS, MGMT_DRILL_GROUPS } from "@/data/management/drills";
+import { maskTerm } from "@/data/study/drills";
+import { makeDeck } from "@/components/study/deck";
+import { Study } from "@/components/study/Study";
+
+export const MGMT_TOPICS: Record<MgmtCategory, { icon: string; title: string; about: string }> = {
+  basics: { icon: "🔭", title: "Management accounting basics", about: "Management vs financial accounting, cost objects, direct and indirect costs, overheads." },
+  behaviour: { icon: "📐", title: "How costs behave", about: "Fixed, variable, mixed and stepped costs, the relevant range, the high-low method and regression." },
+  contribution: { icon: "➕", title: "Contribution", about: "Contribution, the contribution margin ratio and the contribution format." },
+  decisions: { icon: "🧭", title: "Costs for decisions", about: "Relevant, committed and avoidable costs." },
+  costing: { icon: "🧾", title: "Costing", about: "Recipe cards, food cost %, waste, overhead rates, activity-based costing, job and process costing." },
+  pricing: { icon: "🏷️", title: "Pricing and the menu", about: "Markup and margin, cost-plus, competitor and value-based pricing, price endings, menu engineering, promotions, commissions." },
+};
+
+/** Management's deck: its own save keys, so its progress is separate from the other courses' */
+export const MGMT_DECK = makeDeck({
+  course: "management",
+  storageKey: "mgmt-study-v1",
+  settingsKey: "mgmt-study-settings-v1",
+  fileName: "kowhai-management-progress",
+  glossary: MGMT_GLOSSARY,
+  topics: MGMT_TOPICS,
+  topicOrder: Object.keys(MGMT_TOPICS),
+  parts: { 1: "1 · Numbers", 2: "2 · Costing" },
+  aids: [],
+  aidGroups: {},
+  aidPart: () => 1,
+  aidsForTerm: () => [],
+  drills: MGMT_DRILLS,
+  drillGroups: MGMT_DRILL_GROUPS,
+  mask: maskTerm,
+  exampleLabel: "💡 Example: ",
+  exampleWords: "an example",
+  drillsIntro: "Questions marked straight away, with the working for every answer. Numbers are made fresh each time, so there's always a new set.",
+  exercises: [],
+});
+
+export function ManagementStudy() {
+  return <Study deck={MGMT_DECK} />;
+}

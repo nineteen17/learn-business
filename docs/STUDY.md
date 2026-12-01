@@ -36,7 +36,7 @@ A learner who finishes the course and keeps up with Study should be able to:
 |---|---|
 | `app/accounting/study/page.tsx` | The route. Static page; renders `<AccountingStudy />`. |
 | `components/study/deck.tsx` | A course's **deck**: everything the study tool needs from one course (glossary, topics, Parts, drills, drill groups, memory aids, save keys, wording). `makeDeck` builds the lookups; `DeckProvider` / `useDeck` pass it down. Every course's study page is the same `Study` with its own deck. |
-| `components/study/AccountingStudy.tsx` | Accounting's deck (`ACCOUNTING_DECK`, keeping the original `study-v1` keys) and the page component. Economics' is `components/economics/EconomicsStudy.tsx` (`econ-study-v1`). |
+| `components/study/AccountingStudy.tsx` | Accounting's deck (`ACCOUNTING_DECK`, keeping the original `study-v1` keys) and the page component. Economics' is `components/economics/EconomicsStudy.tsx` (`econ-study-v1`); Management's is `components/management/ManagementStudy.tsx` (`mgmt-study-v1`). |
 | `components/study/Study.tsx` | The dashboard and tabs (client component): Today's review, `CardSession` (term and memory-aid flashcards), the drills list grouped by kind, `Progress` (weakest topics, missed questions, known by Part). |
 | `components/study/DrillRun.tsx` | A run of questions from a list of `{ drill, seed }` items (one drill, Today's review, or missed questions): `ChoiceView`, `NumberView`, `EntryView`, `OrderView`, the end-of-run review. Also `makeSet`. |
 | `components/study/PractiseLinks.tsx` | The "Make it stick" box at the end of each lesson: the drills whose revise link is that lesson, and the Part's flashcards. |
@@ -114,7 +114,7 @@ A learner who finishes the course and keeps up with Study should be able to:
 "gst-return-v1": { [periodKey]: { sorted, of, boxes, done } }   // best result per GST period
 "pay-run-v1": { [runKey]: { lines, of, entry, filing, done } }   // best result per pay run
 ```
-Other courses use their own keys from their deck (Economics: `econ-study-v1`, `econ-study-settings-v1`), so their progress never mixes with Accounting's.
+Other courses use their own keys from their deck (Economics: `econ-study-v1`, `econ-study-settings-v1`; Management: `mgmt-study-v1`, `mgmt-study-settings-v1`), so their progress never mixes with Accounting's.
 
 Bad data loads as empty. **Export / import** (Progress tab): `exportStudy` writes `{ app: "kowhai-cafe-study", exported, course, study, settings }` as a JSON file; `parseImport` refuses anything that isn't that, or that belongs to another course (a file without `course` is Accounting's, from before there were courses) (or is a different version), drops broken entries, and the settings are checked field by field before anything is replaced. `missed`, `aids` and `typed` were added without a version bump: they're new optional fields, and `loadStudy` / the settings loader fill them with defaults, so older saved progress still loads. **Any change to the shape needs a version bump plus a migration in `loadStudy`**, so learners don't lose progress.
 
@@ -288,6 +288,7 @@ Shown on matching flashcards, and practised as cards of their own (`a:` cards, o
 - None open. Decided 2026-11-28: drills don't count towards Known; they have their own "mastered" (X3). Typed recall added as the "Type it" option for meaning → term cards (X4).
 
 ## 6. Log
+- **2026-12-01**: Management gets its own deck: 35 terms in 13 topics (Parts 1–2) and 14 drills (financial or management accounting, cost behaviour, high-low, contribution, direct or indirect, relevant or not, food cost %, ABC overhead, a job quote, markup vs margin, price for a target food cost, the menu matrix, a discount's extra sales, an app order). Saved as `mgmt-study-v1`. 391 tests.
 - **2026-12-01**: Economics phase 5 adds Part 8 to its deck: 188 terms in 17 topics (new: schools of thought) and 63 drills (new: which school said it, what made it into the mainstream, spot the problem in an argument). The deck's Part filter covers all eight Parts. 368 tests.
 - **2026-12-01**: Economics phase 4 adds Part 7 to its deck: 166 terms in 16 topics (new: the whole economy, money and central banks, fiscal policy and debt) and 60 drills (new: is it in GDP, real growth, the unemployment rate, which kind of unemployment, inflation from the CPI, demand or supply shock, the real interest rate, the simulator's rule, money created, moved or destroyed, an OCR change, the multiplier, debt as a share of GDP, a bank's leverage, imports and the dollar, the rule of 70). The deck's Part filter covers Parts 1–7. 366 tests.
 - **2026-12-01**: Economics phase 3 adds Part 6 to its deck: 121 terms in 13 topics (new: labour markets, inequality, market failure and government failure) and 45 drills (new: how many to hire, what happens to wages, a minimum wage under two models, monopsony wage and jobs, a minimum wage above the market, why the pay gap, income shares, spot the externality, the cost of an externality, a tax or a cap, what kind of good, market or government failure). The deck's Part filter covers Parts 1–6. 361 tests.

@@ -1,6 +1,6 @@
 # Plan: 🧭 Management (course 3)
 
-Status: **planned** 2026-12-01. Five build phases (below). Nothing built yet.
+Status: **phase 1 built** 2026-12-01 (framework and Parts 1–2). Next: phase 2, Parts 3–4.
 
 ## Why
 
@@ -198,5 +198,12 @@ As in Economics: a Management glossary (its own study topics, linking to Account
 3. **Part 5:** operations (hourly sales and roster data, the roster builder, the queue and stock simulators).
 4. **Parts 6–7:** KPIs and people.
 5. **Part 8:** planning and strategy, and "How to spot a management fad".
+
+### Built in phase 1 (2026-12-01)
+
+- Course: `data/management/course.ts` (badges, Parts, `LATER_PARTS`), topics in `topics1.ts` and `topics2.ts`, sources in `sources.ts`, glossary (35 terms), drills (14).
+- Kōwhai's figures: `kowhai.ts` (P&L lines, monthly staff cost, supplier prices, pay rates; all tested against the books), `menu.ts` (13 items, assumed, reconciled to the books within 2% of sales and 1.5 points of food cost), `roaster.ts` (Southern Roasters, assumed apart from its prices), `figures.ts` (every number the pages quote).
+- Maths: `lib/management/costing.ts`. Tools: `components/management/CostTools.tsx` (Part 1) and `PricingTools.tsx` (Part 2). A `VLine` was added to the shared graph engine.
+- Pages: `app/management/` (home, Part, topic, study, glossary). Tests: `tests/management.test.ts`.
 
 Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.
