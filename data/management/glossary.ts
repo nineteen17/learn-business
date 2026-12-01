@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock";
+export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock" | "kpis" | "people";
 
 export interface MgmtTerm extends TermEntry {
   category: MgmtCategory;
@@ -17,6 +17,8 @@ const C = (p: string) => `/management/costing/${p}`;
 const D = (p: string) => `/management/decisions/${p}`;
 const B = (p: string) => `/management/budgets/${p}`;
 const O = (p: string) => `/management/operations/${p}`;
+const K = (p: string) => `/management/performance/${p}`;
+const H = (p: string) => `/management/people/${p}`;
 
 export const MGMT_GLOSSARY: MgmtTerm[] = [
   /* ───────────── Part 1 ───────────── */
@@ -352,6 +354,92 @@ export const MGMT_GLOSSARY: MgmtTerm[] = [
     short: "An approach from Toyota's factories: look at a process through the customer's eyes and remove the steps that don't add value.",
     body: "Waste includes waiting, unnecessary movement, rework and excess stock. Strong in repetitive manufacturing; outside factories the evidence on quality and outcomes is weaker.",
     example: "Restocking lids before the rush so the barista doesn't walk to the back mid-order." },
+  /* ───────────── Part 6 ───────────── */
+  { key: "kpi", term: "Key performance indicator (KPI)", category: "kpis", level: "essential", part: 6, href: K("choosing-kpis"),
+    short: "A number watched regularly because it shows whether the business is on track.",
+    body: "Good KPIs are few, tied to the goals, partly controllable by the person measured, and compared with something: last week, last year or the budget.",
+    example: "Kōwhai's weekly KPIs: customers a day, average spend, sales per labour hour, wage cost % and prime cost %.",
+    mistake: "Tracking dozens of numbers, so none gets acted on." },
+  { key: "leading-indicator", term: "Leading indicator", category: "kpis", level: "essential", part: 6, href: K("choosing-kpis"),
+    short: "A measure that moves before the result it drives, giving early warning.",
+    body: "Customers a day, average spend and the queue at 8am lead the month's sales and profit.",
+    example: "Customers a day falling for three weeks warns that the month's sales will be down.",
+    mistake: "Choosing a 'leading' measure that doesn't actually drive the result." },
+  { key: "lagging-indicator", term: "Lagging indicator", category: "kpis", level: "working", part: 6, href: K("choosing-kpis"),
+    short: "A measure of a result, known only after it has happened.",
+    body: "Sales, profit and food cost % are lagging: they confirm what happened, too late to change it.",
+    example: "December's profit, known in January." },
+  { key: "average-spend", term: "Average spend", category: "kpis", level: "working", part: 6, href: K("cafe-kpis"),
+    short: "Sales ÷ number of customers (or orders).",
+    body: "Sales = customers × average spend, so the two explain every change in sales. Menus, prices and upselling move it.",
+    example: "Kōwhai's average order is about $9.75 (about 1.6 items)." },
+  { key: "prime-cost", term: "Prime cost", category: "kpis", level: "essential", part: 6, href: K("cafe-kpis"),
+    short: "Cost of sales plus all labour: a café's biggest controllable costs, usually shown as a % of sales.",
+    body: "Check whose pay is in it: owners paid by salary are counted; owners taking drawings aren't, which makes the figure look lower.",
+    example: "Kōwhai's year 1: about 69% of sales with the owners' salaries, about 48% without.",
+    mistake: "Comparing prime cost with a café whose owners aren't on the payroll." },
+  { key: "benchmarking", term: "Benchmarking", category: "kpis", level: "working", part: 6, href: K("benchmarking"),
+    short: "Comparing your figures with your past, your budget, or other businesses.",
+    body: "Your own past (same week last year) is the fairest comparison. Other businesses' figures are useful only when defined the same way.",
+    example: "Kōwhai's wage cost against last December's, and against a friend's café once owners' pay is treated the same." },
+  { key: "goodharts-law", term: "Goodhart's law", category: "kpis", level: "essential", part: 6, href: K("goodharts-law"),
+    short: "When a measure becomes a target, it ceases to be a good measure.",
+    body: "Pressure on a number leads people to move the number without improving what it stood for. Pair measures and keep judgement to limit it.",
+    example: "A wage % target met by sending the second barista home in the rush, losing regulars.",
+    mistake: "Paying a bonus on a single number and expecting nothing else to change." },
+  { key: "balanced-scorecard", term: "Balanced scorecard", category: "kpis", level: "working", part: 6, href: K("balanced-scorecard"),
+    short: "A set of measures in four perspectives (financial, customer, internal process, and learning and growth) linked to the strategy.",
+    body: "Proposed by Kaplan and Norton in 1992 so that financial results are read alongside what drives them. Evidence that adopting one improves performance is mixed.",
+    example: "Kōwhai: sales and prime cost; Google rating and regulars; 8am wait and waste; turnover and training hours." },
+  { key: "net-promoter-score", term: "Net Promoter Score (NPS)", category: "kpis", level: "working", part: 6, href: K("customer-measures"),
+    short: "% of customers who'd strongly recommend you (9–10 out of 10) minus % who wouldn't (0–6).",
+    body: "Simple and widely used. The claim that it alone predicts growth better than other customer measures wasn't supported when tested, and very different customer mixes can give the same score.",
+    example: "60% promoters, 30% passives, 10% detractors: NPS = 60 − 10 = 50." },
+  { key: "customer-lifetime-value", term: "Customer lifetime value", category: "kpis", level: "working", part: 6, href: K("customer-measures"),
+    short: "The contribution a customer brings over all their future visits, not just one sale.",
+    body: "For a café, regulars are most of the business, so losing or winning one is worth far more than one order.",
+    example: "A regular visiting three times a week brings Kōwhai about $975 of contribution a year." },
+  /* ───────────── Part 7 ───────────── */
+  { key: "staff-turnover", term: "Staff turnover", category: "people", level: "working", part: 7, href: H("turnover-cost"),
+    short: "The share of staff who leave in a year.",
+    body: "Some is healthy; high turnover is expensive because each departure has hidden costs (the cost of turnover).",
+    example: "If two of Kōwhai's four staff left in a year, turnover would be 50%." },
+  { key: "cost-of-turnover", term: "Cost of turnover", category: "people", level: "essential", part: 7, href: H("turnover-cost"),
+    short: "Everything it costs to replace someone: hiring, paperwork, training, lost speed while they learn, and the gap.",
+    body: "Spread across many lines in the books, so easy to miss. Case studies put the typical cost at about a fifth of a year's pay, with a wide range.",
+    example: "Replacing Leo: about $2,760, about 14% of his year's pay (assumed figures).",
+    mistake: "Counting only the job ad." },
+  { key: "predictive-validity", term: "Predictive validity", category: "people", level: "working", part: 7, href: H("hiring"),
+    short: "How well a hiring method's score predicts later job performance, as a correlation from 0 (none) to 1 (perfect).",
+    body: "Around .4 is good for hiring methods; even then, many individual predictions are wrong.",
+    example: "Structured interviews: about .42; unstructured interviews: about .19 (2022 estimates)." },
+  { key: "structured-interview", term: "Structured interview", category: "people", level: "essential", part: 7, href: H("hiring"),
+    short: "An interview with the same job-related questions for every candidate, scored against answers agreed in advance.",
+    body: "The best-supported hiring method in the 2022 re-analysis. It works because it's consistent and about the job.",
+    example: "\"Tell me about a time you had a queue out the door and a customer complaining. What did you do?\", scored 1–5.",
+    mistake: "Calling a friendly chat a structured interview." },
+  { key: "work-sample", term: "Work sample", category: "people", level: "working", part: 7, href: H("hiring"),
+    short: "A hiring test where the candidate does part of the job.",
+    body: "Predicts performance well, and candidates see it as fair. It should test what the job actually needs.",
+    example: "A paid 20-minute trial making coffees at 8am." },
+  { key: "onboarding", term: "Onboarding", category: "people", level: "working", part: 7, href: H("training"),
+    short: "Bringing a new person in: routines, standards, people and the reasons behind them.",
+    body: "Done well, it shortens the time to full speed and makes people more likely to stay.",
+    example: "A new barista's first week at Kōwhai: two shadow shifts, the opening checklist, and a milk session with Mia." },
+  { key: "performance-pay", term: "Performance pay", category: "people", level: "working", part: 7, href: H("pay-and-incentives"),
+    short: "Pay linked to results: piece rates, bonuses, profit-sharing or team incentives.",
+    body: "Reliably raises the quantity of work; its link to quality is weak, and what isn't measured can suffer.",
+    example: "A share of any month where sales beat last year by 5% and the rating holds." },
+  { key: "piece-rate", term: "Piece rate", category: "people", level: "reference", part: 7, href: H("pay-and-incentives"),
+    short: "Pay per unit produced rather than per hour.",
+    body: "At Safelite Glass, switching fitters to piece rates raised output per worker 44%." },
+  { key: "motivation-crowding-out", term: "Motivation crowding out", category: "people", level: "working", part: 7, href: H("pay-and-incentives"),
+    short: "When paying (or fining) for something weakens the pride or duty that already drove it.",
+    body: "Not the macroeconomic crowding out in the Economics course. The day-care fine experiment is the classic example: a fine for lateness increased lateness.",
+    example: "Paying staff per compliment card may make them less willing to go the extra mile when nobody's counting." },
+  { key: "maslows-hierarchy", term: "Maslow's hierarchy of needs", category: "people", level: "reference", part: 7, href: H("weak-theories"),
+    short: "A pyramid of needs, from physical to self-actualisation, met in order; widely taught but little supported by tests.",
+    body: "Reviews of the studies that tested it found little evidence for the ranking or the order." },
 ];
 
 export const MGMT_TERM_MAP = Object.fromEntries(MGMT_GLOSSARY.map((e) => [e.key, e])) as Record<string, MgmtTerm>;

@@ -1,6 +1,6 @@
 # Plan: 🧭 Management (course 3)
 
-Status: **phases 1–3 built** (framework and Parts 1–4 on 2026-12-01, Part 5 on 2026-12-02). Next: phase 4, Parts 6–7 (KPIs and people).
+Status: **phases 1–4 built** (framework and Parts 1–4 on 2026-12-01, Parts 5–7 on 2026-12-02). Next: phase 5, Part 8 (planning and strategy, and how to spot a management fad).
 
 ## Why
 
@@ -222,5 +222,14 @@ As in Economics: a Management glossary (its own study topics, linking to Account
 - Figures: `data/management/operations.ts`. From the books: monthly sales, Mia's, Leo's and the shareholders' hours, beans bought ($39,303) and left at year end ($1,368). Assumed and labelled: opening hours 6.30am–5pm, the shape of the day, the weekend weighting (each month still adds up to the books exactly, tested), the staffing rule ($115 of sales an hour a person), order time, the milk deliveries and use-by, the cup order and holding costs, one week's bean count, and the early-payment offer.
 - Tools: `components/management/OperationsTools.tsx` (7): demand by hour, the roster builder, the queue (wait against arrivals for 1–3 baristas, worked out with the standard queueing formula rather than a random simulation, so it's the same each visit), stock (milk par level over four weeks; cups EOQ), the stocktake, suppliers (discount rate and the cost of a stock-out) and the order-to-cup process.
 - Suppliers is 🟢 for both claims (the discount maths and the one-or-two-suppliers trade-off are textbook); the plan's 🟡 option wasn't needed.
+
+### Built in phase 4 (2026-12-02)
+
+- Topics: `topics6.ts` (Part 6, slug `performance`, 6 topics) and `topics7.ts` (Part 7, slug `people`, 7 topics); 20 glossary terms in two new study topics (kpis, people) and 9 drills.
+- Sources: OpenStax *Principles of Managerial Accounting* 12.1, 12.2 and 12.4, *Principles of Management* 11.1 and 14.2, *Organizational Behavior* 8.3 and 8.5; Goodhart and Kerr, Kaplan and Norton, Reichheld (originals); and, for the 🟡 and 🔴 claims, Davis & Albright, Ittner et al. and Hoque on the scorecard, Keiningham et al. on NPS, Luca on Yelp, Boushey & Glynn on turnover, Sackett et al. (2022) and Schmidt & Hunter (1998) on hiring, Arthur et al. on training, Lazear, Jenkins et al., Gneezy & Rustichini and Lynn & McCall on pay and tips, Kluger & DeNisi on feedback, Bloom & Van Reenen on management practices, and Wahba & Bridwell, House & Wigdor, Pittenger and Barrick & Mount on the popular theories. Every DOI was checked to resolve.
+- Maths: `lib/management/people.ts` (NPS, prime cost, replacement cost, training payback).
+- Figures: `data/management/performance.ts`. From the books: monthly sales, purchases (31% of sales each month), staff cost, the owners' salaries, hours worked, Leo's hours and rate; the year's prime cost split adds back to the books' profit exactly (tested). Assumed and labelled: the average order, a regular's visits, the hiring and training figures, and the remake rates.
+- Tools: `components/management/PeopleTools.tsx` (7): the weekly KPI dashboard, prime cost, Goodhart's law (five targets, gamed and honest), NPS, the cost of replacing Leo, hiring methods (1998 against 2022), and training payback.
+- Pay and incentives, goals and feedback, management practices and the popular theories have no tool; their drills sort claims by evidence badge.
 
 Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.

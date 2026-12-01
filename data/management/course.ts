@@ -8,6 +8,8 @@ import { TOPICS_2 } from "./topics2";
 import { TOPICS_3 } from "./topics3";
 import { TOPICS_4 } from "./topics4";
 import { TOPICS_5 } from "./topics5";
+import { TOPICS_6 } from "./topics6";
+import { TOPICS_7 } from "./topics7";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -28,7 +30,8 @@ export type Interactive =
   | "recipe" | "abc" | "job-quote" | "pricing" | "menu-matrix" | "discount" | "commission"
   | "cvp" | "sales-mix" | "leverage" | "special-order" | "make-or-buy" | "keep-or-drop" | "bottleneck"
   | "master-budget" | "flex" | "waterfall" | "standard-cost"
-  | "demand" | "roster" | "queue" | "stock" | "stocktake" | "supplier" | "process";
+  | "demand" | "roster" | "queue" | "stock" | "stocktake" | "supplier" | "process"
+  | "dashboard" | "prime-cost" | "goodhart" | "nps" | "turnover" | "hiring" | "training";
 
 export interface Topic {
   slug: string;
@@ -62,12 +65,12 @@ export const PARTS: Part[] = [
   { n: 3, slug: "decisions", title: "Break-even and short-term decisions", icon: "⚖️", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, keep or drop, and the bottleneck.", topics: TOPICS_3 },
   { n: 4, slug: "budgets", title: "Budgets and control", icon: "🎯", blurb: "The master budget, ways to budget, flexible budgets, variances from budget to actual, standard costing, and the human side of budgets.", topics: TOPICS_4 },
   { n: 5, slug: "operations", title: "Operations: rosters, queues and stock", icon: "📦", blurb: "Forecasting demand by the hour, rosters and labour cost, stable schedules, queues, par levels and reorder points, waste and suppliers, and lean.", topics: TOPICS_5 },
+  { n: 6, slug: "performance", title: "Measuring performance", icon: "📈", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, the balanced scorecard, and customer measures.", topics: TOPICS_6 },
+  { n: 7, slug: "people", title: "People", icon: "🧑‍🍳", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback, management practices, and popular theories with weak evidence.", topics: TOPICS_7 },
 ];
 
 /** the Parts still to come (docs/MANAGEMENT.md), shown on the course home */
 export const LATER_PARTS = [
-  { n: 6, title: "Measuring performance", icon: "📈", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, and customer measures." },
-  { n: 7, title: "People", icon: "🧑‍🍳", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback." },
   { n: 8, title: "Planning and strategy", icon: "🧭", blurb: "Business models, competitive strategy, the five forces, growth, risk, why small businesses fail, and spotting a management fad." },
 ];
 

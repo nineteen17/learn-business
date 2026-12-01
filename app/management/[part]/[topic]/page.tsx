@@ -55,6 +55,13 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   stocktake: { what: "A week's coffee beans: what the count says was used, against what the coffees sold should have used.", terms: ["theoretical-usage", "stocktake-variance"] },
   supplier: { what: "What turning down an early-payment discount really costs, and what running out of milk in the rush costs.", terms: ["early-payment-discount", "stock-out"] },
   process: { what: "A takeaway flat white in the rush, step by step: which steps add value, which are necessary, and which are waste you can fix.", terms: ["lean"] },
+  dashboard: { what: "A weekly dashboard for Kōwhai, for an average week in each month of year 1, built from its books: leading measures first, then results.", terms: ["kpi", "leading-indicator", "lagging-indicator", "prime-cost"] },
+  "prime-cost": { what: "Kōwhai's year 1 sales split into cost of sales, staff, the owners' salaries, other costs and profit. Move the food and wage cost % and see the profit change.", terms: ["prime-cost", "wage-percentage"] },
+  goodhart: { what: "Five targets a café might set: the honest way to hit each, the gaming way, what the number hides, and the measure that would catch it.", terms: ["goodharts-law", "kpi"] },
+  nps: { what: "A customer survey's answers turned into a Net Promoter Score, and how very different answers can give the same score.", terms: ["net-promoter-score"] },
+  turnover: { what: "Every cost of replacing a barista like Leo, item by item, against what he earned and what a pay rise would cost.", terms: ["cost-of-turnover", "staff-turnover"] },
+  hiring: { what: "How well five hiring methods predict job performance: the classic 1998 estimates and the 2022 revision.", terms: ["predictive-validity", "structured-interview", "work-sample"] },
+  training: { what: "A training session's cost up front, the weekly saving from fewer remade drinks, and when it pays back.", terms: ["onboarding"] },
 };
 
 export default function Page({ params }: PageProps<"/management/[part]/[topic]">) {

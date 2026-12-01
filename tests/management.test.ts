@@ -22,6 +22,8 @@ import { balances } from "@/lib/engine/ledger";
 import { profitAndLoss } from "@/lib/engine/statements";
 import { EMPLOYEES, MONTHLY_SALES } from "@/data/business";
 import * as O from "@/data/management/operations";
+import * as PF from "@/data/management/performance";
+import { nps, primeCost, replacementCost, trainingPayback } from "@/lib/management/people";
 import { discountRate, eoq, littlesLaw, processTime, queueWait, simulatePar, stockCost } from "@/lib/management/operations";
 
 const links = (s: string) => [...s.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1]);
@@ -309,6 +311,40 @@ describe("management: Part 5, operations", () => {
   });
 });
 
+describe("management: Parts 6–7, performance and people", () => {
+  it("the dashboard comes from the books, month by month", () => {
+    expect(PF.DASHBOARD.length).toBe(STAFF_BY_MONTH.length);
+    for (const d of PF.DASHBOARD) {
+      expect(d.v.sales * d.days / 7).toBeCloseTo(MONTHLY_SALES[d.ym], 6);
+      expect(d.v.food).toBeCloseTo(0.31, 10);
+      expect(d.v.prime).toBeCloseTo(d.v.food + d.v.wage + PF.OWNER_PAY_A_MONTH / d.sales, 10);
+    }
+    // the books record purchases at 31% of sales in each month
+    const bal = balances(DURING_YEAR.filter((t) => t.date.slice(0, 7) === "2026-12"));
+    expect(["510", "511", "512", "513"].reduce((s, c) => s + bal[c], 0)).toBeCloseTo(MONTHLY_SALES["2026-12"] * 0.31, 6);
+  });
+  it("the prime cost split adds back to the books' profit, and the page's figures hold", () => {
+    expect(PF.YEAR.profit).toBeCloseTo(BOOKS.profitBeforeTax, 6);
+    expect(Math.round(primeCost({ sales: PF.YEAR.sales, food: PF.YEAR.food, labour: PF.YEAR.staff + PF.YEAR.owners }).share * 100)).toBe(69);
+    expect(Math.round(primeCost({ sales: PF.YEAR.sales, food: PF.YEAR.food, labour: PF.YEAR.staff }).share * 100)).toBe(48);
+    // a regular is worth about $975 a year, and a hundred of them more than the year's profit
+    expect(Math.round(PF.REGULAR_A_YEAR)).toBe(975);
+    expect(PF.REGULAR_A_YEAR * 100).toBeGreaterThan(BOOKS.profitBeforeTax);
+  });
+  it("NPS, replacement cost and training payback", () => {
+    expect(nps(60, 30, 10)).toBe(50);
+    expect(nps(50, 0, 50)).toBe(0);
+    expect(nps(0, 100, 0)).toBe(0);
+    const r = replacementCost({ advert: 100, hiringHours: 2, adminHours: 0, shadowHours: 0, trainerHours: 0, rampWeeks: 2, hoursAWeek: 10, rampSpeed: 0.5, vacancyHours: 0 }, { manager: 30, trainer: 30, newPerson: 20 });
+    expect(r.total).toBe(100 + 60 + 2 * 10 * 0.5 * 20);
+    expect(trainingPayback({ cost: 300, weeklyGain: 20, weeksStayed: 10 })).toEqual({ paybackWeeks: 15, net: -100 });
+    // replacing Leo: about $2,760, about 14% of his year's pay (the glossary and page quote these)
+    expect(Math.round(PF.REPLACE_LEO.total / 10) * 10).toBe(2760);
+    expect(Math.round((PF.REPLACE_LEO.total / PF.LEO_YEAR.pay) * 100)).toBe(14);
+    expect(PF.TRAINING_RESULT.paybackWeeks).toBeLessThan(26);
+  });
+});
+
 describe("management: badges and sources", () => {
   it("every 🟡 and 🔴 claim cites a review or study; every 🟢 a textbook", () => {
     for (const { topic } of ALL_TOPICS) for (const c of topic.claims) expect(claimProblems(c), `${topic.slug}: ${c.claim}`).toBeNull();
@@ -325,9 +361,9 @@ describe("management: badges and sources", () => {
 });
 
 describe("management: content", () => {
-  it("has Parts 1–5 built and Parts 6–8 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8]);
-    expect(LATER_PARTS.map((p) => p.n)).toEqual([6, 7, 8]);
+  it("has Parts 1–7 built and Part 8 on the way", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8, 6, 7]);
+    expect(LATER_PARTS.map((p) => p.n)).toEqual([8]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {

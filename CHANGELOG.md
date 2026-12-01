@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phases 1–3 (Parts 1–5) are built (below); next is phase 4: Parts 6–7, measuring performance (KPIs, a weekly dashboard, Goodhart's law) and people (turnover, hiring, training, pay, goals and feedback).
+- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. Phases 1–4 (Parts 1–7) are built (below); next is phase 5: Part 8, planning and strategy (business models, competitive strategy, the five forces, growth, risk, why small businesses fail) and "How to spot a management fad".
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,24 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 🧭 Management, phase 4: Parts 6–7 (measuring performance; people)
+
+13 more topics, each with an evidence badge, "Where this technique breaks", common mistakes and drills; 7 with a tool.
+
+- **Part 6 · Measuring performance** (6 topics):
+  - **Choosing KPIs:** a weekly dashboard from Kōwhai's books, month by month, with leading measures (customers a day, average spend, sales per labour hour) and lagging ones (sales, purchases %, wage %, prime cost).
+  - **The café KPIs:** prime cost is 68.6% of sales with the owners' salaries and 48.2% without. A tool moves food and wage cost and shows the profit; at the books' figures it adds back to year 1's $63,331 exactly.
+  - **Benchmarking:** against your past, the budget and other cafés, and why definitions matter.
+  - **Goodhart's law:** five targets, each hit honestly and by gaming, and the paired measure that catches it. One lost regular (about $975 of contribution a year) costs more than five weeks of the wages saved by cutting the 8am barista.
+  - **Balanced scorecard** (🟡: the bank branch study, the abandoned scorecard, the 20-year review).
+  - **Customer measures:** reviews (🟡, Luca's Yelp study) and NPS (🔴: the "one number" claim didn't replicate).
+- **Part 7 · People** (7 topics):
+  - **The cost of turnover:** replacing Leo costs about $2,760, 14% of his year's pay, close to the 16% the review found for lower-paid jobs; a $1 an hour rise would cost about $920 a year.
+  - **Hiring:** five methods' predictive validity, 1998 against the 2022 revision (structured interviews top at .42; unstructured chats .19).
+  - **Training:** six hours on milk pays back in about 15 weeks; less if the barista leaves early.
+  - **Pay and incentives** (Safelite's piece rates, the day-care fine, tips), **goals and feedback** (feedback made performance worse in over a third of studies), **what managers actually do** (the World Management Survey and the Indian textile experiment), and **popular theories with weak evidence** (🔴 Maslow, Herzberg and personality type tests).
+- 20 glossary terms and 9 drills; the study deck now covers Parts 1–7.
 
 ### 🧭 Management, phase 3: Part 5 (operations: rosters, queues and stock)
 

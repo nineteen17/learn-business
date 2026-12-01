@@ -18,6 +18,8 @@ export const MGMT_TOPICS: Record<MgmtCategory, { icon: string; title: string; ab
   variances: { icon: "🌊", title: "Variances", about: "Static and flexed budgets, the sales volume variance, standard costs, price and usage variances." },
   operations: { icon: "📅", title: "Operations", about: "Demand forecasts, seasonality, rosters, wage cost %, stable schedules, utilisation, queues, Little's law, lean." },
   stock: { icon: "📦", title: "Stock and suppliers", about: "Par levels, safety stock, reorder points, EOQ, theoretical usage, stocktake variance, early-payment discounts, stock-outs." },
+  kpis: { icon: "📈", title: "Measuring performance", about: "KPIs, leading and lagging indicators, average spend, prime cost, benchmarking, Goodhart's law, the balanced scorecard, NPS, customer lifetime value." },
+  people: { icon: "🧑‍🍳", title: "People", about: "Staff turnover and its cost, predictive validity, structured interviews, work samples, onboarding, performance pay, crowding out, Maslow." },
 };
 
 /** Management's deck: its own save keys, so its progress is separate from the other courses' */
@@ -29,7 +31,7 @@ export const MGMT_DECK = makeDeck({
   glossary: MGMT_GLOSSARY,
   topics: MGMT_TOPICS,
   topicOrder: Object.keys(MGMT_TOPICS),
-  parts: { 1: "1 · Numbers", 2: "2 · Costing", 3: "3 · Decisions", 4: "4 · Budgets", 5: "5 · Operations" },
+  parts: { 1: "1 · Numbers", 2: "2 · Costing", 3: "3 · Decisions", 4: "4 · Budgets", 5: "5 · Operations", 6: "6 · Performance", 7: "7 · People" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

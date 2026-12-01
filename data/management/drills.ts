@@ -620,12 +620,158 @@ const valueStep: Drill = {
   make: (rng) => fromBank(rng, STEPS, ["Value-adding", "Necessary, not value-adding", "Waste"], (s) => `In lean terms, which kind of step is **${s}**?`),
 };
 
+/* ───────────── Part 6 ───────────── */
+
+const LEAD_LAG = [
+  ["Customers a day", "Leading", "It moves first and drives sales."],
+  ["The average wait at 8am", "Leading", "A long queue today means fewer customers next week."],
+  ["The Google rating", "Leading", "It shapes how many new customers come."],
+  ["Bookings for next month's catering", "Leading", "Known before the sales happen."],
+  ["Hours of training given this month", "Leading", "It drives future speed and quality."],
+  ["Last month's profit", "Lagging", "A result, known after the month is over."],
+  ["The year's food cost %", "Lagging", "It reports what already happened, once the stocktake is done."],
+  ["Last quarter's sales", "Lagging", "A result that can't now be changed."],
+  ["Staff turnover for the year", "Lagging", "It counts departures after they've happened."],
+] as const;
+const leadLag: Drill = {
+  key: "mgmt-leading-lagging", title: "Leading or lagging?", icon: "📊", part: 6, group: "classify", length: 6, learn: learn("performance", "choosing-kpis"),
+  blurb: "Does the measure warn you early, or report the result?",
+  make: (rng) => fromBank(rng, LEAD_LAG, ["Leading", "Lagging"], (s) => `For a café, is **${s}** a [[leading-indicator|leading]] or a [[lagging-indicator|lagging]] indicator?`),
+};
+
+const primeCostDrill: Drill = {
+  key: "mgmt-prime-cost", title: "Prime cost", icon: "☕", part: 6, group: "calculate", learn: learn("performance", "cafe-kpis"),
+  blurb: "Cost of sales plus all labour, as a % of sales.",
+  make: (rng) => {
+    const sales = int(rng, 30, 60) * 1000;
+    const food = Math.round(sales * int(rng, 26, 34) / 100);
+    const staff = Math.round(sales * int(rng, 18, 30) / 100);
+    const owners = rng() < 0.5 ? int(rng, 4, 8) * 1000 : 0;
+    const ans = p1(((food + staff + owners) / sales) * 100);
+    const ownerText = owners ? ` and the owners' salaries are **${$$(owners)}**` : "";
+    return num(`A café's month: sales **${$$(sales)}**, cost of sales **${$$(food)}**, staff wages **${$$(staff)}**${ownerText}. What's its [[prime-cost|prime cost]] as a % of sales? (To one decimal place.)`, ans,
+      `Prime cost = cost of sales + all labour = ${$$(food)} + ${$$(staff)}${owners ? ` + ${$$(owners)}` : ""} = ${$$(food + staff + owners)}. As a share of sales: ${$$(food + staff + owners)} ÷ ${$$(sales)} = **${ans.toFixed(1)}%**.`, { unit: "%", tolerance: 0.1, hint: "One decimal place" });
+  },
+};
+
+const GAMING = [
+  ["Wage cost % is under target, but the 8am queue has doubled", "Hours were cut in the rush", "Pair wage % with the wait at 8am (or reviews)."],
+  ["Food cost % fell 3 points in a month, and portions look smaller", "Portions were cut", "Pair food cost % with customer feedback and the recipe cards."],
+  ["Zero complaints recorded this month, but the reviews mention rude service", "Complaints weren't recorded", "Count complaints from more than one source, such as reviews."],
+  ["Average spend is up, but regulars are visiting less often", "Pushy upselling", "Pair average spend with repeat visits."],
+  ["Waste is down to almost nothing, but the cabinet is half empty by 11am", "Too little was made", "Pair waste with stock-outs or sales lost."],
+] as const;
+const goodhartDrill: Drill = {
+  key: "mgmt-goodhart", title: "Spot the gaming", icon: "🎯", part: 6, group: "classify", length: 5, learn: learn("performance", "goodharts-law"),
+  blurb: "A target was hit. How, and what would have caught it?",
+  make: (rng) => fromBank(rng, GAMING, GAMING.map((g) => g[1]), (s) => `[[goodharts-law|Goodhart's law]]: **${s}.** What's the most likely way the number was hit?`),
+};
+
+const npsDrill: Drill = {
+  key: "mgmt-nps", title: "Net Promoter Score", icon: "⭐", part: 6, group: "calculate", learn: learn("performance", "customer-measures"),
+  blurb: "% promoters (9–10) minus % detractors (0–6).",
+  make: (rng) => {
+    const n = pick(rng, [50, 80, 100, 120, 200]);
+    const pro = int(rng, Math.round(n * 0.2), Math.round(n * 0.7));
+    const det = int(rng, 0, Math.round((n - pro) * 0.6));
+    const pas = n - pro - det;
+    const ans = Math.round(((pro - det) / n) * 100);
+    return num(`A café surveys **${n}** customers: **${pro}** answer 9 or 10, **${pas}** answer 7 or 8, and **${det}** answer 0 to 6. What's its [[net-promoter-score|Net Promoter Score]]? (A whole number.)`, ans,
+      `Promoters: ${pro} ÷ ${n} = ${((pro / n) * 100).toFixed(1)}%. Detractors: ${det} ÷ ${n} = ${((det / n) * 100).toFixed(1)}%. NPS = promoters % − detractors % ≈ **${ans}**. The passives count in the total but not in either group.`, { unit: "", tolerance: 1, hint: "A whole number from −100 to 100" });
+  },
+};
+
+/* ───────────── Part 7 ───────────── */
+
+const turnoverDrill: Drill = {
+  key: "mgmt-turnover", title: "The cost of replacing someone", icon: "🚪", part: 7, group: "calculate", learn: learn("people", "turnover-cost"),
+  blurb: "Add up hiring, training, lost speed and the gap.",
+  make: (rng) => {
+    const rate = int(rng, 26, 32);
+    const advert = int(rng, 1, 4) * 100;
+    const hiring = int(rng, 3, 8);
+    const training = int(rng, 8, 20);
+    const weeks = int(rng, 3, 8);
+    const hrs = int(rng, 15, 30);
+    const speed = pick(rng, [0.6, 0.7, 0.8]);
+    const lost = weeks * hrs * (1 - speed) * rate;
+    const ans = r2(advert + (hiring + training) * rate + lost);
+    return num(`A café pays **${$$(rate)}** an hour (all costs included). Replacing a barista takes a **${$$(advert)}** job ad, **${hiring} hours** of the manager's time, and **${training} hours** of paid training. For **${weeks} weeks** the new barista works **${hrs} hours** a week at **${Math.round(speed * 100)}%** of full speed. Pricing every hour at ${$$(rate)}, what's the [[cost-of-turnover|cost of replacing them]]?`, ans,
+      `Ad ${$$(advert)} + hiring and training (${hiring} + ${training}) × ${$$(rate)} = ${$(advert + (hiring + training) * rate)}, plus lost speed ${weeks} × ${hrs} × ${Math.round((1 - speed) * 100)}% × ${$$(rate)} = ${$(lost)}. Total **${$(ans)}**.`);
+  },
+};
+
+const PAIRS = [
+  ["Structured interview", "Unstructured interview", "Structured interviews (about .42) predict performance far better than unstructured chats (about .19)."],
+  ["Work sample", "Unstructured interview", "Doing part of the job (about .33) beats a chat (about .19)."],
+  ["Structured interview", "Personality type test (MBTI)", "Type tests don't predict job performance well; structured interviews are the top method in the 2022 re-analysis."],
+  ["Cognitive ability test", "Years of schooling", "Ability tests (about .31) predict better than years of education, which predicts little."],
+  ["Work sample", "Personality type test (MBTI)", "A work sample tests the job itself; types are unstable and predict little."],
+  ["Structured interview", "Handwriting analysis", "Handwriting analysis predicts essentially nothing."],
+] as const;
+const hiringDrill: Drill = {
+  key: "mgmt-hiring", title: "Which hiring method predicts better?", icon: "🤝", part: 7, group: "classify", length: 5, learn: learn("people", "hiring"),
+  blurb: "Pairs of methods, ranked by the evidence.",
+  make: (rng) => {
+    const [a, b, why] = pick(rng, PAIRS);
+    return mc(rng, a, [b], `Which predicts job performance better, on the research evidence: **${shuffle(rng, [a, b]).join("** or **")}**?`, `**${a}.** ${why}`);
+  },
+};
+
+const trainingDrill: Drill = {
+  key: "mgmt-training-payback", title: "Training payback", icon: "🎓", part: 7, group: "calculate", learn: learn("people", "training"),
+  blurb: "Training cost ÷ weekly gain = weeks to pay back.",
+  make: (rng) => {
+    const hours = int(rng, 4, 12);
+    const rateA = int(rng, 26, 29), rateB = int(rng, 28, 32);
+    const cost = hours * (rateA + rateB);
+    const drinks = int(rng, 20, 40) * 10;
+    const cut = int(rng, 2, 6);
+    const each = int(rng, 15, 25) / 10;
+    const gain = r2(drinks * (cut / 100) * each);
+    const ans = p1(cost / gain);
+    return num(`Training a barista takes **${hours} hours** each from the trainee (**${$$(rateA)}** an hour) and the trainer (**${$$(rateB)}** an hour). It cuts remade drinks by **${cut} percentage points** on **${drinks}** drinks a week, and each remake costs **${$(each)}**. How many weeks does the training take to pay back? (To one decimal place.)`, ans,
+      `Cost: ${hours} × (${$$(rateA)} + ${$$(rateB)}) = ${$$(cost)}. Weekly gain: ${drinks} × ${cut}% × ${$(each)} = ${$(gain)}. Payback = ${$$(cost)} ÷ ${$(gain)} = **${ans.toFixed(1)} weeks**.`, { unit: "", tolerance: 0.1, hint: "Weeks, one decimal place" });
+  },
+};
+
+const INCENTIVES = [
+  ["Baristas paid per coffee make more coffees, but remakes double", "Quantity up, quality down", "Incentives raise what's measured (quantity) more reliably than what isn't (quality)."],
+  ["After a $5 fine for late arrival, more staff start arriving late", "Crowding out: the fine became a price", "Like the day-care fine, a penalty can turn a duty into something you can pay for."],
+  ["A team bonus for the month's sales, and two people coast while the others work harder", "Free riding", "In a team incentive, each person's effort has a small effect on their own share."],
+  ["A bonus for zero waste, and the cabinet runs empty by 11am", "Gaming the measure", "Goodhart's law: the number moved, not the goal."],
+  ["Tips go to whoever is on the till, and the kitchen stops helping at the counter", "Rewarding A while hoping for B", "Pay rewarded one role's contact with customers, not the teamwork the café needs."],
+] as const;
+const incentiveDrill: Drill = {
+  key: "mgmt-incentive", title: "When incentives go wrong", icon: "💵", part: 7, group: "classify", length: 5, learn: learn("people", "pay-and-incentives"),
+  blurb: "Name the problem.",
+  make: (rng) => fromBank(rng, INCENTIVES, INCENTIVES.map((x) => x[1]), (s) => `What's going wrong? **${s}.**`),
+};
+
+const CLAIMS = [
+  ["Specific, hard goals beat \"do your best\", when people are committed and get feedback", "🟡 Works, with caveats", "A large body of research supports it, with conditions: commitment, skill, feedback, and goals that don't invite gaming."],
+  ["Feedback always improves performance", "🔴 Contested or unsupported", "In a meta-analysis, over a third of feedback interventions made performance worse."],
+  ["People satisfy needs strictly in Maslow's order, from physical to self-actualisation", "🔴 Contested or unsupported", "Tests of the hierarchy found little support for the ranking or the order."],
+  ["Personality type tests (MBTI) are a good way to choose staff", "🔴 Contested or unsupported", "Types are unstable on retesting and predict job performance poorly."],
+  ["Firms with better monitoring, targets and people management tend to be more productive", "🟡 Works, with caveats", "The World Management Survey links them, and an experiment found gains; how much is cause rather than correlation elsewhere is debated."],
+  ["Financial incentives raise the quantity of work", "🟡 Works, with caveats", "A meta-analysis found a reliable link to quantity, but not to quality."],
+  ["Structured interviews predict job performance better than unstructured ones", "🟡 Works, with caveats", "Well supported, though the 2022 re-analysis lowered every estimate and the spread is wide."],
+  ["A balanced scorecard reliably improves a firm's performance", "🔴 Contested or unsupported", "Studies are mixed: some gains, some misuse and abandonment, and little causal evidence."],
+  ["Herzberg's hygiene factors can't motivate, only prevent dissatisfaction", "🔴 Contested or unsupported", "The split mostly appears with one interview method; others don't reproduce it."],
+] as const;
+const claimCheck: Drill = {
+  key: "mgmt-claim-check", title: "How well supported is it?", icon: "🧪", part: 7, group: "classify", length: 6, learn: learn("people", "weak-theories"),
+  blurb: "Give each management claim its evidence badge.",
+  make: (rng) => fromBank(rng, CLAIMS, ["🟡 Works, with caveats", "🔴 Contested or unsupported"], (s) => `Which badge fits this claim? **${s}.**`),
+};
+
 export const MGMT_DRILLS: Drill[] = [
   finOrMgmt, costType, highLowDrill, contributionDrill, directIndirect, relevant,
   foodCost, abc, jobQuoteDrill, markupMargin, priceTarget, menuClass, discount, appOrderDrill,
   breakEvenDrill, mixDrill, mosDrill, specialOrderDrill, makeOrBuyDrill, keepDropDrill, bottleneckDrill,
   budgetApproach, flexDrill, volumeDrill, materialDrill, budgetGames,
   forecastDrill, rosterDrill, breaksDrill, queueDrill, parDrill, eoqDrill, usageDrill, earlyPayDrill, valueStep,
+  leadLag, primeCostDrill, goodhartDrill, npsDrill, turnoverDrill, hiringDrill, trainingDrill, incentiveDrill, claimCheck,
 ];
 
 export const MGMT_DRILL_MAP: Record<string, Drill> = Object.fromEntries(MGMT_DRILLS.map((d) => [d.key, d]));

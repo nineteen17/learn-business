@@ -6,6 +6,7 @@ import { AbcTool, CommissionTool, DiscountTool, JobQuoteTool, MenuMatrixTool, Pr
 import { BottleneckTool, CvpTool, KeepOrDropTool, LeverageTool, MakeOrBuyTool, SalesMixTool, SpecialOrderTool } from "./DecisionTools";
 import { FlexTool, MasterBudgetTool, StandardCostTool, WaterfallTool } from "./BudgetTools";
 import { DemandTool, ProcessTool, QueueTool, RosterTool, StockTool, StocktakeTool, SupplierTool } from "./OperationsTools";
+import { DashboardTool, GoodhartTool, HiringTool, NpsTool, PrimeCostTool, TrainingTool, TurnoverTool } from "./PeopleTools";
 
 /** the interactive tool for a Management topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -39,5 +40,12 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "stocktake": return <StocktakeTool />;
     case "supplier": return <SupplierTool />;
     case "process": return <ProcessTool />;
+    case "dashboard": return <DashboardTool />;
+    case "prime-cost": return <PrimeCostTool />;
+    case "goodhart": return <GoodhartTool />;
+    case "nps": return <NpsTool />;
+    case "turnover": return <TurnoverTool />;
+    case "hiring": return <HiringTool />;
+    case "training": return <TrainingTool />;
   }
 }
