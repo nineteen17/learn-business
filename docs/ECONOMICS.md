@@ -1,6 +1,6 @@
 # Plan: 🔬 Economics for business (course 2)
 
-Status: **phases 1–2 built** 2026-12-01 (Parts 1–5 and the graph engine, at `/economics`). Phases 3–5 to come.
+Status: **phases 1–3 built** 2026-12-01 (Parts 1–6 and the graph engine, at `/economics`). Phases 4–5 to come.
 
 ### Built in phase 1
 
@@ -17,6 +17,16 @@ Status: **phases 1–2 built** 2026-12-01 (Parts 1–5 and the graph engine, at 
 - `components/economics/StrategyTools.tsx`: three interactives: the market for second-hand espresso machines (with and without an inspection), the only café at a ski field (monopoly vs many cafés, with the areas shaded), and the café pricing game (once, or 10 weeks against tit for tat, grim trigger, always full price or always discount).
 - Sources added (checked 1 December 2026): CORE 4.4, 4.8, 6.6, 7.8, 7.9, 7.11, 7.12, 8.4, 8.9, 10.8, 10.10; Mankiw's chapters 14–17 and "Frontiers of Microeconomics"; Madrian & Shea (2001), DellaVigna & Linos (2022), Frederick, Lee & Baskin (2014), Ruggeri et al. (2020), Rysman (2009), Shapiro (2018), and the Commerce Commission's grocery (2022) and fuel (2019) market studies; Akerlof, Spence, and Kahneman & Tversky as the originals.
 - Glossary 59 → 92 terms (4 new study topics); drills 23 → 33. The figures each example quotes (ski field, student price, lemons, the game) are tested against the model.
+
+### Built in phase 3
+
+- `data/economics/topics6.ts` (Part 6 · Labour, inequality and market failure, 9 topics, slug `labour`). Header link, study topics (labour, inequality, market failure) and the deck's Part filter cover it.
+- `lib/economics/labour.ts`: hiring by the value of the marginal product, a labour market with many employers or one (monopsony), each with a minimum wage; an externality with a tax per unit or a cap with tradeable permits; and a four-player public goods game (conditional co-operators, with or without peer punishment).
+- `components/economics/LabourTools.tsx`: four interactives: the market for baristas in a town (shift demand and supply), a minimum wage under each model (employment rises with monopsony up to the competitive wage, then falls), a dye works upstream of a swimming spot (the problem, then a tax or a cap), and the street's shared fund.
+- Sources added (checked 1 December 2026): CORE 5.11, 5.12, 6.11, 6.12, 6.13, 10.2, 10.3, 10.4, 10.6, 10.7, 10.11; Mankiw chapters 10, 11, 18, 19, 20; Manning (2021), Card & Krueger (1994), Cengiz, Dube, Lindner & Zipperer (2019), Neumark & Shirley (2022), Hyslop & Stillman (2007), Hoffmann, Lee & Lemieux (2020), Dal Bó (2006), the High-Level Commission on Carbon Prices (2017), the Climate Change Commission's NZ ETS explainer; Clark Center surveys "$15 Minimum Wage" (2015), "The US Minimum Wage" (2021), "Inequality and Skills" (2012) and "Carbon Taxes II" (2012), with the confidence-weighted results read from each page's chart data. Originals: Pigou, Coase (1960), Robinson, Ostrom.
+- Glossary 92 → 121 terms (3 new study topics); drills 33 → 45. NZ rates in the text (the minimum wage, the KiwiSaver employer rate) come from `lib/nz/rates.ts`, and the café figures are tested against the books.
+
+Phase 3's badges: 🔴 how much moderate minimum wage rises cost in jobs (the competitive and monopsony views, with Neumark & Shirley, Card & Krueger, Cengiz et al. and the two Clark Center surveys). 🟡 how much wage-setting power employers have (Manning), New Zealand's 2001 youth reform (Hyslop & Stillman: no robust job losses, some evidence on study and unemployment), the causes of rising inequality (technology leading, with trade and institutions; the Clark survey and Hoffmann et al.), the right carbon price (the Stern–Stiglitz commission), and government failure (Dal Bó). 🟢 everything else, including that a high enough minimum costs jobs, measuring inequality, externalities, Pigouvian taxes and cap and trade (with the Clark carbon tax survey agreeing), and public goods. What to do about inequality is treated as normative, not badged. MBIE's minimum wage reviews are described but not quoted: its site refuses automated readers, so their estimates couldn't be checked.
 
 Phase 2's badges: everything is 🟢 except where noted. 🟡: how reliable some behavioural effects are (the decoy effect is weak with real products; loss aversion replicates), how big nudges are at scale (about 1.4 percentage points in nudge units' own trials), platforms (whether dominance lasts and how strictly to regulate), and how strict competition enforcement should be. Defaults (automatic enrolment) and cartels are 🟢.
 

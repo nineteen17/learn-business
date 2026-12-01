@@ -6,6 +6,7 @@ import { ElasticityLab } from "./ElasticityLab";
 import { CostCurves } from "./CostCurves";
 import { BaristaProduct, MarginalHour, TariffGraph } from "./SmallTools";
 import { CafeGame, LemonsMarket, MonopolyGraph } from "./StrategyTools";
+import { ExternalityGraph, LabourMarket, MinimumWageGraph, PublicGoodsGame } from "./LabourTools";
 
 /** the interactive model for a topic page */
 export function TopicInteractive({ kind }: { kind: Exclude<Interactive, "badges"> }) {
@@ -25,5 +26,10 @@ export function TopicInteractive({ kind }: { kind: Exclude<Interactive, "badges"
     case "lemons": return <LemonsMarket />;
     case "monopoly": return <MonopolyGraph />;
     case "game": return <CafeGame />;
+    case "labour": return <LabourMarket />;
+    case "minimum-wage": return <MinimumWageGraph />;
+    case "externality": return <ExternalityGraph mode="problem" />;
+    case "pollution-fix": return <ExternalityGraph mode="fix" />;
+    case "public-goods": return <PublicGoodsGame />;
   }
 }

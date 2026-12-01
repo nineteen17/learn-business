@@ -40,6 +40,11 @@ const GUIDES: Record<Exclude<Interactive, "badges">, { what: string; terms: stri
   lemons: { what: "A market for second-hand espresso machines where only sellers know each machine's quality, round by round.", terms: ["adverse-selection", "asymmetric-information", "signalling"] },
   monopoly: { what: "Coffee at a ski field: one café compared with many, with buyers' surplus, profit and the deadweight loss shaded.", terms: ["monopoly", "marginal-revenue", "deadweight-loss"] },
   game: { what: "Two cafés on the same street each choosing full price or a discount: their profits for each pair of choices, played once or week after week.", terms: ["payoff-matrix", "dominant-strategy", "prisoners-dilemma", "tacit-collusion"] },
+  labour: { what: "The market for baristas in a town: what employers would pay for each extra barista (demand), and the wage needed to attract each one (supply).", terms: ["labour-demand", "labour-supply", "value-of-marginal-product"] },
+  "minimum-wage": { what: "The same barista market with a minimum wage, under two models: many competing employers, or one big employer with power over wages.", terms: ["minimum-wage", "monopsony", "marginal-cost-of-labour"] },
+  externality: { what: "A dye works upstream of a swimming spot: the works' own costs, the full cost including the harm downstream, and the deadweight loss.", terms: ["externality", "negative-externality", "social-cost"] },
+  "pollution-fix": { what: "The same dye works, with a tax per batch or a cap with permits to trade, and what each does to output and the deadweight loss.", terms: ["pigouvian-tax", "cap-and-trade", "externality"] },
+  "public-goods": { what: "Four cafés each deciding how much to put into a shared street fund, week by week, with or without fines for free-riders.", terms: ["public-good", "free-rider-problem", "tragedy-of-the-commons"] },
   tariff: { what: "A country that imports bikes at the world price, and what a tariff does to prices, imports and who gains or loses.", terms: ["tariff", "deadweight-loss", "comparative-advantage"] },
 };
 

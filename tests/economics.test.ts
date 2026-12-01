@@ -10,6 +10,9 @@ import { COFFEE_DEMAND, COST_MODEL } from "@/components/economics/CostCurves";
 import { BIKES_D, BIKES_S, LATE_HOURS, WORLD_PRICE, hourProfit } from "@/components/economics/SmallTools";
 import { CAFE_GAME, competitive, dominant, groupPrice, isDilemma, lemonsRounds, lemonsSettle, monopoly, nash, playRounds, rivalMove } from "@/lib/economics/strategy";
 import { MACHINE_HI, MACHINE_LO, SKI_DEMAND } from "@/components/economics/StrategyTools";
+import { STREET_FUND, hiresAtWage, labourCompetitive, labourMonopsony, payoff, playPublicGoods, withCap, withPigouTax } from "@/lib/economics/labour";
+import { DYE_WORKS, TOWN_DEMAND, TOWN_SUPPLY } from "@/components/economics/LabourTools";
+import { MINIMUM_WAGE } from "@/lib/nz/rates";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { DRILL_MAP } from "@/data/study/drills";
 import { $, $$, seeded } from "@/data/study/core";
@@ -171,8 +174,8 @@ describe("economics: badges and sources", () => {
 });
 
 describe("economics: content", () => {
-  it("has Parts 1–5 with the planned number of topics", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7]);
+  it("has Parts 1–6 with the planned number of topics", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 10, 8, 6, 7, 9]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {
@@ -321,5 +324,80 @@ describe("economics: behaviour, information and strategy (Parts 4–5)", () => {
     expect(playRounds(CAFE_GAME, "tit-for-tat", ten("discount")).me).toBe(650 + 9 * 350);
     expect(playRounds(CAFE_GAME, "grim", ["discount", ...Array(9).fill("full")]).me).toBeLessThan(5000);
     expect(playRounds(CAFE_GAME, "always-full", ten("discount")).me).toBe(6500);
+  });
+});
+
+const r2c = (n: number) => Math.round(n * 100) / 100;
+
+describe("economics: labour and market failure (Part 6)", () => {
+  const D = TOWN_DEMAND, S = TOWN_SUPPLY;
+
+  it("labour demand: Kōwhai's rush needs four baristas, with the values the example quotes", () => {
+    const { hires, values } = hiresAtWage(BARISTA_OUTPUT, 3.5, BARISTA_HOUR);
+    expect(hires).toBe(4);
+    expect(values.slice(0, 5)).toEqual([140, 175, 105, 52.5, 17.5]);
+    expect(r2c(5 * (1 - INGREDIENT_SHARE))).toBe(3.5);
+  });
+
+  it("the barista market: competitive 30 at $28, monopsony 20 at $24, as the pages say", () => {
+    expect(labourCompetitive(D, S)).toEqual({ employed: 30, wage: 28, unemployed: 0, binds: false });
+    expect(labourMonopsony(D, S)).toEqual({ employed: 20, wage: 24, unemployed: 0, binds: false });
+  });
+
+  it("a minimum wage: raises monopsony employment up to the competitive wage, then lowers it; under competition it only lowers it", () => {
+    expect(labourMonopsony(D, S, 26).employed).toBe(25);
+    let prev = 20;
+    for (let m = 24.5; m <= 28; m += 0.5) {
+      const e = labourMonopsony(D, S, m).employed;
+      expect(e, `m=${m}`).toBeGreaterThan(prev);
+      prev = e;
+    }
+    expect(labourMonopsony(D, S, 28).employed).toBe(30);
+    expect(labourMonopsony(D, S, 30).employed).toBeLessThan(30);
+    expect(labourMonopsony(D, S, 36).employed).toBeLessThan(20);
+    expect(labourCompetitive(D, S, 26).binds).toBe(false);
+    const c = labourCompetitive(D, S, 30);
+    expect([c.employed, c.unemployed]).toEqual([25, 10]);
+  });
+
+  it("an externality: the tax equal to the harm, or the matching cap, removes the deadweight loss", () => {
+    const free = withPigouTax(DYE_WORKS, 0);
+    expect([free.q, free.best, free.deadweight]).toEqual([400, 300, 10_000]);
+    expect(withPigouTax(DYE_WORKS, DYE_WORKS.harm).deadweight).toBe(0);
+    expect(withPigouTax(DYE_WORKS, DYE_WORKS.harm).q).toBe(300);
+    expect(withPigouTax(DYE_WORKS, 400).deadweight).toBeGreaterThan(0); // too high a tax
+    expect(withCap(DYE_WORKS, 300).permit).toBe(DYE_WORKS.harm);
+    expect(withCap(DYE_WORKS, 300).deadweight).toBe(0);
+    // the deadweight loss is the triangle: check against a sum of each unit's net harm
+    let sum = 0;
+    for (let q = 300; q < 400; q += 0.01) sum += 0.01 * (DYE_WORKS.c + q + DYE_WORKS.harm - (DYE_WORKS.a - q));
+    expect(sum).toBeCloseTo(free.deadweight, -1);
+  });
+
+  it("the public goods game: free-riding pays alone, contributions drift down without fines, and fines make it not pay", () => {
+    const g = STREET_FUND;
+    expect(payoff(g, 0, [0, 12, 12, 12])).toBe(38);
+    expect(payoff(g, 20, [20, 20, 20, 20])).toBe(40);
+    expect(payoff(g, 0, [0, 0, 0, 0])).toBe(20);
+    const free = playPublicGoods(g, Array(8).fill(0), false);
+    for (let i = 1; i < free.length; i++) expect(free[i].others).toBeLessThanOrEqual(free[i - 1].others);
+    expect(free[free.length - 1].others).toBeLessThan(3);
+    const fined = playPublicGoods(g, Array(8).fill(0), true);
+    const giving = playPublicGoods(g, Array(8).fill(12), true);
+    expect(fined.every((r) => r.others === 12)).toBe(true);
+    expect(giving.reduce((s, r) => s + r.payoffMe, 0)).toBeGreaterThan(fined.reduce((s, r) => s + r.payoffMe, 0));
+  });
+
+  it("the NZ figures the pages quote match the rates file and the books", () => {
+    const text = (slug: string) => { const t = ALL_TOPICS.find((x) => x.topic.slug === slug)!.topic; return [t.idea, t.example.text].join(" "); };
+    expect(text("minimum-wage")).toContain(`$${MINIMUM_WAGE.adult}`);
+    expect(text("minimum-wage")).toContain(`$${MINIMUM_WAGE.previousAdult.toFixed(2)}`);
+    expect(text("minimum-wage")).toContain(`$${MINIMUM_WAGE.startingOut}`);
+    expect(MINIMUM_WAGE.startingOut).toBe(r2c(MINIMUM_WAGE.adult * 0.8));
+    expect(EMPLOYEES.find((e) => e.id === "leo")?.rate).toBe(24.5);
+    expect(text("minimum-wage")).toContain("$24.50");
+    expect(text("labour-markets")).toContain(`$${BARISTA_HOUR}`);
+    // Leo's $1 rise with employer KiwiSaver and 8% holiday pay: about $1.12
+    expect(r2c(1 + KOWHAI_BOOKS.employerKiwiSaver + 0.08)).toBeCloseTo(1.12, 1);
   });
 });

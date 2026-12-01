@@ -17,6 +17,9 @@ export const ECON_TOPICS: Record<EconCategory, { icon: string; title: string; ab
   information: { icon: "🔍", title: "Hidden information", about: "Asymmetric information, adverse selection, moral hazard, signalling and screening, principal and agent." },
   structures: { icon: "🏪", title: "Market structures", about: "Perfect competition, monopoly, monopolistic competition, oligopoly." },
   strategy: { icon: "♟️", title: "Strategy and competition policy", about: "Game theory, the prisoner's dilemma, price discrimination, platforms, cartels and mergers." },
+  labour: { icon: "👷", title: "Labour markets", about: "Labour demand and supply, monopsony, the minimum wage, human capital, pay gaps." },
+  inequality: { icon: "📊", title: "Inequality", about: "Lorenz curves, the Gini coefficient, income shares, redistribution." },
+  failure: { icon: "🏭", title: "Market failure and government failure", about: "Externalities, Pigouvian taxes, cap and trade, public goods, the commons, regulatory capture." },
 };
 
 /** economics' deck: its own save keys, so its progress is separate from Accounting's */
@@ -28,7 +31,7 @@ export const ECON_DECK = makeDeck({
   glossary: ECON_GLOSSARY,
   topics: ECON_TOPICS,
   topicOrder: Object.keys(ECON_TOPICS),
-  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition" },
+  parts: { 1: "1 · Thinking", 2: "2 · Markets", 3: "3 · Firms", 4: "4 · Behaviour", 5: "5 · Competition", 6: "6 · Labour" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

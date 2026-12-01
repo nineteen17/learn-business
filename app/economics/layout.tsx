@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/economics/firms", label: "3 · Firms" },
   { href: "/economics/behaviour", label: "4 · Behaviour" },
   { href: "/economics/competition", label: "5 · Competition" },
+  { href: "/economics/labour", label: "6 · Labour" },
   { href: "/economics/study", label: "Study" },
   { href: "/economics/glossary", label: "Glossary" },
 ];

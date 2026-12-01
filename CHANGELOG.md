@@ -9,7 +9,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🔬 Economics, phases 3–5.** Parts 1–5 are built (below). Still to come: Part 6 (labour and market failure, including the contested minimum-wage evidence), Part 7 (macro: inflation, the RBNZ and the OCR, money creation) and Part 8 (the schools of thought). Plan in `docs/ECONOMICS.md`.
+- **🔬 Economics, phases 4–5.** Parts 1–6 are built (below). Still to come: Part 7 (macro: inflation, the RBNZ and the OCR, money creation) and Part 8 (the schools of thought). Plan in `docs/ECONOMICS.md`.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -18,6 +18,23 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-01
+
+### 🔬 Economics for business: Part 6 (labour, inequality and market failure)
+
+Phase 3 of `docs/ECONOMICS.md`: 9 more topics, so the course now has 46 in six Parts.
+- **Part 6 · Labour, inequality and market failure**: labour demand and supply (hiring for Kōwhai's morning rush by the value of each extra barista), employers with power over wages (monopsony), **the minimum wage** (🔴: each view with its evidence, and New Zealand's own), human capital and education, inequality (how it's measured, and why it rose), externalities (and Kōwhai's late-night neighbour), fixing them with a tax, a cap or rules (with New Zealand's emissions trading scheme), public goods and the commons, and government failure.
+
+**Four new interactives:**
+- *The market for baristas*: shift labour demand and supply and watch the wage;
+- *A minimum wage, two ways*: many employers or one big one; drag the minimum up and see employment fall, or rise and then fall;
+- *A dye works upstream*: the harm it ignores and the deadweight loss, then a tax per batch or a cap with permits (the right tax and the matching cap give the same result);
+- *The street's shared fund*: a four-café public goods game, with or without fines for free-riders.
+
+**Badges and sources (checked 1 December 2026).** 🔴 how much moderate minimum wage rises cost in jobs: Neumark & Shirley (2022) find mostly negative estimates, Card & Krueger (1994) and Cengiz et al. (2019) little or none, and the Clark Center's panel split (2015: 34% agreed a $15 US minimum would substantially lower low-wage employment, 37% uncertain, 29% disagreed; 2021: 50% agreed a $15 federal minimum would lower employment in many states, 16% disagreed). 🟡 employers' wage-setting power (Manning 2021), New Zealand's 2001 youth minimum wage reform (Hyslop & Stillman 2007), the causes of rising inequality (the Clark Center's 2012 survey, 88% agreeing technology is a leading cause; Hoffmann, Lee & Lemieux 2020), the right carbon price (the 2017 Stern–Stiglitz commission), and government failure (Dal Bó 2006). A carbon price as the efficient tool is 🟢, with the Clark Center's 2012 carbon tax survey (98% agreeing). NZ facts: the minimum wage ($23.95 from 1 April 2026, from the rates file) and the NZ ETS (about 40% of emissions priced, agriculture excluded, one NZU per tonne, per the Climate Change Commission). MBIE's minimum wage reviews are mentioned but not quoted, as its site couldn't be read to check their estimates.
+
+**Study:** 29 new glossary terms (121 in all, in 3 new study topics) and 12 new drills (45 in all), including how many baristas to hire, a minimum wage under each model, a monopsony's wage and jobs, income shares, the deadweight loss of an externality, and a permit's price under a cap. The header now links Part 6.
+
+**Checks:** 361 tests (new: Kōwhai's rush needs four baristas, the barista market's figures under each model, a minimum wage raises monopsony employment up to the competitive wage and lowers it after, the right tax or matching cap removes the deadweight loss, the public goods game behaves as described, and the NZ figures the pages quote match the rates file and the books); the build checks 4,427 internal links in 194 pages with none broken; no sideways scrolling at phone width on the 13 new or changed pages.
 
 ### 🔬 Economics for business: Parts 4–5 (behaviour, information, market structures and strategy)
 

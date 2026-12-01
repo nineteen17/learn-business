@@ -5,6 +5,7 @@
 import { $, $$, int, mc, num, pick, r2, shuffle, type Drill, type Rng } from "@/data/study/core";
 import { ALL_TOPICS, BADGES, topicHref, type Badge } from "./course";
 import { bestResponse, competitive, dominant, groupPrice, lemonsRounds, monopoly, type Move, type Payoffs } from "@/lib/economics/strategy";
+import { hiresAtWage, labourCompetitive, labourMonopsony, withCap, withPigouTax } from "@/lib/economics/labour";
 
 export const ECON_DRILL_GROUPS = {
   calculate: { title: "Work it out", blurb: "Type the answer. The working is shown afterwards." },
@@ -639,11 +640,233 @@ const competitionLaw: Drill = {
   },
 };
 
+/* ───────────── Part 6 ───────────── */
+
+const vmp: Drill = {
+  key: "econ-vmp", title: "How many to hire?", icon: "👷", part: 6, group: "calculate", learn: learn("labour", "labour-markets"),
+  blurb: "Hire while the next worker adds more than they cost.",
+  make: (rng) => {
+    const mps = [int(rng, 35, 45), int(rng, 46, 55), int(rng, 25, 34), int(rng, 12, 20), int(rng, 3, 8)];
+    const output = mps.reduce((o, m) => [...o, o[o.length - 1] + m], [0]);
+    const margin = pick(rng, [3, 3.5, 4]);
+    const wage = pick(rng, [25, 28.99, 32, 45, 60]);
+    const { hires, values } = hiresAtWage(output, margin, wage);
+    return num(
+      `In the morning rush a café makes this many coffees an hour with 1 to 5 baristas on its one machine: ${output.slice(1).join(", ")}. Each coffee leaves **${$(margin)}** after ingredients. A barista costs **${$(wage)}** an hour. How many baristas should it have on in the rush?`,
+      hires,
+      `What each extra barista adds: ${mps.map((m, i) => `${m} coffees × ${$(margin)} = ${$(values[i])}`).join("; ")}. Keep hiring while that's at least ${$(wage)}: **${hires}** barista${hires === 1 ? "" : "s"}. ${hires < 5 ? `Barista ${hires + 1} would add only ${$(values[hires])}.` : "Even the fifth adds more than they cost."}`,
+      { unit: "" },
+    );
+  },
+};
+
+const LABOUR_SHIFTS = [
+  ["A faster espresso machine lets each barista make more coffees an hour.", "Wage up, employment up", "Each barista adds more, so labour demand rises."],
+  ["Café sales fall in a recession.", "Wage down, employment down", "Each barista's coffees are worth less in total, so labour demand falls."],
+  ["Thousands of students arrive in town for the university year.", "Wage down, employment up", "More people want café work: labour supply rises."],
+  ["A new factory nearby offers well-paid jobs, and many baristas leave for it.", "Wage up, employment down", "Fewer people want barista work at each wage: labour supply falls."],
+  ["Flat whites become more fashionable and sell for more.", "Wage up, employment up", "What each barista makes is worth more, so labour demand rises."],
+  ["A rule change lets more working-holiday visitors take café jobs.", "Wage down, employment up", "Labour supply rises."],
+] as const;
+
+const labourShift: Drill = {
+  key: "econ-labour-shift", title: "What happens to wages?", icon: "📈", part: 6, group: "classify", length: 6, learn: learn("labour", "labour-markets"),
+  blurb: "A change in labour demand or supply: which way do the wage and jobs move?",
+  make: (rng) => fromBank(rng, LABOUR_SHIFTS, ["Wage up, employment up", "Wage down, employment down", "Wage down, employment up", "Wage up, employment down"], (s) => `${s} In a competitive market for baristas, what happens?`),
+};
+
+const TOWN = { a: 40, b: 0.4, c: 16, d: 0.4 };
+const labourModel: Drill = {
+  key: "econ-labour-model", title: "A minimum wage: two models", icon: "⚖️", part: 6, group: "classify", length: 6, learn: learn("labour", "monopsony"),
+  blurb: "Does a minimum wage raise, lower or leave employment unchanged? It depends on the model.",
+  make: (rng) => {
+    const mono = rng() < 0.5;
+    // values that give whole numbers of workers, and (for monopsony) stay at or below the competitive wage of $28
+    const min = pick(rng, mono ? [22, 23, 26, 28] : [22, 26, 30, 32]);
+    const D = { a: TOWN.a, b: TOWN.b }, S = { c: TOWN.c, d: TOWN.d };
+    const before = mono ? labourMonopsony(D, S) : labourCompetitive(D, S);
+    const after = mono ? labourMonopsony(D, S, min) : labourCompetitive(D, S, min);
+    const right = after.employed > before.employed ? "Employment rises" : after.employed < before.employed ? "Employment falls" : "No change";
+    const setup = mono
+      ? `The only employer of baristas in a town pays **${$$(before.wage)}** and employs **${before.employed}**. With many competing employers the wage would be ${$$(28)} for 30 baristas.`
+      : `Many cafés compete for baristas in a town. The wage is **${$$(before.wage)}**, with **${before.employed}** employed.`;
+    const why = !after.binds
+      ? `The minimum of ${$$(min)} is below the ${$$(before.wage)} already paid, so it changes nothing.`
+      : mono && after.employed > before.employed
+        ? `The employer can no longer hold the wage down by hiring fewer: at ${$$(min)} it hires up to the ${after.employed} people willing to work for that, more than ${before.employed}.`
+        : `At ${$$(min)} each extra barista costs more than the value of what the last one adds, so employers hire only ${after.employed}, and ${after.unemployed} more people want work at that wage but can't find it.`;
+    return mc(rng, right, ["Employment rises", "Employment falls", "No change"].filter((x) => x !== right), `${setup} A minimum wage of **${$$(min)}** is introduced. What happens to the number employed?`, `**${right}.** ${why}`);
+  },
+};
+
+const monopsonyDrill: Drill = {
+  key: "econ-monopsony", title: "Monopsony wage and jobs", icon: "🏔️", part: 6, group: "calculate", learn: learn("labour", "monopsony"),
+  blurb: "Find a wage-setting employer's employment or wage.",
+  make: (rng) => {
+    const k = pick(rng, [0.2, 0.4]);
+    const gap = pick(rng, [24, 36]);
+    const c = pick(rng, [12, 16, 20]);
+    const a = c + gap;
+    const D = { a, b: k }, S = { c, d: k };
+    const m = labourMonopsony(D, S);
+    const comp = labourCompetitive(D, S);
+    const ask = pick(rng, ["jobs", "wage"] as const);
+    const setup = `The only big employer in a town faces labour supply **w = ${c} + ${k}L** (the wage needed to attract L workers). The value of the L-th worker is **w = ${a} − ${k}L**. To hire one more it must raise everyone's wage, so its marginal cost of labour is MCL = ${c} + ${2 * k}L.`;
+    const work = `It hires where MCL equals the value of the next worker: ${c} + ${2 * k}L = ${a} − ${k}L, so L = ${gap} ÷ ${r2(3 * k)} = ${m.employed}. It pays the lowest wage that attracts them: ${c} + ${k} × ${m.employed} = ${$(m.wage)}.`;
+    if (ask === "jobs") return num(`${setup} How many workers does it employ?`, m.employed, `${work} So **${m.employed}** workers, fewer than the ${comp.employed} that competing employers would hire.`, { unit: "" });
+    return num(`${setup} What wage does it pay?`, m.wage, `${work} So **${$(m.wage)}**, below the ${$(comp.wage)} competing employers would pay.`);
+  },
+};
+
+const minimumWageDrill: Drill = {
+  key: "econ-minimum-wage", title: "A minimum wage above the market", icon: "🧮", part: 6, group: "calculate", learn: learn("labour", "minimum-wage"),
+  blurb: "In the competitive model: how many people want work at the minimum but can't find it?",
+  make: (rng) => {
+    const a = pick(rng, [40, 44]), c = pick(rng, [16, 20]);
+    const D = { a, b: 0.4 }, S = { c, d: 0.4 };
+    const free = labourCompetitive(D, S);
+    const min = free.wage + pick(rng, [2, 4, 6]);
+    const o = labourCompetitive(D, S, min);
+    const want = r2((min - c) / 0.4);
+    return num(
+      `In a competitive market for café workers, demand is **w = ${a} − 0.4L** and supply is **w = ${c} + 0.4L**. Without a minimum the wage is ${$$(free.wage)}. A minimum wage of **${$$(min)}** is set. How many people want work at that wage but can't find it?`,
+      o.unemployed,
+      `Employers hire where demand meets the minimum: ${a} − 0.4L = ${min}, so L = ${o.employed}. People wanting work at ${$$(min)}: ${c} + 0.4L = ${min}, so L = ${want}. The gap: ${want} − ${o.employed} = **${o.unemployed}**. That's the competitive model's prediction; with monopsony, or other adjustments, the real effect can be smaller.`,
+      { unit: "" },
+    );
+  },
+};
+
+const PAY_GAPS = [
+  ["A miner on a remote site earns more than a factory worker with the same skills in town.", "Compensating differential", "Extra pay makes up for isolation and danger."],
+  ["A barista with five years' experience earns more than a new starter.", "Human capital", "Experience builds skills that make them more productive."],
+  ["An employer hires the applicant with a degree for a job that doesn't use the degree's content.", "Signalling", "The degree shows ability and persistence the employer can't see directly."],
+  ["A night-shift baker earns more per hour than the day shift.", "Compensating differential", "The extra pays for unsocial hours."],
+  ["An engineer who trained for six years earns more than someone who left school at 16.", "Human capital", "Training made them more productive, so their work is worth more."],
+  ["Two equally skilled baristas are paid differently only because of their ethnicity.", "Discrimination", "Different pay for the same work because of who someone is: unlawful in New Zealand."],
+  ["A café prefers applicants who finished a hospitality certificate, even though it trains everyone itself.", "Signalling", "Finishing the certificate shows commitment, even if the café teaches the skills."],
+] as const;
+
+const payGaps: Drill = {
+  key: "econ-pay-gaps", title: "Why the pay gap?", icon: "🎓", part: 6, group: "classify", length: 6, learn: learn("labour", "human-capital"),
+  blurb: "Human capital, a compensating differential, signalling or discrimination?",
+  make: (rng) => fromBank(rng, PAY_GAPS, ["Human capital", "Compensating differential", "Signalling", "Discrimination"], (s) => `${s} Which explanation fits best?`),
+};
+
+const incomeShare: Drill = {
+  key: "econ-income-share", title: "Income shares", icon: "📊", part: 6, group: "calculate", learn: learn("labour", "inequality"),
+  blurb: "Work out what share of income goes to the top or bottom of a town.",
+  make: (rng) => {
+    const inc = [int(rng, 2, 4), int(rng, 4, 6), int(rng, 6, 8), int(rng, 8, 11), int(rng, 14, 30)].map((x) => x * 10_000);
+    const total = inc.reduce((s, x) => s + x, 0);
+    const top = rng() < 0.5;
+    const part = top ? inc[4] : inc[0] + inc[1];
+    const share = r2((part / total) * 100);
+    return num(
+      `A town has five households, each a fifth of the people, with incomes of ${inc.map((x) => $$(x)).join(", ")}. What percentage of all income goes to the ${top ? "**top fifth**" : "**bottom two-fifths**"}? (To 2 decimal places.)`,
+      share,
+      `Total income: ${inc.map((x) => $$(x)).join(" + ")} = ${$$(total)}. The ${top ? "top fifth" : "bottom two-fifths"} get${top ? "s" : ""} ${top ? $$(part) : `${$$(inc[0])} + ${$$(inc[1])} = ${$$(part)}`}, so ${$$(part)} ÷ ${$$(total)} = **${share}%**. ${top ? "With equal incomes it would be 20%." : "With equal incomes it would be 40%."} That's one point on the Lorenz curve.`,
+      { unit: "%", tolerance: 0.01 },
+    );
+  },
+};
+
+const EXTERNALITIES = [
+  ["A factory's smoke dirties washing hung out in nearby gardens.", "Negative externality", "A harm to others that the factory doesn't pay for."],
+  ["A neighbour gets vaccinated against measles.", "Positive externality", "It also protects people around them, who don't pay for it."],
+  ["A café buys beans from a roaster at an agreed price.", "No externality", "Both sides chose the deal and bear its costs and benefits."],
+  ["Drivers in the rush hour slow each other down.", "Negative externality", "Each car adds to the delay for everyone else."],
+  ["A firm's research is published and other firms build on it.", "Positive externality", "Others gain from the knowledge without paying for it."],
+  ["A bar's late-night noise keeps the street awake.", "Negative externality", "Lost sleep is a cost the bar doesn't pay."],
+  ["A homeowner restores a heritage villa that the whole street enjoys looking at.", "Positive externality", "Passers-by benefit without paying."],
+  ["A customer pays more for a bigger coffee.", "No externality", "The cost and benefit stay with the buyer and the seller."],
+] as const;
+
+const externalityKind: Drill = {
+  key: "econ-externality-kind", title: "Spot the externality", icon: "🏭", part: 6, group: "classify", length: 6, learn: learn("labour", "externalities"),
+  blurb: "Negative, positive, or no externality at all?",
+  make: (rng) => fromBank(rng, EXTERNALITIES, ["Negative externality", "Positive externality", "No externality"], (s) => `${s} Which is it?`),
+};
+
+const externalityLoss: Drill = {
+  key: "econ-externality-loss", title: "The cost of an externality", icon: "🌊", part: 6, group: "calculate", learn: learn("labour", "externalities"),
+  blurb: "Find the best output, and the deadweight loss when the harm is ignored.",
+  make: (rng) => {
+    const a = pick(rng, [800, 1000, 1200]), c = pick(rng, [100, 200]), harm = pick(rng, [100, 200, 300]);
+    const m = { a, b: 1, c, d: 1, harm };
+    const o = withPigouTax(m, 0);
+    const ask = pick(rng, ["best", "loss"] as const);
+    const setup = `A works upstream of a river faces demand **P = ${a} − Q** and its own cost of each batch is **P = ${c} + Q** (Q = batches a week). Each batch also does **${$$(harm)}** of harm downstream, which the works doesn't pay.`;
+    const work = `Left alone: ${a} − Q = ${c} + Q, so Q = ${o.q}. Counting the harm, the full cost is ${c + harm} + Q, and the best output is where ${a} − Q = ${c + harm} + Q: Q = ${o.best}.`;
+    if (ask === "best") return num(`${setup} What output is best for everyone, counting the harm?`, o.best, `${work} So **${o.best}** batches, ${o.q - o.best} fewer than the works makes.`, { unit: "" });
+    return num(`${setup} What is the deadweight loss a week from ignoring the harm?`, o.deadweight, `${work} The extra ${o.q - o.best} batches each cost more than they're worth; the gap grows from $0 to ${$$(harm)}, a triangle: ½ × ${o.q - o.best} × ${$$(harm)} = **${$$(o.deadweight)}** a week.`);
+  },
+};
+
+const pigou: Drill = {
+  key: "econ-pigou", title: "A tax or a cap", icon: "🧰", part: 6, group: "calculate", learn: learn("labour", "fixing-externalities"),
+  blurb: "Set the right pollution tax, or find the permit price under a cap.",
+  make: (rng) => {
+    const a = pick(rng, [800, 1000, 1200]), c = pick(rng, [100, 200]), harm = pick(rng, [100, 200, 300]);
+    const m = { a, b: 1, c, d: 1, harm };
+    const ask = pick(rng, ["tax", "permit"] as const);
+    const setup = `A works faces demand **P = ${a} − Q**, its own cost per batch is **P = ${c} + Q**, and each batch does **${$$(harm)}** of harm downstream.`;
+    if (ask === "tax") {
+      const best = withPigouTax(m, harm);
+      return num(`${setup} What tax per batch makes the works choose the best output?`, harm, `A Pigouvian tax equals the harm per unit: **${$$(harm)}**. Then the works' cost per batch is ${c + harm} + Q, and it chooses ${a} − Q = ${c + harm} + Q: Q = ${best.q}, the best output.`);
+    }
+    const cap = pick(rng, [200, 250, 300, 350].filter((q) => q < (a - c) / 2));
+    const k = withCap(m, cap);
+    return num(
+      `${setup} Instead of a tax, the government issues permits for **${cap}** batches a week, which firms can trade. What will a permit sell for?`,
+      k.permit,
+      `At ${cap} batches, buyers pay ${a} − ${cap} = ${$$(a - cap)} a batch, and a batch costs ${c} + ${cap} = ${$$(c + cap)} to make. The gap is what a permit is worth: **${$$(k.permit)}**. ${Math.abs(k.permit - harm) < 0.01 ? "That equals the harm: this cap gives the same result as the right tax." : k.permit > harm ? `That's more than the ${$$(harm)} harm: the cap is tighter than the best output.` : `That's less than the ${$$(harm)} harm: the cap is looser than the best output.`}`,
+    );
+  },
+};
+
+const GOODS = [
+  ["Streetlights on a public road.", "Public good", "Nobody can be kept from the light, and one person's use doesn't reduce another's."],
+  ["A flat white.", "Private good", "If you drink it, I can't, and the café can refuse to serve you without payment."],
+  ["Fish in the open ocean.", "Common resource", "Anyone can fish, but every fish caught is one fewer for others."],
+  ["A streaming service.", "Club good", "Non-payers can be kept out, but one more viewer doesn't take anything from the others."],
+  ["National defence.", "Public good", "It protects everyone at once, payers or not."],
+  ["Milk in a shared office fridge.", "Common resource", "Anyone can take it, and what one person uses is gone for others."],
+  ["A gym membership.", "Club good", "Excludable, and not rival until it's crowded."],
+  ["A sandwich from Kōwhai's cabinet.", "Private good", "Rival and excludable."],
+] as const;
+
+const goodsType: Drill = {
+  key: "econ-goods-type", title: "What kind of good?", icon: "🌳", part: 6, group: "classify", length: 6, learn: learn("labour", "public-goods"),
+  blurb: "Private good, public good, common resource or club good?",
+  make: (rng) => fromBank(rng, GOODS, ["Private good", "Public good", "Common resource", "Club good"], (s) => `${s} What kind of good is this?`),
+};
+
+const FAILURES = [
+  ["A river is polluted by the farms and factories along it.", "Market failure: an externality", "The polluters don't pay for the harm downstream."],
+  ["Nobody pays for a lighthouse, because every passing ship benefits anyway.", "Market failure: a public good", "Free-riding means too little is provided."],
+  ["A regulator's top staff keep leaving for well-paid jobs at the firms they oversaw, and its rules favour those firms.", "Government failure: regulatory capture", "The regulator ends up serving the industry."],
+  ["A cap on rents leads landlords to sell their flats as owner-occupied homes, shrinking the rental supply.", "Government failure: unintended consequences", "People respond to the incentive the rule actually creates."],
+  ["A subsidy for one industry is passed because its workers vote in a marginal seat, though it costs taxpayers more than it saves.", "Government failure: political incentives", "Concentrated, visible benefits win over thinly spread costs."],
+  ["Fishing boats over-fish a stock until it collapses.", "Market failure: a common resource", "Each boat gains from its catch but shares the cost of a smaller stock."],
+] as const;
+
+const failure: Drill = {
+  key: "econ-failure", title: "Market or government failure?", icon: "🏛️", part: 6, group: "classify", length: 6, learn: learn("labour", "government-failure"),
+  blurb: "Name the kind of failure.",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, FAILURES);
+    const wrong = shuffle(rng, [...new Set(FAILURES.map((f) => f[1]))].filter((x) => x !== right)).slice(0, 3);
+    return mc(rng, right, wrong, `${s} What's going wrong?`, `**${right}.** ${why}`);
+  },
+};
+
 export const ECON_DRILLS: Drill[] = [
   opportunityCost, margin, incentives, cause, positiveNormative, badge,
   shiftOrMove, shiftDirection, equilibriumDrill, elasticityDrill, revenueDrill, surplusDrill, incidenceDrill, priceControls, tariffDrill,
   diminishing, costsDrill, profitMax, economicProfit, sunk, makeOrBuy, scale, entry,
   bias, infoProblem, lemons,
   structure, monopolyDrill, dominantDrill, repeated, priceDiscrimination, platform, competitionLaw,
+  vmp, labourShift, labourModel, monopsonyDrill, minimumWageDrill, payGaps, incomeShare, externalityKind, externalityLoss, pigou, goodsType, failure,
 ];
 export const ECON_DRILL_MAP: Record<string, Drill> = Object.fromEntries(ECON_DRILLS.map((d) => [d.key, d]));

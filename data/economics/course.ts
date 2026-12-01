@@ -1,6 +1,6 @@
 /**
  * The Economics for business course: its Parts, topics and consensus badges. Plan: docs/ECONOMICS.md.
- * Phases 1–2 build Parts 1–5; the later Parts are listed so the course home can show what's coming.
+ * Phases 1–3 build Parts 1–6; the later Parts are listed so the course home can show what's coming.
  */
 import { SOURCES, type SourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
@@ -8,6 +8,7 @@ import { TOPICS_2 } from "./topics2";
 import { TOPICS_3 } from "./topics3";
 import { TOPICS_4 } from "./topics4";
 import { TOPICS_5 } from "./topics5";
+import { TOPICS_6 } from "./topics6";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -26,7 +27,8 @@ export interface Claim {
 export type Interactive =
   | "sandbox-demand" | "sandbox-supply" | "sandbox-equilibrium" | "sandbox-surplus" | "sandbox-tax" | "sandbox-control"
   | "elasticity" | "costs" | "profit" | "marginal-hour" | "baristas" | "tariff" | "badges"
-  | "lemons" | "monopoly" | "game";
+  | "lemons" | "monopoly" | "game"
+  | "labour" | "minimum-wage" | "externality" | "pollution-fix" | "public-goods";
 
 export interface Topic {
   slug: string;
@@ -64,11 +66,11 @@ export const PARTS: Part[] = [
   { n: 3, slug: "firms", title: "Firms, costs and production", icon: "🏭", blurb: "Why costs per unit fall then rise, what profit really is, and how a firm picks its output.", topics: TOPICS_3 },
   { n: 4, slug: "behaviour", title: "Behaviour and information", icon: "🧩", blurb: "How real people decide, nudges, and what happens when one side knows more: lemons, moral hazard, signalling, principals and agents.", topics: TOPICS_4 },
   { n: 5, slug: "competition", title: "Market structures and strategy", icon: "♟️", blurb: "From perfect competition to monopoly, cafés as monopolistic competitors, oligopoly and game theory, price discrimination, platforms and competition law.", topics: TOPICS_5 },
+  { n: 6, slug: "labour", title: "Labour, inequality and market failure", icon: "👷", blurb: "What sets wages, employers' power over pay, the minimum wage debate, human capital, inequality, externalities, public goods and government failure.", topics: TOPICS_6 },
 ];
 
-/** the Parts still to come (docs/ECONOMICS.md phases 3–5) */
+/** the Parts still to come (docs/ECONOMICS.md phases 4–5) */
 export const LATER_PARTS = [
-  { n: 6, title: "Labour, inequality and market failure", icon: "👷", blurb: "Wages, the minimum wage debate, externalities, public goods." },
   { n: 7, title: "The whole economy", icon: "🌏", blurb: "GDP, inflation, the business cycle, central banks and the OCR, money creation, government debt." },
   { n: 8, title: "Schools of thought", icon: "📚", blurb: "Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural, institutional: a fair page each." },
 ];
