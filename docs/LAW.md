@@ -1,6 +1,6 @@
 # Plan: ⚖️ Business law (course 5)
 
-Status: **phase 1 of 6 built** 2026-12-02 (the framework and Parts 1–2). Parts 3–13 are on the way.
+Status: **phase 2 of 6 built** 2026-12-02 (the framework and Parts 1–4). Parts 5–13 are on the way.
 
 ## Why
 
@@ -237,10 +237,19 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
   - Kōwhai is assumed to have no constitution and no shareholder agreement, so the Act's defaults apply; both are labelled as assumed.
   - Part 1's precedent rule cites the Courts of New Zealand's own explanation (🟡), since no Act states it.
 
+## Built in phase 2 (2026-12-02)
+
+- **Part 3 · Directors' duties** (6 topics, `data/law/topics3.ts`): who is a director (shadow directors); good faith, proper purpose and conflicts (ss 131–145); reckless trading and new obligations, with the Supreme Court's Debut Homes [2020] NZSC 100 and Mainzeal [2023] NZSC 113, both read from the Court's press summaries; care and reliance (ss 137–138); dividends and the solvency test (ss 4, 52, 56), using Kōwhai's real $20,000 dividend from the year 2 books; and personal liability (guarantees, s 301, the PAYE trust in the Tax Administration Act s 167, officers under the Health and Safety at Work Act ss 18 and 44).
+- **Part 4 · Contracts: making them** (5 topics, `data/law/topics4.ts`): what makes a contract; offer and acceptance (Boots; Ngoi v Wen [2017] NZCA 519); consideration and deeds (a Disputes Tribunal decision on a free promise; Property Law Act s 9); minors and formality (Contract and Commercial Law Act ss 86–92; Property Law Act ss 24 and 27; Companies Act s 180); electronic contracts (CCLA ss 214, 217, 222, 226).
+- Three tools (`components/law/PartTools.tsx`): the solvency test for any dividend, "What am I liable for?", and "Is it a contract?". Their rules are in `data/law/directors.ts` and `contracts.ts`, and tested.
+- `lib/nz/law.ts` ACTS adds the Health and Safety at Work Act 2015, the Property Law Act 2007 and the Contract and Commercial Law Act 2017: `npm run law` now checks 201 sections. `npm run law-links` reads PDF judgments with pdftotext (Git for Windows includes it): 14 links pass, 3 BAILII cases to check by hand.
+- The deck: 41 terms, 18 drills.
+- Changes from the plan: where no Act states a contract rule (offer, acceptance, consideration), the 🟡 claim cites MBIE's Consumer Protection guidance and a NZ decision rather than a textbook.
+
 ## Build phases
 
-1. **Framework, plus Parts 1–2**: the course pages, the certainty badges and their test, the link rule and its test, the `law-links` checker, the study deck; the legal system and business structures.
-2. **Parts 3–4**: directors' duties; making contracts.
+1. **Framework, plus Parts 1–2** ✅ Built: the course pages, the certainty badges and their test, the link rule and its test, the `law-links` checker, the study deck; the legal system and business structures.
+2. **Parts 3–4**: directors' duties; making contracts. ✅ Built.
 3. **Parts 5–6**: contract problems and remedies; consumer law.
 4. **Parts 7–8**: employment; health, safety and ACC.
 5. **Parts 9–10**: torts; leases, property and security.

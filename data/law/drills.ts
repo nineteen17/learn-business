@@ -188,5 +188,120 @@ const recordsDrill: Drill = {
   make: (rng) => fromBank(rng, RECORDS_BANK, RECORDS_BANK.map((b) => b[1]), (s) => `Where would you find this? **${s}**.`),
 };
 
-export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill];
+/* ───────────── Part 3 ───────────── */
+
+const DUTY_BANK = [
+  ["A director uses the board's power to issue shares mainly to dilute a shareholder she has fallen out with", "Proper purpose (s 133)", "Powers must be used for the purpose they were given, not to shift control."],
+  ["A director signs the accounts without reading them, and misses that the bank balance has fallen for six months", "Care, diligence and skill (s 137)", "A reasonable director reads the figures and asks about warning signs."],
+  ["The company keeps trading through a losing winter by using GST owed to Inland Revenue, with no plan to pay it", "Reckless trading (s 135)", "Trading in a way likely to create a substantial risk of serious loss to creditors."],
+  ["A director orders $15,000 of equipment on credit knowing there's no realistic way to pay for it", "New obligations (s 136)", "No obligation without reasonable grounds to believe the company can perform it."],
+  ["A director uses what he learned at a board meeting to buy the lease next door for himself", "Company information (s 145)", "Information held as a director is used only for the company's purposes."],
+  ["A director agrees to the company doing something its constitution forbids", "Comply with the Act and constitution (s 134)", "Directors mustn't act, or let the company act, in breach of either."],
+] as const;
+
+const dutyDrill: Drill = {
+  key: "law-duty", title: "Which duty?", icon: "🧑‍⚖️", part: 3, group: "classify", learn: learn("directors", "who-is-a-director"),
+  blurb: "Match the conduct to the director's duty it breaches.",
+  make: (rng) => fromBank(rng, DUTY_BANK, DUTY_BANK.map((b) => b[1]), (s) => `Which of the Companies Act 1993 duties does this breach? **${s}**.`),
+};
+
+const INTEREST_BANK = [
+  ["Kōwhai buys its cakes from a bakery Aroha part-owns", "Interested: disclose it", "She may get a material financial benefit, and has an interest in the other party (Companies Act 1993, s 139). Record it in the [[interests-register]] and tell the board (s 140)."],
+  ["Kōwhai leases a van from a company Ben is a director of", "Interested: disclose it", "Being a director of the other party makes him interested (s 139)."],
+  ["Kōwhai buys milk from the supermarket where Aroha also shops", "No: no interest to disclose", "Being a customer of the other party gives her no material financial interest in the deal."],
+  ["Kōwhai pays Ben's family trust to rent its storage shed", "Interested: disclose it", "As a trustee and beneficiary of the other party, he's interested (s 139)."],
+  ["Kōwhai sets the same price for every catering customer, including Ben's neighbour", "No: no interest to disclose", "Ben gets no material financial benefit from a neighbour's ordinary booking."],
+] as const;
+
+const interestDrill: Drill = {
+  key: "law-interested", title: "Interested or not?", icon: "🤝", part: 3, group: "classify", learn: learn("directors", "good-faith-conflicts"),
+  blurb: "Must the director disclose an interest?",
+  make: (rng) => fromBank(rng, INTEREST_BANK, ["Interested: disclose it", "No: no interest to disclose"], (s) => `Is the director [[interested-transaction|interested]] in this transaction? **${s}**.`),
+};
+
+const RECKLESS_BANK = [
+  ["Debut Homes' director wound the company down knowing it would leave over $300,000 of GST unpaid", "Breached s 135", "Once it's clear continued trading will leave creditors short and the company can't be saved, carrying on breaches s 135 unless creditors are dealt with properly (Madsen-Ries v Cooper [2020] NZSC 100)."],
+  ["Mainzeal's directors kept trading for years on a parent group's assurances of support that weren't legally binding", "Breached s 135", "Non-binding assurances didn't justify trading while insolvent: $39.8 million was ordered (Yan v Mainzeal [2023] NZSC 113)."],
+  ["A solvent café with steady profits orders new chairs on 30-day credit, with cash in the bank to pay", "No breach", "There are reasonable grounds to believe the obligation will be met, and no substantial risk of serious loss to creditors."],
+  ["A struggling company calls in an insolvency practitioner and proposes a compromise all its creditors vote on", "No breach", "Dealing with creditors through a formal process is what the Supreme Court said directors should do."],
+] as const;
+
+const recklessDrill: Drill = {
+  key: "law-reckless", title: "Reckless or not?", icon: "🚨", part: 3, group: "classify", learn: learn("directors", "reckless-trading"),
+  blurb: "Did the directors breach the duty against reckless trading?",
+  make: (rng) => fromBank(rng, RECKLESS_BANK, ["Breached s 135", "No breach"], (s) => `[[reckless-trading|Reckless trading]]? **${s}**.`),
+};
+
+const solvencyDrill: Drill = {
+  key: "law-solvency", title: "The solvency test", icon: "💸", part: 3, group: "calculate", learn: learn("directors", "distributions"),
+  blurb: "Work out the balance-sheet limb after a dividend.",
+  make: (rng) => {
+    const assets = int(rng, 30, 90) * 5_000, liabilities = int(rng, 10, Math.floor(assets / 5_000) - 2) * 5_000;
+    const div = int(rng, 1, 8) * 5_000;
+    const ans = assets - div - liabilities;
+    return num(`A company has assets of **${$$(assets)}** and liabilities of **${$$(liabilities)}**. The board proposes a **${$$(div)}** dividend paid in cash. By how much will assets exceed liabilities straight after it (negative if they won't)?`, ans,
+      `The [[distribution|dividend]] reduces assets: ${$$(assets)} − ${$$(div)} = ${$$(assets - div)}; less liabilities ${$$(liabilities)} = **${$$(ans)}**. ${ans > 0 ? "The balance-sheet limb passes; the board must also be satisfied the company can pay its debts as they fall due" : "The balance-sheet limb fails: the board can't sign the [[solvency-certificate|certificate]]"} (Companies Act 1993, ss 4 and 52).`);
+  },
+};
+
+const LIABLE_BANK = [
+  ["Kōwhai defaults on the Harbour Bank loan that Aroha guaranteed", "Yes: personally liable", "Her guarantee is her own promise, in writing and signed (Property Law Act 2007, s 27)."],
+  ["A supplier's invoice to Kōwhai goes unpaid; the directors traded carefully and gave no guarantee", "No: the company's debt", "Shareholders and directors aren't liable for the company's debts just by holding those roles (Companies Act 1993, s 97)."],
+  ["A director signed a solvency certificate with no grounds, and the company paid a dividend it couldn't afford", "Yes: personally liable", "For whatever can't be recovered from the shareholders (Companies Act 1993, s 56)."],
+  ["In a liquidation, the court finds a director traded recklessly for a year", "Yes: personally liable", "The court can order the director to contribute to the company's assets (Companies Act 1993, s 301)."],
+] as const;
+
+const liableDrill: Drill = {
+  key: "law-liable", title: "Is the director liable?", icon: "🧾", part: 3, group: "classify", learn: learn("directors", "personal-liability"),
+  blurb: "Limited liability, or personal exposure?",
+  make: (rng) => fromBank(rng, LIABLE_BANK, ["Yes: personally liable", "No: the company's debt"], (s) => `Is the director personally liable? **${s}**.`),
+};
+
+/* ───────────── Part 4 ───────────── */
+
+const CONTRACT_BANK = [
+  ["A customer orders a flat white at the counter and pays", "A binding contract", "Offer, acceptance and consideration, with an intention to be bound: a contract, though nothing is signed."],
+  ["An accountant offers to do a café's books free for two years, and the café says yes", "Not binding: no consideration", "Nothing is given in return (ABJ Ltd v ZYT Ltd [2012] NZDT 66). A deed would make it binding."],
+  ["Two parties sign a \"heads of agreement\" saying it's not legally binding until a full contract is signed", "Not binding: no intention", "They've said they don't intend to be bound yet."],
+  ["Kōwhai agrees to supply \"some cakes at a price to be agreed\" for an event", "Not binding: terms not certain", "Neither the quantity nor the price, nor a way to fix them, is agreed."],
+  ["A landlord's promise to waive a month's rent, signed as a deed and witnessed", "A binding contract", "A deed binds without consideration (Property Law Act 2007, s 9)."],
+] as const;
+
+const contractDrill: Drill = {
+  key: "law-contract", title: "Is it a contract?", icon: "✍️", part: 4, group: "classify", learn: learn("contracts", "what-is-a-contract"),
+  blurb: "Every element there, or something missing?",
+  make: (rng) => fromBank(rng, CONTRACT_BANK, ["A binding contract", "Not binding: no consideration", "Not binding: no intention", "Not binding: terms not certain"], (s) => `Is this a binding [[contract]]? **${s}**.`),
+};
+
+const OFFER_BANK = [
+  ["Kōwhai's menu board, with prices", "An invitation to treat", "Displayed prices invite offers; the customer's order is the offer (Boots)."],
+  ["A roaster's written quote for a year's supply at $38 a kilo", "An offer", "A definite proposal the café can accept to make a contract."],
+  ["Ben replies to the quote: \"We'll take it at $35\"", "A counter-offer", "It changes the terms, so it rejects the original offer and makes a new one."],
+  ["Ben replies to the quote: \"Accepted at $38\"", "An acceptance", "Unconditional agreement to the offer's terms; communicated when the roaster's system receives it (Contract and Commercial Law Act 2017, ss 214 and 217)."],
+  ["A website listing a coffee machine for sale at $2,400", "An invitation to treat", "Like a shop display: the customer's order is the offer."],
+  ["A customer clicks \"Place order\" on Kōwhai's catering form", "An offer", "The customer offers; Kōwhai's confirmation email accepts."],
+] as const;
+
+const offerDrill: Drill = {
+  key: "law-offer", title: "Offer or not?", icon: "🤝", part: 4, group: "classify", learn: learn("contracts", "offer-acceptance"),
+  blurb: "Invitation to treat, offer, counter-offer or acceptance?",
+  make: (rng) => fromBank(rng, OFFER_BANK, ["An invitation to treat", "An offer", "A counter-offer", "An acceptance"], (s) => `What is this in law? **${s}**.`),
+};
+
+const FORMALITY_BANK = [
+  ["Aroha's personal guarantee of Kōwhai's bank loan", "Writing, signed", "A guarantee must be in writing and signed by the guarantor (Property Law Act 2007, s 27)."],
+  ["A contract to buy a building for a second café", "Writing, signed", "A contract to dispose of land isn't enforceable unless in writing and signed (Property Law Act 2007, s 24)."],
+  ["Ordering 20 kg of coffee beans by phone", "No formality", "Most contracts can be oral."],
+  ["A landlord's free promise to waive a month's rent, to be binding", "A deed", "A promise without consideration binds only as a deed: written, executed and delivered (Property Law Act 2007, s 9)."],
+  ["A catering booking taken by email", "No formality", "Most contracts can be oral or in any form; the email is useful evidence of the terms."],
+] as const;
+
+const formalityDrill: Drill = {
+  key: "law-formality", title: "What form must it take?", icon: "🖊️", part: 4, group: "classify", learn: learn("contracts", "capacity-formality"),
+  blurb: "Oral, in writing and signed, or a deed?",
+  make: (rng) => fromBank(rng, FORMALITY_BANK, ["Writing, signed", "A deed", "No formality"], (s) => `What does the law require for this to be enforceable? **${s}**.`),
+};
+
+export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
+  dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill];
 export const LAW_DRILL_MAP = Object.fromEntries(LAW_DRILLS.map((d) => [d.key, d])) as Record<string, Drill>;

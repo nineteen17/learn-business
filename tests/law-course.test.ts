@@ -5,6 +5,8 @@ import { LAW_SOURCES, OFFICIAL_DOMAINS, type LawSource } from "@/data/law/source
 import { LAW_GLOSSARY, LAW_TERM_MAP } from "@/data/law/glossary";
 import { LAW_DRILLS, LAW_DRILL_MAP } from "@/data/law/drills";
 import { LIMITS, deadline, forum } from "@/data/law/system";
+import { DIVIDEND, LIABILITY, solvencyAfter } from "@/data/law/directors";
+import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { ACTS } from "@/lib/nz/law";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
@@ -97,11 +99,27 @@ describe("law: the rules as functions", () => {
   it("Kōwhai's shareholding is the books' (60/40), as the votes example says", () => {
     expect(SHAREHOLDERS.map((s) => [s.shares, s.pct])).toEqual([[60_000, 0.6], [40_000, 0.4]]);
   });
+  it("the solvency tool: Kōwhai's $20,000 dividend passes both limbs, and a big enough one fails", () => {
+    expect(DIVIDEND.cash).toBe(20_000);
+    const ok = solvencyAfter(DIVIDEND.cash);
+    expect([ok.balanceSheet, ok.liquidity]).toEqual([true, true]);
+    expect(ok.surplus).toBeCloseTo(DIVIDEND.assets - DIVIDEND.cash - DIVIDEND.liabilities, 2);
+    const huge = solvencyAfter(DIVIDEND.assets);
+    expect([huge.balanceSheet, huge.liquidity]).toEqual([false, false]);
+    expect(solvencyAfter(DIVIDEND.bank - DIVIDEND.current + 1).liquidity).toBe(false);
+  });
+  it("the contract and liability tools: every element and route cites a real source", () => {
+    const all = Object.fromEntries(ELEMENTS.map((e) => [e.k, true])) as Answers;
+    expect(contractCheck(all).binding).toBe(true);
+    const r = contractCheck({ ...all, consideration: false });
+    expect([r.binding, r.missing.map((e) => e.k)]).toEqual([false, ["consideration"]]);
+    for (const x of [...ELEMENTS, ...LIABILITY]) for (const id of x.sources) expect(LAW_SOURCES[id], `${x.k} → ${id}`).toBeDefined();
+  });
 });
 
 describe("law: content", () => {
   it("has Parts 1–2 built, and 3–13 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5]);
+    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5]);
     expect([...PARTS, ...LATER_PARTS].map((p) => p.n).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     expect(LATER_PARTS.find((p) => p.n === 13)!.group).toBe("markets");
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);

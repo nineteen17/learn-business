@@ -7,6 +7,8 @@ import { CourseVisit } from "@/components/CourseVisit";
 const LINKS = [
   { href: "/law/legal-system", label: "1 · Legal system" },
   { href: "/law/structures", label: "2 · Structures" },
+  { href: "/law/directors", label: "3 · Directors" },
+  { href: "/law/contracts", label: "4 · Contracts" },
   { href: "/law/study", label: "Study" },
   { href: "/law/glossary", label: "Glossary" },
 ];

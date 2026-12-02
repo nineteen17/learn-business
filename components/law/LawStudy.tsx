@@ -9,6 +9,8 @@ import { Study } from "@/components/study/Study";
 export const LAW_TOPICS: Record<LawCategory, { icon: string; title: string; about: string }> = {
   system: { icon: "🏛️", title: "The NZ legal system", about: "Acts, regulations and case law, statutory interpretation, the Disputes Tribunal and the courts, the Employment Relations Authority, precedent, the Waitangi Tribunal, limitation periods and personal grievances." },
   structures: { icon: "🏢", title: "Business structures and companies", about: "Joint liability, separate legal personality, the corporate veil, constitutions, ordinary and special resolutions, major transactions, minority buy-outs, prejudiced shareholders, shareholder agreements, pre-emption and the share register." },
+  directors: { icon: "🧑‍⚖️", title: "Directors' duties", about: "Shadow directors, interested transactions and the interests register, reckless trading, distributions, the solvency certificate and health and safety officers." },
+  contracts: { icon: "✍️", title: "Making contracts", about: "Contracts, offers and invitations to treat, acceptance and counter-offers, consideration, deeds, capacity and electronic signatures." },
 };
 
 /** Law's deck: its own save keys, so its progress is separate from the other courses' */
@@ -20,7 +22,7 @@ export const LAW_DECK = makeDeck({
   glossary: LAW_GLOSSARY,
   topics: LAW_TOPICS,
   topicOrder: Object.keys(LAW_TOPICS),
-  parts: { 1: "1 · Legal system", 2: "2 · Structures" },
+  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

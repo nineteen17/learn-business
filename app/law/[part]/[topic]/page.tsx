@@ -29,6 +29,9 @@ export async function generateMetadata({ params }: PageProps<"/law/[part]/[topic
 const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   forum: { what: "Where a dispute starts, by what it's about and how much is claimed, with the sections that set each limit.", terms: ["disputes-tribunal", "district-court", "high-court", "employment-relations-authority"] },
   deadline: { what: "The last day to bring a money claim or raise a personal grievance, with late knowledge and the 15-year longstop.", terms: ["limitation-period", "late-knowledge-date", "personal-grievance"] },
+  solvency: { what: "Kōwhai's figures against both limbs of the solvency test, for any size of dividend, and whether the board can sign the certificate.", terms: ["distribution", "solvency-certificate"] },
+  liability: { what: "The main ways a director becomes personally liable, with the section for each.", terms: ["reckless-trading", "officer", "interests-register"] },
+  contract: { what: "The elements of a binding contract: untick one to see what goes wrong, and the law that says so.", terms: ["offer", "acceptance", "consideration", "deed"] },
 };
 
 export default function Page({ params }: PageProps<"/law/[part]/[topic]">) {

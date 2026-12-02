@@ -13,7 +13,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
-- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phase 1 is built (below): the framework and Parts 1–2. Next: phase 2, Parts 3–4 (directors' duties; making contracts).
+- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–2 are built (below): the framework and Parts 1–4. Next: phase 3, Parts 5–6 (contract problems and remedies; consumer law).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -22,6 +22,14 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### ⚖️ Business law, phase 2: Parts 3–4 (directors' duties; making contracts)
+
+- **Part 3 · Directors' duties** (6 topics): who counts as a director, including shadow directors; good faith, proper purpose and conflicts of interest; reckless trading and new obligations, with the Supreme Court's **Debut Homes** (2020) and **Mainzeal** (2023, $39.8 million) decisions, each checked against the Court's own press summary; care, diligence and relying on advice; **dividends and the solvency test**, using Kōwhai's real $20,000 dividend from the year 2 books; and when directors are personally liable (guarantees, s 301 orders, the PAYE trust, health and safety officers).
+- **Part 4 · Contracts: making them** (5 topics): what makes a contract; offer and acceptance (Boots; the Court of Appeal's Ngoi v Wen); consideration, intention and deeds (a Disputes Tribunal decision where a free promise of accounting work wasn't binding); minors, companies and the contracts that must be in writing; electronic contracts and signatures.
+- **Three tools**: the solvency test for any size of dividend; "What am I liable for?"; and "Is it a contract?", each showing the sections behind its answer.
+- **Sources**: 31 new sections from the Companies Act, the Health and Safety at Work Act, the Property Law Act, the Contract and Commercial Law Act and the Tax Administration Act, all read on legislation.govt.nz; `npm run law` now checks 201 sections, all unchanged. `npm run law-links` now reads PDF judgments (with pdftotext, which Git for Windows includes) and reports PDFs it couldn't read rather than passing them: 14 links pass, 3 BAILII cases to check by hand.
+- **Study**: 15 new terms and 8 new drills (41 terms, 18 drills). 454 tests pass.
 
 ### ⚖️ Business law, phase 1: the course, plus Parts 1–2
 

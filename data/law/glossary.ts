@@ -7,7 +7,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type LawCategory = "system" | "structures";
+export type LawCategory = "system" | "structures" | "directors" | "contracts";
 
 export interface LawTerm extends TermEntry {
   category: LawCategory;
@@ -15,6 +15,8 @@ export interface LawTerm extends TermEntry {
 
 const L = (p: string) => `/law/legal-system/${p}`;
 const S = (p: string) => `/law/structures/${p}`;
+const D = (p: string) => `/law/directors/${p}`;
+const C = (p: string) => `/law/contracts/${p}`;
 
 export const LAW_GLOSSARY: LawTerm[] = [
   /* ───── Part 1 ───── */
@@ -132,6 +134,81 @@ export const LAW_GLOSSARY: LawTerm[] = [
     short: "The company's record of the shares it has issued and who holds them.",
     body: "Every company must keep one (Companies Act 1993, s 87). A transfer takes effect when the new holder is entered on it.",
     example: "Kōwhai's register shows Aroha Ngata with 60,000 shares and Ben Fraser with 40,000." },
+
+  /* ───── Part 3 ───── */
+  { key: "shadow-director", term: "Shadow director", category: "directors", level: "working", part: 3, href: D("who-is-a-director"),
+    short: "Someone who isn't formally a director but whose instructions the directors are accustomed to follow.",
+    body: "For the directors' duties, the Companies Act treats them as a director (s 126), so they can't escape the duties by staying off the register.",
+    example: "A founder who steps off the board but still tells the directors what to do, and is obeyed, owes the duties as if a director." },
+  { key: "interested-transaction", term: "Interested director", category: "directors", level: "working", part: 3, href: D("good-faith-conflicts"),
+    short: "A director with a personal stake in a company deal: a party to it, benefiting from it, or connected to the other party.",
+    body: "Defined in s 139. The director must record and disclose the interest (s 140), and the company can avoid the deal unless it received fair value (s 141). See the [[interests-register]].",
+    example: "Aroha owns part of the bakery Kōwhai proposes to buy its cakes from." },
+  { key: "interests-register", term: "Interests register", category: "directors", level: "essential", part: 3, href: D("good-faith-conflicts"),
+    short: "The company's record of directors' interests in its transactions.",
+    body: "A director who becomes aware of an interest must enter it straight away and disclose it to the board (s 140).",
+    example: "Aroha enters \"part-owner of the bakery supplying cakes\" in Kōwhai's interests register and tells Ben before they decide.",
+    mistake: "Thinking a fair deal needs no disclosure: disclosure is required whether or not the price is fair." },
+  { key: "reckless-trading", term: "Reckless trading", category: "directors", level: "essential", part: 3, href: D("reckless-trading"),
+    short: "Carrying on a company's business in a way likely to create a substantial risk of serious loss to its creditors (s 135).",
+    body: "Directors must not agree to, cause or allow it. In a liquidation, a court can order a director in breach to contribute to the company's assets (s 301).",
+    example: "Keeping the café open through a losing winter by using GST and PAYE owed to Inland Revenue, with no realistic plan to pay it.",
+    mistake: "Thinking it's fine to trade on in hope because some creditors might do better: the Supreme Court said no in Debut Homes." },
+  { key: "distribution", term: "Distribution", category: "directors", level: "working", part: 3, href: D("distributions"),
+    short: "Anything a company gives its shareholders as shareholders: a dividend, a share buyback, or paying a debt for them.",
+    body: "Every distribution must meet the solvency test straight afterwards, and the directors who vote for it sign a [[solvency-certificate]] (s 52).",
+    example: "Kōwhai's $20,000 dividend is a distribution." },
+  { key: "solvency-certificate", term: "Solvency certificate", category: "directors", level: "essential", part: 3, href: D("distributions"),
+    short: "A certificate, signed by the directors who vote for a distribution, that the company will pass the solvency test straight afterwards, with their grounds.",
+    body: "Required by s 52. A director who signs without reasonable grounds is personally liable for what can't be recovered from shareholders (s 56).",
+    example: "Aroha and Ben sign one for the $20,000 dividend, citing the balance sheet and the cash forecast.",
+    mistake: "Signing a bare statement with no grounds, or testing before the dividend rather than straight after it." },
+  { key: "officer", term: "Officer (health and safety)", category: "directors", level: "working", part: 3, href: D("personal-liability"),
+    short: "A director, partner, or anyone with significant influence over a business's management, under the Health and Safety at Work Act 2015.",
+    body: "An officer has their own duty of due diligence to make sure the business meets its health and safety duties (s 44).",
+    example: "Aroha and Ben are both officers of Kōwhai Café Ltd." },
+
+  /* ───── Part 4 ───── */
+  { key: "contract", term: "Contract", category: "contracts", level: "essential", part: 4, href: C("what-is-a-contract"),
+    short: "An agreement the law will enforce: an [[offer]], its [[acceptance]], [[consideration]], an intention to be bound, and certain terms.",
+    body: "Most contracts can be verbal, written or electronic; a few (guarantees, land) must be in writing and signed.",
+    example: "A customer ordering and paying for a flat white makes a contract of sale with Kōwhai.",
+    mistake: "Thinking there's no contract because nothing was signed." },
+  { key: "offer", term: "Offer", category: "contracts", level: "essential", part: 4, href: C("offer-acceptance"),
+    short: "A definite proposal, made so that accepting it creates a contract.",
+    body: "Distinguish an [[invitation-to-treat]], which only invites offers. An offer can be withdrawn until it's accepted.",
+    example: "A roaster's written quote of $38 a kilo for a year's supply.",
+    mistake: "Treating a menu, price tag or advert as an offer." },
+  { key: "invitation-to-treat", term: "Invitation to treat", category: "contracts", level: "working", part: 4, href: C("offer-acceptance"),
+    short: "An invitation to make an offer, such as a displayed price, menu, catalogue or advert.",
+    body: "The customer makes the offer, and the business accepts it (or not). The rule comes from cases such as Boots.",
+    example: "Kōwhai's menu board is an invitation to treat; the customer's order is the offer." },
+  { key: "acceptance", term: "Acceptance", category: "contracts", level: "essential", part: 4, href: C("offer-acceptance"),
+    short: "Unconditional agreement to the terms of an offer, communicated to the person who made it.",
+    body: "The contract is formed when the acceptance is communicated; an electronic acceptance when it's received (Contract and Commercial Law Act 2017, s 217).",
+    example: "Ben's email \"Accepted at $38\" makes the contract when it reaches the roaster's inbox.",
+    mistake: "Replying \"yes, but…\": that's a [[counter-offer]], not an acceptance." },
+  { key: "counter-offer", term: "Counter-offer", category: "contracts", level: "working", part: 4, href: C("offer-acceptance"),
+    short: "A reply that changes the terms of an offer: it rejects the offer and makes a new one.",
+    body: "After a counter-offer, the original offer can't be accepted any more.",
+    example: "\"We'll take it at $35\" in reply to a $38 quote." },
+  { key: "consideration", term: "Consideration", category: "contracts", level: "essential", part: 4, href: C("consideration-deeds"),
+    short: "What each side gives in exchange in a contract: a price, goods, work, or a promise.",
+    body: "It needn't be a fair price, but there must be something. A promise for nothing binds only if made by [[deed]].",
+    example: "Kōwhai's $38 a kilo is consideration for the roaster's beans, and the beans for the money.",
+    mistake: "Relying on a free promise, such as a rent waiver, without a deed." },
+  { key: "deed", term: "Deed", category: "contracts", level: "working", part: 4, href: C("consideration-deeds"),
+    short: "A formal written document that binds without consideration: written, executed and delivered (Property Law Act 2007, s 9).",
+    body: "An individual's signature must be witnessed; a company signs through two directors, or one witnessed director if it has only one.",
+    example: "A landlord's waiver of a month's rent recorded as a deed." },
+  { key: "capacity", term: "Capacity", category: "contracts", level: "working", part: 4, href: C("capacity-formality"),
+    short: "The legal ability to make a binding contract.",
+    body: "A minor's (under 18) contracts can't be enforced against them, except employment contracts and those a court finds fair and reasonable. A company contracts through people with its authority.",
+    example: "A 17-year-old's catering booking can't simply be enforced against them." },
+  { key: "electronic-signature", term: "Electronic signature", category: "contracts", level: "working", part: 4, href: C("electronic-contracts"),
+    short: "A signature in electronic form, such as a typed name or an e-signing platform's mark.",
+    body: "It meets a legal requirement for a signature if it adequately identifies the signer and their approval, and is as reliable as appropriate (Contract and Commercial Law Act 2017, s 226). It doesn't cover a witness's signature.",
+    example: "Kōwhai renews its supplier agreement through an e-signing service." },
 ];
 
 export const LAW_TERM_MAP = Object.fromEntries(LAW_GLOSSARY.map((e) => [e.key, e])) as Record<string, LawTerm>;

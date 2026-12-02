@@ -34,6 +34,9 @@ export const ACTS = {
   limitation: { name: "Limitation Act 2010", year: 2010, no: 110, versionAsAt: "4 September 2026" },
   treaty: { name: "Treaty of Waitangi Act 1975", year: 1975, no: 114, versionAsAt: "12 September 2026" },
   trademarks: { name: "Trade Marks Act 2002", year: 2002, no: 49, versionAsAt: "30 March 2025" },
+  hswa: { name: "Health and Safety at Work Act 2015", year: 2015, no: 70, versionAsAt: "5 April 2025" },
+  propertyLaw: { name: "Property Law Act 2007", year: 2007, no: 91, versionAsAt: "5 April 2026" },
+  ccla: { name: "Contract and Commercial Law Act 2017", year: 2017, no: 5, versionAsAt: "2 November 2026" },
   // secondary legislation (an Order in Council): numbered in clauses, and never amended, so its only version is "as made"
   fso: { name: "Tax Administration (Financial Statements) Order 2014", year: 2014, no: 69, versionAsAt: "as made", kind: "regulation" },
 } as const;
