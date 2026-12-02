@@ -10,7 +10,7 @@
 | **Make everything frictionless** | 🔴 Wrong, about *the learning itself* | Making learning feel easy often makes it worse ("desirable difficulties"). Rereading feels smooth and does little. Effortful recall feels harder and works (Dunlosky et al., 2013; Pyc and Rawson, 2009). So: no friction getting in, but the effort inside a question stays. |
 | **Make it efficient** | 🟢 Right, if measured properly | Supported by personalised review (Lindsey et al., 2014) and the limits of overlearning (Rohrer et al., 2005). But "efficient" has to mean *remembered per minute, weeks later*. How efficient it *feels* is a poor guide, because rereading feels efficient. |
 | **Feedback loops that show it's working** | 🟡 Half right | Feedback on each answer is well supported (Wisniewski et al., 2020). Progress screens meant to *reassure* aren't a proven learning technique, and our own sense of how well we know something is unreliable. The honest check is a number: how much is still remembered weeks later. |
-| **Warm-up questions are a waste of time** | 🔴 Not supported | Prequestions have a medium effect (*g* ≈ 0.54), and learners consistently *underestimate* them (Pan and Rivers, 2023). Feeling they're a waste of time is the bias the research predicts. They cost about a minute. They stay in the plan, folded into one line and skippable. |
+| **Warm-up questions are a waste of time** | 🔴 Not supported, but 🟢 right that they mustn't get in the way | Prequestions have a medium effect (*g* ≈ 0.54), and learners consistently *underestimate* them (Pan and Rivers, 2023). But choosing what to study and starting straight away matters more than a 🟡 technique. So warm-ups appear only on lessons you haven't opened yet, never need a click to skip, and can be turned off. |
 
 What this plan covers:
 
@@ -215,7 +215,7 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 | **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. | 🟢 Retrieval, 🟡 interleaving. (⚪ the 80% bar) |
 | **E6** | **Hints fade by themselves** | Hints are visible while a drill is new, then sit behind a button once it's mastered. Accounting's harder mode, made automatic. | 🟢 Worked examples, faded as skill grows (expertise reversal, Kalyuga) |
 | **E7** | **Why? questions** | Some drill questions ask for the reason ("Why is this a credit?"), with the reasons as options. No extra pause or typing. | 🟡 Self-explanation (Bisra et al. 2018, *g* ≈ 0.55) |
-| **E8** | **Warm-up questions** | One folded line at the top of each lesson: 3 questions before you read. Skippable, never scored, never saved as missed. | 🟡 Pretesting (Pan and Carpenter 2023; prequestions *g* ≈ 0.54); learners underestimate it (Pan and Rivers 2023) |
+| **E8** | **Warm-up questions, never in the way** | Only on a lesson you haven't opened before, never on review or on something you chose to practise. In a lesson, it's one folded line you can scroll past (no click needed to skip). In a Continue round, the 3 warm-ups for the next new lesson are simply the round's first items, with no extra step. A setting turns them off everywhere. Never scored, never saved as missed. | 🟡 Pretesting (Pan and Carpenter 2023; prequestions *g* ≈ 0.54); learners underestimate it (Pan and Rivers 2023). Placement ⚪: starting has to stay one tap. |
 
 ### C. Feedback that proves it's working
 
