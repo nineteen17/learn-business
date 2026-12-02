@@ -20,6 +20,8 @@ export interface SectionRef {
   section: string;
   heading: string;
   anchor: string;
+  /** for an Act that has passed but isn't in force yet: the date it starts (a 🔴 claim can cite it) */
+  inForce?: string;
 }
 
 export interface LawSource {
@@ -38,7 +40,7 @@ export interface LawSource {
 
 const sec = (ref: SectionRef, says: string): LawSource => ({
   kind: "act",
-  title: `${ACTS[ref.act].name}, ${sectionLabel({ ...ref, says })} "${ref.heading}"`,
+  title: `${ACTS[ref.act].name}, ${sectionLabel({ ...ref, says })} "${ref.heading}"${ref.inForce ? ` (not in force until ${ref.inForce})` : ""}`,
   url: lawUrl({ ...ref, says }),
   says,
   ref,
@@ -287,6 +289,84 @@ export const LAW_SOURCES = {
   foodSectors: sec({ act: "food", section: "Schedule 1", heading: "Food sectors subject to food control plans", anchor: "DLM2996622" },
     "The food service sector (cafés, restaurants, takeaways, caterers) and food retailers who make the food they sell are among the sectors that must operate under a food control plan."),
 
+  /* ───────────── Part 7 · employment ───────────── */
+  eraGoodFaith: sec({ act: "era", section: "4", heading: "Parties to employment relationship to deal with each other in good faith", anchor: "DLM58328" },
+    "Employers and employees must deal with each other in good faith, and not mislead or deceive each other; the duty is wider than trust and confidence, and requires them to be active and constructive in maintaining a productive relationship."),
+  eraEmployee: sec({ act: "era", section: "6", heading: "Meaning of employee", anchor: "DLM58619" },
+    "An employee is a person employed to do work for hire or reward under a contract of service, not a \"specified contractor\". A specified contractor meets every gateway criterion: a written agreement saying they're a contractor; free to work for others; not required to work set times (or free to subcontract); not cut off for declining extra work; and a reasonable chance to get advice first. Otherwise the court decides the real nature of the relationship, and a label in the contract doesn't decide it."),
+  eraAgreementCopy: sec({ act: "era", section: "64", heading: "Employer must retain copy of individual employment agreement or individual terms and conditions of employment", anchor: "DLM59155" },
+    "The employer must keep a signed copy of each employee's individual employment agreement (or the intended agreement it gave them)."),
+  eraAgreementForm: sec({ act: "era", section: "65", heading: "Form and content of individual employment agreement", anchor: "DLM59157" },
+    "An individual employment agreement must be in writing and include the parties' names, a description of the work, where it's done, the agreed hours (or an indication of them), the wage or salary, a plain explanation of how to resolve employment problems including the 90-day limit for raising a personal grievance (12 months for sexual harassment)."),
+  eraTrial: sec({ act: "era", section: "67A", heading: "Employment agreement may contain provision for trial period for 90 days or less", anchor: "DLM1867204" },
+    "A written employment agreement with a new employee (not previously employed by that employer) may include a trial period of up to 90 days, during which the employer may dismiss them without the employee being able to bring a grievance for unjustified dismissal."),
+  eraTrialEffect: sec({ act: "era", section: "67B", heading: "Effect of trial provision under section 67A", anchor: "DLM1867208" },
+    "If the employer gives notice of dismissal before the trial period ends, the employee can't bring a personal grievance for unjustified dismissal, but can still bring other grievances (such as discrimination or harassment)."),
+  eraBreaks: sec({ act: "era", section: "69ZD", heading: "Employee’s entitlement to, and employer’s duty to provide, rest breaks and meal breaks", anchor: "DLM1940671" },
+    "Employees are entitled to rest and meal breaks: for 2 to 4 hours' work, one paid 10-minute rest break; for over 4 to 6 hours, a paid 10-minute rest break and a 30-minute meal break; and more for longer periods."),
+  eraGrievanceMeaning: sec({ act: "era", section: "103", heading: "Personal grievance", anchor: "DLM60322" },
+    "A personal grievance is a claim that the employee was unjustifiably dismissed, disadvantaged by an unjustifiable action, discriminated against, or harassed, among other grounds."),
+  eraJustification: sec({ act: "era", section: "103A", heading: "Test of justification", anchor: "DLM60327" },
+    "Whether a dismissal was justified is judged objectively: was it what a fair and reasonable employer could have done in all the circumstances? The Authority or court considers whether the employer investigated, raised its concerns, gave a real chance to respond and genuinely considered the response, and whether the employee obstructed that; defects in process don't make a dismissal unjustified if they didn't result in unfair treatment."),
+  eraHighEarners: sec({ act: "era", section: "113A", heading: "Employee whose annual remuneration meets or exceeds specified threshold may not pursue personal grievance for unjustified dismissal or unjustified disadvantage", anchor: "LMS1575932" },
+    "An employee whose annual remuneration meets or exceeds the threshold can't bring a personal grievance for unjustified dismissal, though other grievances remain."),
+  eraThreshold: sec({ act: "era", section: "113B", heading: "Specified remuneration threshold", anchor: "LMS1576386" },
+    "The threshold is $200,000, adjusted upward each year in line with average ordinary weekly earnings."),
+  eraRemedies: sec({ act: "era", section: "123", heading: "Remedies", anchor: "DLM60364" },
+    "For a personal grievance, the remedies include reinstatement, reimbursement of lost wages, and compensation for humiliation, loss of dignity and injury to feelings."),
+  eraSeriousMisconduct: sec({ act: "era", section: "123B", heading: "Remedies not available if contributing behaviour by employee amounts to serious misconduct", anchor: "LMS1574733" },
+    "No remedy at all is available if the employee's own action contributed to the situation and amounted to serious misconduct."),
+  eraContribution: sec({ act: "era", section: "124", heading: "Available remedies reduced if contributing behaviour by employee", anchor: "DLM60367" },
+    "Remedies are reduced, by up to 100%, to the extent the employee's own actions contributed to the situation."),
+  wagesNoDeductions: sec({ act: "wages", section: "4", heading: "No deductions from wages except in accordance with Act", anchor: "DLM74832" },
+    "When wages are payable, the employer must pay the entire amount without deduction, except as the Act allows."),
+  wagesConsent: sec({ act: "wages", section: "5", heading: "Deductions with worker’s consent", anchor: "DLM74833" },
+    "An employer may deduct from wages for a lawful purpose only with the worker's written consent or request, and must consult the worker before making a specific deduction under a general deductions clause."),
+  minwagePay: sec({ act: "minwage", section: "6", heading: "Payment of minimum wages", anchor: "DLM74418" },
+    "Every worker covered by a prescribed minimum rate is entitled to be paid at least that rate, whatever any agreement says."),
+  holAnnual: sec({ act: "holidays", section: "16", heading: "Entitlement to annual holidays", anchor: "DLM236874" },
+    "After each completed 12 months of continuous employment, an employee is entitled to at least 4 weeks' paid annual holidays."),
+  holSick: sec({ act: "holidays", section: "63", heading: "Entitlement to sick leave and bereavement leave", anchor: "DLM237158" },
+    "An employee becomes entitled to sick leave and bereavement leave after 6 months' current continuous employment (or 6 months of regular work)."),
+  leaveCommencement: sec({ act: "leave", section: "2", heading: "Commencement", anchor: "LMS737990", inForce: "6 August 2028" },
+    "The Employment Leave Act 2026, which replaces the Holidays Act 2003 with a new system for earning, taking and paying leave, comes into force on 6 August 2028."),
+
+  /* ───────────── Part 8 · health, safety and ACC ───────────── */
+  hswaPcbu: sec({ act: "hswa", section: "17", heading: "Meaning of PCBU", anchor: "DLM5976849" },
+    "A PCBU is a person conducting a business or undertaking, alone or with others, for profit or not; it doesn't include a worker or officer as such, a volunteer association, or a home occupier employing someone for residential work."),
+  hswaPracticable: sec({ act: "hswa", section: "22", heading: "Meaning of reasonably practicable", anchor: "DLM5976866" },
+    "Reasonably practicable means what's reasonably able to be done, weighing the likelihood of the risk, the harm it could cause, what is known about it and ways to control it, their availability, and only then the cost."),
+  hswaNotifiableInjury: sec({ act: "hswa", section: "23", heading: "Meaning of notifiable injury or illness", anchor: "DLM5976868" },
+    "A notifiable injury includes one needing immediate treatment (not first aid) for an amputation, serious head or eye injury, serious burn, degloving, spinal injury, loss of a bodily function or serious lacerations; or one needing admission to hospital for immediate treatment; or medical treatment within 48 hours of exposure to a substance."),
+  hswaNotifiableIncident: sec({ act: "hswa", section: "24", heading: "Meaning of notifiable incident", anchor: "DLM5976877" },
+    "A notifiable incident is an unplanned or uncontrolled incident that exposes someone to a serious risk from, for example, a spill or leak of a substance, an explosion or fire, an escape of gas or steam, an electric shock, or something falling from a height."),
+  hswaNotifiableEvent: sec({ act: "hswa", section: "25", heading: "Meaning of notifiable event", anchor: "DLM5976880" },
+    "A notifiable event is a death, a notifiable injury or illness, or a notifiable incident, arising from work."),
+  hswaPrimary: sec({ act: "hswa", section: "36", heading: "Primary duty of care", anchor: "DLM5976895" },
+    "A PCBU must ensure, so far as is reasonably practicable, the health and safety of its workers while at work, and that other people (such as customers) aren't put at risk from its work."),
+  hswaWorkers: sec({ act: "hswa", section: "45", heading: "Duties of workers", anchor: "DLM5976914" },
+    "A worker must take reasonable care for their own health and safety and others', follow reasonable instructions, and cooperate with reasonable health and safety policies."),
+  hswaOthers: sec({ act: "hswa", section: "46", heading: "Duties of other persons at workplace", anchor: "DLM5976915" },
+    "Anyone at a workplace, such as a customer, must take reasonable care for their own and others' health and safety and follow the PCBU's reasonable instructions."),
+  hswaReckless: sec({ act: "hswa", section: "47", heading: "Offence of reckless conduct in respect of duty", anchor: "DLM5976917" },
+    "Recklessly exposing someone to a risk of death or serious injury, without reasonable excuse, is the most serious offence: up to 5 years' imprisonment or a $600,000 fine for a PCBU or officer who is an individual, and up to $3 million for a company."),
+  hswaExposes: sec({ act: "hswa", section: "48", heading: "Offence of failing to comply with duty that exposes individual to risk of death or serious injury or serious illness", anchor: "DLM5976918" },
+    "Failing to comply with a duty in a way that exposes someone to a risk of death or serious injury or illness: up to $300,000 for an individual PCBU or officer, and up to $1.5 million for a company."),
+  hswaFails: sec({ act: "hswa", section: "49", heading: "Offence of failing to comply with duty", anchor: "DLM5976919" },
+    "Failing to comply with a duty: up to $100,000 for an individual PCBU or officer, and up to $500,000 for a company."),
+  hswaPreserve: sec({ act: "hswa", section: "55", heading: "Duty to preserve sites", anchor: "DLM6544142" },
+    "After a notifiable event, the PCBU must make sure the site isn't disturbed until an inspector arrives or allows it, except to help an injured person, remove a body, or make the site safe."),
+  hswaNotify: sec({ act: "hswa", section: "56", heading: "Duty to notify notifiable event", anchor: "DLM6544144" },
+    "A PCBU must notify the regulator (WorkSafe) of a notifiable event as soon as possible after becoming aware of it, by the fastest possible means."),
+  hswaRecords: sec({ act: "hswa", section: "57", heading: "Requirement to keep records", anchor: "DLM6544145" },
+    "A PCBU must keep a record of each notifiable event for at least 5 years from when it was notified."),
+  hswaAmendStart: sec({ act: "hswaAmend", section: "2", heading: "Commencement", anchor: "LMS1628028", inForce: "1 April 2027" },
+    "The Health and Safety at Work Amendment Act 2026, which refocuses the Act on critical risks and changes officers' duties and the definitions of notifiable injuries, comes into force on 1 April 2027."),
+  hswaAmendOfficers: sec({ act: "hswaAmend", section: "22", heading: "Section 44 amended (Duty of officers)", anchor: "LMS1571625", inForce: "1 April 2027" },
+    "From 1 April 2027, an officer who also works in the business owes the officer's duty only in their role as an officer, and due diligence is defined as a fixed list of reasonable steps: understanding the operations and their risks, making sure the business has and uses resources and processes to manage risks and respond to incidents, and verifying them."),
+  accExemplary: sec({ act: "acc", section: "319", heading: "Exemplary damages", anchor: "DLM103476" },
+    "Although claims for compensation for personal injury are barred, a person can still sue for exemplary (punitive) damages for outrageous conduct that caused a covered injury."),
+
   /* ───────────── cases ───────────── */
   salomon: { kind: "case", title: "Salomon v A Salomon & Co Ltd [1896] UKHL 1, [1897] AC 22 (House of Lords)", url: "https://www.bailii.org/uk/cases/UKHL/1896/1.html", robots: false,
     says: "A company properly formed is a separate person from its shareholders, even when one person holds almost every share: Mr Salomon wasn't personally liable for the company's debts, and his secured loan to it ranked ahead of its unsecured creditors." },
@@ -310,6 +390,9 @@ export const LAW_SOURCES = {
     says: "The approach to interpreting a contract is objective: the aim is the meaning the document would convey to a reasonable person with all the background knowledge reasonably available to the parties when they made it. The contract as a whole and relevant background inform the meaning." },
   hadley: { kind: "case", title: "Hadley v Baxendale [1854] EWHC J70 (Court of Exchequer)", url: "https://www.bailii.org/ew/cases/EWHC/Exch/1854/J70.html", robots: false,
     says: "Damages for breach of contract cover loss that arises naturally from the breach, or that both parties would reasonably have contemplated when they made the contract as a probable result of it. A mill's lost profits while a shaft was delayed were too remote, because the carrier wasn't told the mill was stopped. Persuasive in New Zealand and still applied." },
+
+  uber: { kind: "case", title: "Rasier Operations BV v E Tū Inc [2025] NZSC 162 (Supreme Court of New Zealand; Uber drivers)", url: "https://www.courtsofnz.govt.nz/assets/cases/2025/MR-2025-NZSC-162.pdf", check: "Uber drivers are employees in terms of section 6",
+    says: "Four Uber drivers were Uber's employees while logged into the app. Uber engaged them to deliver its transport service, not just a platform, and controlled how they worked, whatever the contracts called them. Decided under the law before the 2026 gateway test, which can't apply to earlier periods." },
 
   /* ───────────── guidance ───────────── */
   courtsPrecedent: { kind: "guidance", title: "Courts of New Zealand, \"Structure of the court system\"", url: "https://www.courtsofnz.govt.nz/about-the-judiciary/structure-of-the-court-system", check: "rule of precedent",
@@ -336,6 +419,14 @@ export const LAW_SOURCES = {
     says: "The Fair Trading Act bans misleading conduct, including wrong prices, fake discounts, hidden costs and unsubstantiated claims. It doesn't matter whether the business meant to mislead, and fine print can't correct a misleading overall impression." },
   ftaBill: { kind: "bill", title: "Fair Trading Amendment Bill (Government Bill 299-2), as reported from the Finance and Expenditure Committee", url: "https://www.legislation.govt.nz/bill/government/2026/299/en/latest/", check: "Fair Trading Amendment Bill",
     says: "Would raise the maximum fine for most Fair Trading Act offences, for a company, from $600,000 to the greatest of $5 million, 3 times the gain made or loss avoided, or the value of the transaction ($1 million for an individual), and add a civil penalty regime. The select committee has recommended it be passed; it isn't law yet." },
+  contractorGuide: { kind: "guidance", title: "Employment New Zealand, \"Employee or contractor?\"", url: "https://www.employment.govt.nz/starting-employment/types-of-worker/employee-or-contractor", check: "gateway test",
+    says: "First apply the gateway test: a worker who meets all its criteria is a contractor. If they don't, the common law test looks at the real nature of the relationship: intention, control, integration and economic reality. The gateway test applies from 21 February 2026 and isn't retrospective." },
+  eraChangesGuide: { kind: "guidance", title: "Employment New Zealand, \"Employment Relations Act changes take effect today\"", url: "https://www.employment.govt.nz/news-and-updates/employment-relations-act-changes-take-effect-today", check: "gateway test",
+    says: "From 21 February 2026: the gateway test for contractors; no unjustified dismissal grievance for employees earning $200,000 or more under new agreements (existing agreements get 12 months); and changes to remedies where the employee contributed." },
+  restraintGuide: { kind: "guidance", title: "Employment New Zealand, \"Restraint of trade\"", url: "https://www.employment.govt.nz/starting-employment/employment-agreements/restraint-of-trade", check: "should be reasonable",
+    says: "A restraint of trade can be enforced only if it's in the employment agreement and reasonable, usually limited to an area and a period after the job ends, to protect commercially sensitive information. Employees must keep confidential information private, during and after employment, even without a clause." },
+  leaveGuide: { kind: "guidance", title: "Employment New Zealand, \"Employment Leave Act 2026\"", url: "https://www.employment.govt.nz/news-and-updates/employment-leave-act-2026", check: "6 August 2028",
+    says: "The Employment Leave Act 2026 will replace the Holidays Act on 6 August 2028. Until then, employers must follow the Holidays Act, and can't switch to the new law early." },
 } satisfies Record<string, LawSource>;
 
 export type LawSourceId = keyof typeof LAW_SOURCES;

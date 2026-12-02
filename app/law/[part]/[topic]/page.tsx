@@ -34,6 +34,9 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   contract: { what: "The elements of a binding contract: untick one to see what goes wrong, and the law that says so.", terms: ["offer", "acceptance", "consideration", "deed"] },
   cancel: { what: "Whether a breach, a misrepresentation or a refusal to perform lets you cancel the contract, under the Contract and Commercial Law Act's test.", terms: ["cancellation", "misrepresentation", "damages"] },
   cga: { what: "What a customer can claim under the Consumer Guarantees Act, by who bought it and what went wrong.", terms: ["consumer-guarantee", "contract-out"] },
+  worker: { what: "Whether a worker is a specified contractor under the 2026 gateway test, or the real nature of the relationship decides.", terms: ["employee", "specified-contractor"] },
+  dismissal: { what: "How exposed a dismissal is to an unjustified dismissal claim: the fair process steps, trial periods and the $200,000 threshold.", terms: ["unjustified-dismissal", "trial-period", "serious-misconduct"] },
+  notifiable: { what: "Which events at the café must be reported to WorkSafe, and what to do after one.", terms: ["notifiable-event", "pcbu"] },
 };
 
 export default function Page({ params }: PageProps<"/law/[part]/[topic]">) {

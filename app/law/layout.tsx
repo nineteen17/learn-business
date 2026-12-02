@@ -11,6 +11,8 @@ const LINKS = [
   { href: "/law/contracts", label: "4 · Contracts" },
   { href: "/law/contract-problems", label: "5 · Remedies" },
   { href: "/law/consumer", label: "6 · Consumer" },
+  { href: "/law/employment", label: "7 · Employment" },
+  { href: "/law/health-safety", label: "8 · Safety" },
   { href: "/law/study", label: "Study" },
   { href: "/law/glossary", label: "Glossary" },
 ];

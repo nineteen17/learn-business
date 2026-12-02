@@ -3,19 +3,21 @@
  * Phases 1–3 build Parts 1–6; Parts 7–13 are listed as on the way.
  * Parts 1–12 apply to every business; Part 13 (🏢) is the law only large and listed companies need.
  */
-import { LAW_SOURCES, type LawSourceId } from "./sources";
+import { LAW_SOURCES, type LawSource, type LawSourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
 import { TOPICS_2 } from "./topics2";
 import { TOPICS_3 } from "./topics3";
 import { TOPICS_4 } from "./topics4";
 import { TOPICS_5 } from "./topics5";
 import { TOPICS_6 } from "./topics6";
+import { TOPICS_7 } from "./topics7";
+import { TOPICS_8 } from "./topics8";
 
 export type Badge = "plain" | "facts" | "review";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
   plain: { icon: "🟢", label: "The Act says it plainly", means: "The rule is in the words of an Act or regulation. The section is cited and linked.", cls: "bg-emerald-50 text-emerald-900 ring-emerald-200" },
   facts: { icon: "🟡", label: "Depends on the facts", means: "The law sets a test, and how it applies depends on the facts and on what courts have decided. The leading case or official guidance is cited.", cls: "bg-amber-50 text-amber-900 ring-amber-200" },
-  review: { icon: "🔴", label: "Under review", means: "A bill is before Parliament or a change has been announced. What applies until then is set out, and the bill or announcement is linked.", cls: "bg-rose-50 text-rose-900 ring-rose-200" },
+  review: { icon: "🔴", label: "Under review", means: "A bill is before Parliament, or a new Act has passed but isn't in force yet. What applies until then is set out, and the bill or Act is linked.", cls: "bg-rose-50 text-rose-900 ring-rose-200" },
 };
 
 /** Parts 1–12 are for every business; 13 only for large and listed companies */
@@ -32,7 +34,7 @@ export interface Claim {
   sources: LawSourceId[];
 }
 
-export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga";
+export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga" | "worker" | "dismissal" | "notifiable";
 
 export interface Topic {
   slug: string;
@@ -70,12 +72,12 @@ export const PARTS: Part[] = [
   { n: 4, slug: "contracts", group: "all", title: "Contracts: making them", icon: "✍️", blurb: "What makes a contract; offer and acceptance; consideration, intention and deeds; minors, companies and the contracts that must be in writing; and electronic contracts and signatures.", topics: TOPICS_4 },
   { n: 5, slug: "contract-problems", group: "all", title: "Contracts: terms, problems and remedies", icon: "🧩", blurb: "How contracts are read; misrepresentation and mistake; when you can cancel; damages and other remedies; unfair contract terms; and third parties.", topics: TOPICS_5 },
   { n: 6, slug: "consumer", group: "all", title: "Consumer law", icon: "🛒", blurb: "Misleading conduct; unsubstantiated claims, pricing and unconscionable conduct; consumer guarantees; contracting out between businesses; food law; and the Commerce Commission's enforcement.", topics: TOPICS_6 },
+  { n: 7, slug: "employment", group: "all", title: "Employment law", icon: "🧑‍🍳", blurb: "Employee or contractor and the 2026 gateway test; employment agreements and trial periods; good faith; wages, deductions and breaks; holidays and the Employment Leave Act; dismissal and personal grievances; and restraints.", topics: TOPICS_7 },
+  { n: 8, slug: "health-safety", group: "all", title: "Health, safety and accidents", icon: "🦺", blurb: "The PCBU's duty and what's reasonably practicable; officers' due diligence; notifiable events; ACC and the bar on suing; and offences, penalties and the 2027 reform.", topics: TOPICS_8 },
 ];
 
 /** the Parts still to come (docs/LAW.md), shown on the course home */
 export const LATER_PARTS: { n: number; title: string; icon: string; group: Group; blurb: string }[] = [
-  { n: 7, group: "all", title: "Employment law", icon: "🧑‍🍳", blurb: "Employee or contractor, employment agreements, good faith, trial periods, wages, holidays, personal grievances and restraints." },
-  { n: 8, group: "all", title: "Health, safety and accidents", icon: "🦺", blurb: "The PCBU's duty, officers' due diligence, notifiable events, ACC and penalties." },
   { n: 9, group: "all", title: "Torts: civil wrongs", icon: "⚠️", blurb: "Negligence, negligent advice, occupiers, nuisance, defamation and online reviews, and vicarious liability." },
   { n: 10, group: "all", title: "Leases, property and security", icon: "🔑", blurb: "Commercial leases, personal property securities, retention of title and guarantees." },
   { n: 11, group: "all", title: "Intellectual property, competition and privacy", icon: "™️", blurb: "Trade marks, copyright, the Commerce Act, and the Privacy Act." },
@@ -92,12 +94,12 @@ export function topicBadges(t: Topic): Badge[] {
   return (["plain", "facts", "review"] as Badge[]).filter((b) => t.claims.some((c) => c.badge === b));
 }
 
-/** the badge rule: 🟢 cites an Act; 🟡 a case or official guidance; 🔴 a bill or announcement */
+/** the badge rule: 🟢 cites an Act in force; 🟡 a case or official guidance; 🔴 a bill, or an Act not yet in force */
 export function claimProblems(c: Claim): string | null {
   if (!c.sources.length) return "no source";
   const kinds = c.sources.map((s) => LAW_SOURCES[s].kind);
-  if (c.badge === "plain" && !kinds.includes("act")) return "says the Act is plain, but cites no section";
+  if (c.badge === "plain" && !c.sources.some((s) => LAW_SOURCES[s].kind === "act" && !(LAW_SOURCES[s] as LawSource).ref?.inForce)) return "says the Act is plain, but cites no section in force";
   if (c.badge === "facts" && !kinds.some((k) => k === "case" || k === "guidance")) return "depends on the facts, but cites no case or guidance";
-  if (c.badge === "review" && !kinds.includes("bill")) return "under review, but cites no bill or announcement";
+  if (c.badge === "review" && !kinds.includes("bill") && !c.sources.some((s) => (LAW_SOURCES[s] as LawSource).ref?.inForce)) return "under review, but cites no bill or Act not yet in force";
   return null;
 }

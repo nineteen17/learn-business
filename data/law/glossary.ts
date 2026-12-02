@@ -7,7 +7,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type LawCategory = "system" | "structures" | "directors" | "contracts" | "remedies" | "consumer";
+export type LawCategory = "system" | "structures" | "directors" | "contracts" | "remedies" | "consumer" | "employment" | "safety";
 
 export interface LawTerm extends TermEntry {
   category: LawCategory;
@@ -19,6 +19,8 @@ const D = (p: string) => `/law/directors/${p}`;
 const C = (p: string) => `/law/contracts/${p}`;
 const R = (p: string) => `/law/contract-problems/${p}`;
 const K = (p: string) => `/law/consumer/${p}`;
+const E = (p: string) => `/law/employment/${p}`;
+const H = (p: string) => `/law/health-safety/${p}`;
 
 export const LAW_GLOSSARY: LawTerm[] = [
   /* ───── Part 1 ───── */
@@ -267,6 +269,67 @@ export const LAW_GLOSSARY: LawTerm[] = [
     short: "A food business's registered plan for identifying and controlling food safety hazards, under the Food Act 2014.",
     body: "Required for higher-risk sectors, including food service (Schedule 1). Most cafés use MPI's template and register with their council.",
     example: "Kōwhai's plan: daily fridge temperatures, cooking checks, allergen records and cleaning schedules." },
+  /* ───── Part 7 ───── */
+  { key: "employee", term: "Employee", category: "employment", level: "essential", part: 7, href: E("employee-or-contractor"),
+    short: "A person employed to do work for hire or reward under a contract of service.",
+    body: "Employment Relations Act 2000, s 6. Employees get the minimum wage, holidays, leave, rest breaks and personal grievances; contractors don't. If the gateway test isn't met, the real nature of the relationship decides, not the label.",
+    example: "Mia, Kōwhai's full-time barista, and Leo, its casual kitchen hand, are both employees.",
+    mistake: "Treating someone as a contractor because the agreement calls them one, while setting their shifts and directing their work." },
+  { key: "specified-contractor", term: "Specified contractor", category: "employment", level: "working", part: 7, href: E("employee-or-contractor"),
+    short: "A worker who meets every criterion of the gateway test, and so is not an employee (from 21 February 2026).",
+    body: "The criteria: a written agreement saying they're a contractor; free to work for others; no set times (or can subcontract); can't be cut off for declining extra work; and a reasonable chance to get advice (Employment Relations Act 2000, s 6).",
+    example: "Tama, who bakes cakes for four cafés from their own kitchen, on their own schedule." },
+  { key: "employment-agreement", term: "Employment agreement", category: "employment", level: "essential", part: 7, href: E("employment-agreements"),
+    short: "The written agreement setting out an employee's terms: the work, place, hours, pay and how problems are resolved.",
+    body: "Every individual agreement must be in writing with the minimum content in the Employment Relations Act 2000, s 65, and the employer must keep a signed copy (s 64).",
+    example: "Leo's agreement: casual kitchen hand at Kōwhai, rostered weekly, $24.50 an hour, with a 90-day trial.",
+    mistake: "Letting an employee start before the agreement is signed, which also invalidates any trial clause." },
+  { key: "trial-period", term: "Trial period", category: "employment", level: "working", part: 7, href: E("employment-agreements"),
+    short: "A written clause letting an employer dismiss a new employee within the first 90 days without an unjustified dismissal claim.",
+    body: "Only for someone not employed by that employer before, agreed in writing before they start, with notice given within the period (Employment Relations Act 2000, ss 67A–67B). Other grievances, such as discrimination, remain.",
+    example: "Leo signs his agreement, including a 90-day trial, on the Friday before his first Monday shift." },
+  { key: "good-faith", term: "Good faith", category: "employment", level: "essential", part: 7, href: E("good-faith"),
+    short: "The duty on employers and employees to deal honestly, openly and constructively with each other.",
+    body: "Employment Relations Act 2000, s 4: no misleading or deceiving, and an active, constructive, responsive and communicative relationship. It's central to restructures, discipline and bargaining.",
+    example: "Aroha tells Mia she's thinking of closing on Mondays, shares the sales figures, and asks for her views before deciding.",
+    mistake: "Deciding first and consulting afterwards." },
+  { key: "wage-deduction", term: "Deduction from wages", category: "employment", level: "working", part: 7, href: E("pay-breaks"),
+    short: "Money an employer takes out of an employee's pay.",
+    body: "Allowed only as the Wages Protection Act 1983 permits: for a lawful purpose, with written consent or request, and after consulting the worker for a specific deduction under a general clause. Tax and KiwiSaver deductions are required by law.",
+    example: "Kōwhai must consult Leo before deducting a $20 till shortfall, even though his agreement has a general deductions clause." },
+  { key: "unjustified-dismissal", term: "Unjustified dismissal", category: "employment", level: "essential", part: 7, href: E("dismissal"),
+    short: "A dismissal that isn't what a fair and reasonable employer could have done, in its reason or its process.",
+    body: "Judged under the Employment Relations Act 2000, s 103A: did the employer investigate, raise its concerns, give a reasonable chance to respond, and genuinely consider the response? It's the most common personal grievance.",
+    example: "Sacking Leo by text over missing cash, without investigating or hearing his side.",
+    mistake: "Thinking a good reason is enough: a dismissal with a good reason but an unfair process can still be unjustified." },
+  { key: "serious-misconduct", term: "Serious misconduct", category: "employment", level: "working", part: 7, href: E("dismissal"),
+    short: "Conduct so serious it destroys the employer's trust, such as theft, violence or serious dishonesty, which can justify dismissal without warning.",
+    body: "A fair process is still needed. Since 21 February 2026, if an employee's contributing behaviour amounts to serious misconduct, no remedy is available for their grievance (Employment Relations Act 2000, s 123B).",
+    example: "A barista caught on camera taking cash from the till." },
+  { key: "restraint", term: "Restraint of trade (employment)", category: "employment", level: "working", part: 7, href: E("restraints-confidentiality"),
+    short: "A clause limiting what an employee may do after leaving: not competing, or not approaching clients or staff.",
+    body: "Enforceable only if it protects a legitimate interest and is reasonable in area, time and activity. For a seller's restraint when a business is sold, see [[finance:restraint-of-trade]].",
+    example: "No café within 1 km of Kōwhai for 6 months after leaving." },
+
+  /* ───── Part 8 ───── */
+  { key: "pcbu", term: "PCBU", category: "safety", level: "essential", part: 8, href: H("pcbu-duty"),
+    short: "A person conducting a business or undertaking: the business that owes the main health and safety duty.",
+    body: "Health and Safety at Work Act 2015, s 17. It's the business itself (a sole trader, partnership or company), whether or not it makes a profit; its workers and officers aren't PCBUs just by working in it.",
+    example: "Kōwhai Café Ltd is the PCBU; Mia, Leo, Aroha and Ben aren't.",
+    mistake: "Thinking the duty belongs to the manager personally rather than the business (the manager has worker's and officer's duties of their own)." },
+  { key: "reasonably-practicable", term: "Reasonably practicable", category: "safety", level: "essential", part: 8, href: H("pcbu-duty"),
+    short: "The standard for a PCBU's duty: what's reasonably able to be done, weighing risk, harm, knowledge, available controls and, last, cost.",
+    body: "Health and Safety at Work Act 2015, s 22. Cost justifies not acting only if it's grossly disproportionate to the risk.",
+    example: "A guard on the slicer is cheap and prevents serious cuts, so it's reasonably practicable.",
+    mistake: "Treating any cost as a reason not to act." },
+  { key: "notifiable-event", term: "Notifiable event", category: "safety", level: "working", part: 8, href: H("notifiable-events"),
+    short: "A work-related death, notifiable injury or illness, or notifiable incident, which must be reported to WorkSafe.",
+    body: "Health and Safety at Work Act 2015, ss 23–25. The PCBU must notify as soon as possible, preserve the site, and keep a record for 5 years (ss 55–57).",
+    example: "A serious steam burn needing emergency treatment, or a gas leak that clears the café." },
+  { key: "exemplary-damages", term: "Exemplary damages", category: "safety", level: "working", part: 8, href: H("acc"),
+    short: "Damages to punish outrageous conduct, rather than to compensate.",
+    body: "The only damages that can still be sued for over a personal injury ACC covers (Accident Compensation Act 2001, s 319). Rare.",
+    example: "A business that ignored repeated warnings about a dangerous floor, and someone was badly hurt." },
 ];
 
 export const LAW_TERM_MAP = Object.fromEntries(LAW_GLOSSARY.map((e) => [e.key, e])) as Record<string, LawTerm>;

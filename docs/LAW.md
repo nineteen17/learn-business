@@ -1,6 +1,6 @@
 # Plan: ⚖️ Business law (course 5)
 
-Status: **phase 3 of 6 built** 2026-12-02 (the framework and Parts 1–6). Parts 7–13 are on the way.
+Status: **phase 4 of 6 built** 2026-12-03 (the framework and Parts 1–8). Parts 9–13 are on the way.
 
 ## Why
 
@@ -32,7 +32,7 @@ The aim is **the commercial law papers of a business degree**, taught through on
 3. **A certainty badge on every topic** (tested like the other courses' badges):
    - 🟢 **The Act says it plainly**: the rule is in the words of an Act or regulation. Cites the section.
    - 🟡 **Depends on the facts or on case law**: the Act sets a test (reasonable, fair, in good faith) and courts decide how it applies. Cites the section and the leading case.
-   - 🔴 **Under review**: a bill is before Parliament or a change has been announced. Cites the bill or announcement, and says what applies until it changes.
+   - 🔴 **Under review**: a bill is before Parliament, or a new Act has passed but isn't in force yet. Cites the bill, or the Act's section with the date it starts (`inForce` on the source), and says what applies until it changes.
 
    Every topic also has a **"When to get a lawyer"** box, and the course says clearly that it is general information, not legal advice.
 4. **Kōwhai plus real NZ cases.** Kōwhai's own situations come first: its company and constitution, the Harbour Bank loan and guarantees, the premises lease, Mia and Leo's employment agreements, the dividend and solvency certificate, the year-3 second site. Leading NZ decisions are summarised where they set the rule (for example *Lee v Lee's Air Farming* on separate legal personality, and the Supreme Court's director-liability decisions in *Debut Homes* and *Mainzeal*). Every case is checked against the judgment before it's cited. Assumed facts are labelled.
@@ -255,12 +255,21 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - Sites that refuse automated requests, respected and not used as checked sources: the Commerce Commission (403), MBIE's main site and MPI (bot-check pages). Consumer law guidance comes from MBIE's consumerprotection.govt.nz, which can be checked.
 - The deck: 53 terms, 22 drills.
 
+## Built in phase 4 (2026-12-03)
+
+- **Part 7 · Employment law** (7 topics, `data/law/topics7.ts`): employee or contractor, with the 2026 gateway test (ERA s 6, in force 21 February 2026), the real-nature test and the Supreme Court's Uber decision (Rasier Operations BV v E Tū [2025] NZSC 162, read from the Court's press summary), and an **"Employee or contractor?" tool**; employment agreements and trial periods (ss 64, 65, 67A, 67B); good faith (s 4); wages, deductions and breaks (Minimum Wage Act s 6, Wages Protection Act ss 4–5, ERA s 69ZD); holidays and leave (Holidays Act ss 16, 63); personal grievances and dismissal (ss 103, 103A, the $200,000 high-earner threshold in ss 113A–113B, remedies in ss 123, 123B, 124), with a **"Was the dismissal fair?" tool**; restraints and confidential information.
+- **Part 8 · Health, safety and accidents** (5 topics, `data/law/topics8.ts`): the PCBU's duty (HSWA ss 17, 22, 36, 45, 46); officers' due diligence (ss 18, 44); notifiable events (ss 23–25, 55–57), with an **"Is it notifiable?" tool**; ACC and the bar on suing (Accident Compensation Act ss 317, 319); offences and penalties (ss 47–49).
+- **🔴 for an Act that has passed but isn't in force.** Two Acts passed in 2026 start later: the Employment Leave Act 2026 (replaces the Holidays Act on 6 August 2028) and the Health and Safety at Work Amendment Act 2026 (in force 1 April 2027; officers' due diligence, critical risks, notifiable injury examples, codes of practice as a safe harbour). A source can now carry `inForce`: it's shown as "not in force until …", it can support a 🔴 claim, and it can't support a 🟢 one. The badge test enforces both.
+- ACTS adds the Wages Protection Act 1983, the Employment Leave Act 2026 and the Health and Safety at Work Amendment Act 2026. The tools' rules are in `data/law/work.ts`, and tested.
+- WorkSafe's site returns a bot-check page, so it isn't used as a checked source; penalties cite the Act's maximums rather than the sentencing-band cases. Employment guidance comes from employment.govt.nz, which can be checked.
+- The deck: 66 terms, 27 drills.
+
 ## Build phases
 
 1. **Framework, plus Parts 1–2** ✅ Built: the course pages, the certainty badges and their test, the link rule and its test, the `law-links` checker, the study deck; the legal system and business structures.
 2. **Parts 3–4**: directors' duties; making contracts. ✅ Built.
 3. **Parts 5–6**: contract problems and remedies; consumer law. ✅ Built.
-4. **Parts 7–8**: employment; health, safety and ACC.
+4. **Parts 7–8**: employment; health, safety and ACC. ✅ Built.
 5. **Parts 9–10**: torts; leases, property and security.
 6. **Parts 11–13**: intellectual property, competition and privacy; insolvency and disputes; companies and markets law.
 

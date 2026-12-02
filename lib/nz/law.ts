@@ -40,6 +40,9 @@ export const ACTS = {
   fta: { name: "Fair Trading Act 1986", year: 1986, no: 121, versionAsAt: "1 July 2026" },
   cga: { name: "Consumer Guarantees Act 1993", year: 1993, no: 91, versionAsAt: "24 January 2026" },
   food: { name: "Food Act 2014", year: 2014, no: 32, versionAsAt: "10 July 2026" },
+  wages: { name: "Wages Protection Act 1983", year: 1983, no: 143, versionAsAt: "27 November 2025" },
+  leave: { name: "Employment Leave Act 2026", year: 2026, no: 48, versionAsAt: "6 August 2026" },
+  hswaAmend: { name: "Health and Safety at Work Amendment Act 2026", year: 2026, no: 38, versionAsAt: "8 July 2026" },
   // secondary legislation (an Order in Council): numbered in clauses, and never amended, so its only version is "as made"
   fso: { name: "Tax Administration (Financial Statements) Order 2014", year: 2014, no: 69, versionAsAt: "as made", kind: "regulation" },
 } as const;

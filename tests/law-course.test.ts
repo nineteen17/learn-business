@@ -8,6 +8,7 @@ import { LIMITS, deadline, forum } from "@/data/law/system";
 import { DIVIDEND, LIABILITY, solvencyAfter } from "@/data/law/directors";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { FAULTS, PROBLEMS, canCancel, cgaClaim } from "@/data/law/remedies";
+import { EVENTS, GATEWAY, STEPS, dismissalCheck, notifySteps, workerStatus, type Gateway } from "@/data/law/work";
 import { ACTS } from "@/lib/nz/law";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
@@ -127,6 +128,26 @@ describe("law: the rules as functions", () => {
     for (const p of PROBLEMS) for (const essential of [true, false]) for (const substantial of [true, false]) for (const affirmed of [true, false])
       for (const id of canCancel({ problem: p.k, essential, substantial, affirmed }).sources) expect(LAW_SOURCES[id]).toBeDefined();
   });
+  it("employee or contractor? the gateway needs every criterion", () => {
+    const all = Object.fromEntries(GATEWAY.map((c) => [c.k, true])) as Gateway;
+    expect(workerStatus(all).contractor).toBe(true);
+    for (const c of GATEWAY) {
+      const r = workerStatus({ ...all, [c.k]: false });
+      expect(r.contractor).toBeNull();
+      expect(r.sources).toContain("uber");
+    }
+  });
+  it("was the dismissal fair? trial and threshold bar the claim; missing steps raise the risk", () => {
+    const steps = Object.fromEntries(STEPS.map((s) => [s.k, true])) as Parameters<typeof dismissalCheck>[0]["steps"];
+    expect(dismissalCheck({ steps, trial: false, highEarner: false }).risk).toBe("low");
+    expect(dismissalCheck({ steps: { ...steps, respond: false }, trial: false, highEarner: false }).risk).toBe("high");
+    expect(dismissalCheck({ steps: { ...steps, respond: false }, trial: true, highEarner: false }).sources).toContain("eraTrialEffect");
+    expect(dismissalCheck({ steps, trial: false, highEarner: true }).sources).toContain("eraHighEarners");
+  });
+  it("is it notifiable? every event cites real sections", () => {
+    expect(EVENTS.some((e) => e.notifiable) && EVENTS.some((e) => !e.notifiable)).toBe(true);
+    for (const id of [...EVENTS.flatMap((e) => e.sources), ...notifySteps]) expect(LAW_SOURCES[id]).toBeDefined();
+  });
   it("the contract and liability tools: every element and route cites a real source", () => {
     const all = Object.fromEntries(ELEMENTS.map((e) => [e.k, true])) as Answers;
     expect(contractCheck(all).binding).toBe(true);
@@ -137,8 +158,8 @@ describe("law: the rules as functions", () => {
 });
 
 describe("law: content", () => {
-  it("has Parts 1–2 built, and 3–13 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6]);
+  it("has Parts 1–8 built, and 9–13 on the way", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6, 7, 5]);
     expect([...PARTS, ...LATER_PARTS].map((p) => p.n).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     expect(LATER_PARTS.find((p) => p.n === 13)!.group).toBe("markets");
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);

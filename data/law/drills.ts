@@ -6,6 +6,7 @@
 import { $$, int, mc, num, pick, type Drill, type Rng } from "@/data/study/core";
 import { ALL_TOPICS, topicHref } from "./course";
 import { LIMITS, forum, type DisputeKind } from "./system";
+import { EVENTS } from "./work";
 
 export const LAW_DRILL_GROUPS = {
   calculate: { title: "Work it out", blurb: "Type the answer: a deadline or a vote. The section is shown afterwards." },
@@ -360,7 +361,76 @@ const cgaDrill: Drill = {
   make: (rng) => fromBank(rng, CGA_BANK, ["Kōwhai chooses: remake or refund", "The customer chooses: reject or keep with compensation", "No claim under the Act"], (s) => `What can be claimed under the [[consumer-guarantee|consumer guarantees]]? **${s}**.`),
 };
 
+/* ───────────── Part 7 ───────────── */
+
+const WORKER_BANK = [
+  ["A cake baker with a written contractor agreement, who bakes for four cafés when they choose, can turn down orders, and had a week to take advice", "Specified contractor", "Every gateway criterion is met (Employment Relations Act 2000, s 6)."],
+  ["A \"contractor\" barista who must work every Saturday and Sunday, 7 am to 3 pm, in Kōwhai's apron under Aroha's direction", "Employee", "Set hours fail the gateway test, and on the real-nature test Kōwhai controls the work and the barista is part of its business."],
+  ["A signwriter, with their own business and tools, who paints Kōwhai's window once, at a time they choose, for a quoted price", "Contractor", "On the real-nature test they're running their own business: their tools, their schedule, their risk and profit."],
+  ["A delivery driver labelled a contractor, but the platform sets the fares and decides who gets each job", "Employee", "As in the Uber case ([2025] NZSC 162), control and integration point to employment, whatever the contract says."],
+] as const;
+
+const workerDrill: Drill = {
+  key: "law-worker", title: "Employee or contractor?", icon: "🧑‍🍳", part: 7, group: "classify", learn: learn("employment", "employee-or-contractor"),
+  blurb: "The gateway test, then the real nature of the relationship.",
+  make: (rng) => fromBank(rng, WORKER_BANK, ["Specified contractor", "Contractor", "Employee"], (s) => `Is this person an [[employee]] or a contractor? **${s}**.`),
+};
+
+const EMPLOYMENT_BANK = [
+  ["Deducting a $20 till shortfall from Leo's pay without telling him, under a general deductions clause", "Not allowed", "A specific deduction under a general clause needs consultation first (Wages Protection Act 1983, s 5(1A))."],
+  ["Giving a new employee a 90-day trial clause in the agreement they sign before their first shift", "Allowed", "A written trial of up to 90 days for a new employee (Employment Relations Act 2000, s 67A)."],
+  ["A trial clause for a barista who worked at Kōwhai two years ago", "Not allowed", "A trial is only for an employee not previously employed by that employer (s 67A(1))."],
+  ["Paying an employee $20 an hour because they agreed to it", "Not allowed", "The adult minimum wage applies whatever the agreement says (Minimum Wage Act 1983, s 6)."],
+  ["Making a 7-hour shift have unpaid rest breaks", "Not allowed", "Rest breaks are paid (Employment Relations Act 2000, s 69ZD)."],
+  ["Paying a casual with irregular hours 8% holiday pay with each pay, as their agreement says", "Allowed", "Pay-as-you-go holiday pay is allowed for casual or irregular work (Holidays Act 2003)."],
+  ["Announcing a new roster that cuts an employee's hours, without first telling them or asking their views", "Not allowed", "Good faith requires being responsive and communicative, and a change to agreed hours needs agreement or a fair process (s 4)."],
+] as const;
+
+const employmentDrill: Drill = {
+  key: "law-employment", title: "Allowed or not?", icon: "📝", part: 7, group: "classify", learn: learn("employment", "employment-agreements"),
+  blurb: "Trial periods, deductions, minimum wage, breaks, holiday pay and good faith.",
+  make: (rng) => fromBank(rng, EMPLOYMENT_BANK, ["Allowed", "Not allowed"], (s) => `Is this allowed under employment law? **${s}**.`),
+};
+
+const breaksDrill: Drill = {
+  key: "law-breaks", title: "Rest breaks", icon: "☕", part: 7, group: "calculate", learn: learn("employment", "pay-breaks"),
+  blurb: "How many paid rest breaks for a work period?",
+  make: (rng) => {
+    const h = pick(rng, [3, 4, 5, 6, 7, 8] as const);
+    const ans = h <= 6 ? 1 : 2;
+    const band = h <= 4 ? "2 to 4 hours: one 10-minute paid rest break" : h <= 6 ? "more than 4, up to 6 hours: one 10-minute paid rest break and one 30-minute meal break" : "more than 6, up to 8 hours: two 10-minute paid rest breaks and one 30-minute meal break";
+    return num(`Mia's work period is **${h} hours**. How many 10-minute **paid rest breaks** is she entitled to?`, ans,
+      `Employment Relations Act 2000, s 69ZD: ${band}. So **${ans}**.`, { unit: "", tolerance: 0, hint: "A whole number" });
+  },
+};
+
+const DISMISSAL_BANK = [
+  ["Leo is dismissed by text after money goes missing, with no meeting", "Likely unjustified", "No investigation, no chance to respond: not what a fair and reasonable employer could have done (Employment Relations Act 2000, s 103A)."],
+  ["After a full investigation and a meeting with her support person, a barista caught on camera taking cash is dismissed", "Likely justified", "Serious misconduct with a fair process (s 103A); if she claimed, her contributing serious misconduct would bar any remedy (s 123B)."],
+  ["A new cook with a valid 90-day trial is given notice in week 8", "No unjustified dismissal claim", "Notice within a valid trial period bars an unjustified dismissal grievance (s 67B)."],
+  ["A manager earning $220,000 under an agreement signed in March 2026 is dismissed", "No unjustified dismissal claim", "At or over the $200,000 threshold, there's no unjustified dismissal grievance (ss 113A–113B), unless the agreement keeps it."],
+] as const;
+
+const dismissalDrill: Drill = {
+  key: "law-dismissal", title: "Was the dismissal fair?", icon: "🚪", part: 7, group: "classify", learn: learn("employment", "dismissal"),
+  blurb: "Unjustified, justified, or no claim at all?",
+  make: (rng) => fromBank(rng, DISMISSAL_BANK, ["Likely unjustified", "Likely justified", "No unjustified dismissal claim"], (s) => `How does this dismissal stand? **${s}**.`),
+};
+
+/* ───────────── Part 8 ───────────── */
+
+const SAFETY_BANK = [
+  ...EVENTS.map((e) => [e.label, e.notifiable ? "Notifiable" : "Not notifiable", `${e.why} (Health and Safety at Work Act 2015, ss 23–25.)`] as const),
+  ["A fire in the kitchen extractor is put out with an extinguisher; no one is hurt", "Notifiable", "A fire exposing people to a serious risk is a notifiable incident (s 24), even with no injury."],
+] as const;
+
+const safetyDrill: Drill = {
+  key: "law-safety", title: "Notifiable or not?", icon: "🚑", part: 8, group: "classify", learn: learn("health-safety", "notifiable-events"),
+  blurb: "Must WorkSafe be told?",
+  make: (rng) => fromBank(rng, SAFETY_BANK, ["Notifiable", "Not notifiable"], (s) => `Is this a [[notifiable-event|notifiable event]]? **${s}**.`),
+};
+
 export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
   dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill,
-  cancelDrill, remedyDrill, misleadingDrill, cgaDrill];
+  cancelDrill, remedyDrill, misleadingDrill, cgaDrill, workerDrill, employmentDrill, breaksDrill, dismissalDrill, safetyDrill];
 export const LAW_DRILL_MAP = Object.fromEntries(LAW_DRILLS.map((d) => [d.key, d])) as Record<string, Drill>;

@@ -6,6 +6,7 @@ import { Box, toggle } from "@/components/finance/kit";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { DIVIDEND, LIABILITY, solvencyAfter, type LiabilityKey } from "@/data/law/directors";
 import { FAULTS, PROBLEMS, canCancel, cgaClaim, type CancelFacts, type ClaimFacts } from "@/data/law/remedies";
+import { EVENTS, GATEWAY, STEPS, dismissalCheck, notifySteps, workerStatus, type DismissalFacts, type Gateway } from "@/data/law/work";
 import { cx } from "@/lib/ui";
 import { SourceLine } from "./Badges";
 
@@ -194,6 +195,82 @@ export function CgaTool() {
       </fieldset>
       <Answer label="What can they claim?" head={f.consumer && !f.contractedOut && (f.fault === "minor" || f.fault === "substantial") ? "A remedy under the Act" : "Not under the Act"} text={r.remedy} sources={r.sources} />
       <p className="text-xs text-stone-500">A guide to the Consumer Guarantees Act&apos;s main remedies for goods, not legal advice. Services have similar remedies (s 32).</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 7 · employee or contractor? ───────────── */
+
+export function WorkerTool() {
+  const [g, setG] = useState<Gateway>({ written: true, otherWork: true, noSetTimes: false, canDecline: true, advice: true });
+  const r = workerStatus(g);
+  return (
+    <Box>
+      <p className="text-sm font-semibold">The gateway test: tick each one that&apos;s true.</p>
+      <div className="grid gap-2">
+        {GATEWAY.map((c) => <Tick key={c.k} on={g[c.k]} set={(v) => setG({ ...g, [c.k]: v })}>{c.ask}</Tick>)}
+      </div>
+      <Answer label="Employee or contractor?" head={r.contractor ? "A specified contractor" : "Not settled by the gateway: the real nature decides"} text={r.why} sources={r.sources} />
+      <p className="text-xs text-stone-500">The Employment Relations Act 2000, s 6, simplified. The gateway test applies from 21 February 2026 and isn&apos;t retrospective.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 7 · was the dismissal fair? ───────────── */
+
+export function DismissalTool() {
+  const [f, setF] = useState<DismissalFacts>({ steps: { investigated: true, raised: true, respond: false, considered: false }, trial: false, highEarner: false });
+  const r = dismissalCheck(f);
+  const head = { barred: "No unjustified dismissal claim", low: "Low risk, if the reason was good", high: "High risk of an unjustified dismissal" }[r.risk];
+  return (
+    <Box>
+      <p className="text-sm font-semibold">Before dismissing, the employer:</p>
+      <div className="grid gap-2">
+        {STEPS.map((s) => <Tick key={s.k} on={f.steps[s.k]} set={(v) => setF({ ...f, steps: { ...f.steps, [s.k]: v } })}>{s.label}</Tick>)}
+      </div>
+      <p className="text-sm font-semibold">And:</p>
+      <div className="grid gap-2">
+        <Tick on={f.trial} set={(v) => setF({ ...f, trial: v })}>A valid 90-day trial period, and notice was given before it ended</Tick>
+        <Tick on={f.highEarner} set={(v) => setF({ ...f, highEarner: v })}>The employee earns $200,000 a year or more</Tick>
+      </div>
+      <Answer label="Was the dismissal fair?" head={head} text={r.why} sources={r.sources} />
+      <p className="text-xs text-stone-500">The Employment Relations Act 2000&apos;s test (s 103A), simplified, not legal advice. The reason for dismissing must also be one a fair and reasonable employer could act on.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 8 · is it notifiable? ───────────── */
+
+export function NotifiableTool() {
+  const [k, setK] = useState(EVENTS[0].k);
+  const [shown, setShown] = useState(false);
+  const e = EVENTS.find((x) => x.k === k)!;
+  return (
+    <Box>
+      <fieldset>
+        <legend className="text-sm font-semibold">What happened at Kōwhai? Pick one, decide, then check.</legend>
+        <div className="mt-2 grid gap-2">
+          {EVENTS.map((x) => (
+            <label key={x.k} className={cx("flex items-start gap-2 rounded-lg p-2 text-sm ring-1", k === x.k ? "bg-kowhai-50 ring-kowhai-300" : "bg-white ring-stone-200")}>
+              <input type="radio" name="notifiable-event" className="mt-1" checked={k === x.k} onChange={() => { setK(x.k); setShown(false); }} /> {x.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {shown ? (
+        <>
+          <Answer label="Must WorkSafe be told?" head={e.notifiable ? "Yes: a notifiable event" : "No"} text={e.why} sources={e.sources} />
+          {e.notifiable && (
+            <div className="rounded-xl bg-white p-4 text-sm ring-1 ring-stone-200">
+              <div className="font-semibold">What Kōwhai must do</div>
+              <ul className="mt-2 space-y-1.5">{notifySteps.map((id) => <SourceLine key={id} id={id} />)}</ul>
+            </div>
+          )}
+        </>
+      ) : (
+        <button type="button" className={toggle(false)} onClick={() => setShown(true)}>Check the answer</button>
+      )}
+      <p className="text-xs text-stone-500">The Health and Safety at Work Act 2015, ss 23–25, simplified. If in doubt, contact WorkSafe.</p>
     </Box>
   );
 }

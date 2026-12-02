@@ -13,13 +13,24 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
-- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–3 are built (below): the framework and Parts 1–6. Next: phase 4, Parts 7–8 (employment; health, safety and ACC).
+- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–4 are built (below): the framework and Parts 1–8. Next: phase 5, Parts 9–10 (torts; leases, property and security).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
 - **2027–28 rates (on or after 1 April 2027)**. Follow README "Updating the rates" (`npm run rates` lists what to check). In short: when IRD, ACC and MBIE announce them, fill in `PAYROLL_2027_28` in `lib/nz/rates.ts` and clear its `toConfirm` list (tax brackets, IETC, student loan threshold and ESCT bands are carried forward for now); update `MINIMUM_WAGE`; then on 1 April 2027 point `CURRENT_PAYROLL` at 2027–28. Year 1's books keep the 2026–27 rates. Also update `ACC_CAFE_LEVIES` (the café work levy and working safer levy) from ACC's 2027/28 Levy Guidebook and clear its `toConfirm`.
 
 ---
+
+## 2026-12-03
+
+### ⚖️ Business law, phase 4: Parts 7–8 (employment law; health, safety and accidents)
+
+- **Part 7 · Employment law** (7 topics): employee or contractor, with the **2026 gateway test** and an **"Employee or contractor?" tool**, and the Supreme Court's Uber drivers decision ([2025] NZSC 162); employment agreements and 90-day trial periods; good faith; the minimum wage, deductions and rest breaks; holidays and leave; personal grievances and dismissal, with a **"Was the dismissal fair?" tool** covering the fair-process steps, trial periods and the new **$200,000** high-earner threshold; restraints and confidential information.
+- **Part 8 · Health, safety and accidents** (5 topics): the PCBU's duty and "reasonably practicable"; officers' due diligence; notifiable events, with an **"Is it notifiable?" tool** using six café events; ACC and the bar on suing (and exemplary damages); offences and maximum fines.
+- **Two Acts that have passed but aren't in force yet** are shown 🔴, with the date they start: the **Employment Leave Act 2026** (replaces the Holidays Act on 6 August 2028) and the **Health and Safety at Work Amendment Act 2026** (1 April 2027). Both were read on legislation.govt.nz. A source can now record `inForce`; the badge test lets it support a 🔴 claim and stops it supporting a 🟢 one.
+- **The Employment Relations Amendment Act 2026** (in force 21 February 2026) is taught as current law: the gateway test, the high-earner threshold, and no remedies where the employee's contributing behaviour was serious misconduct.
+- **Sources**: 37 new sections from the Employment Relations Act, the Wages Protection Act, the Minimum Wage Act, the Holidays Act, the Health and Safety at Work Act and its 2026 amendment, the Employment Leave Act and the Accident Compensation Act, plus four employment.govt.nz pages. `npm run law` checks 276 sections, all unchanged; `npm run law-links` passes 23 links with 4 BAILII cases to check by hand. WorkSafe's site returns a bot-check page, so it isn't used as a checked source.
+- The deck: 66 terms, 27 drills. 459 tests.
 
 ## 2026-12-02
 
