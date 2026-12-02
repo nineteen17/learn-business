@@ -7,6 +7,8 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
+- **📖 How to study (plan, 2026-12-03, not built yet).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick (retrieval, spacing, successive relearning, interleaving, worked examples, self-explanation, pretesting, metacognition; rereading, highlighting and concept-map study rated weak), one study loop for every course, and 10 features in 3 phases built once in the shared study tool. Four open questions to decide first.
+
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
