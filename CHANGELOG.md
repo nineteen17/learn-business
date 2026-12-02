@@ -13,6 +13,8 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
+- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phase 1 is built (below): the framework and Parts 1–2. Next: phase 2, Parts 3–4 (directors' duties; making contracts).
+
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
 - **2027–28 rates (on or after 1 April 2027)**. Follow README "Updating the rates" (`npm run rates` lists what to check). In short: when IRD, ACC and MBIE announce them, fill in `PAYROLL_2027_28` in `lib/nz/rates.ts` and clear its `toConfirm` list (tax brackets, IETC, student loan threshold and ESCT bands are carried forward for now); update `MINIMUM_WAGE`; then on 1 April 2027 point `CURRENT_PAYROLL` at 2027–28. Year 1's books keep the 2026–27 rates. Also update `ACC_CAFE_LEVIES` (the café work levy and working safer levy) from ACC's 2027/28 Levy Guidebook and clear its `toConfirm`.
@@ -20,6 +22,18 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### ⚖️ Business law, phase 1: the course, plus Parts 1–2
+
+The fifth course opens, with a rule of its own: **every law it states links to its official source**, so it can be checked.
+
+- **The link rule, enforced.** Every rule cites its source: an Act's section on legislation.govt.nz (with its number, heading and anchor), a judgment, or a regulator's guidance. `tests/law-course.test.ts` fails the build if a source has no https link on an official site, an Act source lacks its section and heading, or a case or guidance page lacks the text the checker looks for. `npm run law` now checks the Law course's sections too (174 sections in 19 Acts, all unchanged and with the headings recorded), and the new `npm run law-links` loads every case and guidance link and confirms its text is there (8 of 8 pass). BAILII, which blocks automated access, isn't fetched: its two older cases (Salomon; Lee v Lee's Air Farming) are listed to check by hand, and the page says so.
+- **Certainty badges.** 🟢 the Act says it plainly (must cite a section), 🟡 depends on the facts (must cite a case or official guidance), 🔴 under review (must cite a bill or announcement). Every topic has "When to get a lawyer", and the course says it's general information, not legal advice.
+- **Part 1, The NZ legal system (5 topics):** where law comes from and how to read a section (Kōwhai's GST, s 8); courts and tribunals (the Disputes Tribunal's limit is now **$60,000**, raised from $30,000 in January 2026; District Court $350,000; the Employment Relations Authority; why an injured customer can't sue, ACC s 317); precedent; Te Tiriti o Waitangi (the Waitangi Tribunal, and trade marks derived from Māori signs); and limitation periods (6 years, late knowledge, the 15-year longstop, 90 days for a personal grievance).
+- **Part 2, Business structures and companies (5 topics):** sole trader, partnership or company; separate legal personality and its limits (Salomon, Lee v Lee's Air Farming, Prest v Petrodel); the constitution and shareholders' votes (Aroha's 60% passes ordinary resolutions but not special ones: Ben's 40% blocks); shareholder agreements; and keeping a company in good standing.
+- **Tools:** "Which court or tribunal?" and a deadline calculator, each ending at the sections that apply, with links.
+- **Study:** its own deck (`law-study-v1`): 26 glossary terms and 10 drills, each explanation naming its section.
+- Sources: 41 sections of 12 Acts (Legislation, GST, Disputes Tribunal, District Court, Senior Courts, Employment Relations, Accident Compensation, Limitation, Treaty of Waitangi, Trade Marks, Partnership Law and Companies Acts), each read on legislation.govt.nz on 2 December 2026; Courts of New Zealand, Disputes Tribunal, Waitangi Tribunal, business.govt.nz and Companies Register guidance; and three cases. Plan: Part 13 (companies and markets law) added. 452 tests.
 
 ### 💰 Business finance, phase 6: Parts 10–11 (capital structure and payout; risk management and derivatives)
 

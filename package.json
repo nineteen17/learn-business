@@ -8,6 +8,7 @@
     "postbuild": "node scripts/build-redirects.mjs && node scripts/check-links.mjs && node scripts/build-sw.mjs && node --no-warnings --experimental-strip-types scripts/rates-status.mjs --warn-only",
     "rates": "node --no-warnings --experimental-strip-types scripts/rates-status.mjs",
     "law": "node scripts/law-check.mjs",
+    "law-links": "node scripts/law-check.mjs && node scripts/law-links.mjs",
     "start": "next start",
     "lint": "eslint"
   },

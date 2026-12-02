@@ -9,7 +9,7 @@
 
 import { KIWISAVER } from "./rates";
 
-export const LAW_CHECKED = "1 December 2026";
+export const LAW_CHECKED = "2 December 2026";
 
 /** rates that change by law each year come from rates.ts, so an April update needs only that file */
 const pc = (x: number) => `${+(x * 100).toFixed(2)}%`;
@@ -26,6 +26,14 @@ export const ACTS = {
   companies: { name: "Companies Act 1993", year: 1993, no: 105, versionAsAt: "18 November 2026" },
   partnership: { name: "Partnership Law Act 2019", year: 2019, no: 53, versionAsAt: "2 November 2026" },
   frep: { name: "Financial Reporting Act 2013", year: 2013, no: 101, versionAsAt: "2 November 2026" },
+  // used by the Business law course (data/law/sources.ts)
+  legislation: { name: "Legislation Act 2019", year: 2019, no: 58, versionAsAt: "2 November 2026" },
+  disputes: { name: "Disputes Tribunal Act 1988", year: 1988, no: 110, versionAsAt: "10 July 2026" },
+  districtCourt: { name: "District Court Act 2016", year: 2016, no: 49, versionAsAt: "17 February 2026" },
+  seniorCourts: { name: "Senior Courts Act 2016", year: 2016, no: 48, versionAsAt: "17 February 2026" },
+  limitation: { name: "Limitation Act 2010", year: 2010, no: 110, versionAsAt: "4 September 2026" },
+  treaty: { name: "Treaty of Waitangi Act 1975", year: 1975, no: 114, versionAsAt: "12 September 2026" },
+  trademarks: { name: "Trade Marks Act 2002", year: 2002, no: 49, versionAsAt: "30 March 2025" },
   // secondary legislation (an Order in Council): numbered in clauses, and never amended, so its only version is "as made"
   fso: { name: "Tax Administration (Financial Statements) Order 2014", year: 2014, no: 69, versionAsAt: "as made", kind: "regulation" },
 } as const;

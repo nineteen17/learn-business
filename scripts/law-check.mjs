@@ -1,4 +1,4 @@
-// `npm run law`: checks every section in lib/nz/law.ts against the latest version of its Act
+// `npm run law`: checks every section in lib/nz/law.ts and data/law/sources.ts against the latest version of its Act
 // on legislation.govt.nz. See README "Updating the rates" and docs/LAW-LOOKUP.md.
 //
 // For each Act: has a newer version been published since we checked?
@@ -24,7 +24,9 @@ for (const m of src.matchAll(/^\s+(\w+): \{ name: "([^"]+)", year: (\d+), no: (\
   acts[m[1]] = { name: m[2], year: m[3], no: m[4], versionAsAt: m[5], regulation: !!m[6] };
 
 const refs = [];
-for (const m of src.matchAll(/\{ act: "(\w+)", section: "([^"]+)", heading: "([^"]+)", anchor: "([^"]+)"/g))
+// the Business law course cites sections too (data/law/sources.ts), in the same format
+const courseSrc = readFileSync(new URL("../data/law/sources.ts", import.meta.url), "utf8");
+for (const m of (src + courseSrc).matchAll(/\{ act: "(\w+)", section: "([^"]+)", heading: "([^"]+)", anchor: "([^"]+)"/g))
   refs.push({ act: m[1], section: m[2], heading: m[3], anchor: m[4] });
 
 const unhtml = (s) => s.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")

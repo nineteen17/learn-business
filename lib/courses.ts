@@ -35,9 +35,9 @@ export const COURSES: Course[] = [
     blurb: "Money over time, whether an investment is worth it, risk and return, borrowing, cash and working capital, lease or buy and raising money, valuing a business, bonds and shares, portfolios and market efficiency, capital structure and payout, and risk management and derivatives.",
   },
   {
-    id: "law", icon: "⚖️", title: "Business law", href: "/law", built: false,
+    id: "law", icon: "⚖️", title: "Business law", href: "/law", built: true,
     question: "What are we required, and allowed, to do?",
-    blurb: "Directors' duties, contracts, consumer law, employment law, health and safety, privacy.",
+    blurb: "The NZ legal system and business structures, with every rule linked to its section or case; and (on the way) directors' duties, contracts, consumer law, employment, health and safety, torts, property, intellectual property, privacy and insolvency.",
   },
 ];
 

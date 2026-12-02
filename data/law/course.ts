@@ -1,0 +1,99 @@
+/**
+ * The Business law course: its Parts, topics and certainty badges. Plan: docs/LAW.md.
+ * Phase 1 builds Parts 1–2; Parts 3–13 are listed as on the way.
+ * Parts 1–12 apply to every business; Part 13 (🏢) is the law only large and listed companies need.
+ */
+import { LAW_SOURCES, type LawSourceId } from "./sources";
+import { TOPICS_1 } from "./topics1";
+import { TOPICS_2 } from "./topics2";
+
+export type Badge = "plain" | "facts" | "review";
+export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
+  plain: { icon: "🟢", label: "The Act says it plainly", means: "The rule is in the words of an Act or regulation. The section is cited and linked.", cls: "bg-emerald-50 text-emerald-900 ring-emerald-200" },
+  facts: { icon: "🟡", label: "Depends on the facts", means: "The law sets a test, and how it applies depends on the facts and on what courts have decided. The leading case or official guidance is cited.", cls: "bg-amber-50 text-amber-900 ring-amber-200" },
+  review: { icon: "🔴", label: "Under review", means: "A bill is before Parliament or a change has been announced. What applies until then is set out, and the bill or announcement is linked.", cls: "bg-rose-50 text-rose-900 ring-rose-200" },
+};
+
+/** Parts 1–12 are for every business; 13 only for large and listed companies */
+export type Group = "all" | "markets";
+export const GROUPS: Record<Group, { icon: string; title: string; blurb: string }> = {
+  all: { icon: "⚖️", title: "Law for every business", blurb: "The law a café and a listed company share: the legal system, companies and directors, contracts, consumers, employment, safety, civil wrongs, property, intellectual property, privacy and insolvency." },
+  markets: { icon: "🏢", title: "Companies and markets law (optional)", blurb: "Only for large and listed companies: raising money from the public, market rules, takeovers, big mergers and overseas investment." },
+};
+
+/** one rule a topic states, how certain it is, and the law that says so */
+export interface Claim {
+  badge: Badge;
+  claim: string;
+  sources: LawSourceId[];
+}
+
+export type Interactive = "forum" | "deadline";
+
+export interface Topic {
+  slug: string;
+  title: string;
+  icon: string;
+  blurb: string;
+  claims: Claim[];
+  /** the rule in plain words (RichText: paragraphs, **bold**, [[glossary]] links, • lists) */
+  idea: string;
+  example: { title: string; text: string; cafe?: boolean };
+  /** leading cases, each with why it matters here */
+  cases?: { source: LawSourceId; why: string }[];
+  interactive?: Interactive;
+  tryThis?: string[];
+  /** "When to get a lawyer" */
+  lawyer: string;
+  mistakes: string[];
+  drills: string[];
+}
+
+export interface Part {
+  n: number;
+  slug: string;
+  title: string;
+  icon: string;
+  group: Group;
+  blurb: string;
+  topics: Topic[];
+}
+
+export const PARTS: Part[] = [
+  { n: 1, slug: "legal-system", group: "all", title: "The NZ legal system", icon: "🏛️", blurb: "Where law comes from and how to read a section, which court or tribunal hears what, precedent, Te Tiriti o Waitangi, and how long you have to bring a claim.", topics: TOPICS_1 },
+  { n: 2, slug: "structures", group: "all", title: "Business structures and companies", icon: "🏢", blurb: "Sole trader, partnership or company; separate legal personality and its limits; the constitution and shareholders' votes; shareholder agreements; and keeping a company in good standing.", topics: TOPICS_2 },
+];
+
+/** the Parts still to come (docs/LAW.md), shown on the course home */
+export const LATER_PARTS: { n: number; title: string; icon: string; group: Group; blurb: string }[] = [
+  { n: 3, group: "all", title: "Directors' duties", icon: "🧑‍⚖️", blurb: "Good faith, reckless trading, care and skill, distributions and the solvency test, and when directors are personally liable." },
+  { n: 4, group: "all", title: "Contracts: making them", icon: "✍️", blurb: "Offer and acceptance, consideration, capacity and formality, and electronic contracts." },
+  { n: 5, group: "all", title: "Contracts: terms, problems and remedies", icon: "🧩", blurb: "Interpretation, misrepresentation, mistake, cancellation, damages, unfair terms and third parties." },
+  { n: 6, group: "all", title: "Consumer law", icon: "🛒", blurb: "Misleading conduct, unfair practices, consumer guarantees, food law and the Commerce Commission." },
+  { n: 7, group: "all", title: "Employment law", icon: "🧑‍🍳", blurb: "Employee or contractor, employment agreements, good faith, trial periods, wages, holidays, personal grievances and restraints." },
+  { n: 8, group: "all", title: "Health, safety and accidents", icon: "🦺", blurb: "The PCBU's duty, officers' due diligence, notifiable events, ACC and penalties." },
+  { n: 9, group: "all", title: "Torts: civil wrongs", icon: "⚠️", blurb: "Negligence, negligent advice, occupiers, nuisance, defamation and online reviews, and vicarious liability." },
+  { n: 10, group: "all", title: "Leases, property and security", icon: "🔑", blurb: "Commercial leases, personal property securities, retention of title and guarantees." },
+  { n: 11, group: "all", title: "Intellectual property, competition and privacy", icon: "™️", blurb: "Trade marks, copyright, the Commerce Act, and the Privacy Act." },
+  { n: 12, group: "all", title: "Insolvency, debt recovery and disputes", icon: "📉", blurb: "Getting paid, liquidation and receivership, voidable transactions, bankruptcy, and resolving disputes." },
+  { n: 13, group: "markets", title: "Companies and markets law", icon: "📈", blurb: "Raising money from the public, continuous disclosure, insider trading, takeovers, mergers, overseas investment, and large companies' reporting." },
+];
+
+export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));
+export const topicHref = (part: Part, t: Topic) => `/law/${part.slug}/${t.slug}`;
+export const partOf = (slug: string) => PARTS.find((p) => p.slug === slug);
+export const findTopic = (partSlug: string, slug: string) => partOf(partSlug)?.topics.find((t) => t.slug === slug);
+
+export function topicBadges(t: Topic): Badge[] {
+  return (["plain", "facts", "review"] as Badge[]).filter((b) => t.claims.some((c) => c.badge === b));
+}
+
+/** the badge rule: 🟢 cites an Act; 🟡 a case or official guidance; 🔴 a bill or announcement */
+export function claimProblems(c: Claim): string | null {
+  if (!c.sources.length) return "no source";
+  const kinds = c.sources.map((s) => LAW_SOURCES[s].kind);
+  if (c.badge === "plain" && !kinds.includes("act")) return "says the Act is plain, but cites no section";
+  if (c.badge === "facts" && !kinds.some((k) => k === "case" || k === "guidance")) return "depends on the facts, but cites no case or guidance";
+  if (c.badge === "review" && !kinds.includes("bill")) return "under review, but cites no bill or announcement";
+  return null;
+}
