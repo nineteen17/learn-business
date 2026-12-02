@@ -8,6 +8,7 @@ import { LIMITS, deadline, forum } from "@/data/law/system";
 import { DIVIDEND, LIABILITY, solvencyAfter } from "@/data/law/directors";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { FAULTS, PROBLEMS, canCancel, cgaClaim } from "@/data/law/remedies";
+import { HARMS, NEGLIGENCE, REGISTRATIONS, negligenceClaim, whoGetsTheGoods } from "@/data/law/civil";
 import { EVENTS, GATEWAY, STEPS, dismissalCheck, notifySteps, workerStatus, type Gateway } from "@/data/law/work";
 import { ACTS } from "@/lib/nz/law";
 import { GLOSSARY_MAP } from "@/data/glossary";
@@ -148,6 +149,18 @@ describe("law: the rules as functions", () => {
     expect(EVENTS.some((e) => e.notifiable) && EVENTS.some((e) => !e.notifiable)).toBe(true);
     for (const id of [...EVENTS.flatMap((e) => e.sources), ...notifySteps]) expect(LAW_SOURCES[id]).toBeDefined();
   });
+  it("negligence: ACC bars injury claims; property and money need all three elements", () => {
+    const all = Object.fromEntries(NEGLIGENCE.map((e) => [e.k, true])) as Parameters<typeof negligenceClaim>[0]["elements"];
+    expect(negligenceClaim({ harm: "injury", elements: all }).claim).toBe(false);
+    expect(negligenceClaim({ harm: "injury", elements: all }).sources).toContain("accBar");
+    expect(negligenceClaim({ harm: "property", elements: all }).claim).toBe(true);
+    expect(negligenceClaim({ harm: "economic", elements: { ...all, duty: false } }).claim).toBe(false);
+    for (const h of HARMS) for (const e of NEGLIGENCE) for (const id of negligenceClaim({ harm: h.k, elements: { ...all, [e.k]: false } }).sources) expect(LAW_SOURCES[id]).toBeDefined();
+  });
+  it("who gets the goods? only a PMSI registered before delivery beats the bank", () => {
+    expect(REGISTRATIONS.map((r) => whoGetsTheGoods(r.k).winner)).toEqual(["bank", "bank", "supplier"]);
+    expect(whoGetsTheGoods("before").sources).toContain("ppsaPmsi");
+  });
   it("the contract and liability tools: every element and route cites a real source", () => {
     const all = Object.fromEntries(ELEMENTS.map((e) => [e.k, true])) as Answers;
     expect(contractCheck(all).binding).toBe(true);
@@ -158,8 +171,8 @@ describe("law: the rules as functions", () => {
 });
 
 describe("law: content", () => {
-  it("has Parts 1–8 built, and 9–13 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6, 7, 5]);
+  it("has Parts 1–10 built, and 11–13 on the way", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6, 7, 5, 6, 5]);
     expect([...PARTS, ...LATER_PARTS].map((p) => p.n).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     expect(LATER_PARTS.find((p) => p.n === 13)!.group).toBe("markets");
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);

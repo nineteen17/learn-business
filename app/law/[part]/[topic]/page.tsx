@@ -1,3 +1,4 @@
+import { LAW_CHECKED } from "@/lib/nz/law";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,6 +38,8 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   worker: { what: "Whether a worker is a specified contractor under the 2026 gateway test, or the real nature of the relationship decides.", terms: ["employee", "specified-contractor"] },
   dismissal: { what: "How exposed a dismissal is to an unjustified dismissal claim: the fair process steps, trial periods and the $200,000 threshold.", terms: ["unjustified-dismissal", "trial-period", "serious-misconduct"] },
   notifiable: { what: "Which events at the café must be reported to WorkSafe, and what to do after one.", terms: ["notifiable-event", "pcbu"] },
+  negligence: { what: "Whether a claim in negligence can be brought, by the kind of harm (injury, property or money) and the three elements.", terms: ["negligence", "duty-of-care", "negligent-misstatement"] },
+  priority: { what: "Who gets a failed café's unpaid stock, its bank or its supplier, depending on when the supplier registered on the PPSR.", terms: ["retention-of-title", "pmsi", "security-interest"] },
 };
 
 export default function Page({ params }: PageProps<"/law/[part]/[topic]">) {
@@ -135,7 +138,7 @@ async function Content({ params }: { params: PageProps<"/law/[part]/[topic]">["p
           </div>
         </section>
 
-        <p className="max-w-3xl text-sm text-stone-500">General information to help you learn, not legal advice. Sections read on legislation.govt.nz on 2 December 2026; check the linked section&apos;s current version before relying on it.</p>
+        <p className="max-w-3xl text-sm text-stone-500">General information to help you learn, not legal advice. Every section last checked against legislation.govt.nz on {LAW_CHECKED}; check the linked section&apos;s current version before relying on it.</p>
       </div>
 
       <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-6">

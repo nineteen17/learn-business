@@ -7,7 +7,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type LawCategory = "system" | "structures" | "directors" | "contracts" | "remedies" | "consumer" | "employment" | "safety";
+export type LawCategory = "system" | "structures" | "directors" | "contracts" | "remedies" | "consumer" | "employment" | "safety" | "torts" | "property";
 
 export interface LawTerm extends TermEntry {
   category: LawCategory;
@@ -21,6 +21,8 @@ const R = (p: string) => `/law/contract-problems/${p}`;
 const K = (p: string) => `/law/consumer/${p}`;
 const E = (p: string) => `/law/employment/${p}`;
 const H = (p: string) => `/law/health-safety/${p}`;
+const T = (p: string) => `/law/torts/${p}`;
+const P = (p: string) => `/law/property/${p}`;
 
 export const LAW_GLOSSARY: LawTerm[] = [
   /* ───── Part 1 ───── */
@@ -330,6 +332,84 @@ export const LAW_GLOSSARY: LawTerm[] = [
     short: "Damages to punish outrageous conduct, rather than to compensate.",
     body: "The only damages that can still be sued for over a personal injury ACC covers (Accident Compensation Act 2001, s 319). Rare.",
     example: "A business that ignored repeated warnings about a dangerous floor, and someone was badly hurt." },
+
+  /* ───── Part 9 ───── */
+  { key: "tort", term: "Tort", category: "torts", level: "essential", part: 9, href: T("negligence"),
+    short: "A civil wrong, outside any contract, for which the law gives a remedy, usually damages.",
+    body: "The main torts for a business are negligence, nuisance, defamation and trespass. Most tort law is made by judges, with some Acts (such as the Defamation Act 1992 and the Occupiers' Liability Act 1962).",
+    example: "A customer's laptop smashed by Kōwhai's loose shelf: a claim in the tort of negligence.",
+    mistake: "Thinking you can only be sued by someone you have a contract with." },
+  { key: "negligence", term: "Negligence", category: "torts", level: "essential", part: 9, href: T("negligence"),
+    short: "The tort of carelessly causing harm: a duty of care, a breach of it, and damage caused by the breach.",
+    body: "In NZ, personal injury claims are barred by ACC, so negligence claims are mostly about property damage and money lost.",
+    example: "Kōwhai knew a shelf bracket was loose, didn't fix it, and it fell on a customer's laptop.",
+    mistake: "Thinking every accident is negligence: there must be a failure to take reasonable care." },
+  { key: "duty-of-care", term: "Duty of care", category: "torts", level: "working", part: 9, href: T("negligence"),
+    short: "A legal duty to take reasonable care not to harm someone, the first element of negligence.",
+    body: "It depends on whether harm was reasonably foreseeable, how close the parties are (proximity), and policy. Donoghue v Stevenson's \"neighbour\" test is the starting point.",
+    example: "A café owes its customers a duty to take care that its premises, food and drinks don't harm them." },
+  { key: "negligent-misstatement", term: "Negligent misstatement", category: "torts", level: "working", part: 9, href: T("negligent-advice"),
+    short: "Careless advice or information that causes someone financial loss, where the adviser assumed responsibility for it.",
+    body: "The adviser must have known the person would rely on it for this purpose, and the person must have reasonably relied on it. A disclaimer can show no responsibility was assumed.",
+    example: "A valuer paid by Kōwhai who carelessly overvalues a café Kōwhai then buys." },
+  { key: "occupier", term: "Occupier", category: "torts", level: "working", part: 9, href: T("occupiers"),
+    short: "The person who controls premises, and owes visitors the common duty of care.",
+    body: "Under the Occupiers' Liability Act 1962, s 4, the occupier must take reasonable care that visitors are reasonably safe. For a leased shop, the tenant usually controls it.",
+    example: "Kōwhai Café Ltd occupies its leased shop, so it owes its customers the duty." },
+  { key: "nuisance", term: "Nuisance", category: "torts", level: "working", part: 9, href: T("nuisance"),
+    short: "Private nuisance: a substantial, unreasonable interference with a neighbour's use and enjoyment of their land.",
+    body: "Noise, smells, smoke and vibration are typical. Judged by the ordinary person. Public nuisance interferes with rights the public shares, such as a blocked footpath.",
+    example: "A kitchen extractor fan droning under a neighbour's bedroom window from 6 am." },
+  { key: "defamation", term: "Defamation", category: "torts", level: "essential", part: 9, href: T("defamation"),
+    short: "Publishing a statement that tends to lower someone's reputation in the eyes of ordinary, reasonable people.",
+    body: "Governed partly by the Defamation Act 1992. A company must prove financial loss (s 6). Defences include truth and honest opinion. Claims must be brought within 2 years.",
+    example: "A false online review saying Kōwhai was shut down for rats in the kitchen.",
+    mistake: "Treating every bad review as defamation: most are honest opinion." },
+  { key: "honest-opinion", term: "Honest opinion", category: "torts", level: "working", part: 9, href: T("defamation"),
+    short: "The defamation defence for a genuine opinion, recognisable as opinion and based on true facts.",
+    body: "Defamation Act 1992, ss 9–10. Formerly called fair comment.",
+    example: "\"The flat white was lukewarm and overpriced.\"" },
+  { key: "vicarious-liability", term: "Vicarious liability", category: "torts", level: "working", part: 9, href: T("vicarious-liability"),
+    short: "Liability for someone else's wrong without fault of your own, especially an employer's for its employees' torts at work.",
+    body: "The test: what was the employee's job, and was the wrong sufficiently connected to it? It usually doesn't extend to independent contractors.",
+    example: "Leo knocks a tray of drinks onto a customer's handbag: Kōwhai is liable." },
+
+  /* ───── Part 10 ───── */
+  { key: "commercial-lease", term: "Commercial lease", category: "property", level: "essential", part: 10, href: P("commercial-leases"),
+    short: "An agreement giving a business the right to occupy premises for a term in return for rent.",
+    body: "Mostly set by the lease document (rent, reviews, outgoings, security, assignment, make good), with some terms implied by the Property Law Act 2007.",
+    example: "Kōwhai's 6-year lease from Esplanade Properties at $3,000 a month plus GST, with a $6,000 bond.",
+    mistake: "Forgetting that the tenant usually stays liable after assigning the lease to a buyer." },
+  { key: "quiet-enjoyment", term: "Quiet enjoyment", category: "property", level: "working", part: 10, href: P("commercial-leases"),
+    short: "The tenant's right to use the premises without interference from the landlord.",
+    body: "Implied in every lease by the Property Law Act 2007, s 218 and Schedule 3, unless the lease changes it. It isn't about noise.",
+    example: "The landlord can't block Kōwhai's entrance with scaffolding for months without agreement." },
+  { key: "relief-against-cancellation", term: "Relief against cancellation", category: "property", level: "working", part: 10, href: P("lease-problems"),
+    short: "A court order letting a tenant keep its lease despite a breach, usually on terms such as paying the arrears.",
+    body: "Property Law Act 2007, s 253. It must be sought promptly.",
+    example: "Kōwhai pays its arrears and the landlord's costs, and the court restores the lease." },
+  { key: "security-interest", term: "Security interest", category: "property", level: "essential", part: 10, href: P("security-interests"),
+    short: "An interest in personal property that secures payment of a debt, under the Personal Property Securities Act 1999.",
+    body: "It covers general security agreements, charges, hire purchase and retention of title. It attaches when value is given and there's a signed agreement, and is perfected by registering on the PPSR.",
+    example: "Harbour Bank's general security agreement over all Kōwhai's property.",
+    mistake: "Taking security but not registering it on the PPSR." },
+  { key: "financing-statement", term: "Financing statement", category: "property", level: "working", part: 10, href: P("security-interests"),
+    short: "The online registration on the PPSR that perfects a security interest.",
+    body: "It records the secured party, the debtor and the collateral. Registration order largely decides priority.",
+    example: "Harbour Bank registered its financing statement against Kōwhai in April 2026." },
+  { key: "retention-of-title", term: "Retention of title", category: "property", level: "working", part: 10, href: P("retention-of-title"),
+    short: "A supplier's term that it owns the goods until they're paid for: a security interest under the PPSA.",
+    body: "Unregistered, it rarely protects the supplier if the customer fails. Registered before delivery, it can be a purchase money security interest with super-priority.",
+    example: "Southern Roasters' terms: the beans are its property until Kōwhai pays." },
+  { key: "pmsi", term: "Purchase money security interest (PMSI)", category: "property", level: "working", part: 10, href: P("retention-of-title"),
+    short: "A security interest securing the price of the goods themselves, which can rank ahead of an earlier general security.",
+    body: "For inventory, it must be perfected before the debtor gets possession (Personal Property Securities Act 1999, s 74).",
+    example: "Southern Roasters registers before its first delivery, so it beats Harbour Bank for its beans." },
+  { key: "guarantor", term: "Guarantor", category: "property", level: "essential", part: 10, href: P("guarantees"),
+    short: "A person who promises a creditor to pay another's debt if they don't.",
+    body: "A guarantee must be in writing and signed (Property Law Act 2007, s 27), with its essential terms in writing. Directors commonly guarantee their company's loans and lease.",
+    example: "Aroha and Ben guarantee Kōwhai's $50,000 Harbour Bank loan.",
+    mistake: "Leaving a business without getting a written release from the guarantees." },
 ];
 
 export const LAW_TERM_MAP = Object.fromEntries(LAW_GLOSSARY.map((e) => [e.key, e])) as Record<string, LawTerm>;

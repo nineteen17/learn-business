@@ -13,7 +13,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
-- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–4 are built (below): the framework and Parts 1–8. Next: phase 5, Parts 9–10 (torts; leases, property and security).
+- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–5 are built (below): the framework and Parts 1–10. Next: phase 6, Parts 11–13 (intellectual property, competition and privacy; insolvency and disputes; companies and markets law).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -23,6 +23,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-03
 
+### ⚖️ Business law, phase 5: Parts 9–10 (torts; leases, property and security)
+
+- **Part 9 · Torts** (6 topics): negligence and what ACC leaves for the courts, with a **"Can they claim in negligence?" tool** (Donoghue v Stevenson; the Supreme Court's Grange decision); negligent advice; occupiers' liability (Occupiers' Liability Act 1962); nuisance and noise (Fearn v Tate Gallery; the RMA's noise duty); defamation and online reviews (truth, honest opinion, responsible communication from Christian v Bain, and the 2-year time limit); vicarious liability (Mohamud v Morrison).
+- **Part 10 · Leases, property and security** (5 topics): commercial leases, using Kōwhai's real lease (Esplanade Properties, $3,000 a month, $6,000 bond, 6 years); unpaid rent, cancellation notices, relief and insured damage (Property Law Act ss 218–269); personal property securities and the PPSR (Harbour Bank's general security agreement); suppliers' retention of title, with a **"Who gets the goods?" tool** on PMSI super-priority; personal guarantees (the Supreme Court's Brougham v Regan on the writing rule).
+- **Two 2026 changes found while researching**: Parliament barred tort claims for emissions-related climate change effects from 25 August 2026 (the Climate Change Response Act's new s 271), after the Supreme Court let Smith v Fonterra go to trial; it's used as an example of an Act overriding the common law. And the Planning Act 2026, replacing the RMA, has a noise duty (s 31) that isn't in force yet: shown 🔴, with the RMA's duty taught as current.
+- **The section checker reads more versions.** An Act never reprinted online (the Occupiers' Liability Act 1962) or brand new shows no "Version as at" line; `npm run law` now reads the version from its PDF download label instead of skipping the check. That exposed exact version dates for two Acts added in phase 4, now recorded.
+- **Sources**: 24 new sections from the Occupiers' Liability Act, the Defamation Act, the Limitation Act, the RMA, the Planning Act, the Climate Change Response Act, the Property Law Act and the Personal Property Securities Act; 7 cases; 2 guidance pages (the Companies Office's PPSR help centre and business.govt.nz). `npm run law` checks 300 sections, all unchanged; `npm run law-links` passes 31 links with 5 BAILII cases to check by hand.
+- **Topic page footer**: it said every section was read on 2 December; it now shows `LAW_CHECKED`, the date `npm run law` last confirmed every section unchanged (3 December 2026).
+- **Count fix**: the Law deck has had one more term than the docs said since phase 3 (54, not 53; 67, not 66).
+- The deck: 84 terms, 31 drills. 461 tests.
+
 ### ⚖️ Business law, phase 4: Parts 7–8 (employment law; health, safety and accidents)
 
 - **Part 7 · Employment law** (7 topics): employee or contractor, with the **2026 gateway test** and an **"Employee or contractor?" tool**, and the Supreme Court's Uber drivers decision ([2025] NZSC 162); employment agreements and 90-day trial periods; good faith; the minimum wage, deductions and rest breaks; holidays and leave; personal grievances and dismissal, with a **"Was the dismissal fair?" tool** covering the fair-process steps, trial periods and the new **$200,000** high-earner threshold; restraints and confidential information.
@@ -30,7 +41,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **Two Acts that have passed but aren't in force yet** are shown 🔴, with the date they start: the **Employment Leave Act 2026** (replaces the Holidays Act on 6 August 2028) and the **Health and Safety at Work Amendment Act 2026** (1 April 2027). Both were read on legislation.govt.nz. A source can now record `inForce`; the badge test lets it support a 🔴 claim and stops it supporting a 🟢 one.
 - **The Employment Relations Amendment Act 2026** (in force 21 February 2026) is taught as current law: the gateway test, the high-earner threshold, and no remedies where the employee's contributing behaviour was serious misconduct.
 - **Sources**: 37 new sections from the Employment Relations Act, the Wages Protection Act, the Minimum Wage Act, the Holidays Act, the Health and Safety at Work Act and its 2026 amendment, the Employment Leave Act and the Accident Compensation Act, plus four employment.govt.nz pages. `npm run law` checks 276 sections, all unchanged; `npm run law-links` passes 23 links with 4 BAILII cases to check by hand. WorkSafe's site returns a bot-check page, so it isn't used as a checked source.
-- The deck: 66 terms, 27 drills. 459 tests.
+- The deck: 67 terms, 27 drills. 459 tests.
 
 ## 2026-12-02
 
@@ -40,7 +51,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **Part 6 · Consumer law** (6 topics): misleading conduct (Kōwhai's menu claims); unsubstantiated claims, pricing, surcharges and unconscionable conduct; the consumer guarantees, with a **"What can the customer claim?" tool**; contracting out between businesses (Kōwhai's laptop versus its espresso machine); food law and Kōwhai's food control plan; and Commerce Commission enforcement.
 - **The course's first 🔴 "under review" rule**: the Fair Trading Amendment Bill, reported back from select committee, would raise the maximum company fine from $600,000 to the greatest of $5 million, 3 times the gain, or the transaction's value. Read from the bill itself; the page says the current maximums apply until it's law.
 - **Sources**: 43 new sections from the Contract and Commercial Law Act, the Fair Trading Act, the Consumer Guarantees Act and the Food Act; `npm run law` checks 244 sections, all unchanged, and `npm run law-links` passes 18 links with 4 BAILII cases to check by hand. The Commerce Commission, MBIE's main site and MPI block automated requests, so they aren't used as checked sources.
-- **Study**: 12 new terms and 4 new drills (53 terms, 22 drills). 456 tests pass.
+- **Study**: 13 new terms and 4 new drills (54 terms, 22 drills). 456 tests pass.
 - **Fix**: two glossary definitions (contract, cancellation) showed raw `[[links]]` in the tool guides' "Words you'll meet" box. Fixed, and a test now stops links in short definitions.
 
 ### ⚖️ Business law, phase 2: Parts 3–4 (directors' duties; making contracts)

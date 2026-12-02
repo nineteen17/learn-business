@@ -12,6 +12,8 @@ import { TOPICS_5 } from "./topics5";
 import { TOPICS_6 } from "./topics6";
 import { TOPICS_7 } from "./topics7";
 import { TOPICS_8 } from "./topics8";
+import { TOPICS_9 } from "./topics9";
+import { TOPICS_10 } from "./topics10";
 
 export type Badge = "plain" | "facts" | "review";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -34,7 +36,7 @@ export interface Claim {
   sources: LawSourceId[];
 }
 
-export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga" | "worker" | "dismissal" | "notifiable";
+export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga" | "worker" | "dismissal" | "notifiable" | "negligence" | "priority";
 
 export interface Topic {
   slug: string;
@@ -74,12 +76,12 @@ export const PARTS: Part[] = [
   { n: 6, slug: "consumer", group: "all", title: "Consumer law", icon: "🛒", blurb: "Misleading conduct; unsubstantiated claims, pricing and unconscionable conduct; consumer guarantees; contracting out between businesses; food law; and the Commerce Commission's enforcement.", topics: TOPICS_6 },
   { n: 7, slug: "employment", group: "all", title: "Employment law", icon: "🧑‍🍳", blurb: "Employee or contractor and the 2026 gateway test; employment agreements and trial periods; good faith; wages, deductions and breaks; holidays and the Employment Leave Act; dismissal and personal grievances; and restraints.", topics: TOPICS_7 },
   { n: 8, slug: "health-safety", group: "all", title: "Health, safety and accidents", icon: "🦺", blurb: "The PCBU's duty and what's reasonably practicable; officers' due diligence; notifiable events; ACC and the bar on suing; and offences, penalties and the 2027 reform.", topics: TOPICS_8 },
+  { n: 9, slug: "torts", group: "all", title: "Torts: civil wrongs", icon: "⚠️", blurb: "Negligence and what ACC leaves for the courts; negligent advice; occupiers' liability; nuisance, noise and Parliament's 2026 climate bar; defamation and online reviews; and vicarious liability.", topics: TOPICS_9 },
+  { n: 10, slug: "property", group: "all", title: "Leases, property and security", icon: "🔑", blurb: "Commercial leases; unpaid rent, cancellation and relief; personal property securities and the PPSR; suppliers' retention of title; and personal guarantees.", topics: TOPICS_10 },
 ];
 
 /** the Parts still to come (docs/LAW.md), shown on the course home */
 export const LATER_PARTS: { n: number; title: string; icon: string; group: Group; blurb: string }[] = [
-  { n: 9, group: "all", title: "Torts: civil wrongs", icon: "⚠️", blurb: "Negligence, negligent advice, occupiers, nuisance, defamation and online reviews, and vicarious liability." },
-  { n: 10, group: "all", title: "Leases, property and security", icon: "🔑", blurb: "Commercial leases, personal property securities, retention of title and guarantees." },
   { n: 11, group: "all", title: "Intellectual property, competition and privacy", icon: "™️", blurb: "Trade marks, copyright, the Commerce Act, and the Privacy Act." },
   { n: 12, group: "all", title: "Insolvency, debt recovery and disputes", icon: "📉", blurb: "Getting paid, liquidation and receivership, voidable transactions, bankruptcy, and resolving disputes." },
   { n: 13, group: "markets", title: "Companies and markets law", icon: "📈", blurb: "Raising money from the public, continuous disclosure, insider trading, takeovers, mergers, overseas investment, and large companies' reporting." },

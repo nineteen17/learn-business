@@ -15,6 +15,8 @@ export const LAW_TOPICS: Record<LawCategory, { icon: string; title: string; abou
   consumer: { icon: "🛒", title: "Consumer law", about: "Consumer guarantees, contracting out, unsubstantiated claims, unconscionable conduct and food control plans." },
   employment: { icon: "🧑‍🍳", title: "Employment law", about: "Employees and specified contractors, employment agreements, trial periods, good faith, wage deductions, unjustified dismissal, serious misconduct and restraints." },
   safety: { icon: "🦺", title: "Health, safety and accidents", about: "PCBUs, reasonably practicable, notifiable events and exemplary damages." },
+  torts: { icon: "⚠️", title: "Torts: civil wrongs", about: "Torts, negligence, duty of care, negligent misstatement, occupiers, nuisance, defamation, honest opinion and vicarious liability." },
+  property: { icon: "🔑", title: "Leases, property and security", about: "Commercial leases, quiet enjoyment, relief against cancellation, security interests, financing statements, retention of title, PMSIs and guarantors." },
 };
 
 /** Law's deck: its own save keys, so its progress is separate from the other courses' */
@@ -26,7 +28,7 @@ export const LAW_DECK = makeDeck({
   glossary: LAW_GLOSSARY,
   topics: LAW_TOPICS,
   topicOrder: Object.keys(LAW_TOPICS),
-  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts", 5: "5 · Remedies", 6: "6 · Consumer", 7: "7 · Employment", 8: "8 · Safety" },
+  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts", 5: "5 · Remedies", 6: "6 · Consumer", 7: "7 · Employment", 8: "8 · Safety", 9: "9 · Torts", 10: "10 · Property" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

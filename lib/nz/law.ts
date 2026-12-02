@@ -9,7 +9,7 @@
 
 import { KIWISAVER } from "./rates";
 
-export const LAW_CHECKED = "2 December 2026";
+export const LAW_CHECKED = "3 December 2026";
 
 /** rates that change by law each year come from rates.ts, so an April update needs only that file */
 const pc = (x: number) => `${+(x * 100).toFixed(2)}%`;
@@ -41,8 +41,14 @@ export const ACTS = {
   cga: { name: "Consumer Guarantees Act 1993", year: 1993, no: 91, versionAsAt: "24 January 2026" },
   food: { name: "Food Act 2014", year: 2014, no: 32, versionAsAt: "10 July 2026" },
   wages: { name: "Wages Protection Act 1983", year: 1983, no: 143, versionAsAt: "27 November 2025" },
-  leave: { name: "Employment Leave Act 2026", year: 2026, no: 48, versionAsAt: "6 August 2026" },
-  hswaAmend: { name: "Health and Safety at Work Amendment Act 2026", year: 2026, no: 38, versionAsAt: "8 July 2026" },
+  leave: { name: "Employment Leave Act 2026", year: 2026, no: 48, versionAsAt: "06 August 2026" },
+  hswaAmend: { name: "Health and Safety at Work Amendment Act 2026", year: 2026, no: 38, versionAsAt: "09 July 2026" },
+  occupiers: { name: "Occupiers' Liability Act 1962", year: 1962, no: 31, versionAsAt: "29 November 1962" },
+  defamation: { name: "Defamation Act 1992", year: 1992, no: 105, versionAsAt: "5 April 2026" },
+  rma: { name: "Resource Management Act 1991", year: 1991, no: 69, versionAsAt: "30 October 2026" },
+  planning: { name: "Planning Act 2026", year: 2026, no: 70, versionAsAt: "30 September 2026" },
+  climate: { name: "Climate Change Response Act 2002", year: 2002, no: 40, versionAsAt: "4 September 2026" },
+  ppsa: { name: "Personal Property Securities Act 1999", year: 1999, no: 126, versionAsAt: "5 April 2025" },
   // secondary legislation (an Order in Council): numbered in clauses, and never amended, so its only version is "as made"
   fso: { name: "Tax Administration (Financial Statements) Order 2014", year: 2014, no: 69, versionAsAt: "as made", kind: "regulation" },
 } as const;

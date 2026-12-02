@@ -7,6 +7,7 @@ import { $$, int, mc, num, pick, type Drill, type Rng } from "@/data/study/core"
 import { ALL_TOPICS, topicHref } from "./course";
 import { LIMITS, forum, type DisputeKind } from "./system";
 import { EVENTS } from "./work";
+import { REGISTRATIONS, whoGetsTheGoods } from "./civil";
 
 export const LAW_DRILL_GROUPS = {
   calculate: { title: "Work it out", blurb: "Type the answer: a deadline or a vote. The section is shown afterwards." },
@@ -430,7 +431,67 @@ const safetyDrill: Drill = {
   make: (rng) => fromBank(rng, SAFETY_BANK, ["Notifiable", "Not notifiable"], (s) => `Is this a [[notifiable-event|notifiable event]]? **${s}**.`),
 };
 
+/* ───────────── Part 9 ───────────── */
+
+const TORT_BANK = [
+  ["A shelf Kōwhai knew was loose falls and smashes a customer's laptop", "Negligence", "A duty of care, a breach (not fixing a known danger) and damage caused by it."],
+  ["Kōwhai's extractor fan drones under a neighbour's bedroom window from 6 am every day", "Nuisance", "A substantial interference with the neighbour's ordinary use and enjoyment of their land (Fearn v Tate Gallery [2023] UKSC 4)."],
+  ["A reviewer falsely posts that Kōwhai was closed by the council for rats", "Defamation", "A false statement of fact that lowers Kōwhai's reputation and causes it financial loss (Defamation Act 1992, s 6)."],
+  ["A valuer Kōwhai paid carelessly overstates a café's sales, and Kōwhai overpays for it", "Negligence", "Negligent misstatement: the valuer assumed responsibility for advice Kōwhai relied on (North Shore City Council v Attorney-General [2012] NZSC 49)."],
+  ["Leo, clearing tables, spills a tray of drinks on a customer's handbag", "Negligence", "Leo's carelessness is negligence, and Kōwhai is vicariously liable for it because it's closely connected to his job (Mohamud [2016] UKSC 11)."],
+] as const;
+
+const tortDrill: Drill = {
+  key: "law-tort", title: "Which tort?", icon: "⚠️", part: 9, group: "classify", learn: learn("torts", "negligence"),
+  blurb: "Negligence, nuisance or defamation?",
+  make: (rng) => fromBank(rng, TORT_BANK, ["Negligence", "Nuisance", "Defamation"], (s) => `Which [[tort]] is this? **${s}**.`),
+};
+
+const REVIEW_BANK = [
+  ["\"The flat white was lukewarm and $6.50 is a rip-off.\"", "Honest opinion", "A genuine opinion based on true facts (the price): a defence (Defamation Act 1992, ss 9–10)."],
+  ["\"Kōwhai was shut down by the council last year for rats.\" (It never was.)", "Defamatory: no defence", "A false statement of fact: truth isn't available (s 8) and it isn't opinion."],
+  ["\"Slowest service in Wellington, waited 25 minutes for a toastie.\" (They did wait 25 minutes.)", "Honest opinion", "\"Slowest in Wellington\" is opinion, based on a true fact (the 25-minute wait)."],
+  ["\"The owner, Aroha, steals her staff's tips.\" (She doesn't.)", "Defamatory: no defence", "A false factual allegation of dishonesty about an identifiable person."],
+  ["\"I got food poisoning at Kōwhai.\" (The reviewer did, and a doctor linked it to Kōwhai's chicken.)", "True: the defence of truth", "If the reviewer can prove it, truth is a complete defence (s 8)."],
+] as const;
+
+const reviewDrill: Drill = {
+  key: "law-review", title: "Can Kōwhai sue over the review?", icon: "💬", part: 9, group: "classify", learn: learn("torts", "defamation"),
+  blurb: "Honest opinion, truth, or defamatory?",
+  make: (rng) => fromBank(rng, REVIEW_BANK, ["Honest opinion", "True: the defence of truth", "Defamatory: no defence"], (s) => `How does this online review stand in [[defamation]] law? **${s}**`),
+};
+
+/* ───────────── Part 10 ───────────── */
+
+const PROPERTY_BANK = [
+  ["The rent is 3 working days late, and the landlord changes the locks", "Not allowed", "Rent must be 10 working days in arrears, and a notice giving at least 10 working days to pay must be served first (Property Law Act 2007, s 245)."],
+  ["The landlord refuses consent to assign the lease to a buyer with a strong record, only to get a higher rent", "Not allowed", "Consent must not be unreasonably withheld (s 226)."],
+  ["Kōwhai assigns its lease to a buyer, who stops paying rent; the landlord claims the rent from Kōwhai", "Allowed", "The original tenant remains liable after assigning (s 241), unless released."],
+  ["A tenant's careless kitchen fire damages the insured building, and the landlord sues the tenant for the repairs", "Not allowed", "If the landlord is insured against fire, it can't make the tenant pay, even for negligence (ss 268–269)."],
+  ["The bank demands payment from a guarantor without first suing the company", "Allowed", "A typical guarantee lets the creditor go straight to the guarantor, and it's binding if in writing and signed (s 27)."],
+  ["A supplier relies on an unregistered retention of title clause to take back stock ahead of the bank's registered GSA", "Not allowed", "An unperfected security interest loses to a perfected one (Personal Property Securities Act 1999, s 66)."],
+] as const;
+
+const propertyDrill: Drill = {
+  key: "law-property", title: "Allowed or not?", icon: "🔑", part: 10, group: "classify", learn: learn("property", "commercial-leases"),
+  blurb: "Leases, guarantees and security.",
+  make: (rng) => fromBank(rng, PROPERTY_BANK, ["Allowed", "Not allowed"], (s) => `Is this allowed? **${s}**.`),
+};
+
+const priorityDrill: Drill = {
+  key: "law-priority", title: "Who gets the goods?", icon: "📦", part: 10, group: "classify", learn: learn("property", "retention-of-title"),
+  blurb: "A supplier's retention of title against the bank's general security.",
+  make: (rng) => {
+    const r = pick(rng, REGISTRATIONS);
+    const a = whoGetsTheGoods(r.k);
+    const right = a.winner === "supplier" ? "The supplier" : "The bank";
+    return mc(rng, right, [a.winner === "supplier" ? "The bank" : "The supplier"],
+      `Kōwhai fails with unpaid beans from Southern Roasters (retention of title) in the storeroom. Harbour Bank registered a GSA in April 2026. Southern Roasters **${r.label.toLowerCase()}**. Who gets the beans?`,
+      `**${right}.** ${a.why}`);
+  },
+};
+
 export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
   dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill,
-  cancelDrill, remedyDrill, misleadingDrill, cgaDrill, workerDrill, employmentDrill, breaksDrill, dismissalDrill, safetyDrill];
+  cancelDrill, remedyDrill, misleadingDrill, cgaDrill, workerDrill, employmentDrill, breaksDrill, dismissalDrill, safetyDrill, tortDrill, reviewDrill, propertyDrill, priorityDrill];
 export const LAW_DRILL_MAP = Object.fromEntries(LAW_DRILLS.map((d) => [d.key, d])) as Record<string, Drill>;

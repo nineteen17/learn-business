@@ -62,7 +62,9 @@ for (const [key, act] of Object.entries(acts)) {
   }
 
   // an Act says "Version as at 1 July 2025"; a regulation that's never been amended says "Latest version (as made)"
-  const version = unhtml(html.match(/Version as at[^<]*/)?.[0] ?? "").replace("Version as at ", "") || (html.match(/Latest version\s*<\/span>\s*<span[^>]*>\s*\(([^)]+)\)/)?.[1] ?? "");
+  const version = unhtml(html.match(/Version as at[^<]*/)?.[0] ?? "").replace("Version as at ", "") || (html.match(/Latest version\s*<\/span>\s*<span[^>]*>\s*\(([^)]+)\)/)?.[1] ?? "")
+    // an old Act never reprinted online has no "Version as at" line; its PDF download is labelled "version 4_0 as at 29 November 1962"
+    || unhtml(html.match(/download="[^"]* version [\d_]+ as at ([^"]+)"/)?.[1] ?? "");
   const newer = version && version !== act.versionAsAt;
   console.log(`${newer ? "!" : "✓"} ${act.name}: ${version === "as made" ? "as made (never amended)" : `version as at ${version || "?"}`}${newer ? ` (we checked ${act.versionAsAt}: update versionAsAt once the sections below are re-read)` : ""}`);
   if (newer) problems++;

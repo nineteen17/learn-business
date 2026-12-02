@@ -1,6 +1,6 @@
 # Plan: ⚖️ Business law (course 5)
 
-Status: **phase 4 of 6 built** 2026-12-03 (the framework and Parts 1–8). Parts 9–13 are on the way.
+Status: **phase 5 of 6 built** 2026-12-03 (the framework and Parts 1–10). Parts 11–13 are on the way.
 
 ## Why
 
@@ -253,7 +253,7 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - **The first 🔴 claim**: the Fair Trading Amendment Bill (Government Bill 299-2, reported back from the Finance and Expenditure Committee) would raise the maximum company fine from $600,000 to the greatest of $5 million, 3 times the gain, or the transaction's value. Read from the bill on legislation.govt.nz; the page states the current maximums apply until it's in force.
 - ACTS adds the Fair Trading Act 1986, the Consumer Guarantees Act 1993 and the Food Act 2014. The rules for both tools are in `data/law/remedies.ts`, and tested.
 - Sites that refuse automated requests, respected and not used as checked sources: the Commerce Commission (403), MBIE's main site and MPI (bot-check pages). Consumer law guidance comes from MBIE's consumerprotection.govt.nz, which can be checked.
-- The deck: 53 terms, 22 drills.
+- The deck: 54 terms, 22 drills.
 
 ## Built in phase 4 (2026-12-03)
 
@@ -262,7 +262,16 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - **🔴 for an Act that has passed but isn't in force.** Two Acts passed in 2026 start later: the Employment Leave Act 2026 (replaces the Holidays Act on 6 August 2028) and the Health and Safety at Work Amendment Act 2026 (in force 1 April 2027; officers' due diligence, critical risks, notifiable injury examples, codes of practice as a safe harbour). A source can now carry `inForce`: it's shown as "not in force until …", it can support a 🔴 claim, and it can't support a 🟢 one. The badge test enforces both.
 - ACTS adds the Wages Protection Act 1983, the Employment Leave Act 2026 and the Health and Safety at Work Amendment Act 2026. The tools' rules are in `data/law/work.ts`, and tested.
 - WorkSafe's site returns a bot-check page, so it isn't used as a checked source; penalties cite the Act's maximums rather than the sentencing-band cases. Employment guidance comes from employment.govt.nz, which can be checked.
-- The deck: 66 terms, 27 drills.
+- The deck: 67 terms, 27 drills.
+
+## Built in phase 5 (2026-12-03)
+
+- **Part 9 · Torts: civil wrongs** (6 topics, `data/law/topics9.ts`): negligence (Donoghue v Stevenson, BAILII; North Shore City Council v Attorney-General [2012] NZSC 49, read in the Court's press summary), with a **"Can they claim in negligence?" tool**; negligent advice (the same case on assumption of responsibility; Limitation Act ss 11, 14); occupiers' liability (Occupiers' Liability Act 1962 ss 3–4); nuisance and noise (Fearn v Tate Gallery [2023] UKSC 4, from the National Archives' press summary; RMA s 16; Planning Act 2026 s 31 🔴; Smith v Fonterra [2024] NZSC 5 and the Climate Change Response Act s 271 bar); defamation and online reviews (Defamation Act ss 6, 8, 10, 21; Christian v Bain [2024] NZSC 35; Limitation Act s 15); vicarious liability (Mohamud v WM Morrison [2016] UKSC 11, read in the judgment).
+- **Part 10 · Leases, property and security** (5 topics, `data/law/topics10.ts`): commercial leases (Property Law Act ss 218, 226, 241; business.govt.nz), with Kōwhai's lease from the books; when a lease goes wrong (ss 245, 246, 253, 268–269); personal property securities (PPSA ss 17, 36, 40, 41, 53, 66); retention of title (s 74; the Companies Office's PPSR help centre), with a **"Who gets the goods?" tool**; guarantees (s 27; Brougham v Regan [2020] NZSC 118, read in the judgment).
+- ACTS adds the Occupiers' Liability Act 1962, the Defamation Act 1992, the Resource Management Act 1991, the Planning Act 2026, the Climate Change Response Act 2002 and the Personal Property Securities Act 1999. The tools' rules are in `data/law/civil.ts`, and tested.
+- `scripts/law-check.mjs` reads an Act's version from its PDF download label when the page has no "Version as at" line (very old or brand-new Acts), so those are checked too.
+- Changes from the plan: "When a lease goes wrong" doesn't cite a clause of the standard ADLS lease (no official source); it says emergency rent-abatement clauses depend on the lease's wording. Vicarious liability and nuisance cite UK Supreme Court decisions (from the National Archives, which can be checked), as NZ courts treat them as persuasive.
+- The deck: 84 terms, 31 drills.
 
 ## Build phases
 
@@ -270,7 +279,7 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 2. **Parts 3–4**: directors' duties; making contracts. ✅ Built.
 3. **Parts 5–6**: contract problems and remedies; consumer law. ✅ Built.
 4. **Parts 7–8**: employment; health, safety and ACC. ✅ Built.
-5. **Parts 9–10**: torts; leases, property and security.
+5. **Parts 9–10**: torts; leases, property and security. ✅ Built.
 6. **Parts 11–13**: intellectual property, competition and privacy; insolvency and disputes; companies and markets law.
 
 Each phase: verify every section and case, build, run the tests and `law-links`, check on a phone and a desktop, update the docs and CHANGELOG, commit and push.

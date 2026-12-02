@@ -6,6 +6,7 @@ import { Box, toggle } from "@/components/finance/kit";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { DIVIDEND, LIABILITY, solvencyAfter, type LiabilityKey } from "@/data/law/directors";
 import { FAULTS, PROBLEMS, canCancel, cgaClaim, type CancelFacts, type ClaimFacts } from "@/data/law/remedies";
+import { HARMS, NEGLIGENCE, REGISTRATIONS, negligenceClaim, whoGetsTheGoods, type NegligenceFacts, type Registration } from "@/data/law/civil";
 import { EVENTS, GATEWAY, STEPS, dismissalCheck, notifySteps, workerStatus, type DismissalFacts, type Gateway } from "@/data/law/work";
 import { cx } from "@/lib/ui";
 import { SourceLine } from "./Badges";
@@ -271,6 +272,53 @@ export function NotifiableTool() {
         <button type="button" className={toggle(false)} onClick={() => setShown(true)}>Check the answer</button>
       )}
       <p className="text-xs text-stone-500">The Health and Safety at Work Act 2015, ss 23–25, simplified. If in doubt, contact WorkSafe.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 9 · can they claim in negligence? ───────────── */
+
+export function NegligenceTool() {
+  const [f, setF] = useState<NegligenceFacts>({ harm: "property", elements: { duty: true, breach: true, caused: false } });
+  const r = negligenceClaim(f);
+  const h = HARMS.find((x) => x.k === f.harm)!;
+  return (
+    <Box>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="What harm was done">
+        {HARMS.map((x) => <button key={x.k} type="button" className={toggle(f.harm === x.k)} aria-pressed={f.harm === x.k} onClick={() => setF({ ...f, harm: x.k })}>{x.label}</button>)}
+      </div>
+      <p className="text-sm text-stone-600">For example: {h.example}</p>
+      {f.harm !== "injury" && (
+        <div className="grid gap-2">
+          {NEGLIGENCE.map((e) => <Tick key={e.k} on={f.elements[e.k]} set={(v) => setF({ ...f, elements: { ...f.elements, [e.k]: v } })}>{e.label}</Tick>)}
+        </div>
+      )}
+      <Answer label="Can they claim in negligence?" head={r.claim ? "Yes" : "No"} text={r.why} sources={r.sources} />
+      <p className="text-xs text-stone-500">The tort of negligence, simplified, not legal advice. Defences such as the claimant&apos;s own carelessness can reduce what&apos;s paid.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 10 · who gets the goods? ───────────── */
+
+export function PriorityTool() {
+  const [r, setR] = useState<Registration>("none");
+  const a = whoGetsTheGoods(r);
+  return (
+    <Box>
+      <p className="text-sm text-stone-700">Kōwhai has failed. In the storeroom are $4,000 of coffee beans from Southern Roasters, not yet paid for; its terms say it owns them until paid (retention of title). Harbour Bank registered a general security agreement over all Kōwhai&apos;s property in April 2026. Southern Roasters:</p>
+      <fieldset>
+        <legend className="sr-only">What Southern Roasters registered</legend>
+        <div className="grid gap-2">
+          {REGISTRATIONS.map((x) => (
+            <label key={x.k} className={cx("flex items-start gap-2 rounded-lg p-2 text-sm ring-1", r === x.k ? "bg-kowhai-50 ring-kowhai-300" : "bg-white ring-stone-200")}>
+              <input type="radio" name="ppsr-registration" className="mt-1" checked={r === x.k} onChange={() => setR(x.k)} /> {x.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Answer label="Who gets the beans?" head={a.winner === "supplier" ? "Southern Roasters" : "Harbour Bank"} text={a.why} sources={a.sources} />
+      <p className="text-xs text-stone-500">The Personal Property Securities Act 1999&apos;s priority rules, simplified, for goods still in Kōwhai&apos;s hands. Customers who bought coffee in the ordinary course take it free of both (s 53).</p>
     </Box>
   );
 }

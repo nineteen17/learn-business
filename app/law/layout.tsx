@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/law/consumer", label: "6 · Consumer" },
   { href: "/law/employment", label: "7 · Employment" },
   { href: "/law/health-safety", label: "8 · Safety" },
+  { href: "/law/torts", label: "9 · Torts" },
+  { href: "/law/property", label: "10 · Property" },
   { href: "/law/study", label: "Study" },
   { href: "/law/glossary", label: "Glossary" },
 ];
