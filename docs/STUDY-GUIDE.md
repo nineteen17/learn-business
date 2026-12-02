@@ -234,6 +234,17 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 | **L4** | **Still remembered after…** | Progress shows: of the items you learned 1 week, 1 month and 3 months ago, how many you still got right the last time they came back. This is the proof that study now still counts later. | 🟡 Calibration: knowing what you really remember (EEF/ERO metacognition) |
 | **L6** | **Weak spots fix themselves** | The current Progress list of weakest topics stays. Its items are already given extra weight in Continue (E3), so you don't have to act on it. | 🟢 Personalised review (Lindsey 2014) |
 
+### Flashcards: decided changes (2026-12-03)
+
+A phone-width check of the current cards found the front clean (one question, one term). The back shows the answer, an example, the common mistake, sometimes a memory aid, a "Full explanation" toggle and four grade buttons.
+
+| # | Change | Notes | Evidence |
+|---|---|---|---|
+| **K1** | **Two grades: Forgot / Got it** | Replaces Again / Hard / Good / Easy. Keys 1 and 2. "Half remembered" counts as Forgot. Got it moves the card up one box. Saved data with the old grades still loads. The old Easy jump isn't needed, because E1 (skip what you already know) does that automatically. | ⚪ No evidence that four grades help memory, and each one is an extra decision per card. The remembering rate (L2) only needs right or wrong. |
+| **K2** | **No emojis on cards** | Removed from the topic and Memory aid chips, the example label ("At Kōwhai:" / "Example:"), the common-mistake label, the memory-aid label on cards and the end-of-session screen. ✓ and ✗ stay, because they mark right and wrong. | ⚪ The user's preference |
+| **K3** | **The full back stays** | Answer, example and common mistake on every card, every time. | ⚪ The user's call. Fading it on known cards would save some reading per review (expertise reversal), at no cost to learning, but it's a small gain. |
+| **K4** | **Card at the top of the screen on phones** | When a session starts, scroll so the card sits just under the header, so the whole card and the grade buttons fit on one phone screen (the page intro currently pushes it halfway down). | ⚪ Mobile layout. Proposed, not yet agreed. |
+
 ### D. The guide page
 
 | # | Feature | Notes | Evidence |
@@ -245,7 +256,7 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 **Not built:** warm-up questions (by choice: a moderate effect); and, for weak or no evidence, "teach it" writing prompts, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
 
 ### Phases
-1. **Frictionless core:** F1–F5, L1, G1. After this, studying means one button.
+1. **Frictionless core:** F1–F5, L1, G1, and the flashcard changes K1, K2 and K4. After this, studying means one button.
 2. **Efficient:** E1–E7.
 3. **Proof:** L2–L4 and L6. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
 
