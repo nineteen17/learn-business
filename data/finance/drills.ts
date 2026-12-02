@@ -229,9 +229,166 @@ const methodDrill: Drill = {
   make: (rng) => fromBank(rng, METHODS, METHODS.map((m) => m[1]), (s) => `Which method is this? **${s}**`),
 };
 
+/* ───────────── Part 3 ───────────── */
+
+const returnsList = (xs: number[]) => xs.map((x) => `${x}%`).join(", ");
+
+const avgDrill: Drill = {
+  key: "fin-average-return", title: "Average return", icon: "📏", part: 3, group: "calculate", learn: learn("risk-return", "measuring-risk"),
+  blurb: "Add up the years' returns and divide.",
+  make: (rng) => {
+    const n = int(rng, 4, 6);
+    const xs = Array.from({ length: n }, () => int(rng, -30, 40));
+    const ans = r2(xs.reduce((a, x) => a + x, 0) / n);
+    return num(`An investment returned ${returnsList(xs)} over ${n} years. What's its [[average-return|average return]]? (A %, to two decimal places.)`, ans,
+      `Add them: ${xs.join(" + ").replace(/\+ -/g, "− ")} = ${xs.reduce((a, x) => a + x, 0)}. Divide by ${n}: **${ans.toFixed(2)}%** a year.`, { unit: "%", tolerance: 0.02, hint: "A %, two decimal places" });
+  },
+};
+
+const sdDrill: Drill = {
+  key: "fin-std-dev", title: "Standard deviation", icon: "📊", part: 3, group: "calculate", learn: learn("risk-return", "measuring-risk"),
+  blurb: "How widely the returns spread around their average.",
+  make: (rng) => {
+    const mean = int(rng, 2, 12), d = int(rng, 3, 20), e = int(rng, 1, d);
+    const xs = shuffleNums(rng, [mean + d, mean - d, mean + e, mean - e]);
+    const gaps = xs.map((x) => x - mean);
+    const ss = gaps.reduce((a, g) => a + g * g, 0);
+    const ans = r2(Math.sqrt(ss / 3));
+    return num(`Four years' returns: ${returnsList(xs)}. Their average is ${mean}%. What's the [[standard-deviation|standard deviation]]? (Treat them as a sample: divide by n − 1. A %, two decimal places.)`, ans,
+      `Gaps from the average: ${gaps.join(", ")}. Squared: ${gaps.map((g) => g * g).join(", ")}, adding to ${ss}. Divide by 4 − 1 = 3: ${(ss / 3).toFixed(2)}. Square root: **${ans.toFixed(2)}%**.`, { unit: "%", tolerance: 0.02, hint: "A %, two decimal places" });
+  },
+};
+function shuffleNums(rng: Rng, xs: number[]) {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+const RISKS = [
+  ["A fire closes one café for a month", "Specific risk", "It hits one business; across many investments it averages out."],
+  ["A recession cuts spending in every shop and café", "Market risk", "It hits nearly everything at once, so spreading can't remove it."],
+  ["The Reserve Bank raises interest rates sharply", "Market risk", "Higher rates weigh on almost every business and share price."],
+  ["A company's chief executive resigns suddenly", "Specific risk", "One company's problem."],
+  ["A supplier to one firm goes bust", "Specific risk", "It affects that firm, not the market."],
+  ["A pandemic shuts borders and businesses everywhere", "Market risk", "A shock to the whole economy."],
+  ["A product recall at one food maker", "Specific risk", "One company's bad news."],
+] as const;
+
+const diversifyDrill: Drill = {
+  key: "fin-diversify", title: "Can you diversify it away?", icon: "🧺", part: 3, group: "classify", length: 6, learn: learn("risk-return", "diversification"),
+  blurb: "Specific risk or market risk?",
+  make: (rng) => fromBank(rng, RISKS, ["Specific risk", "Market risk"], (s) => `**${s}.** Is this [[specific-risk|specific risk]] (diversifiable) or [[market-risk|market risk]] (not)?`),
+};
+
+const requiredDrill: Drill = {
+  key: "fin-required-return", title: "Required return", icon: "🎯", part: 3, group: "calculate", learn: learn("risk-return", "owners-return"),
+  blurb: "Build up the return owners should want: a safe rate plus premiums for risk.",
+  make: (rng) => {
+    const safe = int(rng, 20, 60) / 10, prem = int(rng, 40, 80) / 10, small = int(rng, 0, 6);
+    const ans = r2(safe + prem + small);
+    return num(`A safe term deposit pays **${safe}%**. Shares have earned a [[risk-premium|risk premium]] of about **${prem}%** over cash. For a single small business that's hard to sell, the owners add **${small}%** more. What return should they require? (A %.)`, ans,
+      `Required return = safe rate + share premium + small-business premium = ${safe} + ${prem} + ${small} = **${ans.toFixed(2)}%**.`, { unit: "%", tolerance: 0.02, hint: "A %" });
+  },
+};
+
+/* ───────────── Part 4 ───────────── */
+
+const FIVE_CS = [
+  ["The owners have put $100,000 of their own money into the company", "Capital", "The owners' own stake, which absorbs the first losses."],
+  ["The forecast shows cash flow of three times the loan payments", "Capacity", "The ability to repay from cash flow."],
+  ["The bank takes a general security agreement over the company's assets", "Collateral", "What the bank can sell if the loan isn't repaid."],
+  ["The manager has ten years' experience and a clean credit record", "Character", "Reliability and track record."],
+  ["Hospitality is in a downturn and the money is to cover losses", "Conditions", "The economy, the industry and the loan's purpose."],
+  ["Two years of accounts show steady profits well above the interest", "Capacity", "The cash to make the payments."],
+  ["A mortgage over the owners' house backs the loan", "Collateral", "Security the bank can sell."],
+  ["The owners have always paid suppliers and the tax department on time", "Character", "A record of keeping promises."],
+] as const;
+
+const fiveCsDrill: Drill = {
+  key: "fin-five-cs", title: "Which C?", icon: "🏦", part: 4, group: "classify", length: 6, learn: learn("borrowing", "how-banks-lend"),
+  blurb: "Name the factor in the five Cs of credit.",
+  make: (rng) => fromBank(rng, FIVE_CS, ["Character", "Capacity", "Capital", "Collateral", "Conditions"], (s) => `A bank is deciding whether to lend. Which of the [[five-cs|five Cs]] is this? **${s}.**`),
+};
+
+const SECURITY = [
+  ["Security over all of a company's equipment, stock and money customers owe", "General security agreement", "A GSA covers all the company's personal property."],
+  ["Ben promises in writing to repay the company's loan himself if it can't", "Personal guarantee", "A person's promise, which puts their own assets at risk."],
+  ["The bank can sell the owners' house if the loan isn't repaid", "Mortgage", "Security over land and buildings."],
+  ["The finance company can take back the coffee roaster it paid for", "Security over one asset", "Equipment finance is secured on the equipment itself."],
+  ["Security over everything the company owns now and later, registered on the PPSR", "General security agreement", "The usual security for a business loan."],
+] as const;
+
+const securityDrill: Drill = {
+  key: "fin-security", title: "What kind of security?", icon: "🔐", part: 4, group: "classify", length: 5, learn: learn("borrowing", "security"),
+  blurb: "GSA, guarantee, mortgage or one asset?",
+  make: (rng) => fromBank(rng, SECURITY, ["General security agreement", "Personal guarantee", "Mortgage", "Security over one asset"], (s) => `What kind of security is this? **${s}.**`),
+};
+
+const borrowCostDrill: Drill = {
+  key: "fin-borrowing-cost", title: "What does it really cost?", icon: "🧾", part: 4, group: "calculate", learn: learn("borrowing", "kinds-of-borrowing"),
+  blurb: "Turn a monthly fee into a yearly cost.",
+  make: (rng) => {
+    const f = int(rng, 8, 30) / 10;
+    const [what, how] = pick(rng, [["Invoice finance", "charges"], ["A trade supplier's late-payment fee", "is"], ["A store card", "charges"]] as const);
+    const ans = r2((Math.pow(1 + f / 100, 12) - 1) * 100);
+    return num(`${what} ${how} **${f}% a month**, compounding. What's the [[effective-annual-rate|effective annual rate]]? (A %, to two decimal places.)`, ans,
+      `(1 + ${(f / 100).toFixed(3)})^12 − 1 = **${ans.toFixed(2)}%** a year, against ${(f * 12).toFixed(1)}% if you just multiplied by 12.`, { unit: "%", tolerance: 0.05, hint: "A %, two decimal places" });
+  },
+};
+
+const FIXFLOAT = [
+  ["A new business with thin margins and every dollar budgeted", "Fixed", "Certain payments matter more than a slightly lower average cost."],
+  ["A business that expects to sell up and repay the loan within a year", "Floating", "A fixed loan would likely mean a break fee."],
+  ["A profitable business with plenty of spare cash, happy to ride out rate changes", "Floating", "It can absorb higher payments, for a lower average cost."],
+  ["A business that wants some certainty but also to repay early from good years", "Split it", "Fix part for certainty; float part to repay early without fees."],
+  ["A big loan for a second site, where a 2-point rise would break the interest cover covenant", "Fixed", "A rate rise it couldn't survive is the risk to avoid."],
+] as const;
+
+const fixFloatDrill: Drill = {
+  key: "fin-fixed-floating", title: "Fixed or floating?", icon: "📌", part: 4, group: "classify", length: 5, learn: learn("borrowing", "fixed-or-floating"),
+  blurb: "Which suits the borrower?",
+  make: (rng) => fromBank(rng, FIXFLOAT, ["Fixed", "Floating", "Split it"], (s) => `Which suits this borrower best: a [[fixed-rate|fixed]] or [[floating-rate|floating]] rate, or splitting the loan? **${s}.**`),
+};
+
+const coverDrill: Drill = {
+  key: "fin-interest-cover", title: "Interest cover", icon: "📐", part: 4, group: "calculate", learn: learn("borrowing", "covenants"),
+  blurb: "How many times over can the business pay its interest?",
+  make: (rng) => {
+    const interest = int(rng, 20, 200) * 100, pbt = int(rng, 10, 400) * 250;
+    const ebit = pbt + interest;
+    const ans = Math.round((ebit / interest) * 10) / 10;
+    return num(`A business made **${$$(pbt)}** of profit before tax, after paying **${$$(interest)}** of interest. What's its [[interest-cover|interest cover]]? (Times, to one decimal place.)`, ans,
+      `Profit before interest and tax = ${$$(pbt)} + ${$$(interest)} = ${$$(ebit)}. Interest cover = ${$$(ebit)} ÷ ${$$(interest)} = **${ans.toFixed(1)}×**. ${ans >= 3 ? "Above a typical 3× covenant." : "Below a typical 3× covenant."}`, { unit: "", tolerance: 0.1, hint: "Times, one decimal place" });
+  },
+};
+
+const gearingDrill: Drill = {
+  key: "fin-gearing", title: "Debt-to-equity", icon: "⚖️", part: 4, group: "calculate", learn: learn("borrowing", "covenants"),
+  blurb: "Borrowing for each dollar of the owners' money.",
+  make: (rng) => {
+    const debt = int(rng, 10, 300) * 1000, equity = int(rng, 50, 300) * 1000;
+    const ans = r2(debt / equity);
+    return num(`A company owes the bank **${$$(debt)}** and its owners' equity is **${$$(equity)}**. What's its [[debt-to-equity|debt-to-equity ratio]]? (Two decimal places.)`, ans,
+      `${$$(debt)} ÷ ${$$(equity)} = **${ans.toFixed(2)}**: ${ans <= 1 ? "less" : "more"} borrowing than owners' money.`, { unit: "", tolerance: 0.01, hint: "Two decimal places" });
+  },
+};
+
+const afterTaxDrill: Drill = {
+  key: "fin-after-tax-rate", title: "After-tax cost of debt", icon: "🧮", part: 4, group: "calculate", learn: learn("borrowing", "after-tax-cost"),
+  blurb: "Interest is deductible: what does it really cost?",
+  make: (rng) => {
+    const rate = int(rng, 50, 220) / 10;
+    const ans = r2(rate * 0.72);
+    return num(`A company borrows at **${rate}%** and pays tax at 28%. What's the [[after-tax-cost-of-debt|after-tax cost]] of the loan? (A %, two decimal places.)`, ans,
+      `${rate}% × (1 − 0.28) = ${rate}% × 0.72 = **${ans.toFixed(2)}%**. Each $1 of interest saves 28c of tax.`, { unit: "%", tolerance: 0.02, hint: "A %, two decimal places" });
+  },
+};
+
 export const FIN_DRILLS: Drill[] = [
   fvDrill, pvDrill, annuityDrill, loanPayDrill, loanSplitDrill, effectiveDrill, realDrill,
   paybackDrill, npvDrill, irrRule, chooseDrill, relevantDrill, optionDrill, methodDrill,
+  avgDrill, sdDrill, diversifyDrill, requiredDrill,
+  fiveCsDrill, securityDrill, borrowCostDrill, fixFloatDrill, coverDrill, gearingDrill, afterTaxDrill,
 ];
 
 export const FIN_DRILL_MAP: Record<string, Drill> = Object.fromEntries(FIN_DRILLS.map((d) => [d.key, d]));

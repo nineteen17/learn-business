@@ -1,6 +1,6 @@
 # Plan: 💰 Business finance (course 4)
 
-Status: **phase 1 of 6 built** 2026-12-02 (Parts 1–2). Parts 3–11 are on the way.
+Status: **phases 1–2 of 6 built** 2026-12-02 (Parts 1–4). Parts 5–11 are on the way.
 
 ## Why
 
@@ -276,4 +276,12 @@ Each phase ends with every test passing, a clean build with no broken links, the
 - Figures: `data/finance/kowhai.ts` and `investment.ts`. From the books (tested): the loan payment of $1,025.83, interest by year (years 1 and 2 match the P&L and the year 2 actuals) and the term deposit's $369.86. Assumed and labelled: the second site's yearly cash flows (built from Management's growth option: NPV $75,650 at 12%, IRR 21.5%), catering, the festival pop-up, the two machines and the borrowing offers.
 - Sources: OpenStax *Principles of Finance* (3.4, 7.1–7.2, 8.1–8.4, 9.1, 16.1–16.5) and *Managerial Accounting* (10.1, 11.1–11.5), all checked to resolve; Brealey, Myers & Allen for real options; Graham & Harvey (2001) for how firms decide, its figures read from the authors' own paper.
 - Tools: `components/finance/TimeTools.tsx` (compound interest, the time-value timeline, Kōwhai's loan, effective rates) and `InvestTools.tsx` (payback, NPV, IRR and the NPV profile, comparing two projects, the tornado chart). The borrowing-cost tool planned for Part 4 started here in a smaller form (effective rates).
+
+### Built in phase 2 (2026-12-02)
+
+- Topics: `topics3.ts` (Part 3, slug `risk-return`, 4 topics) and `topics4.ts` (Part 4, slug `borrowing`, 6 topics); 23 more glossary terms (50 in all) in 3 new study topics, and 11 more drills (25 in all).
+- Figures: `data/finance/returns.ts`, US yearly returns 1928–2025 for shares, 10-year government bonds and 3-month bills, read from Damodaran's NYU table (dated January 2026); the averages are worked out from those years and tested. `risk.ts` (statistics, diversification, the build-up of the owners' required return: the term deposit + the long-run share premium + 2% assumed). `borrowing.ts`: six example offers for $20,000 (assumed), costed from their monthly cash flows; Kōwhai's year 1 interest cover (17.1×) and debt-to-equity (0.28) from the books (tested); example covenants (assumed).
+- Sources: OpenStax *Principles of Finance* 6.4, 12.3, 12.4, 13.2, 15.1, 15.2, 17.2, 19.4 and 20.4, and *Introduction to Business* 16.3–16.4, each section's text read for what it's cited for; the Personal Property Securities Act 1999 ss 17, 41 and 66, the Property Law Act 2007 s 27 and the Income Tax Act 2007 s DB 7, read on legislation.govt.nz; for the 🟡 claims, Fama & French (2002), Statman (1987), Longin & Solnik (2001), Moskowitz & Vissing-Jørgensen (2002) and Campbell & Cocco (2003), each DOI checked on Crossref and its finding taken from the abstract.
+- Tools: `components/finance/RiskTools.tsx` (a century of returns, diversification, the owners' required return) and `BorrowTools.tsx` (six ways to borrow compared, and the bank's covenant tests). Shared helpers in `components/finance/kit.tsx`.
+- Changes from the plan: "Fixed or floating" has 🟡 rather than 🔴: the evidence found (Campbell & Cocco) says floating is generally cheaper but riskier, which is a caveat rather than a split. No NZ long-run return series was used: none is freely published as yearly data, so the history is the US's, and the page says why that flatters shares.
 

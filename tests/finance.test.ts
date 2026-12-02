@@ -5,6 +5,9 @@ import { FIN_GLOSSARY, FIN_TERM_MAP } from "@/data/finance/glossary";
 import { FIN_DRILLS, FIN_DRILL_MAP } from "@/data/finance/drills";
 import * as K from "@/data/finance/kowhai";
 import { WAIT, tornado } from "@/data/finance/investment";
+import * as R from "@/data/finance/risk";
+import * as Bw from "@/data/finance/borrowing";
+import { BONDS, CASH, FIRST_YEAR, LAST_YEAR, SHARES } from "@/data/finance/returns";
 import * as T from "@/lib/finance/tvm";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
@@ -93,6 +96,54 @@ describe("finance: Kōwhai's figures match its books", () => {
   });
 });
 
+describe("finance: risk and return (Part 3)", () => {
+  it("the returns data covers every year, and its averages are the ones the pages quote", () => {
+    for (const xs of [SHARES, BONDS, CASH]) expect(xs.length).toBe(LAST_YEAR - FIRST_YEAR + 1);
+    expect([FIRST_YEAR, LAST_YEAR]).toEqual([1928, 2025]);
+    // checked against Damodaran's table: 1928 shares +43.81%, 1931 −43.84%, 2025 +17.78%
+    expect([SHARES[0], SHARES[3], SHARES.at(-1)]).toEqual([43.81, -43.84, 17.78]);
+    expect(R.LONG_RUN.shares.mean).toBeCloseTo(0.1186, 4);
+    expect(R.LONG_RUN.shares.sd).toBeCloseTo(0.194, 3);
+    expect(R.LONG_RUN.cash.negative).toBe(0);
+    expect(R.LONG_RUN.shares.mean).toBeGreaterThan(R.LONG_RUN.bonds.mean);
+    expect(R.LONG_RUN.bonds.mean).toBeGreaterThan(R.LONG_RUN.cash.mean);
+    expect(R.LONG_RUN.shares.geometric).toBeLessThan(R.LONG_RUN.shares.mean);
+  });
+  it("stats and diversification maths", () => {
+    const s = R.stats([10, -5, 16]);
+    expect(s.mean).toBeCloseTo(0.07, 9);
+    expect(s.sd).toBeCloseTo(Math.sqrt((0.03 ** 2 + 0.12 ** 2 + 0.09 ** 2) / 2), 9);
+    expect(R.portfolioSd(0.4, 0.25, 1)).toBeCloseTo(0.4, 9);
+    expect(R.portfolioSd(0.4, 1, 30)).toBeCloseTo(0.4, 9);
+    expect(R.portfolioSd(0.4, 0.25, 10_000)).toBeCloseTo(R.diversificationFloor(0.4, 0.25), 3);
+    expect(R.buildUpRate()).toBeGreaterThan(K.OWNERS_RATE);
+  });
+});
+
+describe("finance: borrowing (Part 4)", () => {
+  const pl = profitAndLoss(balances([...DURING_YEAR, ...ADJUSTMENTS]));
+  it("year 1's figures come from the books", () => {
+    expect(Bw.Y1.profitBeforeTax).toBe(pl.profitBeforeTax);
+    expect(Bw.Y1.interest).toBeCloseTo(K.LOAN_YEARS[0].interest, 2);
+    expect(Bw.Y1.debt).toBeCloseTo(K.LOAN_YEARS[0].closing, 2);
+    expect(Bw.interestCover(Bw.Y1.ebit, Bw.Y1.interest)).toBeCloseTo(17.12, 2);
+    expect(Bw.debtToEquity(Bw.Y1.debt, Bw.Y1.equity)).toBeCloseTo(0.284, 3);
+  });
+  it("the offers rank as the page says, and a fixed fee costs more the faster it's repaid", () => {
+    const cost = Object.fromEntries(Bw.OFFERS.map((o) => [o.key, Bw.offerCost(o).effective]));
+    expect(Math.min(...Object.values(cost))).toBe(cost.term);
+    expect(Math.max(...Object.values(cost))).toBe(cost.mca);
+    const mca = Bw.OFFERS.find((o) => o.key === "mca")!;
+    expect(Bw.offerCost(mca, 6).effective).toBeGreaterThan(Bw.offerCost(mca, 12).effective);
+  });
+  it("the second-site example: interest cover passes, gearing fails", () => {
+    const a = Bw.afterBorrowing(150_000, 0.095);
+    expect(a.coverOk).toBe(true);
+    expect(a.gearingOk).toBe(false);
+    expect(Bw.LOAN_AFTER_TAX).toBeCloseTo(0.0612, 6);
+  });
+});
+
 describe("finance: badges and sources", () => {
   it("every 🟡 and 🔴 claim cites a review, survey or study; every 🟢 a textbook", () => {
     for (const { topic } of ALL_TOPICS) for (const c of topic.claims) expect(claimProblems(c), `${topic.slug}: ${c.claim}`).toBeNull();
@@ -109,9 +160,9 @@ describe("finance: badges and sources", () => {
 });
 
 describe("finance: content", () => {
-  it("has Parts 1–2 built and Parts 3–11 on the way, in three groups", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([7, 8]);
-    expect(LATER_PARTS.map((p) => p.n)).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  it("has Parts 1–4 built and Parts 5–11 on the way, in three groups", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([7, 8, 4, 6]);
+    expect(LATER_PARTS.map((p) => p.n)).toEqual([5, 6, 7, 8, 9, 10, 11]);
     expect([...PARTS, ...LATER_PARTS].sort((a, b) => a.n - b.n).map((p) => p.half)).toEqual(["both", "both", "both", "small", "small", "small", "small", "markets", "markets", "markets", "markets"]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });

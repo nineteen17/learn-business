@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type FinCategory = "time" | "rates" | "appraisal" | "choosing";
+export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt";
 
 export interface FinTerm extends TermEntry {
   category: FinCategory;
@@ -14,6 +14,8 @@ export interface FinTerm extends TermEntry {
 
 const T = (p: string) => `/finance/time-value/${p}`;
 const I = (p: string) => `/finance/investment/${p}`;
+const R = (p: string) => `/finance/risk-return/${p}`;
+const B = (p: string) => `/finance/borrowing/${p}`;
 
 export const FIN_GLOSSARY: FinTerm[] = [
   /* ───── Part 1 ───── */
@@ -137,6 +139,108 @@ export const FIN_GLOSSARY: FinTerm[] = [
     short: "A choice managers can make later (to wait, expand or walk away) that gives a project extra value.",
     body: "Valuable because it lets you avoid bad outcomes. A standard NPV leaves it out.",
     example: "Waiting a year to see whether new offices open before building the second site." },
+  /* ───── Part 3 ───── */
+  { key: "average-return", term: "Average return", category: "risk", level: "essential", part: 3, href: R("measuring-risk"),
+    short: "The returns for each period added up and divided by the number of periods: what a typical year earns.",
+    body: "Also called the arithmetic or simple average. The compound (geometric) average, the steady rate that turns the start value into the end value, is a little lower whenever returns vary.",
+    example: "Returns of 10%, −5% and 16% average (10 − 5 + 16) ÷ 3 = 7%.",
+    mistake: "Treating the simple average as the rate the money actually grew at over several years." },
+  { key: "standard-deviation", term: "Standard deviation", category: "risk", level: "essential", part: 3, href: R("measuring-risk"),
+    short: "A measure of how widely returns spread around their average: finance's usual measure of risk.",
+    body: "Square each return's gap from the average, add them up, divide by the number of returns less one, and take the square root. About two years in three fall within one standard deviation of the average.",
+    example: "US shares since 1928 have a standard deviation of about 19% a year; a term deposit's is zero.",
+    mistake: "Dividing by the number of returns instead of one less when working from a sample." },
+  { key: "risk-premium", term: "Risk premium", category: "risk", level: "essential", part: 3, href: R("history"),
+    short: "The extra return an investment earns, or is expected to earn, over a safe one, as a reward for risk.",
+    body: "For shares over cash it's called the equity risk premium. The past premium is a rough guide to the future one, and probably an optimistic one.",
+    example: "US shares beat US Treasury bills by about 6.6% a year compounded from 1928 to 2025.",
+    mistake: "Assuming the historical premium is guaranteed in future, or in any one decade." },
+  { key: "correlation", term: "Correlation", category: "risk", level: "working", part: 3, href: R("diversification"),
+    short: "How closely two returns move together, from +1 (always together) through 0 (unrelated) to −1 (always opposite).",
+    body: "The lower the correlation between investments, the more combining them reduces risk.",
+    example: "Two café chains' shares are highly correlated; a café and an umbrella maker might be negatively correlated." },
+  { key: "diversification", term: "Diversification", category: "risk", level: "essential", part: 3, href: R("diversification"),
+    short: "Spreading money across many investments so that no single one can do much damage.",
+    body: "It removes specific risk but not market risk, and helps less in crashes, when markets tend to fall together.",
+    example: "One share might have 40% risk; 30 shares with a correlation of 0.25 about 21%.",
+    mistake: "Thinking several funds that all hold the same big companies are well diversified." },
+  { key: "specific-risk", term: "Specific (diversifiable) risk", category: "risk", level: "working", part: 3, href: R("diversification"),
+    short: "Risk that belongs to one company or project: a fire, a lost contract, a bad manager.",
+    body: "Also called unsystematic or idiosyncratic risk. Spread across many investments, it largely cancels out.",
+    example: "A road closure outside one café." },
+  { key: "market-risk", term: "Market (systematic) risk", category: "risk", level: "working", part: 3, href: R("diversification"),
+    short: "Risk that affects nearly all investments at once, such as a recession or a jump in interest rates.",
+    body: "Diversifying within the market can't remove it, so it's the risk investors are paid to bear (Part 9's CAPM).",
+    example: "A recession that cuts spending in every café and shop." },
+
+  /* ───── Part 4 ───── */
+  { key: "five-cs", term: "Five Cs of credit", category: "lending", level: "essential", part: 4, href: B("how-banks-lend"),
+    short: "What lenders judge a borrower on: character, capacity, capital, collateral and conditions.",
+    body: "Character is reliability; capacity is the cash to repay; capital is the owners' own stake; collateral is security; conditions are the economy, the industry and the loan's purpose.",
+    example: "Kōwhai's owners put in $100,000 of their own (capital) and gave a general security agreement and guarantees (collateral).",
+    mistake: "Thinking a good idea is enough without a track record, capital or security." },
+  { key: "general-security-agreement", term: "General security agreement (GSA)", category: "lending", level: "working", part: 4, href: B("security"),
+    short: "A lender's security over all of a company's present and future personal property: equipment, stock, money owed to it.",
+    body: "The usual security for a business loan in NZ, registered on the PPSR.",
+    example: "Harbour Bank holds a GSA over all of Kōwhai Café Ltd's assets." },
+  { key: "ppsr", term: "PPSR (Personal Property Securities Register)", category: "lending", level: "working", part: 4, href: B("security"),
+    short: "NZ's public online register of security interests over personal property (anything except land).",
+    body: "Registering perfects a lender's security; the first to register is generally paid first. Search it before lending or buying second-hand equipment.",
+    example: "Harbour Bank registered a financing statement against Kōwhai Café Ltd." },
+  { key: "personal-guarantee", term: "Personal guarantee", category: "lending", level: "essential", part: 4, href: B("security"),
+    short: "A person's written promise to repay a company's debt if the company can't.",
+    body: "It must be in writing and signed. It removes limited liability's protection for that debt: the guarantor's own assets are at risk.",
+    example: "Ben and Aroha each guaranteed Kōwhai's bank loan.",
+    mistake: "Signing one believing the company structure still protects your house and savings." },
+  { key: "term-loan", term: "Term loan", category: "lending", level: "working", part: 4, href: B("kinds-of-borrowing"),
+    short: "A lump sum borrowed and repaid over a set term, usually in equal monthly payments.",
+    body: "Used for long-lasting assets. Usually secured, and often with covenants.",
+    example: "Kōwhai's $50,000, 5-year loan from Harbour Bank." },
+  { key: "overdraft", term: "Overdraft", category: "lending", level: "working", part: 4, href: B("kinds-of-borrowing"),
+    short: "Permission to take a bank account below zero, up to a limit, paying interest only on what's used.",
+    body: "Flexible for short gaps in cash, but usually repayable on demand: the bank can cut the limit at short notice.",
+    example: "Covering wages for three weeks while a big catering invoice is unpaid." },
+  { key: "invoice-finance", term: "Invoice finance", category: "lending", level: "reference", part: 4, href: B("kinds-of-borrowing"),
+    short: "Borrowing against (or selling) invoices customers haven't paid yet, to get the cash sooner.",
+    body: "Selling the invoices outright is called factoring. Fees are usually charged per month, so the yearly cost is high." },
+  { key: "merchant-cash-advance", term: "Merchant cash advance", category: "lending", level: "reference", part: 4, href: B("kinds-of-borrowing"),
+    short: "A lump sum repaid from a share of each day's card sales, for a fixed fee.",
+    body: "Quick and unsecured, but the fee is fixed, so the faster it's repaid the higher the yearly cost: often 40% or more." },
+  { key: "floating-rate", term: "Floating (variable) rate", category: "debt", level: "working", part: 4, href: B("fixed-or-floating"),
+    short: "An interest rate that moves with market rates, so payments can change.",
+    body: "In NZ, floating rates follow the Reserve Bank's official cash rate. Usually no penalty for repaying early.",
+    example: "A floating loan at 9% becomes 10% when the bank's rates rise a point." },
+  { key: "fixed-rate", term: "Fixed rate", category: "debt", level: "working", part: 4, href: B("fixed-or-floating"),
+    short: "An interest rate set for a period, whatever happens to market rates meanwhile.",
+    body: "Gives certain payments, at the cost of a premium and possibly a break fee to get out early.",
+    example: "Kōwhai's loan is fixed at 8.5% for 5 years." },
+  { key: "break-fee", term: "Break fee", category: "debt", level: "reference", part: 4, href: B("fixed-or-floating"),
+    short: "A charge for repaying a fixed-rate loan early, covering the lender's loss if rates have fallen.",
+    body: "It can be large when market rates are well below the fixed rate." },
+  { key: "covenant", term: "Covenant", category: "debt", level: "essential", part: 4, href: B("covenants"),
+    short: "A promise in a loan agreement, often a financial test the borrower must keep passing.",
+    body: "Common tests: interest cover above a minimum, debt-to-equity below a maximum. Breaking one lets the lender demand repayment or change the terms.",
+    example: "Interest cover of at least 3× and debt no more than equity (example covenants).",
+    mistake: "Only checking the covenants after the year end, when a breach can no longer be avoided." },
+  { key: "interest-cover", term: "Interest cover", category: "debt", level: "essential", part: 4, href: B("covenants"),
+    short: "Profit before interest and tax ÷ interest: how many times over a business can pay its interest.",
+    body: "Also called times interest earned. The lower it is, the less profit can fall before interest can't be paid.",
+    example: "Kōwhai's year 1: $67,259.80 ÷ $3,928.47 = 17.1×.",
+    mistake: "Using profit after interest, which understates it." },
+  { key: "debt-to-equity", term: "Debt-to-equity ratio", category: "debt", level: "essential", part: 4, href: B("covenants"),
+    short: "Borrowing ÷ owners' equity: how much lenders have put in for each dollar of the owners'.",
+    body: "A measure of gearing. Banks often set a maximum as a covenant.",
+    example: "Kōwhai's year 1: $41,618.51 ÷ $146,485.69 = 0.28.",
+    mistake: "Using total assets instead of equity as the bottom of the ratio." },
+  { key: "gearing", term: "Gearing (leverage)", category: "debt", level: "working", part: 4, href: B("covenants"),
+    short: "How much of a business is funded by borrowing rather than the owners' money.",
+    body: "High gearing magnifies the owners' returns both ways: good years are better and bad years worse. Measured by debt-to-equity or debt ÷ total assets.",
+    example: "Borrowing $150,000 for a second site would take Kōwhai's debt-to-equity from 0.28 to about 1.3." },
+  { key: "after-tax-cost-of-debt", term: "After-tax cost of debt", category: "debt", level: "essential", part: 4, href: B("after-tax-cost"),
+    short: "The interest rate × (1 − the tax rate): what borrowing really costs once the tax saving on interest is counted.",
+    body: "Interest is deductible, so for a company paying 28% tax each $1 of interest costs 72c.",
+    example: "Kōwhai's 8.5% loan costs 8.5% × 0.72 = 6.12% after tax.",
+    mistake: "Counting the tax saving in a year with no taxable profit to save tax on." },
 ];
 
 export const FIN_TERM_MAP = Object.fromEntries(FIN_GLOSSARY.map((e) => [e.key, e])) as Record<string, FinTerm>;

@@ -7,6 +7,8 @@ import { CourseVisit } from "@/components/CourseVisit";
 const LINKS = [
   { href: "/finance/time-value", label: "1 · Time value" },
   { href: "/finance/investment", label: "2 · Investment" },
+  { href: "/finance/risk-return", label: "3 · Risk" },
+  { href: "/finance/borrowing", label: "4 · Borrowing" },
   { href: "/finance/study", label: "Study" },
   { href: "/finance/glossary", label: "Glossary" },
 ];

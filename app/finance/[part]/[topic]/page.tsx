@@ -35,6 +35,11 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   irr: { what: "The NPV at every discount rate (the NPV profile). Where it crosses zero is the IRR. Switch to the festival pop-up to see a project with two.", terms: ["internal-rate-of-return", "npv-profile"] },
   compare: { what: "Two projects' NPV profiles on one chart: the second site and more catering. Below the rate where they cross, one is worth more; above it, the other.", terms: ["mutually-exclusive", "npv-profile", "profitability-index"] },
   tornado: { what: "Each forecast for the second site moved between a low and a high case, one at a time, and how far the NPV swings. The biggest swing is at the top.", terms: ["sensitivity-analysis", "net-present-value"] },
+  history: { what: "What $1 put into US shares, government bonds and cash grew to, for any run of years from 1928 to 2025. The scale is logarithmic, so equal steps up mean equal percentage growth.", terms: ["average-return", "standard-deviation", "risk-premium"] },
+  diversify: { what: "How the risk of a portfolio falls as you add holdings, and the floor it can't get below. Change how risky each holding is and how closely they move together, or switch on a crash.", terms: ["diversification", "correlation", "specific-risk", "market-risk"] },
+  required: { what: "The return Ben and Aroha should want from Kōwhai, built up from a safe rate and two premiums for risk, and what it does to the second site's NPV.", terms: ["risk-premium", "hurdle-rate"] },
+  lenders: { what: "Six ways to borrow $20,000 for a year, each turned into its true yearly cost from the actual payments and fees. The merchant cash advance's cost depends on how fast card sales repay it.", terms: ["effective-annual-rate", "term-loan", "overdraft", "merchant-cash-advance"] },
+  covenants: { what: "Kōwhai's year 1 interest cover and debt-to-equity, against a bank's example limits. Borrow more, change the rate, or have a bad year, and see which test breaks first.", terms: ["covenant", "interest-cover", "debt-to-equity"] },
 };
 
 export default function Page({ params }: PageProps<"/finance/[part]/[topic]">) {

@@ -11,7 +11,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
 
-- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phase 1 (the framework and Parts 1–2) is built (below). Next: phase 2, Parts 3–4 (risk and return; borrowing).
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–2 (the framework and Parts 1–4) are built (below). Next: phase 3, Parts 5–6 (cash and working capital; lease or buy and raising money, ending with the funding decision for the second site).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -20,6 +20,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 💰 Business finance, phase 2: Parts 3–4 (risk and return; borrowing)
+
+10 more topics, so Finance now has 25 in four Parts; 5 more have a tool.
+
+- **Part 3, Risk and return (4 topics):** measuring return and risk (average, standard deviation, compound average); a century of US returns from shares, bonds and cash, 1928–2025; diversification (specific against market risk, and why it helps less in a crash); and what return Ben and Aroha should want from Kōwhai, built up from the term deposit rate plus premiums for risk.
+- **Part 4, Borrowing (6 topics):** how banks decide (the five Cs, applied to Harbour Bank's loan); security, personal guarantees and the PPSR (what Ben and Aroha signed); six kinds of business borrowing and what each really costs; fixed or floating; covenants, interest cover and gearing; and the after-tax cost of interest.
+- **5 tools:** what $1 grew to over any run of years; risk against the number of holdings; the owners' required return and the second site's NPV at it; six ways to borrow $20,000 compared on their true yearly cost; and Kōwhai's covenant tests as it borrows more or has a bad year.
+- **Figures:** US yearly returns from Damodaran's NYU table (shares averaged 11.9% a year with a standard deviation of 19.4%; cash 3.4%). Kōwhai's year 1 interest cover is 17.1× and its debt-to-equity 0.28, from the books (tested). Borrowing $150,000 more for the second site would pass an example interest-cover test but fail a debt-to-equity limit, which sets up Part 6. Offers and covenants are assumed and labelled.
+- **Study:** 23 more glossary terms (50 in all) and 11 more drills (25 in all).
+- Sources: OpenStax *Principles of Finance* and *Introduction to Business*; the Personal Property Securities Act 1999, Property Law Act 2007 s 27 and Income Tax Act 2007 s DB 7; and five studies for the 🟡 claims (Fama & French 2002; Statman 1987; Longin & Solnik 2001; Moskowitz & Vissing-Jørgensen 2002; Campbell & Cocco 2003). 437 tests.
 
 ### 💰 Business finance, phase 1: the course, plus Parts 1–2
 

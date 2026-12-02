@@ -3,6 +3,8 @@
 import type { Interactive } from "@/data/finance/course";
 import { CompoundTool, EffectiveRateTool, LoanTool, TvmTool } from "./TimeTools";
 import { CompareTool, IrrTool, NpvTool, PaybackTool, TornadoTool } from "./InvestTools";
+import { DiversifyTool, HistoryTool, RequiredTool } from "./RiskTools";
+import { CovenantTool, LendersTool } from "./BorrowTools";
 
 /** the interactive tool for a Finance topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -16,5 +18,10 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "irr": return <IrrTool />;
     case "compare": return <CompareTool />;
     case "tornado": return <TornadoTool />;
+    case "history": return <HistoryTool />;
+    case "diversify": return <DiversifyTool />;
+    case "required": return <RequiredTool />;
+    case "lenders": return <LendersTool />;
+    case "covenants": return <CovenantTool />;
   }
 }

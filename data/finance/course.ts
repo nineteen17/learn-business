@@ -1,11 +1,13 @@
 /**
  * The Business finance course: its Parts, topics and evidence badges. Plan: docs/FINANCE.md.
- * Built so far: Parts 1–2 (phase 1); Parts 3–11 are listed as "on the way".
+ * Built so far: Parts 1–4 (phases 1–2); Parts 5–11 are listed as "on the way".
  * The course has three groups: foundations for both halves (Parts 1–3), 🏪 finance for a small business (4–7) and 🏢 companies and markets (8–11).
  */
 import { SOURCES, type SourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
 import { TOPICS_2 } from "./topics2";
+import { TOPICS_3 } from "./topics3";
+import { TOPICS_4 } from "./topics4";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -31,7 +33,9 @@ export interface Claim {
 
 export type Interactive =
   | "compound" | "tvm" | "loan" | "effective"
-  | "payback" | "npv" | "irr" | "compare" | "tornado";
+  | "payback" | "npv" | "irr" | "compare" | "tornado"
+  | "history" | "diversify" | "required"
+  | "lenders" | "covenants";
 
 export interface Topic {
   slug: string;
@@ -63,12 +67,12 @@ export interface Part {
 export const PARTS: Part[] = [
   { n: 1, slug: "time-value", half: "both", title: "Money over time", icon: "⏳", blurb: "Why a dollar today beats a dollar later: interest and compounding, present and future values, annuities, Kōwhai's loan payment by payment, effective rates and inflation.", topics: TOPICS_1 },
   { n: 2, slug: "investment", half: "both", title: "Is it worth it? Investment decisions", icon: "🧮", blurb: "Payback, net present value and IRR, choosing between projects, which cash flows count, sensitivity, the value of waiting, and how firms really decide. The second site is the example.", topics: TOPICS_2 },
+  { n: 3, slug: "risk-return", half: "both", title: "Risk and return", icon: "🎲", blurb: "Measuring risk, a century of returns from shares, bonds and cash, diversification, and what return the owners of a small business should want.", topics: TOPICS_3 },
+  { n: 4, slug: "borrowing", half: "small", title: "Borrowing", icon: "🏦", blurb: "How banks decide, security and personal guarantees, kinds of business borrowing and what each really costs, fixed or floating, covenants, and the after-tax cost.", topics: TOPICS_4 },
 ];
 
 /** the Parts still to come (docs/FINANCE.md), shown on the course home */
 export const LATER_PARTS: { n: number; title: string; icon: string; half: Half; blurb: string }[] = [
-  { n: 3, half: "both", title: "Risk and return", icon: "🎲", blurb: "Measuring risk, a century of returns, diversification, and what return the owners of a small business should want." },
-  { n: 4, half: "small", title: "Borrowing", icon: "🏦", blurb: "How NZ banks decide, security and personal guarantees, kinds of business borrowing, fixed or floating, covenants, and the after-tax cost." },
   { n: 5, half: "small", title: "Cash and working capital", icon: "💧", blurb: "Why profit isn't cash, the cash conversion cycle, trade credit, how growth eats cash, tax timing and surplus cash." },
   { n: 6, half: "small", title: "Lease or buy, and raising money", icon: "🤝", blurb: "Lease or buy, the premises lease, owners' money against debt or a new shareholder, angels and crowdfunding, and funding the second site." },
   { n: 7, half: "small", title: "Valuing, buying and selling a small business", icon: "🏷️", blurb: "Three ways to value a business, normalising profit, what Kōwhai is worth, goodwill, due diligence, and selling." },

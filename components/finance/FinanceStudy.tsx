@@ -11,6 +11,9 @@ export const FIN_TOPICS: Record<FinCategory, { icon: string; title: string; abou
   rates: { icon: "🏦", title: "Loans and rates", about: "Loan schedules, stated and effective rates, flat rates." },
   appraisal: { icon: "🧮", title: "Investment appraisal", about: "Payback, NPV, the required return, IRR and the NPV profile, relevant cash flows, the depreciation tax shield, sensitivity analysis." },
   choosing: { icon: "⚖️", title: "Choosing between projects", about: "Mutually exclusive projects, equivalent annual cost, the profitability index, capital rationing, real options." },
+  risk: { icon: "🎲", title: "Risk and return", about: "Average return, standard deviation, the risk premium, correlation, diversification, specific and market risk." },
+  lending: { icon: "🏦", title: "How businesses borrow", about: "The five Cs, general security agreements, the PPSR, personal guarantees, term loans, overdrafts, invoice finance, merchant cash advances." },
+  debt: { icon: "📐", title: "Managing debt", about: "Fixed and floating rates, break fees, covenants, interest cover, debt-to-equity, gearing, the after-tax cost of debt." },
 };
 
 /** Finance's deck: its own save keys, so its progress is separate from the other courses' */
@@ -22,7 +25,7 @@ export const FIN_DECK = makeDeck({
   glossary: FIN_GLOSSARY,
   topics: FIN_TOPICS,
   topicOrder: Object.keys(FIN_TOPICS),
-  parts: { 1: "1 · Time value", 2: "2 · Investment" },
+  parts: { 1: "1 · Time value", 2: "2 · Investment", 3: "3 · Risk", 4: "4 · Borrowing" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,
