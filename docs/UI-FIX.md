@@ -1,6 +1,6 @@
 # UI fix: fewer emojis, and pages that don't jump
 
-**Status: plan, not built (2026-12-03).** Separate from the study plan (`docs/STUDY-GUIDE.md`).
+**Status: plan complete, waiting for the go-ahead to build (2026-12-03).** Separate from the study plan (`docs/STUDY-GUIDE.md`).
 
 The two problems, in the user's words:
 - "get rid of all the unnecessary emojis that are littering the app";
@@ -29,7 +29,8 @@ The two problems, in the user's words:
 | Keep | Why |
 |---|---|
 | ✓ and ✗ | They mark right and wrong at a glance |
-| 🟢 🟡 🔴 on the evidence, consensus and certainty badges | They encode a rating, and the badge already has words beside it. *Open question: keep them as emoji, or draw them as small coloured dots in CSS, which look the same on every device.* |
+| 🟢 🟡 🔴 on the evidence, consensus and certainty badges | They encode a rating, and the badge already has words beside it. Kept as emoji (decided 2026-12-03). |
+| ☕ the site logo in the header | It's the logo, not decoration (decided 2026-12-03) |
 
 | Remove | Examples |
 |---|---|
@@ -94,7 +95,9 @@ The Part numbers (1 · Borrowing) and clear titles do the job the icons were doi
 
 Each step gets a CHANGELOG entry and is checked on phone and desktop widths.
 
-## 4. Open questions
-1. **Badge dots** 🟢🟡🔴: keep as emoji, or swap to CSS dots? *Recommendation: CSS dots. They look the same on every device and keep the meaning.*
-2. **The ☕ logo** in the header (the site's mark): keep? *Recommendation: keep. It's the logo, not decoration.*
-3. **Course icons** (📒 Accounting, 🔬 Economics…) in the course picker and on the home page: keep or remove? *Recommendation: remove. The names are short and clear.*
+## 4. Decisions (2026-12-03)
+1. **Badge dots** 🟢🟡🔴: **keep, as emoji.**
+2. **The ☕ logo** in the header: **keep.**
+3. **Course icons** (📒 Accounting, 🔬 Economics…): **remove** everywhere (course picker, menus, home page, course chips).
+
+So the allow-list for the emoji test is: ✓, ✗, 🟢, 🟡, 🔴 and the ☕ logo.
