@@ -24,7 +24,12 @@ The two problems, in the user's words:
   - ☕ 28, 🧾 24, 🎯 22, 🤝 20, 🏛️ 20 and so on.
 
 ### The rule
-**An emoji stays only if it carries meaning that the words around it don't.** Decoration goes.
+**If an emoji serves a real purpose, it stays. If it's decoration, it goes.** A real purpose means one of these:
+1. **It carries information the words beside it don't:** a rating (🟢🟡🔴), right or wrong (✓ ✗), a warning.
+2. **It's a marker used consistently, so you can spot something at a glance:** for example, if 🏪 always means the small-business half of Finance and 🏢 always means the markets half, wherever they appear. It only counts if it's used the same way everywhere and isn't on everything. (An icon on every card marks nothing.)
+3. **It's the brand:** the ☕ logo.
+
+The same icon repeated on every card, heading or button, or an icon that just repeats its label ("🏦 Borrowing"), is decoration.
 
 | Keep | Why |
 |---|---|
@@ -43,7 +48,7 @@ The two problems, in the user's words:
 The Part numbers (1 · Borrowing) and clear titles do the job the icons were doing.
 
 ### How
-1. **Audit list:** a script lists every emoji with its file and line, sorted into *keep* and *remove* by the rule above. Anything unclear goes to the user.
+1. **Audit list:** a script lists every emoji with its file and line. Each one is sorted into *keep* (with which purpose, 1–3) or *remove*. The user sees the list and has the final say before anything is deleted. Anything unclear is marked *ask*.
 2. **Remove where they're shown:** stop rendering `icon` on cards, menus, tabs and headings. Then delete the `icon` fields from the data, so they can't creep back in.
 3. **Remove from text:** strip the emojis from lesson text, labels and drill names in `data/`.
 4. **Guard:** a test fails if an emoji appears in `components/`, `app/` or `data/` outside a short allow-list (✓ ✗ and the badge dots, if kept).
@@ -100,4 +105,4 @@ Each step gets a CHANGELOG entry and is checked on phone and desktop widths.
 2. **The ☕ logo** in the header: **keep.**
 3. **Course icons** (📒 Accounting, 🔬 Economics…): **remove** everywhere (course picker, menus, home page, course chips).
 
-So the allow-list for the emoji test is: ✓, ✗, 🟢, 🟡, 🔴 and the ☕ logo.
+So the allow-list for the emoji test starts as ✓, ✗, 🟢, 🟡, 🔴 and the ☕ logo, plus any markers the audit keeps for purpose 1 or 2.
