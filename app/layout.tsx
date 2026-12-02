@@ -10,7 +10,7 @@ export const viewport: Viewport = { themeColor: "#f7c948" };
 
 export const metadata: Metadata = {
   title: "Kōwhai – Learn Business",
-  description: "Learn business, one course at a time: accounting through a year in a small New Zealand café, with economics, management, finance and law on the way.",
+  description: "Learn business, one course at a time: accounting through a year in a small New Zealand café, then economics, management and business finance, with law on the way.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

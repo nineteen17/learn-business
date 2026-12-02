@@ -1,6 +1,6 @@
 # Plan: 💰 Business finance (course 4)
 
-Status: **planned** 2026-12-02. Not built yet.
+Status: **phase 1 of 6 built** 2026-12-02 (Parts 1–2). Parts 3–11 are on the way.
 
 ## Why
 
@@ -267,3 +267,13 @@ There are also sorting drills (which cash flows count; which kind of finance; wh
 6. **Parts 10–11:** capital structure and payout; risk management and derivatives.
 
 Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.
+
+### Built in phase 1 (2026-12-02)
+
+- Framework: `data/finance/course.ts` (Parts, the three halves, the badge rule; Parts 3–11 listed as on the way), the course home grouped into 🧱 Foundations, 🏪 small business and 🏢 markets, with the "Parts 1–7 for a small business" note; Part and topic pages ("Where this method breaks"); its own glossary page and study deck (`fin-study-v1`). Registered in `lib/courses.ts` and the glossary pop-up (`components/learn/termSources.ts`).
+- Maths: `lib/finance/tvm.ts` (future and present value, annuities, perpetuities, effective and real rates, NPV, IRR including more than one, payback, discounted payback, profitability index, equivalent annual cost), tested.
+- Topics: `topics1.ts` (Part 1, slug `time-value`, 7 topics) and `topics2.ts` (Part 2, slug `investment`, 8 topics); 27 glossary terms in 4 study topics and 14 drills.
+- Figures: `data/finance/kowhai.ts` and `investment.ts`. From the books (tested): the loan payment of $1,025.83, interest by year (years 1 and 2 match the P&L and the year 2 actuals) and the term deposit's $369.86. Assumed and labelled: the second site's yearly cash flows (built from Management's growth option: NPV $75,650 at 12%, IRR 21.5%), catering, the festival pop-up, the two machines and the borrowing offers.
+- Sources: OpenStax *Principles of Finance* (3.4, 7.1–7.2, 8.1–8.4, 9.1, 16.1–16.5) and *Managerial Accounting* (10.1, 11.1–11.5), all checked to resolve; Brealey, Myers & Allen for real options; Graham & Harvey (2001) for how firms decide, its figures read from the authors' own paper.
+- Tools: `components/finance/TimeTools.tsx` (compound interest, the time-value timeline, Kōwhai's loan, effective rates) and `InvestTools.tsx` (payback, NPV, IRR and the NPV profile, comparing two projects, the tornado chart). The borrowing-cost tool planned for Part 4 started here in a smaller form (effective rates).
+

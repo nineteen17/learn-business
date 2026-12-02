@@ -30,9 +30,9 @@ export const COURSES: Course[] = [
     blurb: "Costing and pricing, break-even, budgets, rosters, stock and suppliers, performance and planning.",
   },
   {
-    id: "finance", icon: "💰", title: "Business finance", href: "/finance", built: false,
+    id: "finance", icon: "💰", title: "Business finance", href: "/finance", built: true,
     question: "Where does the money come from, and is it worth spending?",
-    blurb: "Loans and interest, lease or buy, cash and working capital, investment decisions, debt vs equity, valuing a business.",
+    blurb: "Money over time, loans, whether an investment is worth it, and (on the way) borrowing, cash, raising money, valuing a business, and the markets half of a degree.",
   },
   {
     id: "law", icon: "⚖️", title: "Business law", href: "/law", built: false,

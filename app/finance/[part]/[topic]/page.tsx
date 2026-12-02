@@ -1,0 +1,128 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { PageSkeleton } from "@/components/learn/PageSkeleton";
+import { PageHeader } from "@/components/learn/bits";
+import { RichText } from "@/components/learn/RichText";
+import { ToolGuide } from "@/components/learn/ToolGuide";
+import { SectionNav } from "@/components/learn/SectionNav";
+import { EvidencePanel } from "@/components/finance/Badges";
+import { TopicInteractive } from "@/components/finance/TopicInteractive";
+import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Interactive } from "@/data/finance/course";
+import { FIN_TERM_MAP } from "@/data/finance/glossary";
+import { FIN_DRILL_MAP } from "@/data/finance/drills";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return ALL_TOPICS.map(({ part, topic }) => ({ part: part.slug, topic: topic.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/finance/[part]/[topic]">): Promise<Metadata> {
+  const { part, topic } = await params;
+  return { title: `${findTopic(part, topic)?.title ?? "Finance"} – Kōwhai Finance` };
+}
+
+/** what each tool shows, and the words it uses (each opens its glossary entry) */
+const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
+  compound: { what: "Money left to grow, with simple interest and with compound interest, year by year. Change the amount, the rate and the years.", terms: ["compound-interest", "simple-interest", "rule-of-72"] },
+  tvm: { what: "A timeline that moves money between today and later: what an amount grows to, what a later amount is worth today, and what a row of equal payments is worth today.", terms: ["future-value", "present-value", "discount-rate", "annuity"] },
+  loan: { what: "Kōwhai's $50,000 Harbour Bank loan, year by year: how much of each year's payments is interest and how much repays the loan. Change the rate or the term.", terms: ["loan-schedule", "annuity"] },
+  effective: { what: "Four ways to borrow $10,000 for a year, with each one's stated rate turned into what it really costs a year.", terms: ["effective-annual-rate", "stated-rate", "flat-rate"] },
+  payback: { what: "The second site's running total of cash, plain and discounted, and when each turns positive. Set a cut-off and see whether payback would accept it.", terms: ["payback-period", "discounted-payback"] },
+  npv: { what: "The second site's cash flows, year by year, each discounted to today's dollars, and the total: the NPV. Change the required return and the sales.", terms: ["net-present-value", "hurdle-rate", "discount-rate"] },
+  irr: { what: "The NPV at every discount rate (the NPV profile). Where it crosses zero is the IRR. Switch to the festival pop-up to see a project with two.", terms: ["internal-rate-of-return", "npv-profile"] },
+  compare: { what: "Two projects' NPV profiles on one chart: the second site and more catering. Below the rate where they cross, one is worth more; above it, the other.", terms: ["mutually-exclusive", "npv-profile", "profitability-index"] },
+  tornado: { what: "Each forecast for the second site moved between a low and a high case, one at a time, and how far the NPV swings. The biggest swing is at the top.", terms: ["sensitivity-analysis", "net-present-value"] },
+};
+
+export default function Page({ params }: PageProps<"/finance/[part]/[topic]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <Content params={params} />
+    </Suspense>
+  );
+}
+
+async function Content({ params }: { params: PageProps<"/finance/[part]/[topic]">["params"] }) {
+  const { part: ps, topic: ts } = await params;
+  const part = partOf(ps);
+  const topic = findTopic(ps, ts);
+  if (!part || !topic) notFound();
+  const i = part.topics.indexOf(topic);
+  const all = ALL_TOPICS.findIndex((x) => x.topic === topic);
+  const prev = ALL_TOPICS[all - 1];
+  const next = ALL_TOPICS[all + 1];
+  const guide = topic.interactive ? GUIDES[topic.interactive] : null;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8">
+      <SectionNav
+        ariaLabel={`Part ${part.n} topics`}
+        overview={{ href: `/finance/${part.slug}`, label: `Part ${part.n}` }}
+        current={i}
+        items={part.topics.map((t, k) => ({ href: topicHref(part, t), n: k + 1, label: t.title.split(":")[0], title: t.title }))}
+      />
+      <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.icon} ${topic.title}`}>{topic.blurb}</PageHeader>
+
+      <div className="space-y-8">
+        <EvidencePanel topic={topic} />
+
+        <section aria-labelledby="idea" className="max-w-3xl">
+          <h2 id="idea" className="mb-2 text-2xl font-bold">The idea</h2>
+          <div className="prose-learn text-[17px] leading-relaxed"><RichText text={topic.idea} /></div>
+        </section>
+
+        <section aria-labelledby="example" className="max-w-3xl rounded-2xl border border-stone-200 bg-white p-5">
+          <h2 id="example" className="text-xs font-semibold uppercase tracking-wider text-sky-700">{topic.example.cafe ? "☕ At Kōwhai Café" : "💡 Worked example"}</h2>
+          <div className="mt-1 text-lg font-bold">{topic.example.title}</div>
+          <div className="prose-learn mt-2 text-[16px] leading-relaxed"><RichText text={topic.example.text} /></div>
+        </section>
+
+        {guide && topic.interactive && (
+          <section aria-labelledby="try" className="space-y-3">
+            <h2 id="try" className="text-2xl font-bold">Try it</h2>
+            <ToolGuide
+              what={guide.what}
+              steps={(topic.tryThis ?? []).map((s) => <RichText key={s} text={s} inlineOnly />)}
+              terms={guide.terms.map((k) => ({ k, says: FIN_TERM_MAP[k].short }))}
+            />
+            <TopicInteractive kind={topic.interactive} />
+          </section>
+        )}
+
+        <section aria-labelledby="breaks" className="max-w-3xl rounded-2xl border-l-4 border-violet-300 bg-violet-50 px-5 py-4">
+          <h2 id="breaks" className="font-bold">🧩 Where this method breaks</h2>
+          <div className="prose-learn mt-1 text-[16px] leading-relaxed"><RichText text={topic.breaks} /></div>
+        </section>
+
+        <section aria-labelledby="mistakes" className="max-w-3xl rounded-2xl border-l-4 border-rose-300 bg-rose-50 px-5 py-4">
+          <h2 id="mistakes" className="font-bold">⚠️ Common mistakes</h2>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[16px] leading-relaxed">{topic.mistakes.map((m) => <li key={m}><RichText text={m} inlineOnly /></li>)}</ul>
+        </section>
+
+        <section aria-labelledby="practise" className="rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200">
+          <h2 id="practise" className="font-bold">🎯 Practise this</h2>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {topic.drills.map((k) => (
+              <Link key={k} href={`/finance/study?drill=${k}`} className="rounded-lg bg-white px-3 py-2 text-sm font-semibold ring-1 ring-kowhai-300 hover:bg-kowhai-100">
+                {FIN_DRILL_MAP[k].icon} {FIN_DRILL_MAP[k].title} →
+              </Link>
+            ))}
+            <Link href={`/finance/study?part=${part.n}`} className="rounded-lg px-3 py-2 text-sm font-semibold text-kowhai-800 underline">Flashcards for Part {part.n}</Link>
+          </div>
+        </section>
+      </div>
+
+      <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-6">
+        {prev ? <Link href={topicHref(prev.part, prev.topic)} className="rounded-xl border border-stone-300 px-4 py-3 text-sm hover:bg-white">← {prev.topic.title}</Link> : <span />}
+        {next ? (
+          <Link href={topicHref(next.part, next.topic)} className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Next: {next.topic.title} →</Link>
+        ) : (
+          <Link href="/finance/study" className="rounded-xl bg-kowhai-400 px-4 py-3 text-sm font-bold hover:bg-kowhai-300">Practise Parts 1–{PARTS.length}{LATER_PARTS.length ? " (more Parts on the way)" : ""} →</Link>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -11,7 +11,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
 
-- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Next: phase 1, the framework and Parts 1–2.
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phase 1 (the framework and Parts 1–2) is built (below). Next: phase 2, Parts 3–4 (risk and return; borrowing).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -20,6 +20,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 💰 Business finance, phase 1: the course, plus Parts 1–2
+
+The fourth course opens at `/finance`. Its home groups the Parts into 🧱 Foundations, 🏪 finance for a small business and 🏢 companies and markets, and says that a small-business owner needs Parts 1–7. Parts 3–11 are listed as on the way.
+
+- **Part 1, Money over time (7 topics):** why a dollar today beats a dollar later, simple and compound interest, present and future value, annuities and perpetuities, Kōwhai's loan payment by payment, stated and effective rates (and why a "flat" rate misleads), inflation and real rates.
+- **Part 2, Is it worth it? (8 topics):** payback, NPV, IRR (and when it has two answers), choosing between projects (different sizes, different lives, limited money), which cash flows count, sensitivity and break-even, real options (the value of waiting), and how firms really decide (Graham & Harvey's survey).
+- **9 tools:** compound against simple interest, a time-value timeline, Kōwhai's loan year by year, four ways to borrow $10,000 compared, payback (plain and discounted), NPV with each year discounted, the NPV profile and IRR, two projects' profiles crossing, and a tornado chart.
+- **Kōwhai's figures:** the loan schedule matches the books (payment $1,025.83; interest $3,928.47 in year 1 and $3,187.60 in year 2) and the term deposit's interest is the books' $369.86, all tested. The second site, from Management's growth option, is worked through as yearly cash flows after tax: NPV $75,650 at a 12% required return (assumed forecasts, labelled).
+- **Study:** a finance glossary of 27 terms (linking to Accounting, Economics and Management terms instead of repeating them) and 14 drills with worked answers, saved separately (`fin-study-v1`).
+- Every claim has a badge: 🟢 from OpenStax *Principles of Finance* and *Managerial Accounting* (or Brealey, Myers & Allen for real options), 🟡 from Graham & Harvey (2001). 431 tests.
 
 ### 🐛 Management header fixed
 

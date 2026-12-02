@@ -2,10 +2,11 @@ import { GLOSSARY_MAP } from "@/data/glossary";
 import { aidsForTerm } from "@/data/memoryAids";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
 import { MGMT_TERM_MAP } from "@/data/management/glossary";
+import { FIN_TERM_MAP } from "@/data/finance/glossary";
 import type { TermEntry, TermSource } from "@/lib/terms";
 
 /** the glossaries a "course:key" link can reach */
-const BY_COURSE: Record<string, Record<string, TermEntry>> = { accounting: GLOSSARY_MAP, economics: ECON_TERM_MAP, management: MGMT_TERM_MAP };
+const BY_COURSE: Record<string, Record<string, TermEntry>> = { accounting: GLOSSARY_MAP, economics: ECON_TERM_MAP, management: MGMT_TERM_MAP, finance: FIN_TERM_MAP };
 
 /** a key in the course's own glossary, or "accounting:profit" for another course's */
 const resolver = (own: Record<string, TermEntry>) => (key: string) => {
@@ -13,7 +14,7 @@ const resolver = (own: Record<string, TermEntry>) => (key: string) => {
   return i > 0 ? BY_COURSE[key.slice(0, i)]?.[key.slice(i + 1)] : own[key];
 };
 
-export type CourseId = "accounting" | "economics" | "management";
+export type CourseId = "accounting" | "economics" | "management" | "finance";
 
 export const TERM_SOURCES: Record<CourseId, TermSource> = {
   accounting: {
@@ -30,6 +31,11 @@ export const TERM_SOURCES: Record<CourseId, TermSource> = {
   management: {
     lookup: resolver(MGMT_TERM_MAP),
     exampleTitle: (e) => (MGMT_TERM_MAP[e.key] === e ? "💡 Example" : "☕ At Kōwhai Café"),
+    aidsFor: () => [],
+  },
+  finance: {
+    lookup: resolver(FIN_TERM_MAP),
+    exampleTitle: (e) => (FIN_TERM_MAP[e.key] === e ? "💡 Example" : "☕ At Kōwhai Café"),
     aidsFor: () => [],
   },
 };
