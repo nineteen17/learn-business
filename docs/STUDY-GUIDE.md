@@ -133,6 +133,14 @@ Badges follow the courses' style:
 - **Evidence:** a meta-analysis of 435 studies (Wisniewski, Zierer and Hattie, 2020) found a medium effect (*d* ≈ 0.48). It varied a lot, and feedback with more information did better. Praise alone does least (Hattie and Timperley, 2007).
 - **What it means for us:** end-of-round and Progress messages state facts ("11 of 12 remembered"), not praise. Most of this research is about feedback on answers. There's much less on progress summaries, so those are labelled design choices below.
 
+### 🟢 Turning notes into questions (the "question method", Cornell cue column)
+- **What it is:** as you take notes, write each point as a question ("What is accounting?"). Then study by covering the answers and answering the questions.
+- **Evidence:** the method has two halves, and they're backed differently.
+  - **Answering the questions** is retrieval practice (🟢), the strongest technique in this guide.
+  - **Writing the questions:** in a university experiment (Ebersbach, Feierabend and Nazari, 2020, *Applied Cognitive Psychology*, 82 students), writing questions about lecture slides did as well as answering practice questions a week later (both about 56%, against 42% for restudying). It wasn't *better* than answering ready-made questions. A review of teaching students to write questions (Rosenshine, Meister and Chapman, 1996) found median effects of 0.36 on standardised tests and 0.86 on researchers' own tests.
+  - **The Cornell page layout** itself has inconclusive evidence. Its benefit seems to come from the self-testing step, not the layout.
+- **What it means for us:** every lesson here already comes with its questions written (flashcards and drills), so you get the proven half without spending time writing them. Writing your own is worth it for material that has no questions yet, such as a textbook, a lecture or work notes. A possible later feature is "add your own card" on any lesson, which goes into the same review schedule (not decided).
+
 ### 🔴 Rereading and highlighting
 - **What the evidence says:** Dunlosky et al. rated both **low utility**. They feel productive, because the material looks familiar, but they do little for long-term memory.
 - **What it means for us:** the guide says so plainly. Don't add highlighting or "reread" features.
@@ -273,6 +281,8 @@ The research says a map helps learning only when you **recall** it. So the mind 
 - Karpicke, Butler and Roediger (2009), *Do students practise retrieval when they study on their own?*, Memory: [PubMed](https://pubmed.ncbi.nlm.nih.gov/19358016/)
 - Karpicke and Blunt (2011), *Retrieval practice produces more learning than elaborative studying with concept mapping*, Science: [PubMed](https://pubmed.ncbi.nlm.nih.gov/21252317/)
 - Fiorella and Mayer (2016), *Eight ways to promote generative learning*, Educational Psychology Review 28: [Springer](https://link.springer.com/doi/10.1007/s10648-015-9348-9)
+- Ebersbach, Feierabend and Nazari (2020), *Comparing the effects of generating questions, testing, and restudying on students' long-term recall in university learning*, Applied Cognitive Psychology 34(3): [Kassel repository](https://kobra.bibliothek.uni-kassel.de/handle/123456789/11565), [BPS summary](https://bps.org.uk/research-digest/these-two-revision-strategies-can-prepare-you-exam-much-better-just-restudying-your)
+- Rosenshine, Meister and Chapman (1996), *Teaching students to generate questions*, Review of Educational Research 66(2): [summary](https://formapex.com/barak-rosenshine/1209-teaching-students-to-generate-questions-a-review-of-the-intervention-studies)
 - FSRS vs SM-2 benchmark: [open benchmark](https://expertium.github.io/Benchmark.html), [Anki FAQ](https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm)
 
 - Lindsey, Shroyer, Pashler and Mozer (2014), *Improving students' long-term knowledge retention through personalized review*, Psychological Science 25: [PDF](https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/LindseyShroyerPashlerMozer2014Published.pdf)
