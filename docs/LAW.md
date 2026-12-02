@@ -1,6 +1,6 @@
 # Plan: ⚖️ Business law (course 5)
 
-Status: **phase 5 of 6 built** 2026-12-03 (the framework and Parts 1–10). Parts 11–13 are on the way.
+Status: **built** 2026-12-03: all 6 phases, the framework and Parts 1–13.
 
 ## Why
 
@@ -273,6 +273,16 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - Changes from the plan: "When a lease goes wrong" doesn't cite a clause of the standard ADLS lease (no official source); it says emergency rent-abatement clauses depend on the lease's wording. Vicarious liability and nuisance cite UK Supreme Court decisions (from the National Archives, which can be checked), as NZ courts treat them as persuasive.
 - The deck: 84 terms, 31 drills.
 
+## Built in phase 6 (2026-12-03)
+
+- **Part 11 · IP, competition and privacy** (5 topics, `data/law/topics11.ts`): trade marks and passing off (Trade Marks Act ss 10, 17, 58, 89; IPONZ; Starbucks (HK) v BSkyB [2015] UKSC 31 on passing off's three elements, from the National Archives); copyright (Copyright Act ss 14, 16, 21, 22, 32; IPONZ), with music licences, commissioned photos and contractors' work; competition law (Commerce Act ss 27, 30, 30A, 36, 82B; the Commerce (Promoting Competition and Other Matters) Amendment Bill 🔴); privacy (Privacy Act ss 22, 44, 201, including IPP 3A from 1 May 2026; the Privacy Commissioner); privacy breaches (ss 112–115, 118), with a **"Must we notify?" tool**.
+- **Part 12 · Insolvency, debt recovery and disputes** (6 topics, `data/law/topics12.ts`): getting paid (the statutory demand, Companies Act ss 287, 289, and the $1,000 minimum in the Liquidation Regulations, reg 5), using Kōwhai's real $920 Pop-Up Events debt from the books; when a customer fails (ss 241, 248, 312 and Schedule 7), with a **"Where does a creditor rank?" tool** whose starting figures match the Accounting course's write-off; voidable transactions (ss 292, 296; Allied Concrete v Meltzer [2015] NZSC 7, from the Court's press summary); when Kōwhai can't pay (ss 228, 230, 239A, 135, 136, 301; Mainzeal); personal insolvency (Insolvency Act ss 13, 290, 340, 363; the Insolvency and Trustee Service); resolving disputes.
+- **Part 13 · 🏢 Companies and markets law** (7 topics, `data/law/topics13.ts`): raising money from the public (FMC Act ss 39, 48; Schedule 1 clauses 3 and 12), linked to Finance's $70,000 investor; continuous disclosure (ss 231, 270); insider trading and market manipulation (ss 241, 244, 262, 265; the FMA's 2025 information sheet); takeovers (Takeovers Act s 2A; the Takeovers Code's rule 6; the Takeovers Panel); mergers (Commerce Act ss 47, 66; the bill 🔴); overseas investment (Overseas Investment Act ss 10, 13); large companies' reporting and audit (Financial Reporting Act s 45; Companies Act ss 200, 201, 207, 207E).
+- ACTS adds the Copyright Act 1994, the Commerce Act 1986, the Privacy Act 2020, the Insolvency Act 2006, the Financial Markets Conduct Act 2013, the Overseas Investment Act 2005, the Takeovers Act 1993, the Companies Act 1993 Liquidation Regulations 1994 and the Takeovers Regulations 2000 (the Takeovers Code is their Schedule). The tools' rules are in `data/law/money.ts`, and tested.
+- `scripts/law-check.mjs` checks provisions inside a schedule: "Schedule 1, clause 12" is matched to clause 12, and a provision the page's side menu leaves out (the Takeovers Code's rules) is read from the provision's own heading.
+- Changes from the plan: competition law is 🟢 / 🔴 rather than 🟢 / 🟡, because the Commerce Commission's site refuses automated requests, so no Commission guidance is cited; the 🔴 is the Commerce bill (reported back 4 June 2026, not yet passed). Overseas investment is 🟢 only: the 2025 amendments have been in force since 6 March 2026, and the Overseas Investment Office's site (LINZ) also refuses automated requests. The Takeovers Panel's guidance still gives the old "$20 million of assets" test for a code company; the course uses the Act's current test ($30 million of assets or $15 million of revenue).
+- The deck: 109 terms, 35 drills.
+
 ## Build phases
 
 1. **Framework, plus Parts 1–2** ✅ Built: the course pages, the certainty badges and their test, the link rule and its test, the `law-links` checker, the study deck; the legal system and business structures.
@@ -280,6 +290,6 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 3. **Parts 5–6**: contract problems and remedies; consumer law. ✅ Built.
 4. **Parts 7–8**: employment; health, safety and ACC. ✅ Built.
 5. **Parts 9–10**: torts; leases, property and security. ✅ Built.
-6. **Parts 11–13**: intellectual property, competition and privacy; insolvency and disputes; companies and markets law.
+6. **Parts 11–13**: intellectual property, competition and privacy; insolvency and disputes; companies and markets law. ✅ Built.
 
 Each phase: verify every section and case, build, run the tests and `law-links`, check on a phone and a desktop, update the docs and CHANGELOG, commit and push.

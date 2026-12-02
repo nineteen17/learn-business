@@ -1,7 +1,7 @@
 "use client";
 
 import type { Interactive } from "@/data/law/course";
-import { CancelTool, CgaTool, ContractTool, DismissalTool, LiabilityTool, NegligenceTool, NotifiableTool, PriorityTool, SolvencyTool, WorkerTool } from "./PartTools";
+import { BreachTool, CancelTool, CgaTool, ContractTool, DismissalTool, LiabilityTool, NegligenceTool, NotifiableTool, PriorityTool, RankTool, SolvencyTool, WorkerTool } from "./PartTools";
 import { DeadlineTool, ForumTool } from "./SystemTools";
 
 /** the interactive tool for a Law topic page */
@@ -19,5 +19,7 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "notifiable": return <NotifiableTool />;
     case "negligence": return <NegligenceTool />;
     case "priority": return <PriorityTool />;
+    case "breach": return <BreachTool />;
+    case "rank": return <RankTool />;
   }
 }

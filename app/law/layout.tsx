@@ -15,6 +15,9 @@ const LINKS = [
   { href: "/law/health-safety", label: "8 · Safety" },
   { href: "/law/torts", label: "9 · Torts" },
   { href: "/law/property", label: "10 · Property" },
+  { href: "/law/ip-privacy", label: "11 · IP & privacy" },
+  { href: "/law/insolvency", label: "12 · Insolvency" },
+  { href: "/law/markets", label: "13 · 🏢 Markets" },
   { href: "/law/study", label: "Study" },
   { href: "/law/glossary", label: "Glossary" },
 ];

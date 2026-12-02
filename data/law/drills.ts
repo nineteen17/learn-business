@@ -8,6 +8,7 @@ import { ALL_TOPICS, topicHref } from "./course";
 import { LIMITS, forum, type DisputeKind } from "./system";
 import { EVENTS } from "./work";
 import { REGISTRATIONS, whoGetsTheGoods } from "./civil";
+import { mustNotify, type BreachFacts } from "./money";
 
 export const LAW_DRILL_GROUPS = {
   calculate: { title: "Work it out", blurb: "Type the answer: a deadline or a vote. The section is shown afterwards." },
@@ -491,7 +492,88 @@ const priorityDrill: Drill = {
   },
 };
 
+/* ───────────── Part 11 ───────────── */
+
+const IP_BANK = [
+  ["Kōwhai plays music from a staff member's personal streaming account through the café's speakers, with no music licence", "Not allowed", "Playing sound recordings in public needs a licence (Copyright Act 1994, s 32); personal accounts are for personal use."],
+  ["Kōwhai raises its flat white to $6 after seeing that the café next door charges $6", "Allowed", "Setting your own price after watching rivals is competition; only agreeing prices with them is a cartel (Commerce Act 1986, s 30)."],
+  ["Two neighbouring cafés agree to stop giving loyalty-card discounts", "Not allowed", "Agreeing on discounts is price fixing, a cartel provision (Commerce Act 1986, s 30A)."],
+  ["Kōwhai puts on its menu the photos it commissioned and paid a photographer for", "Allowed", "Whoever commissions and pays for a photograph owns its copyright, unless agreed otherwise (Copyright Act 1994, s 21(3))."],
+  ["A new café uses a name and logo confusingly similar to Kōwhai's registered trade mark", "Not allowed", "Using a similar sign for the same services, likely to confuse, infringes a registered trade mark (Trade Marks Act 2002, s 89)."],
+  ["Kōwhai copies a food photo from another café's website for its own Instagram", "Not allowed", "Copying a work and communicating it to the public needs the owner's permission (Copyright Act 1994, s 16)."],
+  ["Kōwhai and the café next door agree that Kōwhai won't cater for offices and the other café won't cater for schools", "Not allowed", "Sharing out customers is market allocating, a cartel provision (Commerce Act 1986, s 30A)."],
+] as const;
+
+const ipDrill: Drill = {
+  key: "law-ip", title: "Allowed or not? (IP and competition)", icon: "™️", part: 11, group: "classify", learn: learn("ip-privacy", "competition"),
+  blurb: "Trade marks, copyright and cartels.",
+  make: (rng) => fromBank(rng, IP_BANK, ["Allowed", "Not allowed"], (s) => `Is this allowed? **${s}**.`),
+};
+
+const BREACH_BANK: { s: string; f: BreachFacts }[] = [
+  { s: "An unencrypted laptop with staff IRD and bank numbers is stolen from Ben's car", f: { personal: true, sensitive: true, encrypted: false, recipient: "unknown", contained: false } },
+  { s: "The same laptop is stolen, but it's encrypted with a strong password that wasn't stolen with it", f: { personal: true, sensitive: true, encrypted: true, recipient: "unknown", contained: false } },
+  { s: "An email with the loyalty list's names and birthdays goes to the wrong supplier, who confirms they've deleted it the same hour", f: { personal: true, sensitive: false, encrypted: false, recipient: "trusted", contained: true } },
+  { s: "Kōwhai's booking system is hacked and customers' names and phone numbers are taken", f: { personal: true, sensitive: false, encrypted: false, recipient: "unknown", contained: false } },
+  { s: "A printout of the week's café sales figures is left on the bus", f: { personal: false, sensitive: false, encrypted: false, recipient: "unknown", contained: false } },
+  { s: "Mia's medical certificate is emailed to the wrong staff member, who reads it but deletes it when asked", f: { personal: true, sensitive: true, encrypted: false, recipient: "trusted", contained: true } },
+];
+
+const breachDrill: Drill = {
+  key: "law-breach", title: "Must Kōwhai notify?", icon: "🚨", part: 11, group: "classify", learn: learn("ip-privacy", "privacy-breaches"),
+  blurb: "Is it a notifiable privacy breach?",
+  make: (rng) => {
+    const { s, f } = pick(rng, BREACH_BANK);
+    const a = mustNotify(f);
+    const right = !f.personal ? "Not a privacy breach" : a.notify ? "Must notify" : "Probably not notifiable";
+    return mc(rng, right, ["Must notify", "Probably not notifiable", "Not a privacy breach"].filter((o) => o !== right),
+      `${s}. Must Kōwhai notify the Privacy Commissioner?`, `**${right}.** ${a.why}`);
+  },
+};
+
+/* ───────────── Part 12 ───────────── */
+
+const RANK_ORDER = [
+  "The liquidator's fees and costs",
+  "Employees' unpaid wages and holiday pay",
+  "Inland Revenue, for unpaid GST and PAYE",
+  "The bank, from stock and debtors under its general security",
+  "Unsecured trade suppliers, like Kōwhai",
+  "The shareholders",
+] as const;
+
+const rankDrill: Drill = {
+  key: "law-rank", title: "Who's paid first?", icon: "📉", part: 12, group: "classify", learn: learn("insolvency", "customer-fails"),
+  blurb: "The order of payment in a liquidation.",
+  make: (rng) => {
+    const i = int(rng, 0, RANK_ORDER.length - 2), j = int(rng, i + 1, RANK_ORDER.length - 1);
+    const right = RANK_ORDER[i];
+    return mc(rng, right, [RANK_ORDER[j]],
+      "A customer company goes into [[liquidation]] with too little to pay everyone. Out of its stock and debtors, who's paid first?",
+      `**${right}.** The order (Companies Act 1993, s 312 and Schedule 7): ${RANK_ORDER.map((x, n) => `${n + 1}. ${x}`).join("; ")}. The [[preferential-claims|preferential claims]] (1–3) come ahead of a general security over stock and debtors.`);
+  },
+};
+
+/* ───────────── Part 13 ───────────── */
+
+const MARKETS_BANK = [
+  ["An investor with 15% of a listed roaster wants to buy another 10% on the market", "The Takeovers Code", "Going from under 20% to over 20% is barred by the fundamental rule except in ways the Code allows (rule 6)."],
+  ["A company advertises its shares to the public on social media", "The Financial Markets Conduct Act", "An offer to the public needs a product disclosure statement unless an exclusion applies; advertising rules out the small-offers exclusion (s 48, Schedule 1)."],
+  ["A listed roaster plans to buy its only big rival", "The Commerce Act", "An acquisition likely to substantially lessen competition is banned; the buyer can seek clearance (ss 47 and 66)."],
+  ["A Singaporean company buys 40% of a $150 million NZ food business", "The Overseas Investment Act", "More than 25% of business assets worth over $100 million is an overseas investment in significant business assets, which needs consent (ss 10 and 13)."],
+  ["A sales manager sells his shares before his listed employer announces a lost contract", "The Financial Markets Conduct Act", "Trading on material information that isn't public is insider trading (s 241)."],
+  ["A listed company delays announcing a profit downgrade until its next scheduled report", "The Financial Markets Conduct Act", "Material information must be announced as the continuous disclosure rules require (s 270)."],
+  ["An overseas buyer wants to buy a block of coastal farmland", "The Overseas Investment Act", "Sensitive land, such as rural and coastal land, needs consent (s 10)."],
+] as const;
+
+const marketsDrill: Drill = {
+  key: "law-markets", title: "Which law applies?", icon: "📈", part: 13, group: "classify", learn: learn("markets", "raising-money"),
+  blurb: "Markets, takeovers, mergers or overseas investment?",
+  make: (rng) => fromBank(rng, MARKETS_BANK, ["The Financial Markets Conduct Act", "The Takeovers Code", "The Commerce Act", "The Overseas Investment Act"], (s) => `Which law is the main one here? **${s}**.`),
+};
+
 export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
   dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill,
-  cancelDrill, remedyDrill, misleadingDrill, cgaDrill, workerDrill, employmentDrill, breaksDrill, dismissalDrill, safetyDrill, tortDrill, reviewDrill, propertyDrill, priorityDrill];
+  cancelDrill, remedyDrill, misleadingDrill, cgaDrill, workerDrill, employmentDrill, breaksDrill, dismissalDrill, safetyDrill, tortDrill, reviewDrill, propertyDrill, priorityDrill,
+  ipDrill, breachDrill, rankDrill, marketsDrill];
 export const LAW_DRILL_MAP = Object.fromEntries(LAW_DRILLS.map((d) => [d.key, d])) as Record<string, Drill>;

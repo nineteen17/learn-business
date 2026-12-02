@@ -85,16 +85,26 @@ for (const [key, act] of Object.entries(acts)) {
     if (seen.has(id)) continue;
     seen.add(id);
     const label = `   ${r.section.startsWith("Schedule") ? "" : act.regulation ? "cl " : "s "}${r.section} ${r.heading}`;
-    const i = navIndex.get(r.anchor);
-    if (i === undefined) { console.log(`${label}\n     ✗ not found: the section may have been repealed or renumbered`); problems++; continue; }
-    const n = nav[i];
+    let n = nav[navIndex.get(r.anchor)];
+    let nextAnchor = nav[navIndex.get(r.anchor) + 1]?.anchor;
+    // the menu leaves out some provisions in a schedule (the Takeovers Code's rules): read the number and heading from the provision itself
+    if (!n) {
+      const m = html.match(new RegExp(`<div class="prov" id="${r.anchor}">\\s*<h5 class="prov">([\\s\\S]*?)</h5>`));
+      if (m) {
+        const [, num, heading] = unhtml(m[1]).match(/^(\S+) (.*)$/) ?? [null, "", unhtml(m[1])];
+        n = { num, heading };
+        nextAnchor = html.slice(m.index + 1).match(/<div class="prov" id="([^"]+)"/)?.[1];
+      }
+    }
+    if (!n) { console.log(`${label}\n     ✗ not found: the section may have been repealed or renumbered`); problems++; continue; }
     const issues = [];
-    if (n.num !== r.section) issues.push(`now numbered ${n.num}`);
+    // a provision in a schedule is cited as "Schedule 1, clause 12" or "Schedule, rule 6"; the Act numbers it "12" or "6"
+    const num = r.section.match(/^Schedule(?: \S+)?, (?:clause|rule) (\S+)$/)?.[1] ?? r.section;
+    if (n.num !== num) issues.push(`now numbered ${n.num}`);
     if (!same(n.heading, r.heading)) issues.push(`heading is now "${n.heading}"`);
 
     // the section's text runs from its anchor to the next section's anchor
     const start = html.indexOf(`id="${r.anchor}"`);
-    const nextAnchor = nav[i + 1]?.anchor;
     const end = nextAnchor ? html.indexOf(`id="${nextAnchor}"`, start + 1) : -1;
     const text = start < 0 ? "" : unhtml(html.slice(start, end > start ? end : start + 200_000));
     if (/\[Repealed\]\s*$/.test(text.slice(0, 200)) || /^\S+ \[Repealed\]/.test(text)) issues.push("repealed");

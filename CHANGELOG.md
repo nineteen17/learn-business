@@ -13,7 +13,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
-- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–5 are built (below): the framework and Parts 1–10. Next: phase 6, Parts 11–13 (intellectual property, competition and privacy; insolvency and disputes; companies and markets law).
+- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. All 6 phases are built (below): the framework and Parts 1–13. Done 2026-12-03.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -22,6 +22,16 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### ⚖️ Business law, phase 6: Parts 11–13 (IP, competition and privacy; insolvency and disputes; companies and markets law). The course is complete.
+
+- **Part 11 · IP, competition and privacy** (5 topics): trade marks and passing off (registering "Kōwhai Café"; a copycat); copyright (music licences, commissioned menu photos, a contractor's website); competition law (why agreeing a $6 flat white with the café next door is a cartel, and a crime); the Privacy Act's principles (the loyalty list, CCTV, staff files; IPP 3A from 1 May 2026); and privacy breaches, with a **"Must we notify?" tool**.
+- **Part 12 · Insolvency, debt recovery and disputes** (6 topics): getting paid and the statutory demand, using Kōwhai's real $920 debt from Pop-Up Events (under the $1,000 minimum); when a customer fails, with a **"Where does a creditor rank?" tool** whose starting figures give Kōwhai nothing, matching the Accounting course's write-off; voidable transactions (Allied Concrete v Meltzer); when Kōwhai can't pay (compromises, voluntary administration, directors' exposure); bankruptcy, the no asset procedure and debt repayment orders; and resolving disputes.
+- **Part 13 · 🏢 Companies and markets law** (7 topics, optional): raising money from the public (PDS, the small-offer and wholesale exclusions, linked to Finance's $70,000 investor); continuous disclosure; insider trading and market manipulation; the Takeovers Code's 20% rule; mergers and clearance; overseas investment consent; large companies' reporting and audit.
+- **Found while researching**: the Commerce Act's merger and market-power reform bill was reported back on 4 June 2026 but hasn't passed, so it's shown 🔴. The Takeovers Panel's own guidance still gives an old test for which companies the Code covers; the course follows the Act's current one (50+ shareholders and $30 million of assets or $15 million of revenue). The voidable-transaction period has been 6 months (2 years for related parties) since 16 May 2020.
+- **The section checker reads schedules better**: a citation like "Schedule 1, clause 12" is matched to its clause, and provisions the legislation site's side menu leaves out (the Takeovers Code's rules) are checked from their own headings.
+- **Sources**: 58 new section citations from 12 Acts and regulations, 2 cases, 7 guidance pages and the Commerce bill. `npm run law` checks 355 sections, all unchanged; `npm run law-links` passes 41 links, with the same 5 BAILII cases to check by hand.
+- The deck: 109 terms, 35 drills. 463 tests.
 
 ### ⚖️ Business law, phase 5: Parts 9–10 (torts; leases, property and security)
 

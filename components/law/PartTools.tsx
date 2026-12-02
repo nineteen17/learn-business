@@ -7,6 +7,7 @@ import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { DIVIDEND, LIABILITY, solvencyAfter, type LiabilityKey } from "@/data/law/directors";
 import { FAULTS, PROBLEMS, canCancel, cgaClaim, type CancelFacts, type ClaimFacts } from "@/data/law/remedies";
 import { HARMS, NEGLIGENCE, REGISTRATIONS, negligenceClaim, whoGetsTheGoods, type NegligenceFacts, type Registration } from "@/data/law/civil";
+import { BREACH_QUESTIONS, RECIPIENTS, POPUP, liquidation, mustNotify, type BreachFacts } from "@/data/law/money";
 import { EVENTS, GATEWAY, STEPS, dismissalCheck, notifySteps, workerStatus, type DismissalFacts, type Gateway } from "@/data/law/work";
 import { cx } from "@/lib/ui";
 import { SourceLine } from "./Badges";
@@ -319,6 +320,59 @@ export function PriorityTool() {
       </fieldset>
       <Answer label="Who gets the beans?" head={a.winner === "supplier" ? "Southern Roasters" : "Harbour Bank"} text={a.why} sources={a.sources} />
       <p className="text-xs text-stone-500">The Personal Property Securities Act 1999&apos;s priority rules, simplified, for goods still in Kōwhai&apos;s hands. Customers who bought coffee in the ordinary course take it free of both (s 53).</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 11 · must we notify a privacy breach? ───────────── */
+
+export function BreachTool() {
+  const [f, setF] = useState<BreachFacts>({ personal: true, sensitive: false, encrypted: false, recipient: "unknown", contained: false });
+  const a = mustNotify(f);
+  return (
+    <Box>
+      <p className="text-sm text-stone-700">Kōwhai&apos;s laptop, with its customer and staff records, is left on a bus; or an email goes to the wrong person. Tick what&apos;s true:</p>
+      <div className="grid gap-2">
+        {BREACH_QUESTIONS.filter((q) => q.k === "personal" || f.personal).map((q) => <Tick key={q.k} on={f[q.k]} set={(v) => setF({ ...f, [q.k]: v })}>{q.label}</Tick>)}
+      </div>
+      {f.personal && (
+        <fieldset>
+          <legend className="mb-1 text-sm font-semibold">Who has it now?</legend>
+          <div className="grid gap-2">
+            {RECIPIENTS.map((x) => (
+              <label key={x.k} className={cx("flex items-start gap-2 rounded-lg p-2 text-sm ring-1", f.recipient === x.k ? "bg-kowhai-50 ring-kowhai-300" : "bg-white ring-stone-200")}>
+                <input type="radio" name="breach-recipient" className="mt-1" checked={f.recipient === x.k} onChange={() => setF({ ...f, recipient: x.k })} /> {x.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <Answer label="Must Kōwhai notify?" head={a.head} text={a.why} sources={a.sources} />
+      <p className="text-xs text-stone-500">The Privacy Act 2020&apos;s test, simplified, not legal advice. The Privacy Commissioner&apos;s online NotifyUs tool walks through the same factors.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 12 · where does a creditor rank? ───────────── */
+
+export function RankTool() {
+  const [equipment, setEquipment] = useState(40_000);
+  const [stock, setStock] = useState(45_000);
+  const r = liquidation(equipment, stock);
+  return (
+    <Box>
+      <p className="text-sm text-stone-700">Pop-Up Events Ltd owes Kōwhai {money(POPUP.kowhai)} for October&apos;s catering job, and goes into liquidation. Its bank holds a general security over everything. What does the liquidator raise?</p>
+      <Slider label="From selling its equipment" value={equipment} min={0} max={120_000} step={5_000} onChange={setEquipment} fmt={money} />
+      <Slider label="From its stock and debtors" value={stock} min={0} max={120_000} step={5_000} onChange={setStock} fmt={money} />
+      <ol className="space-y-1.5 text-sm">
+        {r.rows.map((x, i) => (
+          <li key={x.k} className={cx("rounded-lg p-2 ring-1", x.paid >= x.claim ? "bg-emerald-50 ring-emerald-200" : x.paid > 0 ? "bg-amber-50 ring-amber-200" : "bg-rose-50 ring-rose-200")}>
+            <div className="flex justify-between gap-3"><span><b>{i + 1}.</b> {x.label}</span><span className="num shrink-0">{money(x.paid)} of {money(x.claim)}</span></div>
+          </li>
+        ))}
+      </ol>
+      <Answer label="What Kōwhai gets back" head={`${money(r.kowhai)} of ${money(POPUP.kowhai)}`} text={`Unsecured creditors get ${Math.round(r.centsInDollar * 100)} cents in the dollar.${r.surplus ? ` Everyone is paid in full, and ${money(r.surplus)} goes back to the shareholders.` : ""} The order: the bank from its security over equipment; then the liquidator, the employees and Inland Revenue, who come ahead of the bank for stock and debtors; then the bank; then everyone else.`} sources={["coPreferential", "coSchedule7", "ppsaPriority"]} />
+      <p className="text-xs text-stone-500">Pop-Up&apos;s figures, apart from Kōwhai&apos;s invoice, are assumed. The Companies Act 1993&apos;s order, simplified: interest and some smaller preferential claims are left out.</p>
     </Box>
   );
 }

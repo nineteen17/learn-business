@@ -40,6 +40,8 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   notifiable: { what: "Which events at the café must be reported to WorkSafe, and what to do after one.", terms: ["notifiable-event", "pcbu"] },
   negligence: { what: "Whether a claim in negligence can be brought, by the kind of harm (injury, property or money) and the three elements.", terms: ["negligence", "duty-of-care", "negligent-misstatement"] },
   priority: { what: "Who gets a failed café's unpaid stock, its bank or its supplier, depending on when the supplier registered on the PPSR.", terms: ["retention-of-title", "pmsi", "security-interest"] },
+  breach: { what: "Whether a privacy breach must be reported to the Privacy Commissioner and the people affected, from the Privacy Act's serious-harm factors.", terms: ["privacy-breach", "personal-information", "privacy-principles"] },
+  rank: { what: "Who gets paid, and in what order, when a customer goes into liquidation: the bank, the liquidator, employees, Inland Revenue, and unsecured creditors like Kōwhai.", terms: ["preferential-claims", "unsecured-creditor", "liquidation"] },
 };
 
 export default function Page({ params }: PageProps<"/law/[part]/[topic]">) {

@@ -9,6 +9,7 @@ import { DIVIDEND, LIABILITY, solvencyAfter } from "@/data/law/directors";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { FAULTS, PROBLEMS, canCancel, cgaClaim } from "@/data/law/remedies";
 import { HARMS, NEGLIGENCE, REGISTRATIONS, negligenceClaim, whoGetsTheGoods } from "@/data/law/civil";
+import { POPUP, liquidation, mustNotify, type BreachFacts } from "@/data/law/money";
 import { EVENTS, GATEWAY, STEPS, dismissalCheck, notifySteps, workerStatus, type Gateway } from "@/data/law/work";
 import { ACTS } from "@/lib/nz/law";
 import { GLOSSARY_MAP } from "@/data/glossary";
@@ -47,7 +48,7 @@ describe("law: every law has a link to its official source (the link rule)", () 
       expect(s.ref!.section, id).toBeTruthy();
       expect(s.ref!.heading.length, id).toBeGreaterThan(3);
       expect(s.ref!.anchor, id).toMatch(/^(DLM|LMS)\d+$/);
-      expect(s.url, id).toMatch(new RegExp(`^https://www\\.legislation\\.govt\\.nz/act/public/\\d{4}/\\d+/en/latest/#${s.ref!.anchor}$`));
+      expect(s.url, id).toMatch(new RegExp(`^https://www\\.legislation\\.govt\\.nz/(act/public|secondary-legislation/pco-drafted)/\\d{4}/\\d+/en/latest/#${s.ref!.anchor}$`));
       expect(s.title, id).toContain(ACTS[s.ref!.act].name);
     }
   });
@@ -161,6 +162,37 @@ describe("law: the rules as functions", () => {
     expect(REGISTRATIONS.map((r) => whoGetsTheGoods(r.k).winner)).toEqual(["bank", "bank", "supplier"]);
     expect(whoGetsTheGoods("before").sources).toContain("ppsaPmsi");
   });
+  it("must we notify? only a likely-serious-harm breach of personal information is notifiable", () => {
+    const base: BreachFacts = { personal: true, sensitive: true, encrypted: false, recipient: "unknown", contained: false };
+    expect(mustNotify(base).notify).toBe(true);
+    expect(mustNotify(base).sources).toEqual(expect.arrayContaining(["privNotifyComm", "privNotifyPeople"]));
+    expect(mustNotify({ ...base, encrypted: true }).notify).toBe(false);
+    expect(mustNotify({ ...base, recipient: "trusted", contained: true }).notify).toBe(false);
+    expect(mustNotify({ ...base, personal: false }).head).toBe("Not a privacy breach");
+    expect(mustNotify({ ...base, sensitive: false }).notify).toBe(true);
+    expect(mustNotify({ ...base, sensitive: false, recipient: "trusted" }).notify).toBe(false);
+  });
+  it("where does a creditor rank? the liquidation pays out in Schedule 7's order and never more than it raised", () => {
+    // the starting figures match the Accounting course: unsecured creditors get nothing, and Kōwhai writes off its $920
+    expect(liquidation(40_000, 45_000).kowhai).toBe(0);
+    expect(POPUP.kowhai).toBe(920);
+    for (const [e, k] of [[0, 0], [40_000, 45_000], [70_000, 20_000], [120_000, 120_000], [200_000, 200_000]]) {
+      const r = liquidation(e, k);
+      const paid = r.rows.reduce((t, x) => t + x.paid, 0);
+      expect(paid + r.surplus, `${e}/${k}`).toBeCloseTo(e + k);
+      for (const x of r.rows) expect(x.paid).toBeLessThanOrEqual(x.claim);
+      // a class is paid only once every class it ranks after (from stock and debtors) is paid in full
+      const pref = r.rows.filter((x) => ["liquidator", "employees", "tax"].includes(x.k));
+      for (let i = 1; i < pref.length; i++) if (pref[i].paid > 0) expect(pref[i - 1].paid).toBe(pref[i - 1].claim);
+      for (const x of r.rows) for (const id of x.sources) expect(LAW_SOURCES[id]).toBeDefined();
+    }
+    // employees come ahead of the bank for stock and debtors
+    const r = liquidation(0, 30_000);
+    expect(r.rows.find((x) => x.k === "employees")!.paid).toBe(POPUP.employees);
+    expect(r.rows.find((x) => x.k === "bank-stock")!.paid).toBe(0);
+    // with plenty raised, everyone is paid and Kōwhai gets its $920
+    expect(liquidation(200_000, 200_000).kowhai).toBe(920);
+  });
   it("the contract and liability tools: every element and route cites a real source", () => {
     const all = Object.fromEntries(ELEMENTS.map((e) => [e.k, true])) as Answers;
     expect(contractCheck(all).binding).toBe(true);
@@ -171,10 +203,11 @@ describe("law: the rules as functions", () => {
 });
 
 describe("law: content", () => {
-  it("has Parts 1–10 built, and 11–13 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6, 7, 5, 6, 5]);
+  it("has all 13 Parts built", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6, 7, 5, 6, 5, 5, 6, 7]);
+    expect(LATER_PARTS).toEqual([]);
     expect([...PARTS, ...LATER_PARTS].map((p) => p.n).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
-    expect(LATER_PARTS.find((p) => p.n === 13)!.group).toBe("markets");
+    expect(PARTS.find((p) => p.n === 13)!.group).toBe("markets");
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });
   it("every topic has the full pattern, and every link and drill resolves", () => {

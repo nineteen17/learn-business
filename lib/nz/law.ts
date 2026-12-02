@@ -49,8 +49,17 @@ export const ACTS = {
   planning: { name: "Planning Act 2026", year: 2026, no: 70, versionAsAt: "30 September 2026" },
   climate: { name: "Climate Change Response Act 2002", year: 2002, no: 40, versionAsAt: "4 September 2026" },
   ppsa: { name: "Personal Property Securities Act 1999", year: 1999, no: 126, versionAsAt: "5 April 2025" },
+  copyright: { name: "Copyright Act 1994", year: 1994, no: 143, versionAsAt: "13 November 2025" },
+  commerce: { name: "Commerce Act 1986", year: 1986, no: 5, versionAsAt: "2 November 2026" },
+  privacy: { name: "Privacy Act 2020", year: 2020, no: 31, versionAsAt: "8 October 2026" },
+  insolvency: { name: "Insolvency Act 2006", year: 2006, no: 55, versionAsAt: "5 April 2026" },
+  fmc: { name: "Financial Markets Conduct Act 2013", year: 2013, no: 69, versionAsAt: "2 November 2026" },
+  overseas: { name: "Overseas Investment Act 2005", year: 2005, no: 82, versionAsAt: "20 October 2026" },
+  takeoversAct: { name: "Takeovers Act 1993", year: 1993, no: 107, versionAsAt: "27 November 2025" },
   // secondary legislation (an Order in Council): numbered in clauses, and never amended, so its only version is "as made"
   fso: { name: "Tax Administration (Financial Statements) Order 2014", year: 2014, no: 69, versionAsAt: "as made", kind: "regulation" },
+  liqRegs: { name: "Companies Act 1993 Liquidation Regulations 1994", year: 1994, no: 130, versionAsAt: "1 July 2022", kind: "regulation" },
+  takeovers: { name: "Takeovers Regulations 2000", year: 2000, no: 210, versionAsAt: "30 March 2025", kind: "regulation" },
 } as const;
 
 const isRegulation = (a: ActKey) => "kind" in ACTS[a] && ACTS[a].kind === "regulation";

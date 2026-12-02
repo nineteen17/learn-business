@@ -17,6 +17,9 @@ export const LAW_TOPICS: Record<LawCategory, { icon: string; title: string; abou
   safety: { icon: "🦺", title: "Health, safety and accidents", about: "PCBUs, reasonably practicable, notifiable events and exemplary damages." },
   torts: { icon: "⚠️", title: "Torts: civil wrongs", about: "Torts, negligence, duty of care, negligent misstatement, occupiers, nuisance, defamation, honest opinion and vicarious liability." },
   property: { icon: "🔑", title: "Leases, property and security", about: "Commercial leases, quiet enjoyment, relief against cancellation, security interests, financing statements, retention of title, PMSIs and guarantors." },
+  ip: { icon: "™️", title: "IP, competition and privacy", about: "Trade marks, passing off, copyright, cartels, misuse of market power, personal information, the privacy principles and privacy breaches." },
+  insolvency: { icon: "📉", title: "Insolvency and disputes", about: "Statutory demands, liquidation, preferential claims, unsecured creditors, voidable transactions, compromises, voluntary administration, bankruptcy, the no asset procedure and debt repayment orders." },
+  markets: { icon: "📈", title: "Companies and markets law", about: "Product disclosure statements, continuous disclosure, material information, insider trading, the Takeovers Code, merger clearance, overseas investment consent and large companies." },
 };
 
 /** Law's deck: its own save keys, so its progress is separate from the other courses' */
@@ -28,7 +31,7 @@ export const LAW_DECK = makeDeck({
   glossary: LAW_GLOSSARY,
   topics: LAW_TOPICS,
   topicOrder: Object.keys(LAW_TOPICS),
-  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts", 5: "5 · Remedies", 6: "6 · Consumer", 7: "7 · Employment", 8: "8 · Safety", 9: "9 · Torts", 10: "10 · Property" },
+  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts", 5: "5 · Remedies", 6: "6 · Consumer", 7: "7 · Employment", 8: "8 · Safety", 9: "9 · Torts", 10: "10 · Property", 11: "11 · IP & privacy", 12: "12 · Insolvency", 13: "13 · Markets" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

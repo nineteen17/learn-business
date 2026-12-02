@@ -1,6 +1,6 @@
 /**
  * The Business law course: its Parts, topics and certainty badges. Plan: docs/LAW.md.
- * Phases 1–3 build Parts 1–6; Parts 7–13 are listed as on the way.
+ * Built in six phases; all 13 Parts are now built.
  * Parts 1–12 apply to every business; Part 13 (🏢) is the law only large and listed companies need.
  */
 import { LAW_SOURCES, type LawSource, type LawSourceId } from "./sources";
@@ -14,6 +14,9 @@ import { TOPICS_7 } from "./topics7";
 import { TOPICS_8 } from "./topics8";
 import { TOPICS_9 } from "./topics9";
 import { TOPICS_10 } from "./topics10";
+import { TOPICS_11 } from "./topics11";
+import { TOPICS_12 } from "./topics12";
+import { TOPICS_13 } from "./topics13";
 
 export type Badge = "plain" | "facts" | "review";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -36,7 +39,7 @@ export interface Claim {
   sources: LawSourceId[];
 }
 
-export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga" | "worker" | "dismissal" | "notifiable" | "negligence" | "priority";
+export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga" | "worker" | "dismissal" | "notifiable" | "negligence" | "priority" | "breach" | "rank";
 
 export interface Topic {
   slug: string;
@@ -78,14 +81,13 @@ export const PARTS: Part[] = [
   { n: 8, slug: "health-safety", group: "all", title: "Health, safety and accidents", icon: "🦺", blurb: "The PCBU's duty and what's reasonably practicable; officers' due diligence; notifiable events; ACC and the bar on suing; and offences, penalties and the 2027 reform.", topics: TOPICS_8 },
   { n: 9, slug: "torts", group: "all", title: "Torts: civil wrongs", icon: "⚠️", blurb: "Negligence and what ACC leaves for the courts; negligent advice; occupiers' liability; nuisance, noise and Parliament's 2026 climate bar; defamation and online reviews; and vicarious liability.", topics: TOPICS_9 },
   { n: 10, slug: "property", group: "all", title: "Leases, property and security", icon: "🔑", blurb: "Commercial leases; unpaid rent, cancellation and relief; personal property securities and the PPSR; suppliers' retention of title; and personal guarantees.", topics: TOPICS_10 },
+  { n: 11, slug: "ip-privacy", group: "all", title: "Intellectual property, competition and privacy", icon: "™️", blurb: "Trade marks and passing off; copyright and music licences; cartels and the Commerce Act; the Privacy Act's principles; and notifiable privacy breaches.", topics: TOPICS_11 },
+  { n: 12, slug: "insolvency", group: "all", title: "Insolvency, debt recovery and disputes", icon: "📉", blurb: "Getting paid and the statutory demand; liquidation and where a creditor ranks; voidable transactions; when your own company can't pay; bankruptcy and its alternatives; and resolving disputes.", topics: TOPICS_12 },
+  { n: 13, slug: "markets", group: "markets", title: "Companies and markets law", icon: "📈", blurb: "Raising money from the public; continuous disclosure; insider trading; the Takeovers Code; mergers and clearance; overseas investment consent; and large companies' reporting and audit.", topics: TOPICS_13 },
 ];
 
 /** the Parts still to come (docs/LAW.md), shown on the course home */
-export const LATER_PARTS: { n: number; title: string; icon: string; group: Group; blurb: string }[] = [
-  { n: 11, group: "all", title: "Intellectual property, competition and privacy", icon: "™️", blurb: "Trade marks, copyright, the Commerce Act, and the Privacy Act." },
-  { n: 12, group: "all", title: "Insolvency, debt recovery and disputes", icon: "📉", blurb: "Getting paid, liquidation and receivership, voidable transactions, bankruptcy, and resolving disputes." },
-  { n: 13, group: "markets", title: "Companies and markets law", icon: "📈", blurb: "Raising money from the public, continuous disclosure, insider trading, takeovers, mergers, overseas investment, and large companies' reporting." },
-];
+export const LATER_PARTS: { n: number; title: string; icon: string; group: Group; blurb: string }[] = [];
 
 export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));
 export const topicHref = (part: Part, t: Topic) => `/law/${part.slug}/${t.slug}`;
