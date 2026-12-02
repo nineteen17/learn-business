@@ -9,7 +9,9 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
-- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below). Next in the plan of courses: 💰 Business finance.
+- **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
+
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Next: phase 1, the framework and Parts 1–2.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 

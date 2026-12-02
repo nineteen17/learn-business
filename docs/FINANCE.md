@@ -1,0 +1,269 @@
+# Plan: 💰 Business finance (course 4)
+
+Status: **planned** 2026-12-02. Not built yet.
+
+## Why
+
+Accounting tells you what happened. Management tells you how to run the business well. Finance answers the next question: **where does the money come from, and is it worth spending?**
+
+- What does Kōwhai's $50,000 loan really cost, and how much of each payment is interest?
+- Should Kōwhai lease the next espresso machine or buy it?
+- Why can a profitable café still run out of cash?
+- Is a second site worth $150,000? Should it be paid for with a bank loan, the owners' savings or a new shareholder?
+- What is Kōwhai worth, if Ben and Aroha ever sell?
+- How do share and bond markets set prices, and can anyone beat them?
+- Does it matter how much a company borrows, or what it pays in dividends?
+- What are options and swaps for, and when does hedging make sense?
+
+The aim is **the corporate finance and investments half of a business degree**, plus the small-business finance a degree usually skips.
+
+## Principles (agreed 2026-12-02)
+
+1. **Full corporate finance, in two clearly labelled halves.** The course has three parts:
+   - **Foundations (both halves):** money over time, investment decisions, risk and return. These tools are the same for a café and a listed company.
+   - **🏪 Finance for a small business:** borrowing in NZ, cash and working capital, lease or buy, raising money, and valuing, buying and selling a business. Kōwhai's decisions.
+   - **🏢 Companies and markets:** bonds and shares, portfolios and market efficiency, capital structure and payout, derivatives and risk management. The degree's corporate finance and investments.
+
+   Each Part is tagged 🏪 or 🏢 on the course home. The home page says: "If you run a small business, Parts 1–7 are what you need. Parts 8–11 are the corporate finance and investing half of a degree." If the 🏢 half grows enough to stand alone, it can become its own course ("Investing and markets") without rewriting anything.
+2. **An evidence badge on every topic**, the same three as Economics and Management, tested the same way:
+   - 🟢 **Standard method:** the maths or method is agreed and in every finance textbook (time value of money, NPV, bond pricing, loan schedules). Cites a textbook.
+   - 🟡 **Works, with caveats:** good evidence, but smaller, or more dependent on the setting, than often claimed (diversification's limits, how firms really choose projects, what small businesses sell for). Cites a review or study.
+   - 🔴 **Contested:** the evidence is mixed, or a famous model predicts poorly (CAPM's predictions, whether markets are efficient, whether debt or dividends change a firm's value, whether hedging adds value). Cites the studies on each side.
+
+   No false balance either way. A 🟢 method still gets a **"Where this method breaks"** box (for example, NPV depends on forecasts, and the discount rate is a judgement).
+3. **Kōwhai's real books, plus one year-3 funding story.** The real figures come first:
+   - the $50,000 five-year loan at 8.5% from Harbour Bank;
+   - $56,000 of equipment and fit-out;
+   - the term deposit at 4.5%;
+   - year 2's cash forecast;
+   - the dividend and imputation credits.
+
+   Tests check them against the accounting engine, as Management's do. One decision runs through the 🏪 half: **how to fund the second site** from Management's growth topic (about $150,000 up front). It's costed in Part 2, borrowed against in Part 4, cash-planned in Part 5 and funded in Part 6. The story ends in Part 7 with what Kōwhai is worth, which also sets the price for any new shareholder. Assumed figures are labelled.
+4. **Kōwhai where it helps.** The 🏢 half uses listed companies, bonds and funds as examples, because a café doesn't issue bonds. Kōwhai comes back where it makes an idea clearer: the cost of capital asks what return Ben and Aroha should expect on their own money, and hedging asks whether Kōwhai should fix its loan rate.
+5. **NZ where it applies.** These are NZ-specific because the rules are:
+   - how NZ banks lend to small businesses: security, general security agreements and the PPSR, personal guarantees;
+   - the OCR and fixed against floating rates (linked to Economics);
+   - interest deductibility, depreciation and imputation (linked to Accounting);
+   - the Financial Markets Conduct Act's rules for raising money: small offers, wholesale investors and crowdfunding;
+   - the Companies Act solvency test for dividends (linked to the planned Law course);
+   - the NZX and KiwiSaver.
+
+   Every NZ rule is checked against legislation.govt.nz, IRD, the RBNZ, the FMA or the Companies Office before it's added. The theory is taught as universal.
+6. **Built for a beginner.** Every term explained, every number traced to where it came from, a guide on every tool, and common mistakes called out. The maths is shown step by step, with a calculator-free version where possible.
+7. **One question.** "What's the law?" goes to Law; "how do we run it day to day?" stays in Management; "why do interest rates move?" stays in Economics. Each is linked, not repeated.
+
+## What it shares with the other courses
+
+| Topic | Already taught | What Finance adds |
+|---|---|---|
+| Kōwhai's loan | Accounting (recording the loan, interest and repayments) | What the loan costs, the payment schedule, effective rates, refinancing |
+| Cash flow forecast | Accounting · Explore · Cash flow forecast | Working capital, the cash conversion cycle, overdrafts, what to do with surplus cash |
+| Ratios | Accounting · Explore · Ratios | Gearing, interest cover and what banks test (covenants) |
+| Dividends and imputation | Accounting (recording them, the imputation credit account) | Payout policy and how imputation changes the case for debt |
+| Depreciation and tax | Accounting (depreciation, tax returns) | Tax as a cash flow in investment decisions; the depreciation tax shield |
+| Early-payment discounts; payback | Management Parts 5 and 7 | Trade credit as a source of finance; payback against NPV |
+| Growth options (second site) | Management Part 8 (contribution, capacity, payback) | Whether it's worth it (NPV) and how to fund it |
+| Interest rates, the OCR, money | Economics (how banks and the OCR work) | What a loan costs Kōwhai; fixed against floating |
+| Risk and uncertainty; behavioural biases | Economics Part 4 | Risk premiums, diversification, behavioural finance |
+| Directors' duties, the solvency test | Law (planned) | Only what the finance decision needs |
+
+A term is explained **once** and linked across courses (`[[accounting:…]]`, `[[economics:…]]`, `[[management:…]]`).
+
+## The course
+
+Eleven Parts. Each topic page follows the same pattern as the other courses: the badge, the idea, a worked example, a tool where one helps, "Where this method breaks", common mistakes, and "Practise this". The badges below are **expected** ones, to be confirmed against sources while building.
+
+### Foundations (both halves)
+
+#### Part 1 · Money over time
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Why a dollar today beats a dollar later | 🟢 | Interest, waiting, inflation and risk |
+| Simple and compound interest | 🟢 | The term deposit at 4.5%; compounding drawn year by year |
+| Present and future value | 🟢 | A **time-value calculator** with a timeline |
+| Annuities and perpetuities | 🟢 | Equal payments; a lease as an annuity |
+| Loans: the payment schedule | 🟢 | Kōwhai's $50,000 loan, month by month: interest against principal (a **loan schedule tool**, tested against the books) |
+| Stated and effective rates | 🟢 | Monthly compounding; fees; comparing a card, an overdraft and a term loan |
+| Inflation and real rates | 🟢 | Nominal against real; links Economics |
+
+#### Part 2 · Is it worth it? Investment decisions
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Payback and accounting return | 🟢 / 🟡 | Quick and widely used; what they miss. Surveys of what firms actually use |
+| Net present value | 🟢 | The second site: an **NPV tool** with a cash-flow timeline and a discount-rate slider |
+| Internal rate of return | 🟢 | When IRR and NPV disagree; multiple IRRs |
+| Choosing between projects | 🟢 | Different sizes and lives; the profitability index; capital rationing |
+| Which cash flows count | 🟢 | Tax at 28%, the depreciation tax shield, working capital, sunk costs (links Management's relevant costs) |
+| Sensitivity, scenarios and break-even | 🟢 | Which forecast matters most (a **tornado chart**) |
+| Real options: waiting, expanding, abandoning | 🟡 | The value of being able to walk away from the second site |
+| How firms really decide | 🟡 | Surveys: many firms use payback and hurdle rates alongside NPV |
+
+#### Part 3 · Risk and return
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Measuring return and risk | 🟢 | Average return, spread (standard deviation) |
+| A long history of returns | 🟡 | Shares, bonds and cash over more than a century, and in NZ: the risk premium |
+| Diversification | 🟢 / 🟡 | A **diversification tool**: risk falls as holdings are added, but not to zero; how well it worked in crashes |
+| What return should the owners want? | 🟡 | Ben and Aroha's money in Kōwhai against an index fund: the risk premium for a small, illiquid business |
+
+### 🏪 Finance for a small business
+
+#### Part 4 · Borrowing
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| How banks decide to lend | 🟢 | Cash flow, security, the owners' stake, character; what Harbour Bank looked at |
+| Security, guarantees and the PPSR | 🟢 | General security agreements, mortgages over a home, personal guarantees: what Ben and Aroha signed |
+| Kinds of business borrowing | 🟢 | Term loans, overdrafts, equipment finance and hire purchase, credit cards, invoice finance, merchant cash advances: a **cost comparison tool** |
+| Fixed or floating | 🟢 / 🔴 | How the OCR feeds through to loan rates (links Economics); whether fixing "saves money" on average is contested |
+| Covenants, gearing and interest cover | 🟢 | What a bank tests each year; Kōwhai's ratios |
+| Interest, tax and the true cost | 🟢 | Interest is deductible: the after-tax cost of the loan |
+
+#### Part 5 · Cash and working capital
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Profit isn't cash | 🟢 | Year 2: profit against the change in the bank balance (links Accounting) |
+| The cash conversion cycle | 🟢 | Stock days + debtor days − creditor days, for a café and for a catering business |
+| Trade credit as finance | 🟢 | The early-payment discount as an interest rate (links Management) |
+| Growth eats cash | 🟢 | A **cash runway tool**: the second site's first year, month by month, with the overdraft |
+| Tax and GST timing | 🟢 | Provisional tax and GST as cash calls (links Accounting) |
+| Surplus cash | 🟢 | Term deposits, paying down debt, or a dividend: which wins after tax |
+
+#### Part 6 · Lease or buy, and raising money
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Lease or buy | 🟢 | The next espresso machine: a **lease-or-buy tool** comparing after-tax cash flows |
+| The premises lease | 🟢 | Rent reviews, terms and renewals as a long-term commitment |
+| Owners' money, debt or a new shareholder | 🟢 / 🟡 | Control, risk, cost and dilution |
+| Angels, venture capital and crowdfunding | 🟢 / 🟡 | Who funds what kind of business; what returns they need; NZ's Financial Markets Conduct Act exclusions (small offers, wholesale investors, crowdfunding) |
+| Government and other support | 🟢 | What exists in NZ, checked against official sites |
+| **The year-3 decision: funding the second site** | 🟢 | Four funding plans side by side: cash, risk, control and what's left for Ben and Aroha (a **funding mix tool**) |
+
+#### Part 7 · Valuing, buying and selling a small business
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Three ways to value a business | 🟢 | Assets, earnings multiples, discounted cash flow |
+| Normalising profit | 🟢 | Paying the owners a market salary before valuing (links Accounting's shareholder salaries) |
+| What is Kōwhai worth? | 🟢 / 🟡 | A **valuation tool** with all three methods; what small businesses actually sell for |
+| Goodwill and what you're really buying | 🟢 | The lease, the staff, the regulars, the location |
+| Buying a business: due diligence and deal terms | 🟢 | Earn-outs, vendor finance, restraints of trade; common traps when buying a café |
+| Selling, tax and succession | 🟢 | Tax on a sale in NZ (depreciation recovered, no general capital gains tax), checked against IRD |
+
+### 🏢 Companies and markets
+
+#### Part 8 · Bonds and shares
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| How financial markets work | 🟢 | Primary and secondary markets; the NZX; who owns shares in NZ (through KiwiSaver) |
+| Bonds: price and yield | 🟢 | A **bond pricing tool**: why prices fall when rates rise |
+| The yield curve | 🟢 / 🟡 | Its shape, and how well an inverted curve has predicted recessions |
+| Default risk and credit ratings | 🟢 | Spreads; ratings and their track record |
+| Valuing shares | 🟢 | Dividend discount and discounted cash flow models; price–earnings multiples |
+| IPOs and raising equity | 🟡 | Why new shares tend to be priced low on day one, and do less well over the years after |
+
+#### Part 9 · Portfolios, prices and market efficiency
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| Portfolio theory | 🟢 | The efficient frontier: a **two-asset portfolio tool** |
+| CAPM and beta | 🟢 / 🔴 | The model every course teaches, and the evidence that it predicts returns poorly |
+| Factor models | 🟡 | Size, value, momentum: what they explain, and the debate about why |
+| Efficient markets | 🔴 | What "efficient" means, the evidence for and against, and bubbles |
+| Active or passive investing | 🟡 | How most active funds compare with the index over time |
+| Behavioural finance | 🟡 | Overconfidence, herding, the disposition effect: what holds up |
+| How to judge an investment pitch | n/a | The checks, plus NZ warning signs and the FMA's scam warnings (like Management's "How to spot a management fad") |
+
+#### Part 10 · Capital structure and payout
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| The cost of capital (WACC) | 🟢 | A **WACC tool**; why one rate doesn't fit every project |
+| Does borrowing change a firm's value? | 🟢 / 🔴 | Modigliani–Miller's logic (🟢); how much it matters in practice (🔴) |
+| Debt, tax and imputation | 🟡 | The tax advantage of debt, and why NZ's imputation system shrinks it for NZ shareholders |
+| Trade-off and pecking order | 🔴 | Two theories of how firms choose; what the evidence shows |
+| Dividends and buybacks | 🟢 / 🔴 | How payouts work; whether payout policy changes value; how managers really set dividends (surveys) |
+| Imputation, the solvency test and Kōwhai's dividend | 🟢 | The rules that apply to an NZ company (links Accounting and Law) |
+| Agency costs and governance | 🟡 | Managers against owners; how debt and pay are used to align them (links Economics' principal and agent) |
+
+#### Part 11 · Risk management and derivatives
+
+| Topic | Badge | Example / tool |
+|---|---|---|
+| What risks a business faces | 🟢 | Interest rates, exchange rates, commodity prices (coffee beans, milk), credit |
+| Forwards and futures | 🟢 | Locking in the price of an imported machine in US dollars |
+| Swaps | 🟢 | Turning a floating loan into a fixed one |
+| Options | 🟢 | Calls and puts, the payoff diagram (a **payoff tool**), put–call parity |
+| Pricing options | 🟢 | The binomial model step by step; Black–Scholes in words |
+| Does hedging add value? | 🔴 | Theory says only sometimes; what firms do and why |
+| Insurance as risk management | 🟢 | Kōwhai's insurance as buying a put option on disaster |
+
+## Tools
+
+Most of the build effort goes here. They reuse the graph engine (`components/economics/graph.tsx`):
+
+1. **Time-value calculator** with a cash-flow timeline (Part 1)
+2. **Loan schedule** for Kōwhai's loan, tested against the books (Part 1)
+3. **NPV and IRR** with a discount-rate slider and the NPV profile (Part 2)
+4. **Tornado chart** for sensitivity (Part 2)
+5. **Diversification** (Part 3)
+6. **Borrowing cost comparison** (Part 4)
+7. **Cash runway** for the second site (Part 5)
+8. **Lease or buy** (Part 6)
+9. **Funding mix** for the second site (Part 6)
+10. **Valuation** with three methods (Part 7)
+11. **Bond pricing** and the yield curve (Part 8)
+12. **Two-asset portfolio** and the efficient frontier (Part 9)
+13. **WACC** (Part 10)
+14. **Option payoff** diagrams (Part 11)
+
+## Kōwhai's new figures
+
+Most figures exist already. New data, each piece tested to agree with the books where it comes from them:
+
+- **The loan schedule:** from `LOAN` in `data/business.ts`, matching the interest and repayments in years 1 and 2.
+- **The second site:** Management's growth option (`data/management/strategy.ts`) as the starting point, extended to yearly cash flows over its life, with tax and depreciation. Assumed and labelled.
+- **Funding offers:** a bank term loan, equipment finance and an investor's offer for a share of a new company. Assumed and labelled.
+- **Kōwhai's value:** from the year 1 and year 2 books, with the owners' salaries normalised.
+- **Market data** for the 🏢 half (returns, yields, the yield curve) from official or primary sources (RBNZ, NZX and published long-run return studies), labelled with their dates.
+
+## Sources
+
+- **Textbook for 🟢:** OpenStax's free *Principles of Finance* (chapters 1–20 cover time value, loans, bonds, shares, efficient markets, historical returns, risk and return, CAPM, capital budgeting, capital structure, forecasting, working capital and risk management). Also OpenStax *Entrepreneurship* and *Introduction to Business* for small-business funding, and standard texts (Brealey, Myers & Allen; Berk & DeMarzo) where OpenStax is thin: payout policy and options pricing.
+- **Evidence for 🟡 and 🔴:** surveys of how firms decide (for example, Graham & Harvey), tests of CAPM and factor models (Fama & French), long-run returns (Dimson, Marsh & Staunton), active against passive fund performance, IPO studies (Ritter), capital structure (Modigliani & Miller; Myers; Frank & Goyal), payout surveys (Lintner; Brav et al.), and hedging studies. Each is checked and its DOI verified.
+- **NZ rules and data:** legislation.govt.nz (Financial Markets Conduct Act, Companies Act, Personal Property Securities Act), IRD (interest deductibility, depreciation, imputation, tax on selling a business), the RBNZ (the OCR and lending rates), the FMA and the NZX. Rates stay in `lib/nz/rates.ts`.
+
+## Study
+
+As in the other courses: a Finance glossary (its own study topics, linking to Accounting, Economics and Management terms rather than repeating them), and drills with worked answers for every calculation:
+
+- present and future values;
+- loan payments;
+- effective rates;
+- NPV, IRR and payback;
+- the cash conversion cycle;
+- lease or buy;
+- valuation multiples;
+- bond prices;
+- portfolio risk;
+- WACC;
+- option payoffs.
+
+There are also sorting drills (which cash flows count; which kind of finance; which badge fits this claim). The deck has its own save keys, separate from the other courses.
+
+## Build phases
+
+1. **Framework and Parts 1–2:** the course config, home, Part and topic pages, the badge test, the glossary and study deck; money over time and investment decisions, with the loan schedule and NPV tools.
+2. **Parts 3–4:** risk and return; borrowing.
+3. **Parts 5–6:** cash and working capital; lease or buy and raising money, ending with the year-3 funding decision.
+4. **Part 7:** valuing, buying and selling a small business. This completes the 🏪 half.
+5. **Parts 8–9:** bonds and shares; portfolios and market efficiency.
+6. **Parts 10–11:** capital structure and payout; risk management and derivatives.
+
+Each phase ends with every test passing, a clean build with no broken links, the 390px check, the CHANGELOG and this file updated, and a commit and deploy.
