@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **📖 How to study (plan, 2026-12-03, not built yet).** Plan in `docs/STUDY-GUIDE.md`. The research on what makes study stick, with the user's ideas checked against it: easy to start and stop (right), efficient (right, measured as remembered per minute weeks later), reassuring progress screens (half right), warm-ups (a moderate effect; left out by choice), and "frictionless learning" (wrong: effortful recall is what works). Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). 3 phases, built once for every course.
+- **📖 How to study (plan complete 2026-12-03, waiting for the go-ahead).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
