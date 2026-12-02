@@ -31,7 +31,7 @@ Badges follow the courses' style:
 - **Evidence:**
   - Dunlosky et al.'s review of ten common study techniques rated practice testing **high utility**, one of only two to get that rating. It helped learners of all ages, with many kinds of material.
   - Adesope, Trevisan and Sundararajan's meta-analysis (2017: 118 articles, 272 effect sizes, about 15,000 people) found practice tests beat restudying and every other comparison.
-  - Rowland's meta-analysis (2014) estimated *g* ≈ 0.50 *(still to check in the paper itself)*.
+  - Rowland's meta-analysis (2014, Psychological Bulletin) found a medium effect, *g* ≈ 0.50, as reported in a later peer-reviewed review (the abstract doesn't state the number).
 - **What it means for us:** the backbone of the method. Study time should mostly be answering questions, not rereading the lesson.
 
 ### 🟢 Spacing: spread practice out over days
@@ -49,7 +49,8 @@ Badges follow the courses' style:
 - **Evidence:** Rawson, Dunlosky and colleagues (2018) compared two ways of practising:
   - recalling each item correctly once in each of three spaced sessions;
   - recalling it correctly three times in one sitting.
-  - One week later, the spaced way gave about 68% versus 26%.
+  - A week later, the spaced way was remembered far better. Reports of the exact percentages differ between summaries, so no figure is quoted here.
+  - Once items had been relearned in spaced sessions, setting a higher bar in the first session (3 right instead of 1) stopped making a difference.
   - In a real course, successive relearning lifted exam grades by about a letter grade.
   - The researchers' caveat: these studies rarely compare against spaced *rereading*, so part of the gain may simply come from seeing the material more often, spread out.
 - **What it means for us:** a clear target the learner can understand: an item is **learned** when you've got it right on three different days. The current "Known" (box 3 or higher) is close to this already.
@@ -109,6 +110,26 @@ Badges follow the courses' style:
 - **Evidence:** it's one of Fiorella and Mayer's eight "generative" strategies (2016). Preparing to teach improves understanding, but only if the learner really explains it rather than just being told to.
 - **What it means for us:** **not built.** Writing an explanation adds friction. The guide mentions it as something to do away from the screen, if you like.
 
+### 🟢 Personalised review: put the time where forgetting is likeliest
+- **What it is:** software that tracks each item for each learner and brings back the ones that person is most likely to have forgotten.
+- **Evidence:** Lindsey, Shroyer, Pashler and Mozer (2014, *Psychological Science*) ran it in a real Grade 8 Spanish course, about 30 minutes a week. On an exam a month after the course ended, it beat cramming by 16.5% and beat the same spacing for everyone by 10.0%. Both figures are relative gains, not percentage points.
+- **What it means for us:** reviews are ordered by risk for *you*, not by a fixed list. That's the basis for "most at risk first" and the self-adjusting amount of new items.
+
+### 🟢 Overlearning in one sitting is poor value
+- **What it is:** carrying on practising something you already got right, in the same session.
+- **Evidence:** Rohrer, Taylor, Pashler, Wixted and Cepeda (2005) found the extra gain was there after a week but nearly gone after four. They called overlearning an inefficient way to keep material long term. A maths follow-up (Rohrer and Taylor, 2006) found no benefit at 1 or 4 weeks.
+- **What it means for us:** once an item is right, move on and bring it back on another day. Don't drill it again now. This is the basis for "skip what you already know".
+
+### 🟡 Hard but successful recall helps most
+- **What it is:** a recall that takes effort, but succeeds, strengthens memory more than an easy one.
+- **Evidence:** Pyc and Rawson (2009) found final test scores rose as practice recall got harder (while still succeeding). Later researchers note the direction of the effect is still debated.
+- **What it means for us:** reviews shouldn't be so frequent that everything feels easy. This supports aiming for a remembering rate a little below 100%, not at 100%.
+
+### 🟡 Feedback works best when it carries information
+- **What it is:** being told something useful about your performance.
+- **Evidence:** a meta-analysis of 435 studies (Wisniewski, Zierer and Hattie, 2020) found a medium effect (*d* ≈ 0.48). It varied a lot, and feedback with more information did better. Praise alone does least (Hattie and Timperley, 2007).
+- **What it means for us:** end-of-round and Progress messages state facts ("11 of 12 remembered"), not praise. Most of this research is about feedback on answers. There's much less on progress summaries, so those are labelled design choices below.
+
 ### 🔴 Rereading and highlighting
 - **What the evidence says:** Dunlosky et al. rated both **low utility**. They feel productive, because the material looks familiar, but they do little for long-term memory.
 - **What it means for us:** the guide says so plainly. Don't add highlighting or "reread" features.
@@ -163,43 +184,49 @@ The rules, in one line each:
 
 Everything below is built in the shared study code (`components/study/Study.tsx`, `makeDeck` and `lib/study/*`), so all five courses get it at once. It must work well on phones: one column, large tap targets, one-handed.
 
+**Every feature names its evidence** (the techniques are in section 1):
+- 🟢 **A proven technique**: strong, repeated evidence, including real classrooms.
+- 🟡 **Supported, with conditions**: good evidence, but it applies only in some situations, or some of it is still debated.
+- ⚪ **A design choice**: makes no learning claim of its own. It's there only so the proven techniques actually get used. Students left to themselves mostly reread and rarely test themselves (Karpicke, Butler and Roediger, 2009), and the techniques only help people who use them (Dunlosky et al., 2013). Exact numbers such as "5 minutes" or "80%" are sensible defaults, not research results, and are marked as such.
+
+Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serves one, was cut.
+
 ### A. Frictionless: start, stop, start again
 
-| # | Feature | Notes |
-|---|---|---|
-| **F1** | **One Continue button** | On the Study page, each course home and the menu. One tap starts a round chosen for you: what's due and most at risk first, then new items from where you are in the course. It shows how long the round will take ("about 5 min"). No settings screen first; the current settings become defaults you rarely touch. |
-| **F2** | **Short rounds, stop any time** | A round is about 5 minutes (roughly 10 items). Every answer is saved the moment you give it. Leaving halfway loses nothing and costs nothing. A round ends with "Another round" or "Done for now", both one tap. |
-| **F3** | **Resume exactly where you were** | The round in progress (which questions, which one you're on) is saved. Close the tab, come back tomorrow on your phone's browser, and Continue picks up from that question. |
-| **F4** | **Coming back after a break** | After days away, the due pile can be huge. Continue never shows the whole pile. It takes the items most at risk first, spreads the rest over the next few days, and pauses new items until you've caught up. The message is friendly ("Welcome back: 3 short rounds catches you up"), with no streaks and no guilt. |
-| **F5** | **Lessons feed the queue** | Finishing a lesson's "Make it stick" isn't required. Opening a lesson marks its items "ready", so they turn up in the next Continue. Learning and review become one stream, not two jobs. |
+| # | Feature | Notes | Evidence |
+|---|---|---|---|
+| **F1** | **One Continue button** | On the Study page, each course home and the menu. One tap starts a round chosen for you: what's due and most at risk first, then new items from where you are in the course. It shows how long the round will take ("about 5 min"). No settings screen first; the current settings become defaults you rarely touch. | ⚪ Makes retrieval and spacing the default, instead of rereading |
+| **F2** | **Short rounds, stop any time** | A round is about 5 minutes (roughly 10 items). Every answer is saved the moment you give it. Leaving halfway loses nothing and costs nothing. A round ends with "Another round" or "Done for now", both one tap. | 🟢 Spacing: short sessions spread over days beat one long block. (⚪ 5 minutes is a default.) |
+| **F3** | **Resume exactly where you were** | The round in progress (which questions, which one you're on) is saved. Close the tab, come back tomorrow on your phone's browser, and Continue picks up from that question. | ⚪ No learning claim; it just stops lost work |
+| **F4** | **Coming back after a break** | After days away, the due pile can be huge. Continue never shows the whole pile. It takes the items most at risk first, spreads the rest over the next few days, and pauses new items until you've caught up. The message is friendly ("Welcome back: 3 short rounds catches you up"), with no streaks and no guilt. | 🟡 Recall drops only gradually when a review is late (Cepeda 2008), so spreading a backlog costs little; riskiest first (Lindsey 2014). (⚪ how many days to spread it over) |
+| **F5** | **Lessons feed the queue** | Finishing a lesson's "Make it stick" isn't required. Opening a lesson marks its items "ready", so they turn up in the next Continue. Learning and review become one stream, not two jobs. | 🟢 Retrieval soon after studying, then spaced |
 
 ### B. Efficient: no wasted minutes
 
-| # | Feature | Notes |
-|---|---|---|
-| **E1** | **Skip what you already know** | A new item answered right first time, without the hint, skips the early steps (it goes straight to a few days later instead of tomorrow). The time goes to the things you don't know. |
-| **E2** | **Learned = right on 3 different days** | Count the separate days each item was answered right. At 3, it's *learned* and comes back rarely (30 days, then 60). This replaces "Known" (box 3+), so there's one idea, not two. |
-| **E3** | **Most at risk first** | Inside a round, overdue and often-missed items come first, so stopping early still did the most useful part. |
-| **E4** | **Mixed only where it helps** | Once you've started two or more Parts, Continue mixes the *sort it* and *work it out* drills across them. It never mixes brand-new terms. |
-| **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. |
-| **E6** | **Hints fade by themselves** | Hints are visible while a drill is new, then sit behind a button once it's mastered. Accounting's harder mode, made automatic. |
+| # | Feature | Notes | Evidence |
+|---|---|---|---|
+| **E1** | **Skip what you already know** | A new item answered right first time, without the hint, skips the early steps (it goes straight to a few days later instead of tomorrow). The time goes to the things you don't know. | 🟢 Overlearning fades within weeks (Rohrer 2005); a higher first-session bar stopped mattering after spaced relearning (Rawson) |
+| **E2** | **Learned = right on 3 different days** | Count the separate days each item was answered right. At 3, it's *learned* and comes back rarely (30 days, then 60). This replaces "Known" (box 3+), so there's one idea, not two. | 🟢 Successive relearning; 3 spaced sessions is the design those studies used |
+| **E3** | **Most at risk first** | Inside a round, overdue and often-missed items come first, so stopping early still did the most useful part. | 🟢 Personalised review (Lindsey 2014) |
+| **E4** | **Mixed only where it helps** | Once you've started two or more Parts, Continue mixes the *sort it* and *work it out* drills across them. It never mixes brand-new terms. | 🟡 Interleaving: helps for confusable problem types, not for new words (Brunmair & Richter 2019; Rohrer 2020) |
+| **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. | 🟢 Retrieval, 🟡 interleaving. (⚪ the 80% bar) |
+| **E6** | **Hints fade by themselves** | Hints are visible while a drill is new, then sit behind a button once it's mastered. Accounting's harder mode, made automatic. | 🟢 Worked examples, faded as skill grows (expertise reversal, Kalyuga) |
 
 ### C. Feedback that proves it's working
 
-| # | Feature | Notes |
-|---|---|---|
-| **L1** | **End-of-round line** | One sentence: how many reviewed, how many remembered, and anything that just became *learned*. Then the buttons. |
-| **L2** | **Your remembering rate** | Of the reviews that were due, the share you got right: the honest measure of whether the method is working. Shown as one number with a plain explanation. A healthy range is about 80–95%. (90% is the usual default target in spaced-repetition apps; that's a convention, not a research result, and the page says so.) |
-| **L3** | **It adjusts itself** | If your remembering rate falls below the range, Continue adds fewer new items until it recovers. If it's very high for weeks, it adds more. The page tells you when this happens and why. |
-| **L4** | **Still remembered after…** | Progress shows: of the items you learned 1 week, 1 month and 3 months ago, how many you still got right the last time they came back. This is the proof that study now still counts later. |
-| **L5** | **Learned over time** | A small chart of learned items per week, by Part, so you can see the pile grow. Plus a plain calendar of days studied, with no streak counter. |
-| **L6** | **Weak spots fix themselves** | The current Progress list of weakest topics stays. Its items are already given extra weight in Continue (E3), so you don't have to act on it. |
+| # | Feature | Notes | Evidence |
+|---|---|---|---|
+| **L1** | **End-of-round line** | One sentence: how many reviewed, how many remembered, and anything that just became *learned*. Then the buttons. | 🟡 Informative feedback (Wisniewski 2020): facts, not praise |
+| **L2** | **Your remembering rate** | Of the reviews that were due, the share you got right: the honest measure of whether the method is working. Shown as one number with a plain explanation. A healthy range is about 80–95%. (90% is the usual default target in spaced-repetition apps; that's a convention, not a research result, and the page says so.) | 🟡 Shows real recall, not the feeling of familiarity (illusions of competence, Karpicke 2009); a target below 100% (Pyc & Rawson 2009). (⚪ 90% is a convention) |
+| **L3** | **It adjusts itself** | If your remembering rate falls below the range, Continue adds fewer new items until it recovers. If it's very high for weeks, it adds more. The page tells you when this happens and why. | 🟢 Personalised, adaptive review (Lindsey 2014). (⚪ the exact rule) |
+| **L4** | **Still remembered after…** | Progress shows: of the items you learned 1 week, 1 month and 3 months ago, how many you still got right the last time they came back. This is the proof that study now still counts later. | 🟡 Calibration: knowing what you really remember (EEF/ERO metacognition) |
+| **L6** | **Weak spots fix themselves** | The current Progress list of weakest topics stays. Its items are already given extra weight in Continue (E3), so you don't have to act on it. | 🟢 Personalised review (Lindsey 2014) |
 
 ### D. The guide page
 
-| # | Feature | Notes |
-|---|---|---|
-| **G1** | **How to study** | `/<course>/study/how`, linked from the Study page and the course home. The loop, the four rules, and the research in section 1 (each technique with its badge, a plain explanation and its source). Phone-first and short, with the detail behind "Why does this work?" toggles. |
+| # | Feature | Notes | Evidence |
+|---|---|---|---|
+| **G1** | **How to study** | `/<course>/study/how`, linked from the Study page and the course home. The loop, the four rules, and the research in section 1 (each technique with its badge, a plain explanation and its source). Phone-first and short, with the detail behind "Why does this work?" toggles. | 🟢 Teaching learners how to learn (EEF/ERO metacognition, +7–8 months); most students were never taught (Kornell & Bjork 2007) |
 
 **Tests:** round building (due first, catch-up cap, new items paused in catch-up), resuming a saved round, learned-on-3-days, skip-if-known, the self-adjusting new-item count, retention numbers worked out independently, and old saved progress still loading.
 
@@ -208,7 +235,7 @@ Everything below is built in the shared study code (`components/study/Study.tsx`
 ### Phases
 1. **Frictionless core:** F1–F5, L1, G1. After this, studying means one button.
 2. **Efficient:** E1–E6.
-3. **Proof:** L2–L6.
+3. **Proof:** L2–L4 and L6. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
 
 Each phase ships to all five courses. Each gets a CHANGELOG entry and an update to `docs/STUDY.md`, and is checked on phone and desktop widths.
 
@@ -244,4 +271,10 @@ The research says a map helps learning only when you **recall** it. So the mind 
 - Fiorella and Mayer (2016), *Eight ways to promote generative learning*, Educational Psychology Review 28: [Springer](https://link.springer.com/doi/10.1007/s10648-015-9348-9)
 - FSRS vs SM-2 benchmark: [open benchmark](https://expertium.github.io/Benchmark.html), [Anki FAQ](https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm)
 
-Before any of this goes on a page, each number is re-checked in the paper itself or an official summary. Numbers taken from secondary summaries (Rowland's 0.50, and the 68% vs 26% figure) are confirmed or dropped.
+- Lindsey, Shroyer, Pashler and Mozer (2014), *Improving students' long-term knowledge retention through personalized review*, Psychological Science 25: [PDF](https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/LindseyShroyerPashlerMozer2014Published.pdf)
+- Rohrer, Taylor, Pashler, Wixted and Cepeda (2005), *The effect of overlearning on long-term retention*, Applied Cognitive Psychology 19: [USF](https://digitalcommons.usf.edu/psy_facpub/1772/), [full text](https://files.eric.ed.gov/fulltext/ED505637.pdf)
+- Pyc and Rawson (2009), *Testing the retrieval effort hypothesis*, Journal of Memory and Language 60: [Vaughn, Hausman and Kornell 2016 discussion](https://hausman.sites.ucsc.edu/files/2023/02/Vaughn.Hausman.Kornell.2016.pdf)
+- Rowland (2014), *The effect of testing versus restudy on retention*, Psychological Bulletin 140(6): [PubMed](https://pubmed.ncbi.nlm.nih.gov/25150680/); g ≈ 0.50 as reported in [this review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10409703)
+- Wisniewski, Zierer and Hattie (2020), *The power of feedback revisited*, Frontiers in Psychology: [full text](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full); Hattie and Timperley (2007): [PDF](https://www.uky.edu/~gmswan3/575/Hattie_Timperly_2007.pdf)
+
+Before any number goes on a page, it's checked against the paper itself or an official summary. Where only a secondary source could be found, the page names that source, or the number is left out (as with the successive relearning percentages).
