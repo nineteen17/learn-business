@@ -805,6 +805,205 @@ const pitchDrill: Drill = {
   make: (rng) => fromBank(rng, PITCH_BANK, ["Red flag", "Good sign"], (s) => `An investment offer says: ${s}. Red flag or good sign?`),
 };
 
+/* ───────────── Part 10 ───────────── */
+
+const waccDrill: Drill = {
+  key: "fin-wacc", title: "Work out the WACC", icon: "⚖️", part: 10, group: "calculate", learn: learn("capital-structure", "wacc"),
+  blurb: "Debt after tax and equity, weighted.",
+  make: (rng) => {
+    const wd = int(rng, 1, 6) / 10, rd = int(rng, 50, 90) / 1000, re = int(rng, 90, 160) / 1000, t = 0.28;
+    const ans = Math.round((wd * rd * (1 - t) + (1 - wd) * re) * 10000) / 100;
+    return num(`A company is financed **${p(wd, 0)}** by debt at **${p(rd)}** and **${p(1 - wd, 0)}** by equity, whose owners want **${p(re)}**. It pays 28% company tax. What's its [[wacc|WACC]]? (%, two decimal places.)`, ans,
+      `After-tax cost of debt: ${p(rd)} × (1 − 0.28) = ${p(rd * (1 - t), 2)}. WACC = ${wd.toFixed(1)} × ${p(rd * (1 - t), 2)} + ${(1 - wd).toFixed(1)} × ${p(re)} = ${p(wd * rd * (1 - t), 2)} + ${p((1 - wd) * re, 2)} = **${ans.toFixed(2)}%**.`, { unit: "%", tolerance: 0.01, hint: "%, two decimal places" });
+  },
+};
+
+const leveredDrill: Drill = {
+  key: "fin-levered-equity", title: "The cost of equity with debt", icon: "🧩", part: 10, group: "calculate", learn: learn("capital-structure", "does-borrowing-matter"),
+  blurb: "Modigliani–Miller: owners want more as debt rises.",
+  make: (rng) => {
+    const ru = int(rng, 8, 14) / 100, rd = int(rng, 4, 7) / 100, de = pick(rng, [0.25, 0.5, 1, 1.5, 2]);
+    const ans = Math.round((ru + (ru - rd) * de) * 1000) / 10;
+    return num(`With no debt, a company's owners want **${p(ru, 0)}**. It borrows at **${p(rd, 0)}** until its debt is **${de}×** its equity. With no taxes, what return do the owners now want ([[modigliani-miller|Modigliani–Miller]])? (%, one decimal place.)`, ans,
+      `${p(ru, 0)} + (${p(ru, 0)} − ${p(rd, 0)}) × ${de} = **${ans.toFixed(1)}%**. The overall cost of capital stays ${p(ru, 0)}: the cheaper debt is cancelled by dearer equity.`, { unit: "%", tolerance: 0.05, hint: "%, one decimal place" });
+  },
+};
+
+const shieldDrill: Drill = {
+  key: "fin-tax-shield", title: "The interest tax shield", icon: "🧾", part: 10, group: "calculate", learn: learn("capital-structure", "debt-tax-imputation"),
+  blurb: "Interest × the company tax rate.",
+  make: (rng) => {
+    const debt = int(rng, 5, 50) * 10_000, rate = int(rng, 50, 100) / 1000;
+    const interest = Math.round(debt * rate), ans = Math.round(interest * 0.28);
+    return num(`A company borrows **${$$(debt)}** at **${p(rate)}** and pays 28% company tax. How much company tax does the interest save each year (the [[interest-tax-shield|interest tax shield]])? (To the nearest dollar.)`, ans,
+      `Interest: ${$$(debt)} × ${p(rate)} = ${$$(interest)}. Tax saved: ${$$(interest)} × 0.28 = **${$$(ans)}**. For NZ shareholders using imputation credits, most of this saving is clawed back in their own tax.`, { tolerance: 1, hint: "Nearest dollar" });
+  },
+};
+
+const routeDrill: Drill = {
+  key: "fin-imputation-route", title: "Interest or imputed dividend", icon: "🧾", part: 10, group: "calculate", learn: learn("capital-structure", "debt-tax-imputation"),
+  blurb: "What an investor keeps from $1,000 of profit.",
+  make: (rng) => {
+    const rate = pick(rng, [0.3, 0.33, 0.39]), profit = int(rng, 1, 10) * 1000;
+    const tax = Math.round(profit * 0.28), cash = profit - tax, extra = Math.round(profit * rate - tax), ans = cash - extra;
+    return num(`A company makes **${$$(profit)}** of profit, pays 28% tax and pays the rest as a fully imputed dividend to an NZ investor taxed at **${p(rate, 0)}**. How much does the investor keep after their own tax? (To the nearest dollar.)`, ans,
+      `Company tax ${$$(tax)}; cash dividend ${$$(cash)} with ${$$(tax)} of [[accounting:imputation-credit|imputation credits]]. Investor's tax: ${p(rate, 0)} × ${$$(profit)} = ${$$(Math.round(profit * rate))}, less the ${$$(tax)} credit = ${$$(extra)}. Kept: ${$$(cash)} − ${$$(extra)} = **${$$(ans)}**: the same as if the ${$$(profit)} had been paid as interest.`, { tolerance: 1, hint: "Nearest dollar" });
+  },
+};
+
+const THEORY_BANK = [
+  ["A profitable firm pays for a new plant from cash it has kept, and borrows only for the rest", "Pecking order", "Internal money first, then debt."],
+  ["A firm avoids selling new shares because the price would fall on the news", "Pecking order", "Investors read a share issue as a sign the shares are overpriced."],
+  ["A power-lines company borrows heavily because its income is steady and taxed", "Trade-off theory", "Tax benefits outweigh a low risk of distress."],
+  ["A software start-up with no saleable assets avoids debt", "Trade-off theory", "Distress would be very costly, so its best debt level is low."],
+  ["A firm keeps its debt near a target ratio and adjusts back to it", "Trade-off theory", "A target is what the trade-off theory predicts."],
+  ["A firm's debt simply rises in years when its spending exceeds its cash flow", "Pecking order", "Debt fills the gap; there's no target."],
+] as const;
+const theoryDrill: Drill = {
+  key: "fin-structure-theory", title: "Trade-off or pecking order?", icon: "🪜", part: 10, group: "classify", length: 6, learn: learn("capital-structure", "trade-off-pecking-order"),
+  blurb: "Which theory does this behaviour fit?",
+  make: (rng) => fromBank(rng, THEORY_BANK, ["Trade-off theory", "Pecking order"], (s) => `Which theory does this fit best? **${s}.**`),
+};
+
+const PAYOUT_BANK = [
+  ["Cash goes to every shareholder in proportion to their shares", "Dividend", "That's a dividend."],
+  ["Shareholders who don't sell end up owning a bigger slice", "Share buyback", "Fewer shares remain."],
+  ["Managers can switch it off next year without it being read as bad news", "Share buyback", "Surveyed managers see buybacks as more flexible."],
+  ["Managers are very reluctant to cut it once it's set", "Dividend", "Dividends are smoothed and cuts avoided."],
+  ["In NZ, it needs the company's constitution to allow it", "Share buyback", "Companies Act s 59."],
+] as const;
+const payoutDrill: Drill = {
+  key: "fin-payout", title: "Dividend or buyback?", icon: "💸", part: 10, group: "classify", length: 5, learn: learn("capital-structure", "dividends-buybacks"),
+  blurb: "Two ways to return cash.",
+  make: (rng) => fromBank(rng, PAYOUT_BANK, ["Dividend", "Share buyback"], (s) => `Dividend or share buyback? **${s}.**`),
+};
+
+const maxImpDrill: Drill = {
+  key: "fin-max-imputation", title: "Imputation credits on a dividend", icon: "📜", part: 10, group: "calculate", learn: learn("capital-structure", "kowhai-dividend"),
+  blurb: "At most 28/72 of the cash dividend.",
+  make: (rng) => {
+    const cash = int(rng, 2, 80) * 1000, ans = r2((cash * 28) / 72);
+    return num(`A company pays a cash dividend of **${$$(cash)}**. What's the most [[accounting:imputation-credit|imputation credit]] it can attach? (To the cent.)`, ans,
+      `${$$(cash)} × 28/72 = **${$(ans)}**. Cash plus credits is then ${$(cash + ans)}, of which the credits are 28%: the company tax already paid.`);
+  },
+};
+
+const AGENCY_BANK = [
+  ["A chief executive buys a corporate jet the business doesn't need", "Managers against owners", "Perks paid for by shareholders."],
+  ["A company near failure bets its last cash on a long-shot project", "Owners against lenders", "Owners have little to lose; lenders bear the downside."],
+  ["Managers keep spare cash rather than paying it out, to fund pet projects", "Managers against owners", "Cash in managers' hands rather than owners'."],
+  ["A bank adds a covenant limiting dividends while its loan is outstanding", "Owners against lenders", "Lenders protect themselves from cash leaving for owners."],
+  ["Managers turn down a good but risky project to protect their own jobs", "Managers against owners", "Managers' own risk isn't diversified."],
+] as const;
+const agencyDrill: Drill = {
+  key: "fin-agency", title: "Which agency problem?", icon: "🕴️", part: 10, group: "classify", length: 5, learn: learn("capital-structure", "agency-costs"),
+  blurb: "Whose interests clash?",
+  make: (rng) => fromBank(rng, AGENCY_BANK, ["Managers against owners", "Owners against lenders"], (s) => `Which [[agency-cost|agency problem]] is this? **${s}.**`),
+};
+
+/* ───────────── Part 11 ───────────── */
+
+const HEDGE_BANK = [
+  ["A café that will pay US dollars for a machine agrees a forward to buy them", "Hedging", "It cancels a risk the café already has."],
+  ["A café with no foreign bills buys US dollars forward, expecting the NZ dollar to fall", "Speculating", "It creates a risk to profit from a view."],
+  ["A dairy company sells milk powder futures to lock in the price of its output", "Hedging", "It offsets the price risk on what it will sell."],
+  ["A borrower with a floating loan swaps to pay fixed", "Hedging", "It removes the interest rate risk on its loan."],
+  ["A business with a fixed loan also swaps to pay floating, hoping rates fall", "Speculating", "It adds rate risk it didn't have."],
+] as const;
+const hedgeDrill: Drill = {
+  key: "fin-hedge-or-bet", title: "Hedging or speculating?", icon: "🌪️", part: 11, group: "classify", length: 5, learn: learn("risk-management", "business-risks"),
+  blurb: "Does it cancel a risk or create one?",
+  make: (rng) => fromBank(rng, HEDGE_BANK, ["Hedging", "Speculating"], (s) => `[[hedging|Hedging]] or [[speculation|speculating]]? **${s}.**`),
+};
+
+const forwardDrill: Drill = {
+  key: "fin-forward", title: "A forward in NZ dollars", icon: "📅", part: 11, group: "calculate", learn: learn("risk-management", "forwards-futures"),
+  blurb: "US dollars ÷ the forward rate.",
+  make: (rng) => {
+    const usd = int(rng, 4, 40) * 1000, rate = int(rng, 540, 660) / 1000;
+    const ans = r2(usd / rate);
+    return num(`A business must pay **US$${usd.toLocaleString("en-NZ")}** in 3 months and agrees a [[forward-contract|forward]] at **US$${rate.toFixed(3)}** per NZ$1. What will it pay in NZ dollars? (To the cent.)`, ans,
+      `US$${usd.toLocaleString("en-NZ")} ÷ ${rate.toFixed(3)} = **${$(ans)}**, whatever the exchange rate does in the meantime.`);
+  },
+};
+
+const swapDrill: Drill = {
+  key: "fin-swap", title: "A swap payment", icon: "🔄", part: 11, group: "calculate", learn: learn("risk-management", "swaps"),
+  blurb: "Fixed minus floating, on the notional amount.",
+  make: (rng) => {
+    const notional = int(rng, 5, 50) * 10_000, fixed = int(rng, 35, 60) / 1000, floating = int(rng, 25, 70) / 1000;
+    const net = Math.round(notional * (fixed - floating)), ans = Math.abs(net);
+    return num(`A business has a swap on **${$$(notional)}**: it pays **${p(fixed)}** fixed and receives floating. This year floating is **${p(floating)}**. How much changes hands under the swap? (To the nearest dollar.)`, ans,
+      `${$$(notional)} × (${p(fixed)} − ${p(floating)}) = ${net < 0 ? "−" : ""}${$$(ans)}: the business ${net > 0 ? "pays" : net < 0 ? "receives" : "pays nothing,"} **${$$(ans)}**${net === 0 ? "" : net > 0 ? " (floating is below the fixed rate)" : " (floating is above the fixed rate)"}. Only the difference is paid; the ${$$(notional)} itself never changes hands.`, { tolerance: 1, hint: "Nearest dollar" });
+  },
+};
+
+const payoffDrill: Drill = {
+  key: "fin-option-payoff", title: "Option profit at expiry", icon: "🎟️", part: 11, group: "calculate", learn: learn("risk-management", "options"),
+  blurb: "Payoff at expiry, less the premium.",
+  make: (rng) => {
+    const kind = pick(rng, ["call", "put"] as const), strike = int(rng, 4, 12) * 5, price = int(rng, 2, 16) * 5, prem = int(rng, 1, 8);
+    const pay = kind === "call" ? Math.max(price - strike, 0) : Math.max(strike - price, 0);
+    const ans = pay - prem;
+    return num(`You bought a **${kind}** option with a **$${strike}** strike for **$${prem}**. At expiry the share is **$${price}**. What's your profit (negative for a loss)? (To the cent.)`, ans,
+      `${kind === "call" ? `[[call-option|Call]] payoff: the larger of $${price} − $${strike} and 0 = $${pay}` : `[[put-option|Put]] payoff: the larger of $${strike} − $${price} and 0 = $${pay}`}. Less the $${prem} premium: **${$(ans)}**.${pay === 0 ? " It expires worthless; you lose the premium." : ""}`);
+  },
+};
+
+const parityDrill: Drill = {
+  key: "fin-put-call", title: "Put–call parity", icon: "🎟️", part: 11, group: "calculate", learn: learn("risk-management", "options"),
+  blurb: "Put = call − share + strike ÷ (1 + r).",
+  make: (rng) => {
+    const S = int(rng, 8, 16) * 5, K = int(rng, 8, 16) * 5, r = pick(rng, [0.03, 0.04, 0.05, 0.06]), C = int(rng, 20, 120) / 10;
+    const pvK = r2(K / (1 + r)), ans = r2(C - S + pvK);
+    if (ans <= 0) return num(`A share is **$${S}**. A one-year call with a **$${K}** strike costs **$${C.toFixed(2)}**, and the safe rate is **${p(r, 0)}**. Using put–call parity, what's the strike's present value? (To the cent.)`, pvK,
+      `$${K} ÷ ${(1 + r).toFixed(2)} = **${$(pvK)}**.`);
+    return num(`A share is **$${S}**. A one-year European call with a **$${K}** strike costs **$${C.toFixed(2)}**, and the safe rate is **${p(r, 0)}**. What should a put with the same strike and expiry cost (put–call parity)? (To the cent.)`, ans,
+      `Put = call − share + strike ÷ (1 + r) = $${C.toFixed(2)} − $${S} + $${K} ÷ ${(1 + r).toFixed(2)} = $${C.toFixed(2)} − $${S} + ${$(pvK)} = **${$(ans)}**.`, { tolerance: 0.02 });
+  },
+};
+
+const binomialDrill: Drill = {
+  key: "fin-binomial", title: "One-step binomial price", icon: "🌳", part: 11, group: "calculate", learn: learn("risk-management", "pricing-options"),
+  blurb: "q = (1 + r − down) ÷ (up − down), then discount.",
+  make: (rng) => {
+    const S = int(rng, 4, 12) * 10, up = pick(rng, [1.1, 1.2, 1.25, 1.3]), down = pick(rng, [0.75, 0.8, 0.9]), r = pick(rng, [0.02, 0.04, 0.05]);
+    const K = S, kind = pick(rng, ["call", "put"] as const);
+    const su = r2(S * up), sd = r2(S * down);
+    const cu = kind === "call" ? Math.max(su - K, 0) : Math.max(K - su, 0), cd = kind === "call" ? Math.max(sd - K, 0) : Math.max(K - sd, 0);
+    const q = (1 + r - down) / (up - down);
+    const ans = r2((q * cu + (1 - q) * cd) / (1 + r));
+    return num(`A share is **$${S}** and in a year will be **$${su}** or **$${sd}**. The safe rate is **${p(r, 0)}**. What's a one-year **${kind}** with a **$${K}** strike worth ([[binomial-model|binomial model]])? (To the cent.)`, ans,
+      `Payoffs: ${$(cu)} if up, ${$(cd)} if down. q = (${(1 + r).toFixed(2)} − ${down}) ÷ (${up} − ${down}) = ${q.toFixed(4)}. Value = (${q.toFixed(4)} × ${$(cu)} + ${(1 - q).toFixed(4)} × ${$(cd)}) ÷ ${(1 + r).toFixed(2)} = **${$(ans)}**.`, { tolerance: 0.02 });
+  },
+};
+
+const HV_BANK = [
+  ["A small importer with a big overdraft could breach its covenants in a bad currency year", "Likely to add value", "Hedging avoids the costs of financial distress."],
+  ["A listed firm with no debt and diversified shareholders hedges a small currency exposure", "Unlikely to add value", "Shareholders can diversify the risk themselves; the hedge just costs fees."],
+  ["A firm whose good projects would be cut if cash ran short", "Likely to add value", "Hedging keeps cash for investment when outside money is dear."],
+  ["An owner with nearly all their wealth in one business", "Likely to add value", "The owner can't diversify the risk away."],
+  ["A firm hedges because its competitors do, with no sense of what the risk costs it", "Unlikely to add value", "Less risk isn't automatically more value."],
+] as const;
+const hvDrill: Drill = {
+  key: "fin-hedge-value", title: "Will hedging add value?", icon: "🤔", part: 11, group: "classify", length: 5, learn: learn("risk-management", "does-hedging-add-value"),
+  blurb: "Only when the risk itself is costly.",
+  make: (rng) => fromBank(rng, HV_BANK, ["Likely to add value", "Unlikely to add value"], (s) => `Is hedging likely to add value here? **${s}.**`),
+};
+
+const INS_BANK = [
+  ["A policy pays only the part of each loss above the first $1,000", "Moral hazard", "An excess keeps the policyholder careful."],
+  ["Insurers ask whether the café has a fire alarm and charge more without one", "Adverse selection", "Pricing by risk, so the riskiest don't pay the same as the safest."],
+  ["After insuring the café, the owners stop checking the fryer is off at night", "Moral hazard", "Insured people take less care."],
+  ["The businesses most likely to flood are keenest to buy flood cover", "Adverse selection", "Those most likely to claim want insurance most."],
+  ["A policy requires a sprinkler system to be inspected yearly", "Moral hazard", "A condition that keeps the insured taking care."],
+] as const;
+const insDrill: Drill = {
+  key: "fin-insurance", title: "Moral hazard or adverse selection?", icon: "☂️", part: 11, group: "classify", length: 5, learn: learn("risk-management", "insurance"),
+  blurb: "The two problems that shape every policy.",
+  make: (rng) => fromBank(rng, INS_BANK, ["Moral hazard", "Adverse selection"], (s) => `Which problem is this about: [[economics:moral-hazard|moral hazard]] or [[economics:adverse-selection|adverse selection]]? **${s}.**`),
+};
+
 export const FIN_DRILLS: Drill[] = [
   fvDrill, pvDrill, annuityDrill, loanPayDrill, loanSplitDrill, effectiveDrill, realDrill,
   paybackDrill, npvDrill, irrRule, chooseDrill, relevantDrill, optionDrill, methodDrill,
@@ -815,6 +1014,8 @@ export const FIN_DRILLS: Drill[] = [
   multipleDrill, normaliseDrill, impliedDrill2, goodwillDrill, dealDrill, recoveryDrill, saleTypeDrill,
   marketDrill, bondDrill, curveDrill, spreadDrill, gordonDrill, ipoDrill,
   portfolioDrill, capmDrill, factorDrill, emhDrill, feeDrill, biasDrill, pitchDrill,
+  waccDrill, leveredDrill, shieldDrill, routeDrill, theoryDrill, payoutDrill, maxImpDrill, agencyDrill,
+  hedgeDrill, forwardDrill, swapDrill, payoffDrill, parityDrill, binomialDrill, hvDrill, insDrill,
 ];
 
 export const FIN_DRILL_MAP: Record<string, Drill> = Object.fromEntries(FIN_DRILLS.map((d) => [d.key, d]));

@@ -9,6 +9,8 @@ import { CycleTool, RunwayTool } from "./CashTools";
 import { FundingTool, LeaseBuyTool } from "./FundingTools";
 import { ValuationTool } from "./ValueTools";
 import { BondTool, FrontierTool } from "./MarketTools";
+import { LeverageTool, WaccTool } from "./StructureTools";
+import { ForwardTool, PayoffTool } from "./HedgeTools";
 
 /** the interactive tool for a Finance topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -34,5 +36,9 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "valuation": return <ValuationTool />;
     case "bond": return <BondTool />;
     case "frontier": return <FrontierTool />;
+    case "wacc": return <WaccTool />;
+    case "leverage": return <LeverageTool />;
+    case "forward": return <ForwardTool />;
+    case "payoff": return <PayoffTool />;
   }
 }

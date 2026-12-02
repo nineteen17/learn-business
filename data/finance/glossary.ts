@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt" | "cash" | "funding" | "valuing" | "markets" | "portfolios";
+export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt" | "cash" | "funding" | "valuing" | "markets" | "portfolios" | "structure" | "derivatives";
 
 export interface FinTerm extends TermEntry {
   category: FinCategory;
@@ -21,6 +21,8 @@ const F = (p: string) => `/finance/raising-money/${p}`;
 const V = (p: string) => `/finance/valuing/${p}`;
 const M = (p: string) => `/finance/bonds-shares/${p}`;
 const P = (p: string) => `/finance/portfolios/${p}`;
+const S = (p: string) => `/finance/capital-structure/${p}`;
+const D = (p: string) => `/finance/risk-management/${p}`;
 
 export const FIN_GLOSSARY: FinTerm[] = [
   /* ───── Part 1 ───── */
@@ -493,6 +495,98 @@ export const FIN_GLOSSARY: FinTerm[] = [
   { key: "herding", term: "Herding", category: "portfolios", level: "reference", part: 9, href: P("behavioural-finance"),
     short: "Buying or selling because others are, which can push prices further from value and feed bubbles.",
     body: "Hard to separate from investors reacting to the same news." },
+  /* ───── Part 10 ───── */
+  { key: "wacc", term: "WACC (weighted average cost of capital)", category: "structure", level: "essential", part: 10, href: S("wacc"),
+    short: "The average return a company's lenders and owners want, weighted by how much of each it uses, with debt taken after tax.",
+    body: "WACC = debt share × cost of debt × (1 − tax rate) + equity share × cost of equity, using market values. It's the right hurdle rate only for projects about as risky as the company.",
+    example: "Kōwhai at the end of year 2: 8.4% debt at 6.12% after tax and 91.6% equity at 13.15% gives a WACC of 12.56%.",
+    mistake: "Using one company-wide WACC for projects much riskier or safer than the business." },
+  { key: "cost-of-equity", term: "Cost of equity", category: "structure", level: "working", part: 10, href: S("wacc"),
+    short: "The return a company's owners require on their money.",
+    body: "Not a bill anyone sends, so it's estimated: by CAPM for a listed company, or built up from premiums for a small one. It rises as the company borrows more.",
+    example: "Part 3 built up 13.15% for Ben and Aroha: a 4.5% safe rate, a 6.65% share premium and 2% for a small business." },
+  { key: "modigliani-miller", term: "Modigliani–Miller (MM)", category: "structure", level: "working", part: 10, href: S("does-borrowing-matter"),
+    short: "The result that, in a perfect market with no taxes, how a firm is financed doesn't change its value.",
+    body: "Borrowing makes the shares riskier, so their required return rises just enough to cancel the cheaper debt. Real-world effects of financing come from what MM assumes away: tax, distress costs, information and incentives.",
+    example: "Assets needing 10% and debt at 6%: at debt equal to equity, owners want 14%, and the average is still 10%." },
+  { key: "interest-tax-shield", term: "Interest tax shield", category: "structure", level: "working", part: 10, href: S("debt-tax-imputation"),
+    short: "The company tax saved because interest is deductible: interest × the tax rate.",
+    body: "In US textbooks it makes debt add value. Under NZ's imputation system it mostly disappears for NZ-resident shareholders, because company tax is credited against their own.",
+    example: "$100,000 of debt at 8% saves a company paying 28% tax $2,240 a year." },
+  { key: "financial-distress", term: "Financial distress", category: "structure", level: "working", part: 10, href: S("trade-off-pecking-order"),
+    short: "Difficulty meeting debt payments, with its costs: fees, lost customers, suppliers and staff, and good projects passed up.",
+    body: "The main cost of too much debt in the trade-off theory. It's higher for firms whose value is in people and ideas than for those with assets that can be sold.",
+    example: "A café that misses loan payments may find suppliers demanding cash on delivery just when it's short of cash." },
+  { key: "trade-off-theory", term: "Trade-off theory", category: "structure", level: "working", part: 10, href: S("trade-off-pecking-order"),
+    short: "The theory that firms choose debt by balancing its tax benefit against the rising costs of financial distress.",
+    body: "It predicts a target level of debt, higher for firms with steady cash flows and saleable assets.",
+    example: "A power-lines company with steady income borrows heavily; a software start-up hardly at all." },
+  { key: "pecking-order-theory", term: "Pecking order theory", category: "structure", level: "working", part: 10, href: S("trade-off-pecking-order"),
+    short: "The theory that firms use money in order: profits kept first, then debt, then new shares last, because investors suspect firms that sell shares think them overpriced.",
+    body: "It predicts no target debt level: debt is what's left after using internal cash. It explains why profitable firms often borrow little.",
+    example: "Kōwhai's funding plans: its own cash first, then the bank, and an outside investor last." },
+  { key: "share-buyback", term: "Share buyback", category: "structure", level: "working", part: 10, href: S("dividends-buybacks"),
+    short: "A company buying back its own shares, as a way of returning cash to owners.",
+    body: "Shareholders who sell get cash; those who don't own a bigger slice. In NZ it needs the constitution's permission and must pass the solvency test.",
+    example: "A company with 10 million shares at $10 spends $1 million buying back 100,000 of them." },
+  { key: "agency-cost", term: "Agency costs", category: "structure", level: "working", part: 10, href: S("agency-costs"),
+    short: "The costs that arise when those who run a business (agents) act in their own interest rather than its owners' (principals'), plus the costs of preventing it.",
+    body: "Examples: perks and empire-building, risky gambles with lenders' money, and the cost of boards, audits and incentive pay to curb them.",
+    example: "An outside investor in Kōwhai would want regular accounts and limits on the owners' salaries." },
+  /* ───── Part 11 ───── */
+  { key: "hedging", term: "Hedging", category: "derivatives", level: "essential", part: 11, href: D("business-risks"),
+    short: "Taking a position that offsets a risk you already have, to make results more predictable.",
+    body: "It removes gains as well as losses. The same contracts used to speculate become a hedge when they cancel an existing exposure.",
+    example: "Fixing the NZ-dollar cost of a machine priced in US dollars with a forward contract.",
+    mistake: "Judging a hedge by whether it made money, rather than whether it removed the risk." },
+  { key: "speculation", term: "Speculation", category: "derivatives", level: "working", part: 11, href: D("business-risks"),
+    short: "Taking on a risk to profit from a view about where a price will go.",
+    body: "The opposite of hedging, though it uses the same tools.",
+    example: "Buying US dollars forward with no US-dollar bill to pay, betting the NZ dollar will fall." },
+  { key: "forward-contract", term: "Forward contract", category: "derivatives", level: "essential", part: 11, href: D("forwards-futures"),
+    short: "An agreement today to buy or sell something on a future date at a price fixed now.",
+    body: "Made privately, usually with a bank, for the exact amount and date needed. It's binding: you can't walk away if the price moves your way.",
+    example: "Kōwhai agrees to buy US$12,000 in 6 months at US$0.598 per NZ$1: a cost of $20,067 whatever happens.",
+    mistake: "Reading the forward rate as a forecast of the future exchange rate." },
+  { key: "futures-contract", term: "Futures contract", category: "derivatives", level: "working", part: 11, href: D("forwards-futures"),
+    short: "A standardised forward contract traded on an exchange, with gains and losses settled every day.",
+    body: "Used for commodities such as coffee and dairy, currencies and interest rates. Daily settlement means cash can be needed before the hedge pays off.",
+    example: "A coffee roaster sells coffee futures to lock in the price of beans it will buy." },
+  { key: "interest-rate-swap", term: "Interest rate swap", category: "derivatives", level: "working", part: 11, href: D("swaps"),
+    short: "An agreement to exchange interest payments on a set amount, typically fixed for floating.",
+    body: "A borrower with a floating loan who pays fixed and receives floating under a swap ends up paying a fixed rate. Only the difference is paid each period.",
+    example: "On $100,000, paying 4.8% fixed and receiving floating: if floating is 3%, the borrower pays $1,800 net under the swap." },
+  { key: "call-option", term: "Call option", category: "derivatives", level: "essential", part: 11, href: D("options"),
+    short: "The right, but not the obligation, to buy an asset at a set price (the strike) before or at expiry.",
+    body: "At expiry it's worth the price minus the strike if that's positive, otherwise nothing. The buyer pays a premium and can lose no more than that.",
+    example: "A $50 call when the share is $65 at expiry is worth $15.",
+    mistake: "Confusing a call (the right to buy) with a put (the right to sell)." },
+  { key: "put-option", term: "Put option", category: "derivatives", level: "essential", part: 11, href: D("options"),
+    short: "The right, but not the obligation, to sell an asset at a set price (the strike) before or at expiry.",
+    body: "At expiry it's worth the strike minus the price if that's positive, otherwise nothing. Owning a put on something you hold works like insurance.",
+    example: "A $50 put when the share is $35 at expiry is worth $15.",
+    mistake: "Forgetting the premium when working out the profit." },
+  { key: "strike-price", term: "Strike price (exercise price)", category: "derivatives", level: "working", part: 11, href: D("options"),
+    short: "The price at which an option lets its holder buy (a call) or sell (a put).",
+    body: "Fixed when the option is written.",
+    example: "A call with a $50 strike lets its holder buy the share for $50." },
+  { key: "option-premium", term: "Option premium", category: "derivatives", level: "working", part: 11, href: D("options"),
+    short: "The price the buyer of an option pays the seller (writer) for the right it gives.",
+    body: "Paid up front and kept by the writer whether or not the option is exercised.",
+    example: "Paying $5 for a call with a $50 strike: the share must pass $55 for the buyer to profit." },
+  { key: "payoff-diagram", term: "Payoff diagram", category: "derivatives", level: "reference", part: 11, href: D("options"),
+    short: "A chart of what an option (or a mix of positions) is worth, or the profit, against the asset's price at expiry.",
+    body: "A bought call is flat then rises; a bought put falls then is flat." },
+  { key: "binomial-model", term: "Binomial option pricing model", category: "derivatives", level: "working", part: 11, href: D("pricing-options"),
+    short: "Pricing an option by copying its payoffs with the share and a loan, over steps where the price either rises or falls.",
+    body: "The option must cost the same as the copy, so its price doesn't depend on anyone's view of the chance of a rise. Value = [q × up payoff + (1 − q) × down payoff] ÷ (1 + r), with q = (1 + r − down) ÷ (up − down).",
+    example: "A $50 share that can go to $60 or $40, a 5% safe rate and a $50 strike: the call is worth $5.95." },
+  { key: "black-scholes", term: "Black–Scholes model", category: "derivatives", level: "reference", part: 11, href: D("pricing-options"),
+    short: "The formula that prices options from the share price, strike, time, safe rate and volatility, using the same no-arbitrage idea as the binomial model.",
+    body: "More volatility makes both calls and puts worth more." },
+  { key: "put-call-parity", term: "Put–call parity", category: "derivatives", level: "reference", part: 11, href: D("options"),
+    short: "The link between a call and a put with the same strike and expiry: call + the strike's present value = put + share price.",
+    body: "If it didn't hold, traders could make a risk-free profit. It holds exactly for options that can only be exercised at expiry." },
 ];
 
 export const FIN_TERM_MAP = Object.fromEntries(FIN_GLOSSARY.map((e) => [e.key, e])) as Record<string, FinTerm>;

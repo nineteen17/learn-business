@@ -11,7 +11,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
 
-- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–5 (the framework and Parts 1–9: the whole small-business half and the first two markets Parts) are built (below). Next: phase 6, Parts 10–11 (capital structure and payout; risk management and derivatives).
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -20,6 +20,16 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 💰 Business finance, phase 6: Parts 10–11 (capital structure and payout; risk management and derivatives)
+
+14 more topics, so Finance now has 69 in eleven Parts, and the course is complete.
+
+- **Part 10, Capital structure and payout (7 topics):** the cost of capital (Kōwhai's WACC is 12.56%, almost all its owners' required return); whether borrowing changes a firm's value (Modigliani–Miller); debt, tax and imputation (why NZ's imputation system removes most of the textbook tax advantage of debt for NZ shareholders: $1,000 of profit leaves an investor on 33% $670 whether paid as interest or as a fully imputed dividend); trade-off and pecking order; dividends and buybacks; Kōwhai's $20,000 dividend under the solvency test and imputation rules; and agency costs.
+- **Part 11, Risk management and derivatives (7 topics):** the risks a business faces (hedging against speculating); forwards and futures (fixing the NZ-dollar cost of a US-dollar espresso machine); swaps; options and put–call parity; pricing options (a one-step binomial call worth $5.95, and Black–Scholes in words); whether hedging adds value; and insurance as a put option on disaster.
+- **Tools:** Kōwhai's WACC (with a switch that makes owners want more as debt rises); company value against debt, with the tax advantage set for a US-style system or NZ imputation; the forward hedge on the machine; and option payoffs, including a protective put.
+- **Study:** 22 more glossary terms (131 in all) in 2 new study topics, and 16 more drills (73 in all).
+- Sources: OpenStax *Principles of Finance* (2.4, 17.1–17.5, 20.1–20.4), *Principles of Accounting* 14.2 and *Principles of Economics* 16.2; MIT OpenCourseWare 15.401 (Lo) on forwards, futures and options; the Income Tax Act 2007 ss OA 18, LE 1 and LE 3 and the Companies Act 1993 ss 4, 52 and 58–59; and, for the 🟡 and 🔴 claims, Graham & Harvey (2002), Krüger, Landier & Thesmar (2015), Myers (2001), Frank & Goyal (2009), Fama & French (2002), Twite (2001), Graham (2000), Brav, Graham, Harvey & Michaely (2005), Shleifer & Vishny (1997), Allayannis & Weston (2001), Jin & Jorion (2006) and Guay & Kothari (2003), each DOI checked on Crossref and its finding taken from the abstract or the authors' summary. 436 tests.
 
 ### 💰 Business finance, phase 5: Parts 8–9 (bonds and shares; portfolios, prices and market efficiency)
 

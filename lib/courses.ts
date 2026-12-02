@@ -32,7 +32,7 @@ export const COURSES: Course[] = [
   {
     id: "finance", icon: "💰", title: "Business finance", href: "/finance", built: true,
     question: "Where does the money come from, and is it worth spending?",
-    blurb: "Money over time, whether an investment is worth it, risk and return, borrowing, cash and working capital, lease or buy and raising money, valuing a business, bonds and shares, portfolios and market efficiency; and (on the way) capital structure and derivatives.",
+    blurb: "Money over time, whether an investment is worth it, risk and return, borrowing, cash and working capital, lease or buy and raising money, valuing a business, bonds and shares, portfolios and market efficiency, capital structure and payout, and risk management and derivatives.",
   },
   {
     id: "law", icon: "⚖️", title: "Business law", href: "/law", built: false,

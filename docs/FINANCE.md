@@ -1,6 +1,6 @@
 # Plan: 💰 Business finance (course 4)
 
-Status: **phases 1–5 of 6 built** 2026-12-02 (Parts 1–9: the 🏪 small-business half and Parts 8–9 of the 🏢 markets half). Parts 10–11 are on the way.
+Status: **all 6 phases built** 2026-12-02 (Parts 1–11, 69 topics). The course is complete.
 
 ## Why
 
@@ -308,3 +308,11 @@ Each phase ends with every test passing, a clean build with no broken links, the
 - Sources: OpenStax *Principles of Finance* 1.5, 1.7, 10.1–10.4, 11.2, 11.5 and 15.2–15.4 and *Introduction to Business* 16.6, each read for what it's cited for (15.2 doesn't use the phrase "efficient frontier", so Markowitz (1952) is cited with it); the FMA's "Scam basics" page and the Financial Markets Conduct Act; for the 🟡 and 🔴 claims, 14 studies and reviews, each DOI checked on Crossref and its finding taken from the abstract.
 - Tools: `components/finance/MarketTools.tsx` (bond price against yield and maturity; the two-asset frontier with the mix and the correlation on sliders). The economics graph engine gained a `Path` component for curves that aren't y = f(x).
 - Changes from the plan: the yield curve is taught with stylised curves rather than a live NZ curve (the Reserve Bank's data would go out of date and couldn't be kept checked), and the bond tool covers prices only. No KiwiSaver membership figure is quoted: IRD publishes it only in downloadable datasets.
+
+### Built in phase 6 (2026-12-02)
+
+- Topics: `topics10.ts` (Part 10, slug `capital-structure`, 7 topics) and `topics11.ts` (Part 11, slug `risk-management`, 7 topics); 22 more glossary terms (131 in all) in 2 new study topics, and 16 more drills (73 in all).
+- Figures: `data/finance/structure.ts`. Kōwhai's WACC from the year 2 books: the loan left ($32,496 at 8.5%, 6.12% after tax), the shares as valued in Part 7 ($354,167) and Part 3's required return (13.15%), giving 12.56%. The imputation comparison is the Income Tax Act's rule (credits up to 28/72 of the cash dividend, used against the shareholder's own tax). Kōwhai's dividend, credits and solvency figures come from the year 2 books. Assumed and labelled: the example company in the value-against-debt tool and its distress costs. `derivatives.ts`: payoffs, the one-step binomial model and put–call parity (tested against each other); assumed: the exchange and forward rates, the swap, the option prices and the insurance cover (the $2,600 premium is from the books).
+- Sources: OpenStax *Principles of Finance* 2.4, 17.1–17.5 and 20.1–20.4, *Principles of Accounting, Volume 1* 14.2 and *Principles of Economics 3e* 16.2, each read for what it's cited for. *Principles of Finance* doesn't cover option pricing, so MIT OpenCourseWare's 15.401 lecture slides (Lo, 2008) on forwards, futures and options are cited, alongside Cox, Ross & Rubinstein (1979) and Black & Scholes (1973). The Income Tax Act 2007 ss OA 18, LE 1 and LE 3 and the Companies Act 1993 ss 58–59, read on legislation.govt.nz. For the 🟡 and 🔴 claims, 12 studies, surveys and reviews, each DOI checked on Crossref and its finding taken from the abstract (Graham & Harvey's from the authors' published summary).
+- Tools: `components/finance/StructureTools.tsx` (Kōwhai's WACC; company value against debt) and `HedgeTools.tsx` (the forward hedge; option payoffs).
+- Changes from the plan: "Does hedging add value?" carries a 🟢 claim for the theory (when risk itself is costly) as well as the 🔴 one for the evidence. Put–call parity is taught in the options and pricing topics, without a claim of its own.

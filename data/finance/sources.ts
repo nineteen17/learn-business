@@ -108,6 +108,28 @@ export const SOURCES = {
   markowitz1952: { kind: "original", title: "Markowitz (1952), \"Portfolio selection\", Journal of Finance 7(1), 77–91", url: "https://doi.org/10.2307/2975974" },
   fmaScams: { kind: "original", title: "Financial Markets Authority, \"Scam basics\" (what to check before you invest, and the signs of a scam)", url: "https://www.fma.govt.nz/scams/scam-basics/" },
 
+  // Part 10 · capital structure and payout
+  pfStructure: pf("17-1-the-concept-of-capital-structure", "17.1", "The Concept of Capital Structure"),
+  pfWacc: pf("17-3-calculating-the-weighted-average-cost-of-capital", "17.3", "Calculating the Weighted Average Cost of Capital"),
+  pfStructureChoices: pf("17-4-capital-structure-choices", "17.4", "Capital Structure Choices"),
+  pfOptimal: pf("17-5-optimal-capital-structure", "17.5", "Optimal Capital Structure"),
+  pfAgency: pf("2-4-agency-issues-shareholders-and-corporate-boards", "2.4", "Agency Issues: Shareholders and Corporate Boards"),
+  paTreasury: { kind: "textbook", title: "OpenStax, Principles of Accounting, Volume 1: Financial Accounting, 14.2 \"Analyze and Record Transactions for the Issuance and Repurchase of Stock\" (treasury stock)", url: "https://openstax.org/books/principles-financial-accounting/pages/14-2-analyze-and-record-transactions-for-the-issuance-and-repurchase-of-stock" },
+  companiesBuyback: { kind: "law", title: "Companies Act 1993, ss 58–59 (a company may buy back its own shares if its constitution allows, subject to s 52's solvency test)", url: `${LEG}1993/0105/latest/DLM320180.html` },
+  itaImputation: { kind: "law", title: "Income Tax Act 2007, ss OA 18 (maximum imputation ratio: tax rate ÷ (1 − tax rate)), LE 1 (tax credit for imputation credits) and LE 3 (remaining credits carried forward)", url: `${LEG}2007/0097/latest/DLM1518689.html` },
+  millerModigliani1961: { kind: "original", title: "Miller & Modigliani (1961), \"Dividend policy, growth, and the valuation of shares\", Journal of Business 34(4), 411–433", url: "https://doi.org/10.1086/294442" },
+  // Part 11 · risk management and derivatives
+  pfRiskMgmt: pf("20-1-the-importance-of-risk-management", "20.1", "The Importance of Risk Management"),
+  pfCommodity: pf("20-2-commodity-price-risk", "20.2", "Commodity Price Risk"),
+  pfFx: pf("20-3-exchange-rates-and-risk", "20.3", "Exchange Rates and Risk"),
+  pfInterestRisk: pf("20-4-interest-rate-risk", "20.4", "Interest Rate Risk"),
+  mitForwards: { kind: "textbook", title: "MIT OpenCourseWare, 15.401 Finance Theory I (Andrew Lo, 2008), Lectures 8–9: Forwards and Futures", url: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/forward-and-futures-contracts/" },
+  mitOptions: { kind: "textbook", title: "MIT OpenCourseWare, 15.401 Finance Theory I (Andrew Lo, 2008), Lectures 10–11: Options (payoffs, puts as insurance, the binomial model, Black–Scholes/Merton)", url: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/" },
+  peInsurance: { kind: "textbook", title: "OpenStax, Principles of Economics 3e, 16.2 \"Insurance and Imperfect Information\"", url: "https://openstax.org/books/principles-economics-3e/pages/16-2-insurance-and-imperfect-information" },
+  coxRossRubinstein1979: { kind: "original", title: "Cox, Ross & Rubinstein (1979), \"Option pricing: a simplified approach\", Journal of Financial Economics 7(3), 229–263", url: "https://doi.org/10.1016/0304-405X(79)90015-1" },
+  blackScholes1973: { kind: "original", title: "Black & Scholes (1973), \"The pricing of options and corporate liabilities\", Journal of Political Economy 81(3), 637–654", url: "https://doi.org/10.1086/260062" },
+  frootScharfsteinStein1993: { kind: "original", title: "Froot, Scharfstein & Stein (1993), \"Risk management: coordinating corporate investment and financing policies\", Journal of Finance 48(5), 1629–1658", url: "https://doi.org/10.1111/j.1540-6261.1993.tb05123.x" },
+
   bmaRealOptions: { kind: "textbook", title: "Brealey, Myers & Allen, Principles of Corporate Finance (McGraw-Hill), the chapter on real options" },
 
   grahamHarvey: {
@@ -252,6 +274,78 @@ export const SOURCES = {
     title: "Odean (1998), \"Are investors reluctant to realize their losses?\", Journal of Finance 53(5), 1775–1798",
     url: "https://doi.org/10.1111/0022-1082.00072",
     finding: "In 10,000 brokerage accounts, investors were much more likely to sell winners than losers (the disposition effect), and later returns didn\u2019t justify it.",
+  },
+  grahamHarveyStructure: {
+    kind: "survey",
+    title: "Graham & Harvey (2002), \"How do CFOs make capital budgeting and capital structure decisions?\", Journal of Applied Corporate Finance 15(1), 8–23 (capital structure and the cost of capital)",
+    url: "https://people.duke.edu/~charvey/Research/Published_Papers/P76_How_do_CFOs.pdf",
+    finding: "Nearly 60% of surveyed US firms would use a single company-wide discount rate for a new project; about three-quarters used CAPM for the cost of equity. The main aim in setting debt was financial flexibility, tied to a target credit rating, not minimising the cost of capital; about 45% rated the tax advantage of debt important.",
+  },
+  kruegerWacc: {
+    kind: "study",
+    title: "Krüger, Landier & Thesmar (2015), \"The WACC fallacy: the real effects of using a unique discount rate\", Journal of Finance 70(3), 1253–1285",
+    url: "https://doi.org/10.1111/jofi.12250",
+    finding: "In US conglomerates, divisions riskier than the firm as a whole got more investment and safer ones less, as expected if one rate is used for all; acquisitions of riskier targets by safer bidders were received worse.",
+  },
+  myers2001: {
+    kind: "review",
+    title: "Myers (2001), \"Capital structure\", Journal of Economic Perspectives 15(2), 81–102",
+    url: "https://doi.org/10.1257/jep.15.2.81",
+    finding: "There is no universal theory of the debt–equity choice. The trade-off, pecking order and free cash flow theories each work for some firms in some circumstances.",
+  },
+  frankGoyal2009: {
+    kind: "study",
+    title: "Frank & Goyal (2009), \"Capital structure decisions: which factors are reliably important?\", Financial Management 38(1), 1–37",
+    url: "https://doi.org/10.1111/j.1755-053X.2009.01026.x",
+    finding: "For US listed firms 1950–2003, the most reliable factors were industry debt levels, market-to-book, tangible assets, profits (more profit, less debt), size and expected inflation; the evidence fits some versions of the trade-off theory.",
+  },
+  famaFrench2002rfs: {
+    kind: "study",
+    title: "Fama & French (2002), \"Testing trade-off and pecking order predictions about dividends and debt\", Review of Financial Studies 15(1), 1–33",
+    url: "https://doi.org/10.1093/rfs/15.1.1",
+    finding: "More profitable firms are less indebted, confirming the pecking order and contradicting the trade-off model; other patterns fit both, and short-term changes in investment and earnings are mostly absorbed by debt.",
+  },
+  twite2001: {
+    kind: "study",
+    title: "Twite (2001), \"Capital structure choices and taxes: evidence from the Australian dividend imputation tax system\", International Review of Finance 2(4), 217–234",
+    url: "https://doi.org/10.1111/1468-2443.00027",
+    finding: "After Australia introduced dividend imputation in 1987, firms changed their capital structure in line with its incentives: less debt, varying with each firm\u2019s effective tax rate, and more outside equity.",
+  },
+  graham2000: {
+    kind: "study",
+    title: "Graham (2000), \"How big are the tax benefits of debt?\", Journal of Finance 55(5), 1901–1941",
+    url: "https://doi.org/10.1111/0022-1082.00277",
+    finding: "For US firms, the tax benefit of debt was about 9.7% of firm value, or as low as 4.3% net of personal taxes; large, profitable firms with low distress costs used debt conservatively.",
+  },
+  bravPayout2005: {
+    kind: "survey",
+    title: "Brav, Graham, Harvey & Michaely (2005), \"Payout policy in the 21st century\", Journal of Financial Economics 77(3), 483–527",
+    url: "https://doi.org/10.1016/j.jfineco.2004.07.004",
+    finding: "From 384 surveyed finance executives: managers are very reluctant to cut dividends and smooth them; many now use buybacks as a more flexible alternative, paid from cash left after investment; their views give at most moderate support to agency, signalling and clientele explanations.",
+  },
+  shleiferVishny1997: {
+    kind: "review",
+    title: "Shleifer & Vishny (1997), \"A survey of corporate governance\", Journal of Finance 52(2), 737–783",
+    url: "https://doi.org/10.1111/j.1540-6261.1997.tb04820.x",
+    finding: "A survey of research on corporate governance, stressing the importance of legal protection of investors and of concentrated ownership in governance systems around the world.",
+  },
+  allayannisWeston2001: {
+    kind: "study",
+    title: "Allayannis & Weston (2001), \"The use of foreign currency derivatives and firm market value\", Review of Financial Studies 14(1), 243–276",
+    url: "https://doi.org/10.1093/rfs/14.1.243",
+    finding: "Among 720 large US firms in 1990–95, those using currency derivatives were valued higher, a premium of about 4.87% of firm value for firms exposed to exchange rates.",
+  },
+  jinJorion2006: {
+    kind: "study",
+    title: "Jin & Jorion (2006), \"Firm value and hedging: evidence from U.S. oil and gas producers\", Journal of Finance 61(2), 893–919",
+    url: "https://doi.org/10.1111/j.1540-6261.2006.00858.x",
+    finding: "For 119 US oil and gas producers in 1998–2001, hedging reduced share price sensitivity to oil and gas prices but did not seem to affect their market values.",
+  },
+  guayKothari2003: {
+    kind: "study",
+    title: "Guay & Kothari (2003), \"How much do firms hedge with derivatives?\", Journal of Financial Economics 70(3), 423–461",
+    url: "https://doi.org/10.1016/S0304-405X(03)00179-X",
+    finding: "Among 234 large non-financial derivative users, even extreme moves in rates and prices would change the median firm\u2019s derivative portfolio by amounts small relative to its size and cash flows.",
   },
   kerrLernerSchoar: {
     kind: "study",
