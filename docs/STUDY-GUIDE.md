@@ -1,6 +1,13 @@
 # How to study: research and a blueprint for every course
 
-**Status: plan, not built (2026-12-03).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
+**Status: plan, not built (2026-12-03; revised the same day).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
+
+**The three tests every feature must pass** (decided 2026-12-03):
+1. **Frictionless.** Easy to start, easy to stop, and easy to start again: one tap, no setup, no lost work, and no punishment for a gap.
+2. **Efficient.** Every minute goes on the thing most likely to be forgotten. Nothing is reviewed that doesn't need it.
+3. **Feedback that shows it's working.** You can see, in numbers, that what you studied weeks ago is still there.
+
+Research that fails test 1 (warm-up questions, written explanations, extra pauses) is noted below but not built.
 
 What this plan covers:
 
@@ -72,7 +79,7 @@ Badges follow the courses' style:
 ### 🟡 Self-explanation: say *why*, not just *what*
 - **What it is:** explaining to yourself why an answer is right, or how a step follows from the one before.
 - **Evidence:** a meta-analysis by Bisra et al. (2018: 64 reports, 69 effect sizes, mostly university students) found *g* ≈ 0.55. Prompts phrased as questions ("Why is this a credit?") worked well.
-- **What it means for us:** one optional "Why?" prompt before the explanation is shown. Most of the benefit costs two seconds of thought.
+- **What it means for us:** no extra prompt or pause. Every explanation already says *why*. The guide page suggests saying why to yourself as a habit, and that costs nothing.
 
 ### 🟡 Pretesting: try questions before the lesson
 - **What it is:** answering a few questions on a topic *before* studying it, even though you'll get most of them wrong.
@@ -80,7 +87,7 @@ Badges follow the courses' style:
   - Pan and Carpenter's review (2023) found the benefit across many kinds of material, despite all the wrong answers.
   - A meta-analysis of prequestions (St. Hilaire et al.) found *g* ≈ 0.54.
   - Learners consistently *underestimate* how well it works (Pan and Rivers, 2023), so the guide has to explain it.
-- **What it means for us:** an optional "Before you read: 3 questions" box at the top of a lesson. It is never scored, and it says plainly that getting them wrong is the point.
+- **What it means for us:** **not built.** It adds a step before every lesson for a medium effect, which fails the frictionless test.
 
 ### 🟢 Feedback that explains
 - **What it is:** finding out straight away whether you were right, and why.
@@ -100,7 +107,7 @@ Badges follow the courses' style:
 ### 🟡 Teaching it to someone else
 - **What it is:** explaining the material as if you were teaching it.
 - **Evidence:** it's one of Fiorella and Mayer's eight "generative" strategies (2016). Preparing to teach improves understanding, but only if the learner really explains it rather than just being told to.
-- **What it means for us:** a short "Explain it to Mia" prompt at the end of a Part (write three sentences, then compare with the model answer). It is optional.
+- **What it means for us:** **not built.** Writing an explanation adds friction. The guide mentions it as something to do away from the screen, if you like.
 
 ### 🔴 Rereading and highlighting
 - **What the evidence says:** Dunlosky et al. rated both **low utility**. They feel productive, because the material looks familiar, but they do little for long-term memory.
@@ -134,70 +141,89 @@ They can be added later, with sources.
 
 ## 2. The method: the Kōwhai study loop
 
-This is the same method in every course. It's written for the guide page in plain English, roughly like this:
+The same method runs in every course. The learner doesn't have to remember it, because the **Continue** button always does the right next thing. The guide page explains it in plain English:
 
-| When | What you do | Why (badge) |
+| When | What happens | Why (badge) |
 |---|---|---|
-| **Before a lesson** (2 min, optional) | Try its 3 warm-up questions. Expect to get them wrong. | Pretesting 🟡 |
-| **The lesson** (once) | Read it once, carefully. Work through the café example and say *why* each step happens. Don't reread it. | Worked examples 🟢, self-explanation 🟡 |
-| **Straight after** (5–10 min) | Close the lesson and do its "Make it stick" drill until you get each one right once. | Retrieval 🟢 |
-| **Every study day** (first thing) | Do **Today's review** before anything new: missed questions, due cards, and a few mixed questions. | Spacing 🟢, successive relearning 🟢 |
-| **End of each Part** | Do the **Part check**: a mixed set with no hints. Then explain the Part to Mia in three sentences. | Interleaving 🟡, teaching 🟡 |
-| **Once a week** | Look at Progress: your weakest topics and where you felt sure but were wrong. Practise those first. | Metacognition 🟢 |
+| **Any time you have a few minutes** | Tap **Continue**. It gives you a short round of about 5 minutes: due reviews first, then the next new thing. | Spacing 🟢, retrieval 🟢 |
+| **After a lesson** | Its practice questions are queued automatically, so the next Continue includes them. | Retrieval 🟢 |
+| **When you finish a Part** | Continue offers the **Part check**: mixed questions, no hints. | Interleaving 🟡 |
+| **After every round** | One line tells you what that round did, for example "12 reviewed, 11 remembered. Ledger accounts: learned." | Feedback 🟢 |
+| **Whenever you want proof** | Progress shows how much you still remember from 1 week, 1 month and 3 months ago. | Metacognition 🟢 |
 
 The rules, in one line each:
-1. **Test, don't reread.**
-2. **Review before you learn something new.**
+1. **Tap Continue; stop whenever you like.** Nothing is lost.
+2. **Test, don't reread.**
 3. **Learned means right on three different days.**
-4. **Mix it up once you know the basics.**
-5. **If it feels hard, it's probably working.** The guide explains why: effortful recall strengthens memory more than easy rereading.
-
-How much: a little most days beats a lot occasionally. The guide suggests "Today's review first, then one lesson" as a daily unit, and says honestly that this is a sensible default, not a researched number.
+4. **Hard is good:** effortful recall is what makes it stick.
 
 ---
 
 ## 3. What to build
 
-Everything below is built in the shared study code (`components/study/Study.tsx`, `makeDeck` and `lib/study/*`), so all five courses get it at once. Each course only adds its own examples and text. It must work well on phones, like the rest of the site: one column, large tap targets, nothing wider than the screen.
+Everything below is built in the shared study code (`components/study/Study.tsx`, `makeDeck` and `lib/study/*`), so all five courses get it at once. It must work well on phones: one column, large tap targets, one-handed.
 
-| # | Feature | Where | Notes |
-|---|---|---|---|
-| **G1** | **How to study** guide page | `/<course>/study/how`, linked from the Study page, each course home, and the menu | The loop, the five rules, and each technique with its badge, a plain explanation, its source and "what this looks like here". Short, phone-first, with one course example per technique. |
-| **G2** | **What to do next** card at the top of Study | Study page | Works out the next step from your saved progress: review due → finish "Make it stick" for the last lesson → next lesson → Part check. One big button. |
-| **G3** | **Learned = right on 3 days** | `lib/study/srs.ts`, Progress | Count the days each item was answered right. Show *learned* (3 days) next to the existing *Known*, or replace Known with it (see open questions). |
-| **G4** | **How sure? before the answer** | Flashcards and drills | A one-tap Sure / Unsure (skippable, can be turned off). Progress shows "Sure but wrong" topics first. That's calibration. |
-| **G5** | **Why? prompt** | Drills (choice and number questions) | Optional: "Say why to yourself, then reveal." It's a pause before the explanation, nothing is typed, and it can be turned off. |
-| **G6** | **Mixed practice** | Drills tab | "Mixed set: Parts you've started", drawn only from the sort-it and work-it-out drills, never brand-new terms. |
-| **G7** | **Part check** | End of each Part page and the Drills tab | 10 mixed questions from that Part, no hints, with a clear "ready to move on" result (80%, matching *mastered*). |
-| **G8** | **Warm-up questions** | Top of each lesson | 3 questions from that lesson's drills, before you read. Never scored or saved as missed. Hidden once the lesson's drill has been done. |
-| **G9** | **Explain it to Mia** | End of each Part | Write three sentences, then compare with a model answer (keywords highlighted). Saved locally, optional. |
-| **G10** | **Faded hints, everywhere** | Drills | The pattern Accounting's harder mode already uses: hints visible at first, then behind a button once a drill is mastered. |
-| **T** | Tests | `tests/` | The next-step logic, the learned-on-3-days counter, the Part check drawing only from its Part, warm-ups never recorded as missed, and old saved progress still loading. |
+### A. Frictionless: start, stop, start again
 
-**Not built, on purpose:** highlighting, a "reread" button, streak pressure, "learning style" quizzes.
+| # | Feature | Notes |
+|---|---|---|
+| **F1** | **One Continue button** | On the Study page, each course home and the menu. One tap starts a round chosen for you: what's due and most at risk first, then new items from where you are in the course. It shows how long the round will take ("about 5 min"). No settings screen first; the current settings become defaults you rarely touch. |
+| **F2** | **Short rounds, stop any time** | A round is about 5 minutes (roughly 10 items). Every answer is saved the moment you give it. Leaving halfway loses nothing and costs nothing. A round ends with "Another round" or "Done for now", both one tap. |
+| **F3** | **Resume exactly where you were** | The round in progress (which questions, which one you're on) is saved. Close the tab, come back tomorrow on your phone's browser, and Continue picks up from that question. |
+| **F4** | **Coming back after a break** | After days away, the due pile can be huge. Continue never shows the whole pile. It takes the items most at risk first, spreads the rest over the next few days, and pauses new items until you've caught up. The message is friendly ("Welcome back: 3 short rounds catches you up"), with no streaks and no guilt. |
+| **F5** | **Lessons feed the queue** | Finishing a lesson's "Make it stick" isn't required. Opening a lesson marks its items "ready", so they turn up in the next Continue. Learning and review become one stream, not two jobs. |
+
+### B. Efficient: no wasted minutes
+
+| # | Feature | Notes |
+|---|---|---|
+| **E1** | **Skip what you already know** | A new item answered right first time, without the hint, skips the early steps (it goes straight to a few days later instead of tomorrow). The time goes to the things you don't know. |
+| **E2** | **Learned = right on 3 different days** | Count the separate days each item was answered right. At 3, it's *learned* and comes back rarely (30 days, then 60). This replaces "Known" (box 3+), so there's one idea, not two. |
+| **E3** | **Most at risk first** | Inside a round, overdue and often-missed items come first, so stopping early still did the most useful part. |
+| **E4** | **Mixed only where it helps** | Once you've started two or more Parts, Continue mixes the *sort it* and *work it out* drills across them. It never mixes brand-new terms. |
+| **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. |
+| **E6** | **Hints fade by themselves** | Hints are visible while a drill is new, then sit behind a button once it's mastered. Accounting's harder mode, made automatic. |
+
+### C. Feedback that proves it's working
+
+| # | Feature | Notes |
+|---|---|---|
+| **L1** | **End-of-round line** | One sentence: how many reviewed, how many remembered, and anything that just became *learned*. Then the buttons. |
+| **L2** | **Your remembering rate** | Of the reviews that were due, the share you got right: the honest measure of whether the method is working. Shown as one number with a plain explanation. A healthy range is about 80–95%. (90% is the usual default target in spaced-repetition apps; that's a convention, not a research result, and the page says so.) |
+| **L3** | **It adjusts itself** | If your remembering rate falls below the range, Continue adds fewer new items until it recovers. If it's very high for weeks, it adds more. The page tells you when this happens and why. |
+| **L4** | **Still remembered after…** | Progress shows: of the items you learned 1 week, 1 month and 3 months ago, how many you still got right the last time they came back. This is the proof that study now still counts later. |
+| **L5** | **Learned over time** | A small chart of learned items per week, by Part, so you can see the pile grow. Plus a plain calendar of days studied, with no streak counter. |
+| **L6** | **Weak spots fix themselves** | The current Progress list of weakest topics stays. Its items are already given extra weight in Continue (E3), so you don't have to act on it. |
+
+### D. The guide page
+
+| # | Feature | Notes |
+|---|---|---|
+| **G1** | **How to study** | `/<course>/study/how`, linked from the Study page and the course home. The loop, the four rules, and the research in section 1 (each technique with its badge, a plain explanation and its source). Phone-first and short, with the detail behind "Why does this work?" toggles. |
+
+**Tests:** round building (due first, catch-up cap, new items paused in catch-up), resuming a saved round, learned-on-3-days, skip-if-known, the self-adjusting new-item count, retention numbers worked out independently, and old saved progress still loading.
+
+**Not built, on purpose:** warm-up questions, written explanations, extra pauses, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
 
 ### Phases
-1. **Guide and next step:** G1, G2. The biggest win: the learner knows *how* and *what next*.
-2. **Make it stick properly:** G3, G4, G6, G7.
-3. **Lesson-level:** G5, G8, G9, G10.
+1. **Frictionless core:** F1–F5, L1, G1. After this, studying means one button.
+2. **Efficient:** E1–E6.
+3. **Proof:** L2–L6.
 
 Each phase ships to all five courses. Each gets a CHANGELOG entry and an update to `docs/STUDY.md`, and is checked on phone and desktop widths.
 
 ### Ties to notes item 4 (mind map)
 The research says a map helps learning only when you **recall** it. So the mind map should have two modes:
 - **Explore:** click a concept to see its flashcard.
-- **Recall:** branches are hidden. Say what's under a concept, then reveal it and grade yourself, which feeds the same scheduler.
-
-That makes it part of the study loop, rather than a separate thing to look at.
+- **Recall:** branches are hidden. Say what's under a concept, then reveal it and grade yourself, which feeds the same scheduler, so it also counts in Continue and Progress.
 
 ---
 
 ## 4. Open questions (to decide before building)
 
-1. **Known vs learned:** replace "Known" (box 3+) with "learned on 3 days", or show both? *Recommendation: replace it. One idea is easier to understand, and box 3 is reached after about 3 good reviews anyway.*
-2. **Warm-up questions:** on every lesson, or only the first lesson of each Part? *Recommendation: every lesson, collapsed to one line, so it's always there but never in the way.*
-3. **How sure? tap:** on by default, or off? *Recommendation: on for drills, off for flashcards, where the Again/Hard/Good/Easy grade already does that job.*
-4. **FSRS:** leave it for now? *Recommendation: yes.*
+1. **Round length:** about 5 minutes (10 items) by default? *Recommendation: yes, with "Another round" one tap away.*
+2. **Continue in the header:** add a small "▶ Continue" to the course menu on every page, so it's always one tap away? *Recommendation: yes.*
+3. **Replacing Known with learned:** existing progress converts (box 3+ counts as learned). *Recommendation: yes.*
 
 ---
 
