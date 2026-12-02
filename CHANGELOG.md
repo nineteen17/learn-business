@@ -11,7 +11,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
 
-- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–3 (the framework and Parts 1–6) are built (below). Next: phase 4, Part 7 (valuing, buying and selling a small business, ending with what Kōwhai is worth).
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–4 (the framework and Parts 1–7, the whole small-business half) are built (below). Next: phase 5, Parts 8–9 (bonds and shares; portfolios, prices and market efficiency).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -20,6 +20,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 💰 Business finance, phase 4: Part 7 (valuing, buying and selling a small business)
+
+6 more topics, so Finance now has 42 in seven Parts, and the 🏪 small-business half is complete.
+
+- **Part 7 (6 topics):** three ways to value a business (assets, a multiple of profit, discounted cash flow); normalising profit (Ben and Aroha's work at market pay, one-offs and interest out); what Kōwhai is worth; goodwill and what a buyer really pays for; due diligence and deal terms (earn-outs, vendor finance, restraints of trade); and selling, tax and succession (share sale against asset sale).
+- **Tool:** Kōwhai valued three ways, with the market salary, multiple, required return, growth and lease renewal on sliders. At the end of year 2 the café is worth about $223,000 by a 3× multiple and $244,000 by DCF if the lease is renewed ($155,000 if not), against $21,000 for its assets; the shares, with the cash, about $354,000.
+- **Figures:** from the year 2 books; market pay, resale values, the multiple, the required return and the renewal are assumed and labelled.
+- **NZ tax on a sale**, from the Income Tax Act and IRD's guidance: depreciation recovered on equipment (including Investment Boost), goodwill not depreciable and generally not taxed (except goodwill tied to a lease, which usually is), restrictive covenant payments, the purchase price allocation rules, and GST zero-rated on a going concern.
+- **Study:** 13 more glossary terms (81 in all) and 7 more drills (44 in all).
+- Sources: OpenStax *Principles of Finance*, *Principles of Accounting* and *Introduction to Business*; the Income Tax Act 2007 and GST Act 1985; Inland Revenue; and Koeplin, Sarin & Shapiro (2000) for the 🟡 claim on private company multiples. 436 tests.
 
 ### 💰 Business finance, phase 3: Parts 5–6 (cash; lease or buy and raising money)
 

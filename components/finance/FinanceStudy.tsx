@@ -15,6 +15,7 @@ export const FIN_TOPICS: Record<FinCategory, { icon: string; title: string; abou
   lending: { icon: "🏦", title: "How businesses borrow", about: "The five Cs, general security agreements, the PPSR, personal guarantees, term loans, overdrafts, invoice finance, merchant cash advances." },
   debt: { icon: "📐", title: "Managing debt", about: "Fixed and floating rates, break fees, covenants, interest cover, debt-to-equity, gearing, the after-tax cost of debt." },
   cash: { icon: "💧", title: "Cash and working capital", about: "The cash conversion cycle, stock, debtor and creditor days, trade credit, cash runway, overtrading, cash buffers." },
+  valuing: { icon: "🏷️", title: "Valuing, buying and selling", about: "Normalised profit, earnings multiples, DCF valuation, enterprise value, goodwill, due diligence, earn-outs, vendor finance, restraints of trade, share and asset sales, purchase price allocation." },
   funding: { icon: "🤝", title: "Leasing and raising money", about: "Finance and operating leases, lease terms, equity finance, dilution, implied valuation, angels, venture capital, crowdfunding, wholesale investors." },
 };
 
@@ -27,7 +28,7 @@ export const FIN_DECK = makeDeck({
   glossary: FIN_GLOSSARY,
   topics: FIN_TOPICS,
   topicOrder: Object.keys(FIN_TOPICS),
-  parts: { 1: "1 · Time value", 2: "2 · Investment", 3: "3 · Risk", 4: "4 · Borrowing", 5: "5 · Cash", 6: "6 · Funding" },
+  parts: { 1: "1 · Time value", 2: "2 · Investment", 3: "3 · Risk", 4: "4 · Borrowing", 5: "5 · Cash", 6: "6 · Funding", 7: "7 · Valuing" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

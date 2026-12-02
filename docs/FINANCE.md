@@ -1,6 +1,6 @@
 # Plan: 💰 Business finance (course 4)
 
-Status: **phases 1–3 of 6 built** 2026-12-02 (Parts 1–6). Parts 7–11 are on the way.
+Status: **phases 1–4 of 6 built** 2026-12-02 (Parts 1–7: the 🏪 small-business half is complete). Parts 8–11 are on the way.
 
 ## Why
 
@@ -292,3 +292,11 @@ Each phase ends with every test passing, a clean build with no broken links, the
 - Sources: OpenStax *Principles of Finance* 6.2, 19.1, 19.2, 19.3 and 19.5, *Introduction to Business* 14.6 and 16.5, and *Entrepreneurship* 9.1–9.2, each section read for what it's cited for; the GST Act 1985 ss 15–16, Income Tax Act 2007 ss RC 9 and FA 6, Companies Act 1993 ss 4 and 52, and the Financial Markets Conduct Act 2013 Schedule 1 clauses 3, 6 and 12, read on legislation.govt.nz; for the 🟡 claims, Berger & Udell (1998), Kerr, Lerner & Schoar (2014) and Mollick (2014), each DOI checked on Crossref and its finding taken from the abstract.
 - Tools: `components/finance/CashTools.tsx` (the cash conversion cycle, the second site's first-year cash against an overdraft limit) and `FundingTools.tsx` (lease or buy, and the four funding plans under a bad year).
 - Changes from the plan: the "Government and other support" topic is left out. NZ support schemes change often and are mostly grants and advice rather than finance; a page listing them would go out of date and couldn't be kept checked. Part 6 has 5 topics instead of 6.
+
+### Built in phase 4 (2026-12-02)
+
+- Topics: `topics7.ts` (Part 7, slug `valuing`, 6 topics); 13 more glossary terms (81 in all) in a new study topic, and 7 more drills (44 in all). This completes the 🏪 small-business half.
+- Figures: `data/finance/valuation.ts`, from Kōwhai's year 2 books (tested through the engine): profit before tax $72,111, normalised to $74,253 before interest and tax (owners' $100,000 of salaries replaced by $100,896 for their work at market rates; Ben's from the Accounting course's "pay yourself" figures); assets at book $46,291; cash after all debts $131,408; each asset's book and tax value. Assumed and labelled: Aroha's market salary ($68,000), resale values, the 3× multiple, the buyer's 18% required return and a 6-year lease renewal. Results: assets $21,006, multiple $222,759, DCF $244,277 (or $154,651 with no renewal); shares about $354,000.
+- Sources: OpenStax *Principles of Finance* 11.1 and 11.3, *Principles of Accounting, Volume 1* 11.1 (goodwill) and *Introduction to Business* 5.4 (buying a small business), each read for what it's cited for; the Income Tax Act 2007 ss CB 4–CB 5, CE 9, EE 6 and Schedule 14, EE 48 and GC 20, and the GST Act 1985 s 11(1)(m), read on legislation.govt.nz; Inland Revenue's pages on tax on business asset and share sales (site goodwill, restrictive covenants, earn-outs); for the 🟡 claim, Koeplin, Sarin & Shapiro (2000), DOI checked on Crossref and its finding taken from the abstract.
+- Tools: `components/finance/ValueTools.tsx` (the three methods with sliders for market pay, the multiple, the required return, growth and the lease renewal).
+- Changes from the plan: none in scope. IRD's guidance that goodwill tied to a restaurant's lease is usually taxable is taught alongside the general rule that goodwill is a capital receipt.

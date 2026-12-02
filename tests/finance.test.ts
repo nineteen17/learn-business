@@ -161,8 +161,8 @@ describe("finance: badges and sources", () => {
 
 describe("finance: content", () => {
   it("has Parts 1–4 built and Parts 5–11 on the way, in three groups", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([7, 8, 4, 6, 6, 5]);
-    expect(LATER_PARTS.map((p) => p.n)).toEqual([7, 8, 9, 10, 11]);
+    expect(PARTS.map((p) => p.topics.length)).toEqual([7, 8, 4, 6, 6, 5, 6]);
+    expect(LATER_PARTS.map((p) => p.n)).toEqual([8, 9, 10, 11]);
     expect([...PARTS, ...LATER_PARTS].sort((a, b) => a.n - b.n).map((p) => p.half)).toEqual(["both", "both", "both", "small", "small", "small", "small", "markets", "markets", "markets", "markets"]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });

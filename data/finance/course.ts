@@ -1,6 +1,6 @@
 /**
  * The Business finance course: its Parts, topics and evidence badges. Plan: docs/FINANCE.md.
- * Built so far: Parts 1–6 (phases 1–3); Parts 7–11 are listed as "on the way".
+ * Built so far: Parts 1–7 (phases 1–4); Parts 8–11 are listed as "on the way".
  * The course has three groups: foundations for both halves (Parts 1–3), 🏪 finance for a small business (4–7) and 🏢 companies and markets (8–11).
  */
 import { SOURCES, type SourceId } from "./sources";
@@ -10,6 +10,7 @@ import { TOPICS_3 } from "./topics3";
 import { TOPICS_4 } from "./topics4";
 import { TOPICS_5 } from "./topics5";
 import { TOPICS_6 } from "./topics6";
+import { TOPICS_7 } from "./topics7";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -38,7 +39,8 @@ export type Interactive =
   | "payback" | "npv" | "irr" | "compare" | "tornado"
   | "history" | "diversify" | "required"
   | "lenders" | "covenants"
-  | "cycle" | "runway" | "leasebuy" | "funding";
+  | "cycle" | "runway" | "leasebuy" | "funding"
+  | "valuation";
 
 export interface Topic {
   slug: string;
@@ -74,11 +76,11 @@ export const PARTS: Part[] = [
   { n: 4, slug: "borrowing", half: "small", title: "Borrowing", icon: "🏦", blurb: "How banks decide, security and personal guarantees, kinds of business borrowing and what each really costs, fixed or floating, covenants, and the after-tax cost.", topics: TOPICS_4 },
   { n: 5, slug: "cash", half: "small", title: "Cash and working capital", icon: "💧", blurb: "Why profit isn't cash, the cash conversion cycle, trade credit, how growth eats cash, tax and GST timing, and what to do with surplus cash.", topics: TOPICS_5 },
   { n: 6, slug: "raising-money", half: "small", title: "Lease or buy, and raising money", icon: "🤝", blurb: "Lease or buy, the premises lease, owners' money against debt or a new shareholder, angels and crowdfunding, and funding the second site.", topics: TOPICS_6 },
+  { n: 7, slug: "valuing", half: "small", title: "Valuing, buying and selling a small business", icon: "🏷️", blurb: "Three ways to value a business, normalising profit, what Kōwhai is worth, goodwill, due diligence and deal terms, and selling and tax.", topics: TOPICS_7 },
 ];
 
 /** the Parts still to come (docs/FINANCE.md), shown on the course home */
 export const LATER_PARTS: { n: number; title: string; icon: string; half: Half; blurb: string }[] = [
-  { n: 7, half: "small", title: "Valuing, buying and selling a small business", icon: "🏷️", blurb: "Three ways to value a business, normalising profit, what Kōwhai is worth, goodwill, due diligence, and selling." },
   { n: 8, half: "markets", title: "Bonds and shares", icon: "📜", blurb: "How markets work, bond prices and yields, the yield curve, credit risk, valuing shares, and IPOs." },
   { n: 9, half: "markets", title: "Portfolios, prices and market efficiency", icon: "📊", blurb: "Portfolio theory, CAPM and its evidence, factor models, efficient markets, active against passive, behavioural finance, and judging a pitch." },
   { n: 10, half: "markets", title: "Capital structure and payout", icon: "⚖️", blurb: "The cost of capital, whether borrowing changes value, debt and NZ's imputation, trade-off and pecking order, dividends and buybacks." },

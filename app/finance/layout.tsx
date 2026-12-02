@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/finance/borrowing", label: "4 · Borrowing" },
   { href: "/finance/cash", label: "5 · Cash" },
   { href: "/finance/raising-money", label: "6 · Funding" },
+  { href: "/finance/valuing", label: "7 · Valuing" },
   { href: "/finance/study", label: "Study" },
   { href: "/finance/glossary", label: "Glossary" },
 ];

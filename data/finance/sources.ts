@@ -79,6 +79,19 @@ export const SOURCES = {
   entFunding: { kind: "textbook", title: "OpenStax, Entrepreneurship, 9.2 \"Special Funding Strategies\" (bootstrapping, crowdfunding, grants)", url: "https://openstax.org/books/entrepreneurship/pages/9-2-special-funding-strategies" },
   fmca: { kind: "law", title: "Financial Markets Conduct Act 2013, Schedule 1, clauses 3 (wholesale investors), 6 (offers through licensed intermediaries, such as crowdfunding platforms) and 12 (small offers: up to 20 investors and $2 million in 12 months)", url: `${LEG}2013/0069/latest/whole.html` },
 
+  // Part 7 · valuing, buying and selling a small business
+  pfMultiples: pf("11-1-multiple-approaches-to-stock-valuation", "11.1", "Multiple Approaches to Stock Valuation"),
+  pfDcfValue: pf("11-3-discounted-cash-flow-dcf-model", "11.3", "Discounted Cash Flow (DCF) Model"),
+  paGoodwill: { kind: "textbook", title: "OpenStax, Principles of Accounting, Volume 1: Financial Accounting, 11.1 \"Distinguish between Tangible and Intangible Assets\" (goodwill)", url: "https://openstax.org/books/principles-financial-accounting/pages/11-1-distinguish-between-tangible-and-intangible-assets" },
+  ibBuying: ib("5-4-ready-set-start-your-own-business", "5.4", "Ready, Set, Start Your Own Business (buying a small business)"),
+  itaRecovery: { kind: "law", title: "Income Tax Act 2007, s EE 48 (depreciation recovery income when an asset sells for more than its tax value, up to the depreciation and Investment Boost claimed)", url: `${LEG}2007/0097/latest/DLM1514660.html` },
+  itaIntangibles: { kind: "law", title: "Income Tax Act 2007, s EE 6(3) and Schedule 14 (only the intangibles listed are depreciable; goodwill isn't one)", url: `${LEG}2007/0097/latest/DLM1514508.html` },
+  itaRestrictive: { kind: "law", title: "Income Tax Act 2007, s CE 9 (a payment for a restrictive covenant is income, except on the sale of a business when the conditions in subsection (3) are met)", url: `${LEG}2007/0097/latest/DLM1512805.html` },
+  itaAllocation: { kind: "law", title: "Income Tax Act 2007, s GC 20 (buyer and seller agree how the price is split between classes of property, and both must use it)", url: `${LEG}2007/0097/latest/whole.html#LMS519816` },
+  gstGoingConcern: { kind: "law", title: "Goods and Services Tax Act 1985, s 11(1)(m) (the sale of a going concern between registered persons is zero-rated, if agreed in writing)", url: `${LEG}1985/0141/latest/DLM82734.html` },
+  itaPersonalProperty: { kind: "law", title: "Income Tax Act 2007, ss CB 4 and CB 5 (gains on personal property, such as shares, are income only if it was bought to resell or the seller deals in it)", url: `${LEG}2007/0097/latest/DLM1512409.html` },
+  irdBusinessSale: { kind: "original", title: "Inland Revenue, \"Tax on business asset sales\" and \"Tax on business share sales\" (goodwill, restrictive covenants, earn-outs, GST)", url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/buying-or-selling-a-business/tax-on-asset-sales" },
+
   bmaRealOptions: { kind: "textbook", title: "Brealey, Myers & Allen, Principles of Corporate Finance (McGraw-Hill), the chapter on real options" },
 
   grahamHarvey: {
@@ -133,6 +146,12 @@ export const SOURCES = {
     title: "Berger & Udell (1998), \"The economics of small business finance: the roles of private equity and debt markets in the financial growth cycle\", Journal of Banking & Finance 22(6–8), 613–673",
     url: "https://doi.org/10.1016/S0378-4266(98)00038-7",
     finding: "A review of small business finance in the US: firms move through a \"financial growth cycle\", and the best mix of owners' money, borrowing and outside equity changes with the firm's size and age.",
+  },
+  koeplin2000: {
+    kind: "study",
+    title: "Koeplin, Sarin & Shapiro (2000), \"The private company discount\", Journal of Applied Corporate Finance 12(4), 94–101",
+    url: "https://doi.org/10.1111/j.1745-6622.2000.tb00022.x",
+    finding: "Private US companies were bought at an average 20–30% lower multiple of earnings (EBIT and EBITDA) than similar listed companies.",
   },
   kerrLernerSchoar: {
     kind: "study",

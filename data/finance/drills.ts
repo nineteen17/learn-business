@@ -539,6 +539,98 @@ const fundTestDrill: Drill = {
   },
 };
 
+/* ───────────── Part 7 ───────────── */
+
+const multipleDrill: Drill = {
+  key: "fin-multiple-value", title: "Value by a multiple", icon: "🏷️", part: 7, group: "calculate", learn: learn("valuing", "three-ways"),
+  blurb: "Profit × multiple, then add the cash and take off the debt for the shares.",
+  make: (rng) => {
+    const ebit = int(rng, 30, 150) * 1000, m = pick(rng, [2, 2.5, 3, 3.5, 4]), cash = int(rng, 0, 80) * 1000, debt = int(rng, 0, 80) * 1000;
+    const ev = ebit * m, ans = ev + cash - debt;
+    return num(`A café makes **${$$(ebit)}** of normalised profit before interest and tax. Similar cafés sell for **${m}×** that. The company also has **${$$(cash)}** of spare cash and a **${$$(debt)}** bank loan. What are its shares worth?`, ans,
+      `The café: ${m} × ${$$(ebit)} = ${$$(ev)} (its [[enterprise-value|enterprise value]]). The shares also come with the cash and the loan: ${$$(ev)} + ${$$(cash)} − ${$$(debt)} = **${$$(ans)}**.`);
+  },
+};
+
+const normaliseDrill: Drill = {
+  key: "fin-normalise", title: "Normalise the profit", icon: "🧽", part: 7, group: "calculate", learn: learn("valuing", "normalising-profit"),
+  blurb: "Owners' pay at market rates, one-offs and interest out.",
+  make: (rng) => {
+    const pbt = int(rng, 20, 120) * 1000, paid = int(rng, 0, 8) * 10_000, market = int(rng, 6, 12) * 10_000, interest = int(rng, 1, 10) * 500, gain = int(rng, 0, 10) * 500;
+    const ans = pbt + interest - gain + paid - market;
+    return num(`A small company's profit before tax was **${$$(pbt)}**, after **${$$(interest)}** of interest, a one-off gain of **${$$(gain)}** from selling a van, and paying its owner **${$$(paid)}**. Employing someone to do the owner's work would cost **${$$(market)}**. What's its [[normalised-profit|normalised profit]] before interest and tax?`, ans,
+      `${$$(pbt)} + ${$$(interest)} interest − ${$$(gain)} one-off + ${$$(paid)} owner's pay − ${$$(market)} market pay = **${$$(ans)}**.${paid < market ? " The owner was underpaid, so the reported profit flattered the business." : ""}`);
+  },
+};
+
+const impliedDrill2: Drill = {
+  key: "fin-implied-return", title: "What a multiple implies", icon: "☕", part: 7, group: "calculate", learn: learn("valuing", "what-is-kowhai-worth"),
+  blurb: "A multiple of profit is a required return in disguise.",
+  make: (rng) => {
+    if (rng() < 0.5) {
+      const r = pick(rng, [10, 12.5, 15, 20, 25]);
+      const ans = Math.round((100 / r) * 100) / 100;
+      return num(`A buyer wants a **${r}%** return a year after tax from a business whose profit won't grow. What multiple of its after-tax profit should they pay at most? (Two decimal places.)`, ans,
+        `With no growth, value = profit ÷ return, so the multiple is 1 ÷ ${(r / 100).toFixed(3)} = **${ans.toFixed(2)}×** after-tax profit.`, { unit: "", tolerance: 0.01, hint: "Times, two decimal places" });
+    }
+    const m = pick(rng, [2, 2.5, 3, 4, 5, 6]);
+    const ans = Math.round((100 / m) * 10) / 10;
+    return num(`A business sells for **${m}×** its after-tax profit, which won't grow. What yearly return does the buyer earn? (%, one decimal place.)`, ans,
+      `Return = profit ÷ price = 1 ÷ ${m} = **${ans.toFixed(1)}%** a year.`, { unit: "%", tolerance: 0.1, hint: "%, one decimal place" });
+  },
+};
+
+const goodwillDrill: Drill = {
+  key: "fin-goodwill", title: "How much is goodwill?", icon: "🤝", part: 7, group: "calculate", learn: learn("valuing", "goodwill"),
+  blurb: "The price above what the assets are worth.",
+  make: (rng) => {
+    const equip = int(rng, 5, 60) * 1000, stock = int(rng, 2, 15) * 500, price = int(rng, 60, 400) * 1000;
+    const ans = price - equip - stock;
+    return num(`A buyer pays **${$$(price)}** for a café's business. Its equipment is worth **${$$(equip)}** and its stock **${$$(stock)}**. How much of the price is [[goodwill|goodwill]]?`, ans,
+      `${$$(price)} − ${$$(equip)} − ${$$(stock)} = **${$$(ans)}**: what the buyer pays for customers, staff, name and site.`);
+  },
+};
+
+const DEAL_BANK = [
+  ["Part of the price is paid after a year, if sales hold up", "Earn-out", "Payment depends on results after the sale."],
+  ["The seller lends the buyer part of the price, repaid over three years", "Vendor finance", "The seller becomes a lender."],
+  ["The seller won't open a café within 3 km for three years", "Restraint of trade", "A promise not to compete."],
+  ["The buyer checks the accounts against the GST returns and reads the lease", "Due diligence", "Checking before signing."],
+  ["The seller promises the accounts are correct, with money back if not", "Warranty", "A promise backed by a refund."],
+] as const;
+const dealDrill: Drill = {
+  key: "fin-deal-terms", title: "Name the deal term", icon: "🔍", part: 7, group: "classify", length: 5, learn: learn("valuing", "buying-a-business"),
+  blurb: "Ways a buyer and seller share the risk.",
+  make: (rng) => fromBank(rng, DEAL_BANK, ["Earn-out", "Vendor finance", "Restraint of trade", "Due diligence", "Warranty"], (s) => `Which deal term is this? **${s}.**`),
+};
+
+const recoveryDrill: Drill = {
+  key: "fin-recovery", title: "Depreciation recovered on a sale", icon: "🔑", part: 7, group: "calculate", learn: learn("valuing", "selling-and-tax"),
+  blurb: "Equipment sold above its tax value.",
+  make: (rng) => {
+    const cost = int(rng, 10, 40) * 1000, tax = Math.round(cost * int(rng, 20, 60) / 100), sold = Math.round(cost * int(rng, 10, 120) / 100);
+    const ans = Math.max(0, Math.min(sold, cost) - tax);
+    return num(`Equipment cost **${$$(cost)}**; after depreciation its tax value is **${$$(tax)}**. It's sold with the business for **${$$(sold)}**. How much [[accounting:depreciation-recovery|depreciation recovery]] income is there?`, ans,
+      sold <= tax
+        ? `Sold for no more than its tax value, so there's nothing to recover: **${$$(ans)}** (a loss of ${$$(tax - sold)} is deductible instead).`
+        : `Recovery is the sale price above the tax value, but no more than the depreciation claimed (cost − tax value = ${$$(cost - tax)}): ${sold > cost ? `the price is above cost, so only ${$$(cost)} − ${$$(tax)} counts` : `${$$(sold)} − ${$$(tax)}`} = **${$$(ans)}**.${sold > cost ? ` The ${$$(sold - cost)} above cost is a capital gain, not taxed.` : ""}`);
+  },
+};
+
+const SALE_BANK = [
+  ["The buyer gets the company's bank account and its loan too", "Share sale", "Shares carry the whole company with them."],
+  ["The price must be split between stock, equipment and goodwill for tax", "Asset sale", "Each class of asset is taxed differently."],
+  ["No GST, because shares are exempt", "Share sale", "The sale of shares is an exempt supply."],
+  ["GST is zero-rated if both agree in writing it's a going concern", "Asset sale", "Selling the business's assets as a going concern."],
+  ["Equipment sold above its tax value gives depreciation recovery to the company", "Asset sale", "The company sells the equipment, so it's taxed on the recovery."],
+  ["The buyer takes on any hidden debts of the company", "Share sale", "The company's history comes with it."],
+] as const;
+const saleTypeDrill: Drill = {
+  key: "fin-sale-type", title: "Share sale or asset sale?", icon: "🔑", part: 7, group: "classify", length: 6, learn: learn("valuing", "selling-and-tax"),
+  blurb: "Two ways to sell a company's business.",
+  make: (rng) => fromBank(rng, SALE_BANK, ["Share sale", "Asset sale"], (s) => `Share sale or asset sale? **${s}.**`),
+};
+
 export const FIN_DRILLS: Drill[] = [
   fvDrill, pvDrill, annuityDrill, loanPayDrill, loanSplitDrill, effectiveDrill, realDrill,
   paybackDrill, npvDrill, irrRule, chooseDrill, relevantDrill, optionDrill, methodDrill,
@@ -546,6 +638,7 @@ export const FIN_DRILLS: Drill[] = [
   fiveCsDrill, securityDrill, borrowCostDrill, fixFloatDrill, coverDrill, gearingDrill, afterTaxDrill,
   profitCashDrill, cycleDrill, discountDrill, gapDrill, gstDrill, surplusDrill,
   leaseBuyDrill, leaseCommitDrill, impliedDrill, debtEquityDrill, sourceDrill, fundTestDrill,
+  multipleDrill, normaliseDrill, impliedDrill2, goodwillDrill, dealDrill, recoveryDrill, saleTypeDrill,
 ];
 
 export const FIN_DRILL_MAP: Record<string, Drill> = Object.fromEntries(FIN_DRILLS.map((d) => [d.key, d]));

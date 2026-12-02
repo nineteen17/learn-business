@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt" | "cash" | "funding";
+export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt" | "cash" | "funding" | "valuing";
 
 export interface FinTerm extends TermEntry {
   category: FinCategory;
@@ -18,6 +18,7 @@ const R = (p: string) => `/finance/risk-return/${p}`;
 const B = (p: string) => `/finance/borrowing/${p}`;
 const C = (p: string) => `/finance/cash/${p}`;
 const F = (p: string) => `/finance/raising-money/${p}`;
+const V = (p: string) => `/finance/valuing/${p}`;
 
 export const FIN_GLOSSARY: FinTerm[] = [
   /* ───── Part 1 ───── */
@@ -320,6 +321,61 @@ export const FIN_GLOSSARY: FinTerm[] = [
   { key: "wholesale-investor", term: "Wholesale investor", category: "funding", level: "reference", part: 6, href: F("angels-crowdfunding"),
     short: "Under NZ's Financial Markets Conduct Act, an investor who can be offered shares without a disclosure document.",
     body: "Includes large and professional investors, anyone investing at least $750,000 in the offer, and certified eligible investors." },
+  /* ───── Part 7 ───── */
+  { key: "normalised-profit", term: "Normalised profit", category: "valuing", level: "essential", part: 7, href: V("normalising-profit"),
+    short: "Profit adjusted to what the business would earn under a new owner: owners' work at market pay, one-offs and interest taken out.",
+    body: "The starting point for valuing a small business, since its reported profit depends on what the owners chose to pay themselves and how it's funded.",
+    example: "Kōwhai's year 2: $72,111 before tax, plus $3,188 interest, less a $150 one-off gain, plus $100,000 of owners' salaries, less $100,896 for their work at market rates = $74,253.",
+    mistake: "Valuing on profit before the owners' pay, as if their work were free." },
+  { key: "earnings-multiple", term: "Earnings multiple", category: "valuing", level: "essential", part: 7, href: V("three-ways"),
+    short: "A business's value as a number × its yearly profit, based on what similar businesses have sold for.",
+    body: "A shortcut for a required return: with no growth, a multiple of after-tax profit is 1 ÷ the return a buyer wants. Small private businesses sell at low multiples.",
+    example: "3 × Kōwhai's normalised $74,253 = $222,759.",
+    mistake: "Applying a listed company's multiple to a small private business." },
+  { key: "dcf-valuation", term: "Discounted cash flow valuation", category: "valuing", level: "working", part: 7, href: V("three-ways"),
+    short: "A business's value as the present value of the cash it will produce, at the buyer's required return.",
+    body: "Part 2's NPV applied to a whole business. For a café, the years of cash depend on how long it can keep its site.",
+    example: "Kōwhai's after-tax profit of about $53,500 a year for 10 years at 18%, plus its assets at the end: about $244,000." },
+  { key: "enterprise-value", term: "Enterprise value", category: "valuing", level: "working", part: 7, href: V("three-ways"),
+    short: "The value of a business's operations, before its cash and debts are counted.",
+    body: "Share value = enterprise value + cash − debt. Buying the business's assets costs the enterprise value; buying its shares also buys its cash and its debts.",
+    example: "Kōwhai's café at about $223,000, plus $131,408 of cash after all its debts: shares worth about $354,000." },
+  { key: "goodwill", term: "Goodwill", category: "valuing", level: "essential", part: 7, href: V("goodwill"),
+    short: "The part of a business's value above its identifiable assets: customers, staff, reputation, site.",
+    body: "Recorded in the accounts only when a business is bought. For NZ tax it can't be depreciated; whether a payment for it is taxed depends on what kind of goodwill it is.",
+    example: "A buyer paying $223,000 for Kōwhai's café, whose assets would fetch about $21,000, pays about $202,000 for goodwill.",
+    mistake: "Paying for goodwill that belongs to the seller personally and leaves with them." },
+  { key: "site-goodwill", term: "Site goodwill", category: "valuing", level: "reference", part: 7, href: V("goodwill"),
+    short: "Goodwill attached to a location and its premises or lease, rather than to the business's reputation.",
+    body: "IRD says payments for it are usually taxable to the seller, naming the leases of restaurants and similar premises as an example." },
+  { key: "due-diligence", term: "Due diligence", category: "valuing", level: "essential", part: 7, href: V("buying-a-business"),
+    short: "A buyer's checks that a business is what the seller says: its accounts, lease, staff, assets and debts.",
+    body: "For a café: accounts that agree with GST returns and bank statements, the lease's term and renewal, staff entitlements, the equipment's condition and any security over it.",
+    example: "Reading the lease before agreeing a price, to see how many years are left and whether it can be renewed.",
+    mistake: "Agreeing the price first and checking afterwards." },
+  { key: "earn-out", term: "Earn-out", category: "valuing", level: "working", part: 7, href: V("buying-a-business"),
+    short: "Part of the price paid later, only if the business performs as promised.",
+    body: "It shares the risk that the profit depended on the seller. Disputes are common if the new owner changes how the business runs.",
+    example: "20% of the price paid after 12 months if sales stay at least 90% of last year's." },
+  { key: "vendor-finance", term: "Vendor finance", category: "valuing", level: "working", part: 7, href: V("buying-a-business"),
+    short: "The seller lends the buyer part of the price, repaid over time.",
+    body: "It helps a buyer who can't borrow it all, and keeps the seller interested in the business doing well.",
+    example: "A seller takes $150,000 on settlement and lends the other $50,000, repaid over three years with interest." },
+  { key: "restraint-of-trade", term: "Restraint of trade", category: "valuing", level: "working", part: 7, href: V("buying-a-business"),
+    short: "A seller's promise not to compete with the business they sold, for a set time and area.",
+    body: "Also called a non-compete or restrictive covenant. It must be reasonable to be enforced. A payment for it is taxable unless the conditions for a business sale in the Income Tax Act are met.",
+    example: "Neither seller opens a café within 3 km for three years." },
+  { key: "share-sale", term: "Share sale", category: "valuing", level: "working", part: 7, href: V("selling-and-tax"),
+    short: "Selling a business by selling the company's shares: the buyer gets the company with all its assets, debts and history.",
+    body: "For owners who run a business through the company, the gain is usually not taxable, and there's no GST on shares.",
+    example: "Ben and Aroha sell all their shares in Kōwhai Café Ltd; the company, its bank account and its loan pass to the buyer." },
+  { key: "asset-sale", term: "Asset sale", category: "valuing", level: "working", part: 7, href: V("selling-and-tax"),
+    short: "Selling a business by having the company sell its assets (equipment, stock, goodwill, lease), keeping its cash and debts.",
+    body: "The tax depends on how the price is split between kinds of asset; equipment above its tax value gives depreciation recovery.",
+    example: "Kōwhai Ltd sells the café to a buyer's new company and keeps its bank balance." },
+  { key: "purchase-price-allocation", term: "Purchase price allocation", category: "valuing", level: "reference", part: 7, href: V("selling-and-tax"),
+    short: "How the price in an asset sale is split between stock, depreciable property, goodwill and other classes, which buyer and seller must both use for tax.",
+    body: "Required by the Income Tax Act's rules in subpart GC; IRD can replace a split that doesn't reflect market values." },
 ];
 
 export const FIN_TERM_MAP = Object.fromEntries(FIN_GLOSSARY.map((e) => [e.key, e])) as Record<string, FinTerm>;
