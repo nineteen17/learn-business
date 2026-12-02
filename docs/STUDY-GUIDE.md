@@ -1,13 +1,16 @@
 # How to study: research and a blueprint for every course
 
-**Status: plan, not built (2026-12-03; revised the same day).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
+**Status: plan, not built (2026-12-03; revised twice the same day).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
 
-**The three tests every feature must pass** (decided 2026-12-03):
-1. **Frictionless.** Easy to start, easy to stop, and easy to start again: one tap, no setup, no lost work, and no punishment for a gap.
-2. **Efficient.** Every minute goes on the thing most likely to be forgotten. Nothing is reviewed that doesn't need it.
-3. **Feedback that shows it's working.** You can see, in numbers, that what you studied weeks ago is still there.
+**Your ideas, checked against the evidence** (2026-12-03). They were inputs to test, not rules. The evidence decides.
 
-Research that fails test 1 (warm-up questions, written explanations, extra pauses) is noted below but not built.
+| Idea | Verdict | Why |
+|---|---|---|
+| **Make it easy to start, stop and start again** | 🟢 Right, about *getting started* | Spacing only works if you keep coming back, and students left to themselves mostly reread instead of testing themselves (Karpicke, Butler and Roediger, 2009). One tap, no setup and no lost work all help. |
+| **Make everything frictionless** | 🔴 Wrong, about *the learning itself* | Making learning feel easy often makes it worse ("desirable difficulties"). Rereading feels smooth and does little. Effortful recall feels harder and works (Dunlosky et al., 2013; Pyc and Rawson, 2009). So: no friction getting in, but the effort inside a question stays. |
+| **Make it efficient** | 🟢 Right, if measured properly | Supported by personalised review (Lindsey et al., 2014) and the limits of overlearning (Rohrer et al., 2005). But "efficient" has to mean *remembered per minute, weeks later*. How efficient it *feels* is a poor guide, because rereading feels efficient. |
+| **Feedback loops that show it's working** | 🟡 Half right | Feedback on each answer is well supported (Wisniewski et al., 2020). Progress screens meant to *reassure* aren't a proven learning technique, and our own sense of how well we know something is unreliable. The honest check is a number: how much is still remembered weeks later. |
+| **Warm-up questions are a waste of time** | 🔴 Not supported | Prequestions have a medium effect (*g* ≈ 0.54), and learners consistently *underestimate* them (Pan and Rivers, 2023). Feeling they're a waste of time is the bias the research predicts. They cost about a minute. They stay in the plan, folded into one line and skippable. |
 
 What this plan covers:
 
@@ -80,7 +83,7 @@ Badges follow the courses' style:
 ### 🟡 Self-explanation: say *why*, not just *what*
 - **What it is:** explaining to yourself why an answer is right, or how a step follows from the one before.
 - **Evidence:** a meta-analysis by Bisra et al. (2018: 64 reports, 69 effect sizes, mostly university students) found *g* ≈ 0.55. Prompts phrased as questions ("Why is this a credit?") worked well.
-- **What it means for us:** no extra prompt or pause. Every explanation already says *why*. The guide page suggests saying why to yourself as a habit, and that costs nothing.
+- **What it means for us:** built into the questions, not added as a pause. Some drill questions ask "Why is this right?", with the reasons as the options, so explaining becomes part of the practice. The guide also suggests saying why to yourself as a habit.
 
 ### 🟡 Pretesting: try questions before the lesson
 - **What it is:** answering a few questions on a topic *before* studying it, even though you'll get most of them wrong.
@@ -88,7 +91,7 @@ Badges follow the courses' style:
   - Pan and Carpenter's review (2023) found the benefit across many kinds of material, despite all the wrong answers.
   - A meta-analysis of prequestions (St. Hilaire et al.) found *g* ≈ 0.54.
   - Learners consistently *underestimate* how well it works (Pan and Rivers, 2023), so the guide has to explain it.
-- **What it means for us:** **not built.** It adds a step before every lesson for a medium effect, which fails the frictionless test.
+- **What it means for us:** a one-line "Warm up: 3 questions" at the top of each lesson. It's folded away, skippable, never scored, and says plainly that wrong answers are expected. It's kept despite the "waste of time" objection, because the evidence says that feeling is the usual bias.
 
 ### 🟢 Feedback that explains
 - **What it is:** finding out straight away whether you were right, and why.
@@ -108,7 +111,7 @@ Badges follow the courses' style:
 ### 🟡 Teaching it to someone else
 - **What it is:** explaining the material as if you were teaching it.
 - **Evidence:** it's one of Fiorella and Mayer's eight "generative" strategies (2016). Preparing to teach improves understanding, but only if the learner really explains it rather than just being told to.
-- **What it means for us:** **not built.** Writing an explanation adds friction. The guide mentions it as something to do away from the screen, if you like.
+- **What it means for us:** not built. That's the evidence's call, not a matter of taste. Just telling learners to teach doesn't reliably help (Fiorella), and the effort it takes is high for the gain. The guide mentions it as an option.
 
 ### 🟢 Personalised review: put the time where forgetting is likeliest
 - **What it is:** software that tracks each item for each learner and brings back the ones that person is most likely to have forgotten.
@@ -211,6 +214,8 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 | **E4** | **Mixed only where it helps** | Once you've started two or more Parts, Continue mixes the *sort it* and *work it out* drills across them. It never mixes brand-new terms. | 🟡 Interleaving: helps for confusable problem types, not for new words (Brunmair & Richter 2019; Rohrer 2020) |
 | **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. | 🟢 Retrieval, 🟡 interleaving. (⚪ the 80% bar) |
 | **E6** | **Hints fade by themselves** | Hints are visible while a drill is new, then sit behind a button once it's mastered. Accounting's harder mode, made automatic. | 🟢 Worked examples, faded as skill grows (expertise reversal, Kalyuga) |
+| **E7** | **Why? questions** | Some drill questions ask for the reason ("Why is this a credit?"), with the reasons as options. No extra pause or typing. | 🟡 Self-explanation (Bisra et al. 2018, *g* ≈ 0.55) |
+| **E8** | **Warm-up questions** | One folded line at the top of each lesson: 3 questions before you read. Skippable, never scored, never saved as missed. | 🟡 Pretesting (Pan and Carpenter 2023; prequestions *g* ≈ 0.54); learners underestimate it (Pan and Rivers 2023) |
 
 ### C. Feedback that proves it's working
 
@@ -230,11 +235,11 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 
 **Tests:** round building (due first, catch-up cap, new items paused in catch-up), resuming a saved round, learned-on-3-days, skip-if-known, the self-adjusting new-item count, retention numbers worked out independently, and old saved progress still loading.
 
-**Not built, on purpose:** warm-up questions, written explanations, extra pauses, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
+**Not built, on purpose (weak or no evidence):** "teach it" writing prompts, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
 
 ### Phases
 1. **Frictionless core:** F1–F5, L1, G1. After this, studying means one button.
-2. **Efficient:** E1–E6.
+2. **Efficient:** E1–E8.
 3. **Proof:** L2–L4 and L6. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
 
 Each phase ships to all five courses. Each gets a CHANGELOG entry and an update to `docs/STUDY.md`, and is checked on phone and desktop widths.
@@ -264,7 +269,7 @@ The research says a map helps learning only when you **recall** it. So the mind 
 - Brunmair and Richter (2019), *Similarity matters: a meta-analysis of interleaved learning*, Psychological Bulletin 145(11): [PubMed](https://pubmed.ncbi.nlm.nih.gov/31556629/)
 - Kalyuga (2007), *Expertise reversal effect and its implications*, Educational Psychology Review: [PDF](https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf); [MIT: worked and faded examples](https://openlearning.mit.edu/mit-faculty/research-based-learning-findings/worked-and-faded-examples)
 - Bisra, Liu, Nesbit, Salimi and Winne (2018), *Inducing Self-Explanation: a Meta-Analysis*, Educational Psychology Review 30: [BPS summary](https://www.bps.org.uk/research-digest/self-explanation-powerful-learning-technique-according-meta-analysis-64-studies)
-- Pan and Carpenter (2023), prequestioning and pretesting review, Educational Psychology Review: [Springer](https://link.springer.com/10.1007/s10648-023-09814-5)
+- Pan and Carpenter (2023), prequestioning and pretesting review, Educational Psychology Review: [Springer](https://link.springer.com/10.1007/s10648-023-09814-5); St. Hilaire, Chan and Ahn, prequestion meta-analysis (*g* = 0.54): [Springer](https://link.springer.com/10.1007/s10648-023-09814-5); Pan and Rivers (2023), learners underestimate pretesting: [TCU repository](https://repository.tcu.edu/handle/116099117/61277)
 - Education Endowment Foundation: [Metacognition and self-regulation](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation); ERO (NZ): [Metacognition and self-regulation](https://evidence.ero.govt.nz/international-evidence-toolkit/metacognition-and-self-regulation), [Feedback](https://evidence.ero.govt.nz/international-evidence-toolkit/feedback)
 - Karpicke, Butler and Roediger (2009), *Do students practise retrieval when they study on their own?*, Memory: [PubMed](https://pubmed.ncbi.nlm.nih.gov/19358016/)
 - Karpicke and Blunt (2011), *Retrieval practice produces more learning than elaborative studying with concept mapping*, Science: [PubMed](https://pubmed.ncbi.nlm.nih.gov/21252317/)
