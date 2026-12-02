@@ -48,9 +48,10 @@ export function GlossaryList() {
       <div className="mb-4 flex flex-wrap gap-2">
         <input aria-label="Search the glossary" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search terms…" className="min-w-64 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2" />
       </div>
-      <div className="mb-6 flex flex-wrap gap-1">
+      {/* the topics: one row that scrolls sideways on phones, wrapping on wider screens */}
+      <div role="tablist" aria-label="Topics" className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {[["all", "All"], ...Object.entries(CATS)].map(([k, v]) => (
-          <button key={k} onClick={() => setCat(k)} className={cx("rounded-lg px-3 py-1 text-sm", cat === k ? "bg-ink text-white" : "bg-white hover:bg-stone-100")}>{v}</button>
+          <button key={k} type="button" role="tab" aria-selected={cat === k} onClick={() => setCat(k)} className={cx("shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold ring-1", cat === k ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-stone-200 hover:bg-stone-100")}>{v}</button>
         ))}
       </div>
       <div className="mb-6 flex flex-wrap items-center gap-1 text-sm">

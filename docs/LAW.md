@@ -271,7 +271,7 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - ACTS adds the Occupiers' Liability Act 1962, the Defamation Act 1992, the Resource Management Act 1991, the Planning Act 2026, the Climate Change Response Act 2002 and the Personal Property Securities Act 1999. The tools' rules are in `data/law/civil.ts`, and tested.
 - `scripts/law-check.mjs` reads an Act's version from its PDF download label when the page has no "Version as at" line (very old or brand-new Acts), so those are checked too.
 - Changes from the plan: "When a lease goes wrong" doesn't cite a clause of the standard ADLS lease (no official source); it says emergency rent-abatement clauses depend on the lease's wording. Vicarious liability and nuisance cite UK Supreme Court decisions (from the National Archives, which can be checked), as NZ courts treat them as persuasive.
-- The deck: 84 terms, 31 drills.
+- The deck: 85 terms, 31 drills.
 
 ## Built in phase 6 (2026-12-03)
 
@@ -281,7 +281,7 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - ACTS adds the Copyright Act 1994, the Commerce Act 1986, the Privacy Act 2020, the Insolvency Act 2006, the Financial Markets Conduct Act 2013, the Overseas Investment Act 2005, the Takeovers Act 1993, the Companies Act 1993 Liquidation Regulations 1994 and the Takeovers Regulations 2000 (the Takeovers Code is their Schedule). The tools' rules are in `data/law/money.ts`, and tested.
 - `scripts/law-check.mjs` checks provisions inside a schedule: "Schedule 1, clause 12" is matched to clause 12, and a provision the page's side menu leaves out (the Takeovers Code's rules) is read from the provision's own heading.
 - Changes from the plan: competition law is 🟢 / 🔴 rather than 🟢 / 🟡, because the Commerce Commission's site refuses automated requests, so no Commission guidance is cited; the 🔴 is the Commerce bill (reported back 4 June 2026, not yet passed). Overseas investment is 🟢 only: the 2025 amendments have been in force since 6 March 2026, and the Overseas Investment Office's site (LINZ) also refuses automated requests. The Takeovers Panel's guidance still gives the old "$20 million of assets" test for a code company; the course uses the Act's current test ($30 million of assets or $15 million of revenue).
-- The deck: 109 terms, 35 drills.
+- The deck: 110 terms, 35 drills.
 
 ## Build phases
 

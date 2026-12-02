@@ -1,20 +1,11 @@
 import Link from "next/link";
 import { CURRENT_PAYROLL } from "@/lib/nz/rates";
 import { OverlayProvider } from "@/components/learn/Overlay";
-import { NavLinks } from "@/components/NavLinks";
+import { CourseNav } from "@/components/CourseNav";
+import { accountingMenu } from "@/lib/courseMenus";
 import { Offline } from "@/components/Offline";
 import { RatesNotice } from "@/components/RatesNotice";
 import { CourseVisit } from "@/components/CourseVisit";
-
-const LINKS = [
-  { href: "/accounting/foundations", label: "1 · Foundations" },
-  { href: "/accounting/cycle", label: "2 · Accounting cycle" },
-  { href: "/accounting/nz", label: "3 · NZ tax & rules" },
-  { href: "/accounting/on-the-job", label: "4 · A year on the job" },
-  { href: "/accounting/explore", label: "Explore the books" },
-  { href: "/accounting/study", label: "Study" },
-  { href: "/accounting/glossary", label: "Glossary" },
-];
 
 /** The accounting course: its own header and nav, rates notice, glossary pop-up and footer. */
 export default function AccountingLayout({ children }: LayoutProps<"/accounting">) {
@@ -22,18 +13,7 @@ export default function AccountingLayout({ children }: LayoutProps<"/accounting"
     <OverlayProvider>
       <CourseVisit id="accounting" />
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-          {/* the site name goes to all courses; the course name to this course's home */}
-          <nav aria-label="You are here" className="flex min-w-0 items-center gap-2 font-bold">
-            <Link href="/" title="All courses" className="flex shrink-0 items-center gap-2 rounded-lg hover:text-kowhai-700">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-kowhai-400 text-lg">☕</span>
-              <span>Kōwhai</span>
-            </Link>
-            <span aria-hidden className="text-stone-300">›</span>
-            <Link href="/accounting" className="truncate rounded-lg hover:text-kowhai-700">📒 Accounting</Link>
-          </nav>
-          <NavLinks links={LINKS} home={{ href: "/accounting", label: "Accounting home" }} />
-        </div>
+        <CourseNav menu={accountingMenu()} />
       </header>
       <RatesNotice />
       <main id="main" tabIndex={-1} className="flex-1">{children}</main>

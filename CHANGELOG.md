@@ -23,6 +23,13 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-03
 
+### 🧭 Navigation: section dropdowns, a course picker, and glossary topic tabs
+
+- **One header for every course** (`components/CourseNav.tsx`, menus in `lib/courseMenus.ts`, built from each course's data so new topics appear by themselves). On wide screens, each section is a dropdown listing its Parts and their topics: Finance has 🧱 Foundations, 🏪 Small business and 🏢 Markets; Law has ⚖️ Every business and 🏢 Markets; Accounting has its Parts and 🔍 Explore the books; Economics and Management have their Parts. A ▾ beside the course name switches course. The old flat row of Part links (`components/NavLinks.tsx`) is gone.
+- **On phones and tablets** the ☰ Menu opens full height below the header (the page behind stops scrolling): the courses as a row of chips, the course home, Study and Glossary, then each section with its Parts. Tap a Part to open its topics; the Part you're in starts open. Menu rows are about 48px tall, easy to tap. Menus close on Escape, on a tap outside, and when you go to another page.
+- **Glossary topic tabs**: Economics, Management, Finance and Law listed every topic on one long page. They now share one component (`components/learn/TopicGlossary.tsx`) with a tab per topic under the search box, showing how many terms each has; searching still looks across every topic. Accounting's existing topic buttons got the same style. On phones the tabs are one row that scrolls sideways.
+- **Count fix**: the Law deck has 110 terms (85 after phase 5), one more than the phase 5 and 6 notes said.
+
 ### ⚖️ Business law, phase 6: Parts 11–13 (IP, competition and privacy; insolvency and disputes; companies and markets law). The course is complete.
 
 - **Part 11 · IP, competition and privacy** (5 topics): trade marks and passing off (registering "Kōwhai Café"; a copycat); copyright (music licences, commissioned menu photos, a contractor's website); competition law (why agreeing a $6 flat white with the café next door is a cartel, and a crime); the Privacy Act's principles (the loyalty list, CCTV, staff files; IPP 3A from 1 May 2026); and privacy breaches, with a **"Must we notify?" tool**.
@@ -31,7 +38,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **Found while researching**: the Commerce Act's merger and market-power reform bill was reported back on 4 June 2026 but hasn't passed, so it's shown 🔴. The Takeovers Panel's own guidance still gives an old test for which companies the Code covers; the course follows the Act's current one (50+ shareholders and $30 million of assets or $15 million of revenue). The voidable-transaction period has been 6 months (2 years for related parties) since 16 May 2020.
 - **The section checker reads schedules better**: a citation like "Schedule 1, clause 12" is matched to its clause, and provisions the legislation site's side menu leaves out (the Takeovers Code's rules) are checked from their own headings.
 - **Sources**: 58 new section citations from 12 Acts and regulations, 2 cases, 7 guidance pages and the Commerce bill. `npm run law` checks 355 sections, all unchanged; `npm run law-links` passes 41 links, with the same 5 BAILII cases to check by hand.
-- The deck: 109 terms, 35 drills. 463 tests.
+- The deck: 110 terms, 35 drills. 463 tests.
 
 ### ⚖️ Business law, phase 5: Parts 9–10 (torts; leases, property and security)
 
@@ -42,7 +49,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **Sources**: 24 new sections from the Occupiers' Liability Act, the Defamation Act, the Limitation Act, the RMA, the Planning Act, the Climate Change Response Act, the Property Law Act and the Personal Property Securities Act; 7 cases; 2 guidance pages (the Companies Office's PPSR help centre and business.govt.nz). `npm run law` checks 300 sections, all unchanged; `npm run law-links` passes 31 links with 5 BAILII cases to check by hand.
 - **Topic page footer**: it said every section was read on 2 December; it now shows `LAW_CHECKED`, the date `npm run law` last confirmed every section unchanged (3 December 2026).
 - **Count fix**: the Law deck has had one more term than the docs said since phase 3 (54, not 53; 67, not 66).
-- The deck: 84 terms, 31 drills. 461 tests.
+- The deck: 85 terms, 31 drills. 461 tests.
 
 ### ⚖️ Business law, phase 4: Parts 7–8 (employment law; health, safety and accidents)
 
