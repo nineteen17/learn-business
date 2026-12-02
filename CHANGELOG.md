@@ -7,6 +7,8 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
+- **🧹 UI fix (plan, 2026-12-03, not built yet).** Plan in `docs/UI-FIX.md`. (1) Pages that don't jump: one shared page frame like the shared header, so every page has the same width as the header (pages now use 4 different widths), the same top padding, and the same two inner widths (full and text). Scrollbar space reserved. A test and a position check guard it. (2) Fewer emojis: about 1,000 in the source and 614 `icon` fields. Only ones that carry meaning stay (✓ ✗, maybe the badge dots); the rest go, with a test to stop them coming back.
+
 - **📖 How to study (plan complete 2026-12-03, waiting for the go-ahead).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
