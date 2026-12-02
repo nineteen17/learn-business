@@ -30,7 +30,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **5 tools:** what $1 grew to over any run of years; risk against the number of holdings; the owners' required return and the second site's NPV at it; six ways to borrow $20,000 compared on their true yearly cost; and Kōwhai's covenant tests as it borrows more or has a bad year.
 - **Figures:** US yearly returns from Damodaran's NYU table (shares averaged 11.9% a year with a standard deviation of 19.4%; cash 3.4%). Kōwhai's year 1 interest cover is 17.1× and its debt-to-equity 0.28, from the books (tested). Borrowing $150,000 more for the second site would pass an example interest-cover test but fail a debt-to-equity limit, which sets up Part 6. Offers and covenants are assumed and labelled.
 - **Study:** 23 more glossary terms (50 in all) and 11 more drills (25 in all).
-- Sources: OpenStax *Principles of Finance* and *Introduction to Business*; the Personal Property Securities Act 1999, Property Law Act 2007 s 27 and Income Tax Act 2007 s DB 7; and five studies for the 🟡 claims (Fama & French 2002; Statman 1987; Longin & Solnik 2001; Moskowitz & Vissing-Jørgensen 2002; Campbell & Cocco 2003). 437 tests.
+- Sources: OpenStax *Principles of Finance* and *Introduction to Business*; the Personal Property Securities Act 1999, Property Law Act 2007 s 27 and Income Tax Act 2007 s DB 7; and five studies for the 🟡 claims (Fama & French 2002; Statman 1987; Longin & Solnik 2001; Moskowitz & Vissing-Jørgensen 2002; Campbell & Cocco 2003). 436 tests.
 
 ### 💰 Business finance, phase 1: the course, plus Parts 1–2
 
