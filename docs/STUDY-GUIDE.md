@@ -1,6 +1,6 @@
 # How to study: research and a blueprint for every course
 
-**Status: plan, not built (2026-12-03; revised twice the same day).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
+**Status: plan complete, waiting for the go-ahead to build (2026-12-03).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
 
 **Your ideas, checked against the evidence** (2026-12-03). They were inputs to test, not rules. The evidence decides.
 
@@ -56,7 +56,7 @@ Badges follow the courses' style:
   - Once items had been relearned in spaced sessions, setting a higher bar in the first session (3 right instead of 1) stopped making a difference.
   - In a real course, successive relearning lifted exam grades by about a letter grade.
   - The researchers' caveat: these studies rarely compare against spaced *rereading*, so part of the gain may simply come from seeing the material more often, spread out.
-- **What it means for us:** a clear target the learner can understand: an item is **learned** when you've got it right on three different days. The current "Known" (box 3 or higher) is close to this already.
+- **What it means for us:** the scheduler follows this rule behind the scenes: once an item has been right on three different days, it comes back only rarely. There's no new label for it, and "Known" stays as it is (decided 2026-12-03).
 
 ### 🟡 Interleaving: mix problem types, but only similar ones
 - **What it is:** mixing practice of different kinds of problem (A B C B A C) instead of doing them in blocks (A A A B B B C C C), so you have to work out *which* method fits each problem.
@@ -180,13 +180,13 @@ The same method runs in every course. The learner doesn't have to remember it, b
 | **Any time you have a few minutes** | Tap **Continue**. It gives you a short round of about 5 minutes: due reviews first, then the next new thing. | Spacing 🟢, retrieval 🟢 |
 | **After a lesson** | Its practice questions are queued automatically, so the next Continue includes them. | Retrieval 🟢 |
 | **When you finish a Part** | Continue offers the **Part check**: mixed questions, no hints. | Interleaving 🟡 |
-| **After every round** | One line tells you what that round did, for example "12 reviewed, 11 remembered. Ledger accounts: learned." | Feedback 🟢 |
+| **After every round** | One line tells you what that round did, for example "12 reviewed, 11 remembered." | Feedback 🟢 |
 | **Whenever you want proof** | Progress shows how much you still remember from 1 week, 1 month and 3 months ago. | Metacognition 🟢 |
 
 The rules, in one line each:
 1. **Tap Continue; stop whenever you like.** Nothing is lost.
 2. **Test, don't reread.**
-3. **Learned means right on three different days.**
+3. **Once a day beats three times in a row.** Right on three different days does more than right three times today.
 4. **Hard is good:** effortful recall is what makes it stick.
 
 ---
@@ -217,7 +217,7 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 | # | Feature | Notes | Evidence |
 |---|---|---|---|
 | **E1** | **Skip what you already know** | A new item answered right first time, without the hint, skips the early steps (it goes straight to a few days later instead of tomorrow). The time goes to the things you don't know. | 🟢 Overlearning fades within weeks (Rohrer 2005); a higher first-session bar stopped mattering after spaced relearning (Rawson) |
-| **E2** | **Learned = right on 3 different days** | Count the separate days each item was answered right. At 3, it's *learned* and comes back rarely (30 days, then 60). This replaces "Known" (box 3+), so there's one idea, not two. | 🟢 Successive relearning; 3 spaced sessions is the design those studies used |
+| **E2** | **Three days right, then rarely** | Behind the scenes, count the separate days each item was answered right. At 3, it comes back rarely (30 days, then 60). No new label: "Known" stays as it is. | 🟢 Successive relearning; 3 spaced sessions is the design those studies used |
 | **E3** | **Most at risk first** | Inside a round, overdue and often-missed items come first, so stopping early still did the most useful part. | 🟢 Personalised review (Lindsey 2014) |
 | **E4** | **Mixed only where it helps** | Once you've started two or more Parts, Continue mixes the *sort it* and *work it out* drills across them. It never mixes brand-new terms. | 🟡 Interleaving: helps for confusable problem types, not for new words (Brunmair & Richter 2019; Rohrer 2020) |
 | **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. | 🟢 Retrieval, 🟡 interleaving. (⚪ the 80% bar) |
@@ -228,11 +228,12 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 
 | # | Feature | Notes | Evidence |
 |---|---|---|---|
-| **L1** | **End-of-round line** | One sentence: how many reviewed, how many remembered, and anything that just became *learned*. Then the buttons. | 🟡 Informative feedback (Wisniewski 2020): facts, not praise |
+| **L1** | **End-of-round line** | One sentence: how many reviewed, how many remembered, and then the buttons. | 🟡 Informative feedback (Wisniewski 2020): facts, not praise |
 | **L2** | **Your remembering rate** | Of the reviews that were due, the share you got right: the honest measure of whether the method is working. Shown as one number with a plain explanation. A healthy range is about 80–95%. (90% is the usual default target in spaced-repetition apps; that's a convention, not a research result, and the page says so.) | 🟡 Shows real recall, not the feeling of familiarity (illusions of competence, Karpicke 2009); a target below 100% (Pyc & Rawson 2009). (⚪ 90% is a convention) |
 | **L3** | **It adjusts itself** | If your remembering rate falls below the range, Continue adds fewer new items until it recovers. If it's very high for weeks, it adds more. The page tells you when this happens and why. | 🟢 Personalised, adaptive review (Lindsey 2014). (⚪ the exact rule) |
-| **L4** | **Still remembered after…** | Progress shows: of the items you learned 1 week, 1 month and 3 months ago, how many you still got right the last time they came back. This is the proof that study now still counts later. | 🟡 Calibration: knowing what you really remember (EEF/ERO metacognition) |
+| **L4** | **Still remembered after…** | Progress shows: of the items you first got right 1 week, 1 month and 3 months ago, how many you still got right the last time they came back. This is the proof that study now still counts later. | 🟡 Calibration: knowing what you really remember (EEF/ERO metacognition) |
 | **L6** | **Weak spots fix themselves** | The current Progress list of weakest topics stays. Its items are already given extra weight in Continue (E3), so you don't have to act on it. | 🟢 Personalised review (Lindsey 2014) |
+| **L7** | **A quiet tally per card** | Each card keeps a silent count of how many times you got it right and wrong. It's never shown while you study. You can open it from Progress whenever you like: every card with its right / wrong count, sortable by most wrong. (The saved data already counts reviews and lapses; this adds the right / wrong split.) | ⚪ Your request. 🟡 Looking at it supports metacognition (knowing what you really know), but it's optional, not part of the loop. |
 
 ### Flashcards: decided changes (2026-12-03)
 
@@ -243,7 +244,7 @@ A phone-width check of the current cards found the front clean (one question, on
 | **K1** | **Two grades: Forgot / Got it** | Replaces Again / Hard / Good / Easy. Keys 1 and 2. "Half remembered" counts as Forgot. Got it moves the card up one box. Saved data with the old grades still loads. The old Easy jump isn't needed, because E1 (skip what you already know) does that automatically. | ⚪ No evidence that four grades help memory, and each one is an extra decision per card. The remembering rate (L2) only needs right or wrong. |
 | **K2** | **No emojis on cards** | Removed from the topic and Memory aid chips, the example label ("At Kōwhai:" / "Example:"), the common-mistake label, the memory-aid label on cards and the end-of-session screen. ✓ and ✗ stay, because they mark right and wrong. | ⚪ The user's preference |
 | **K3** | **The full back stays** | Answer, example and common mistake on every card, every time. | ⚪ The user's call. Fading it on known cards would save some reading per review (expertise reversal), at no cost to learning, but it's a small gain. |
-| **K4** | **Card at the top of the screen on phones** | When a session starts, scroll so the card sits just under the header, so the whole card and the grade buttons fit on one phone screen (the page intro currently pushes it halfway down). | ⚪ Mobile layout. Proposed, not yet agreed. |
+| **K4** | **Card at the top of the screen on phones** | When a session starts, scroll so the card sits just under the header, so the whole card and the grade buttons fit on one phone screen (the page intro currently pushes it halfway down). | ⚪ Mobile layout. Agreed 2026-12-03. |
 
 ### Deck coverage: do the smaller courses have enough cards? (checked 2026-12-03)
 
@@ -289,7 +290,7 @@ The rules:
 |---|---|---|---|
 | **G1** | **How to study** | `/<course>/study/how`, linked from the Study page and the course home. The loop, the four rules, and the research in section 1 (each technique with its badge, a plain explanation and its source). Phone-first and short, with the detail behind "Why does this work?" toggles. | 🟢 Teaching learners how to learn (EEF/ERO metacognition, +7–8 months); most students were never taught (Kornell & Bjork 2007) |
 
-**Tests:** round building (due first, catch-up cap, new items paused in catch-up), resuming a saved round, learned-on-3-days, skip-if-known, the self-adjusting new-item count, retention numbers worked out independently, and old saved progress still loading.
+**Tests:** round building (due first, catch-up cap, new items paused in catch-up), resuming a saved round, the three-days rule, the per-card tally, skip-if-known, the self-adjusting new-item count, retention numbers worked out independently, and old saved progress still loading.
 
 **Not built:** warm-up questions (by choice: a moderate effect); and, for weak or no evidence, "teach it" writing prompts, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
 
@@ -297,7 +298,7 @@ The rules:
 0. **Deck quality (can run alongside the others):** W1 (the test), then C1 and W2 together, course by course: Law, Management, Finance, Economics, Accounting.
 1. **Frictionless core:** F1–F5, L1, G1, and the flashcard changes K1, K2 and K4. After this, studying means one button.
 2. **Efficient:** E1–E7.
-3. **Proof:** L2–L4 and L6. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
+3. **Proof:** L2–L4, L6 and L7. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
 
 Each phase ships to all five courses. Each gets a CHANGELOG entry and an update to `docs/STUDY.md`, and is checked on phone and desktop widths.
 
@@ -308,11 +309,18 @@ The research says a map helps learning only when you **recall** it. So the mind 
 
 ---
 
-## 4. Open questions (to decide before building)
+## 4. Decisions (2026-12-03)
 
-1. **Round length:** about 5 minutes (10 items) by default? *Recommendation: yes, with "Another round" one tap away.*
-2. **Continue in the header:** add a small "▶ Continue" to the course menu on every page, so it's always one tap away? *Recommendation: yes.*
-3. **Replacing Known with learned:** existing progress converts (box 3+ counts as learned). *Recommendation: yes.*
+1. **Round length:** about 5 minutes (10 items), with "Another round" one tap away. **Yes.**
+2. **▶ Continue in every course's menu**, so it's always one tap away. **Yes.**
+3. **Known vs learned:** no new label, and "Known" stays. The three-days rule works silently in the scheduler (E2). Instead there's a quiet right / wrong tally per card, viewable from Progress when you want it (L7).
+4. **Card at the top of the screen on phones** (K4). **Yes.**
+5. **Two grades** (Forgot / Got it), **no emojis on cards**, **the full card back stays**, **no warm-up questions**, **no "add your own card"**.
+6. **The card writing standard** (W1, W2) and the **two-way coverage audit** (C1).
+
+### Future updates (not in this plan)
+- **Memory aids for the other courses**: research the evidence on acronym-style aids first. Dunlosky et al. rated the keyword mnemonic low utility.
+- **"Do it yourself" exercises for the other courses** (for example, funding Kōwhai's second site, building a roster and budget, spotting the issues in a café dispute): research the evidence on whole-task practice first.
 
 ---
 
