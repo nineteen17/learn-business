@@ -10,7 +10,7 @@
 | **Make everything frictionless** | 🔴 Wrong, about *the learning itself* | Making learning feel easy often makes it worse ("desirable difficulties"). Rereading feels smooth and does little. Effortful recall feels harder and works (Dunlosky et al., 2013; Pyc and Rawson, 2009). So: no friction getting in, but the effort inside a question stays. |
 | **Make it efficient** | 🟢 Right, if measured properly | Supported by personalised review (Lindsey et al., 2014) and the limits of overlearning (Rohrer et al., 2005). But "efficient" has to mean *remembered per minute, weeks later*. How efficient it *feels* is a poor guide, because rereading feels efficient. |
 | **Feedback loops that show it's working** | 🟡 Half right | Feedback on each answer is well supported (Wisniewski et al., 2020). Progress screens meant to *reassure* aren't a proven learning technique, and our own sense of how well we know something is unreliable. The honest check is a number: how much is still remembered weeks later. |
-| **Warm-up questions are a waste of time** | 🔴 Not supported, but 🟢 right that they mustn't get in the way | Prequestions have a medium effect (*g* ≈ 0.54), and learners consistently *underestimate* them (Pan and Rivers, 2023). But choosing what to study and starting straight away matters more than a 🟡 technique. So warm-ups appear only on lessons you haven't opened yet, never need a click to skip, and can be turned off. |
+| **Warm-up questions are a waste of time** | 🟡 Evidence says they help a little; **not built, by choice** | Prequestions have a medium effect (*g* ≈ 0.54), and learners tend to underestimate them (Pan and Rivers, 2023). The effect is moderate, and you'd rather go straight to what you chose, so they're left out (decided 2026-12-03). The research stays in section 1 in case that changes. |
 
 What this plan covers:
 
@@ -91,7 +91,7 @@ Badges follow the courses' style:
   - Pan and Carpenter's review (2023) found the benefit across many kinds of material, despite all the wrong answers.
   - A meta-analysis of prequestions (St. Hilaire et al.) found *g* ≈ 0.54.
   - Learners consistently *underestimate* how well it works (Pan and Rivers, 2023), so the guide has to explain it.
-- **What it means for us:** a one-line "Warm up: 3 questions" at the top of each lesson. It's folded away, skippable, never scored, and says plainly that wrong answers are expected. It's kept despite the "waste of time" objection, because the evidence says that feeling is the usual bias.
+- **What it means for us:** **not built, by choice** (2026-12-03). It's a moderate effect, and you'd rather start straight on what you chose.
 
 ### 🟢 Feedback that explains
 - **What it is:** finding out straight away whether you were right, and why.
@@ -215,7 +215,6 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 | **E5** | **Part check** | 10 mixed questions from a Part, no hints. 80% means "ready to move on" (the same bar as *mastered*). Offered by Continue when a Part's lessons are done. | 🟢 Retrieval, 🟡 interleaving. (⚪ the 80% bar) |
 | **E6** | **Hints fade by themselves** | Hints are visible while a drill is new, then sit behind a button once it's mastered. Accounting's harder mode, made automatic. | 🟢 Worked examples, faded as skill grows (expertise reversal, Kalyuga) |
 | **E7** | **Why? questions** | Some drill questions ask for the reason ("Why is this a credit?"), with the reasons as options. No extra pause or typing. | 🟡 Self-explanation (Bisra et al. 2018, *g* ≈ 0.55) |
-| **E8** | **Warm-up questions, never in the way** | Only on a lesson you haven't opened before, never on review or on something you chose to practise. In a lesson, it's one folded line you can scroll past (no click needed to skip). In a Continue round, the 3 warm-ups for the next new lesson are simply the round's first items, with no extra step. A setting turns them off everywhere. Never scored, never saved as missed. | 🟡 Pretesting (Pan and Carpenter 2023; prequestions *g* ≈ 0.54); learners underestimate it (Pan and Rivers 2023). Placement ⚪: starting has to stay one tap. |
 
 ### C. Feedback that proves it's working
 
@@ -235,11 +234,11 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 
 **Tests:** round building (due first, catch-up cap, new items paused in catch-up), resuming a saved round, learned-on-3-days, skip-if-known, the self-adjusting new-item count, retention numbers worked out independently, and old saved progress still loading.
 
-**Not built, on purpose (weak or no evidence):** "teach it" writing prompts, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
+**Not built:** warm-up questions (by choice: a moderate effect); and, for weak or no evidence, "teach it" writing prompts, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
 
 ### Phases
 1. **Frictionless core:** F1–F5, L1, G1. After this, studying means one button.
-2. **Efficient:** E1–E8.
+2. **Efficient:** E1–E7.
 3. **Proof:** L2–L4 and L6. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
 
 Each phase ships to all five courses. Each gets a CHANGELOG entry and an update to `docs/STUDY.md`, and is checked on phone and desktop widths.
