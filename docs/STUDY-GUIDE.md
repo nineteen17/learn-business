@@ -245,6 +245,24 @@ A phone-width check of the current cards found the front clean (one question, on
 | **K3** | **The full back stays** | Answer, example and common mistake on every card, every time. | ⚪ The user's call. Fading it on known cards would save some reading per review (expertise reversal), at no cost to learning, but it's a small gain. |
 | **K4** | **Card at the top of the screen on phones** | When a session starts, scroll so the card sits just under the header, so the whole card and the grade buttons fit on one phone screen (the page intro currently pushes it halfway down). | ⚪ Mobile layout. Proposed, not yet agreed. |
 
+### Deck coverage: do the smaller courses have enough cards? (checked 2026-12-03)
+
+| Course | Lessons | Cards (terms) | Per lesson |
+|---|---|---|---|
+| Accounting | 37 | 210 | 5.7 |
+| Economics | 72 | 189 | 2.6 |
+| Management | 57 | 106 | 1.9 |
+| Finance | 69 | 131 | 1.9 |
+| Law | 74 | 110 | 1.5 |
+
+- **Fewer cards isn't wrong in itself.** The target is "every concept worth remembering has a card", not a number. Every card also costs review time for as long as you study.
+- **Part of the gap is by design.** Later courses link to an earlier course's card instead of repeating it (company, shareholder, depreciation…). And accounting is unusually heavy on vocabulary: account names, tax terms, forms.
+- **But a spot check found real gaps**, mostly in Law. These concepts are taught in the lessons but have no card in any course: receivership / receiver, mediation, arbitration, implied terms, assignment (of a lease), perfected and unperfected security interests, make-good, outgoings. Management is missing at least "direct materials". In the spot check, Finance and Economics were well covered.
+
+| # | Change | Notes | Evidence |
+|---|---|---|---|
+| **C1** | **Coverage audit, one course at a time** | Go through every lesson and list the concepts it teaches. Each one either has a card (in its own course or one it links to), or is left out on purpose (a one-off detail). Add the missing cards, with the usual short meaning, example and common mistake. Law first, then Management, Finance and Economics. A test then checks that every glossary link in a lesson finds a card. | 🟢 Retrieval only works on what gets tested: a concept with no card is never practised. |
+
 ### D. The guide page
 
 | # | Feature | Notes | Evidence |
