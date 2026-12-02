@@ -261,7 +261,27 @@ A phone-width check of the current cards found the front clean (one question, on
 
 | # | Change | Notes | Evidence |
 |---|---|---|---|
-| **C1** | **Coverage audit, one course at a time** | Go through every lesson and list the concepts it teaches. Each one either has a card (in its own course or one it links to), or is left out on purpose (a one-off detail). Add the missing cards, with the usual short meaning, example and common mistake. Law first, then Management, Finance and Economics. A test then checks that every glossary link in a lesson finds a card. | 🟢 Retrieval only works on what gets tested: a concept with no card is never practised. |
+| **C1** | **Coverage audit, one course at a time (both ways)** | Go through every lesson and list the concepts it teaches. Each one either has a card (in its own course or one it links to), or is left out on purpose (a one-off detail). Existing cards that aren't worth practising are removed, or moved to "reference" (left out of study by default). Add the missing cards, with the usual short meaning, example and common mistake. Law first, then Management, Finance and Economics. A test then checks that every glossary link in a lesson finds a card. | 🟢 Retrieval only works on what gets tested: a concept with no card is never practised. |
+
+### Card writing standard: capture the idea, nothing more (decided 2026-12-03)
+
+**A conscious rule for every card, in every course:** a card's job is to make you recall one idea. Words that don't help with that make it slower to read and harder to remember. So cards are written as tight as they can be while still being clear to a beginner.
+
+The rules:
+1. **One idea per card.** If the answer has an "and" joining two ideas, it's two cards, or one goes to the full explanation.
+2. **The answer: one plain sentence**, aiming for about 12 words, 20 at most. Say what it *is*, not everything about it. No hedges ("generally", "in most cases") unless the hedge is the point.
+3. **The example: one concrete sentence**, 25 words at most, using real Kōwhai numbers where they help.
+4. **The common mistake: one sentence**, 20 words at most, and only if it's a mistake people really make.
+5. **Everything else goes behind "Full explanation"**: rules, exceptions, thresholds, history, links. It's there when you want it and never in the way.
+6. **Cut interesting but unneeded detail.** "Seductive details" make learning worse, not better.
+7. **Clear beats short.** Never cut a word a beginner needs, and never use jargon the card doesn't explain.
+
+| # | Change | Notes | Evidence |
+|---|---|---|---|
+| **W1** | **The standard, enforced by a test** | A test fails any card that breaks the word limits (answer 20, example 25, mistake 20). A short allow-list, each entry with a reason, covers the rare card that truly can't be shorter. New cards in every course have to pass. | 🟢 Coherence principle: people learn better when extra material is left out (Mayer). Meta-analyses of "seductive details" find that interesting-but-irrelevant extras lower learning (Sundar and Adesope, 2020: 58 studies; a 2026 meta-analysis: small but reliable harm, mainly through extra mental load). 🟡 "One idea per card" is the minimum information principle from spaced-repetition practice (Wozniak, 1999): widely followed, but practitioner advice rather than a controlled study. |
+| **W2** | **Rewrite pass over every existing card** | Measured on 2026-12-03, in words. Median answers: Accounting 13, Economics 14, Management 15, Finance 16, Law 17. Over the limits: 53 answers (Finance 21, Law 14, Accounting 7, Economics 6, Management 5), 25 examples (20 of them Accounting's) and 3 mistakes. Rewrite those, and tighten the rest where a word can go. Done together with C1 (the coverage audit), course by course. | As W1 |
+
+**Card count vs card length.** They're different problems. Accounting's cards aren't longer than the others' (its answers are the shortest, though its examples run long). It just has more of them. More cards are only a cost if they're not worth knowing. So C1 works both ways: it adds missing concepts, and it removes or moves to "reference" (left out of study by default) any card that isn't worth practising.
 
 ### D. The guide page
 
@@ -274,6 +294,7 @@ A phone-width check of the current cards found the front clean (one question, on
 **Not built:** warm-up questions (by choice: a moderate effect); and, for weak or no evidence, "teach it" writing prompts, highlighting, a "reread" button, streak pressure, and "learning style" quizzes.
 
 ### Phases
+0. **Deck quality (can run alongside the others):** W1 (the test), then C1 and W2 together, course by course: Law, Management, Finance, Economics, Accounting.
 1. **Frictionless core:** F1–F5, L1, G1, and the flashcard changes K1, K2 and K4. After this, studying means one button.
 2. **Efficient:** E1–E7.
 3. **Proof:** L2–L4 and L6. (A chart of learned items and a calendar of study days were cut. They're motivation features with no learning evidence behind them.)
@@ -312,6 +333,9 @@ The research says a map helps learning only when you **recall** it. So the mind 
 - Fiorella and Mayer (2016), *Eight ways to promote generative learning*, Educational Psychology Review 28: [Springer](https://link.springer.com/doi/10.1007/s10648-015-9348-9)
 - Ebersbach, Feierabend and Nazari (2020), *Comparing the effects of generating questions, testing, and restudying on students' long-term recall in university learning*, Applied Cognitive Psychology 34(3): [Kassel repository](https://kobra.bibliothek.uni-kassel.de/handle/123456789/11565), [BPS summary](https://bps.org.uk/research-digest/these-two-revision-strategies-can-prepare-you-exam-much-better-just-restudying-your)
 - Rosenshine, Meister and Chapman (1996), *Teaching students to generate questions*, Review of Educational Research 66(2): [summary](https://formapex.com/barak-rosenshine/1209-teaching-students-to-generate-questions-a-review-of-the-intervention-studies)
+- Mayer, *Coherence principle*, in Multimedia Learning (Cambridge): [chapter](https://www.cambridge.org/core/books/multimedia-learning/coherence-principle/4E80B70CB76E2166B76E5653EBDE7D3E); [Mayer, research-based principles (summary)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf)
+- Sundar and Adesope (2020), seductive details meta-analysis (58 studies): [WSU summary](https://news.wsu.edu/press-release/2020/03/19/seductive-details-inhibit-learning); 2026 meta-analysis (50 experiments): [EurekAlert](https://www.eurekalert.org/news-releases/1127304)
+- Wozniak (1999), *Effective learning: Twenty rules of formulating knowledge*: [SuperMemo](https://www.supermemo.com/en/archives1990-2015/articles/20rules)
 - FSRS vs SM-2 benchmark: [open benchmark](https://expertium.github.io/Benchmark.html), [Anki FAQ](https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm)
 
 - Lindsey, Shroyer, Pashler and Mozer (2014), *Improving students' long-term knowledge retention through personalized review*, Psychological Science 25: [PDF](https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/LindseyShroyerPashlerMozer2014Published.pdf)
