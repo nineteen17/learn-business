@@ -8,6 +8,7 @@ import { CovenantTool, LendersTool } from "./BorrowTools";
 import { CycleTool, RunwayTool } from "./CashTools";
 import { FundingTool, LeaseBuyTool } from "./FundingTools";
 import { ValuationTool } from "./ValueTools";
+import { BondTool, FrontierTool } from "./MarketTools";
 
 /** the interactive tool for a Finance topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -31,5 +32,7 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "leasebuy": return <LeaseBuyTool />;
     case "funding": return <FundingTool />;
     case "valuation": return <ValuationTool />;
+    case "bond": return <BondTool />;
+    case "frontier": return <FrontierTool />;
   }
 }

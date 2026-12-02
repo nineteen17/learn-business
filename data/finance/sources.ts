@@ -92,6 +92,22 @@ export const SOURCES = {
   itaPersonalProperty: { kind: "law", title: "Income Tax Act 2007, ss CB 4 and CB 5 (gains on personal property, such as shares, are income only if it was bought to resell or the seller deals in it)", url: `${LEG}2007/0097/latest/DLM1512409.html` },
   irdBusinessSale: { kind: "original", title: "Inland Revenue, \"Tax on business asset sales\" and \"Tax on business share sales\" (goodwill, restrictive covenants, earn-outs, GST)", url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/buying-or-selling-a-business/tax-on-asset-sales" },
 
+  // Part 8 · bonds and shares
+  pfMarkets: pf("1-5-markets-and-participants", "1.5", "Markets and Participants"),
+  pfInstruments: pf("1-7-financial-instruments", "1.7", "Financial Instruments"),
+  ibSecurities: ib("16-6-securities-markets", "16.6", "Securities Markets"),
+  pfBondTraits: pf("10-1-characteristics-of-bonds", "10.1", "Characteristics of Bonds"),
+  pfBondValue: pf("10-2-bond-valuation", "10.2", "Bond Valuation"),
+  pfYieldCurve: pf("10-3-using-the-yield-curve", "10.3", "Using the Yield Curve"),
+  pfBondRisk: pf("10-4-risks-of-interest-rates-and-default", "10.4", "Risks of Interest Rates and Default"),
+  pfDdm: pf("11-2-dividend-discount-models-ddms", "11.2", "Dividend Discount Models (DDMs)"),
+  // Part 9 · portfolios, prices and market efficiency
+  pfCapm: pf("15-3-the-capital-asset-pricing-model-capm", "15.3", "The Capital Asset Pricing Model (CAPM)"),
+  pfPerformance: pf("15-4-applications-in-performance-measurement", "15.4", "Applications in Performance Measurement"),
+  pfEfficient: pf("11-5-efficient-markets", "11.5", "Efficient Markets"),
+  markowitz1952: { kind: "original", title: "Markowitz (1952), \"Portfolio selection\", Journal of Finance 7(1), 77–91", url: "https://doi.org/10.2307/2975974" },
+  fmaScams: { kind: "original", title: "Financial Markets Authority, \"Scam basics\" (what to check before you invest, and the signs of a scam)", url: "https://www.fma.govt.nz/scams/scam-basics/" },
+
   bmaRealOptions: { kind: "textbook", title: "Brealey, Myers & Allen, Principles of Corporate Finance (McGraw-Hill), the chapter on real options" },
 
   grahamHarvey: {
@@ -152,6 +168,90 @@ export const SOURCES = {
     title: "Koeplin, Sarin & Shapiro (2000), \"The private company discount\", Journal of Applied Corporate Finance 12(4), 94–101",
     url: "https://doi.org/10.1111/j.1745-6622.2000.tb00022.x",
     finding: "Private US companies were bought at an average 20–30% lower multiple of earnings (EBIT and EBITDA) than similar listed companies.",
+  },
+  estrellaMishkin1998: {
+    kind: "study",
+    title: "Estrella & Mishkin (1998), \"Predicting U.S. recessions: financial variables as leading indicators\", Review of Economics and Statistics 80(1), 45–61",
+    url: "https://doi.org/10.1162/003465398557320",
+    finding: "Tested out of sample, the slope of the yield curve was the best single predictor of US recessions more than one quarter ahead, better than share prices and other indicators.",
+  },
+  ritterWelch2002: {
+    kind: "review",
+    title: "Ritter & Welch (2002), \"A review of IPO activity, pricing, and allocations\", Journal of Finance 57(4), 1795–1828",
+    url: "https://doi.org/10.1111/1540-6261.00478",
+    finding: "A review of the evidence: firms going public reward first-day investors with considerable underpricing, and the authors argue that behaviour and conflicts of interest explain more of it than unequal information.",
+  },
+  ritter1991: {
+    kind: "study",
+    title: "Ritter (1991), \"The long-run performance of initial public offerings\", Journal of Finance 46(1), 3–27",
+    url: "https://doi.org/10.1111/j.1540-6261.1991.tb03743.x",
+    finding: "US firms that went public in 1975–84 did substantially worse than matched firms over the three years after their first day of trading, worst of all in busy IPO years.",
+  },
+  famaFrench2004: {
+    kind: "review",
+    title: "Fama & French (2004), \"The capital asset pricing model: theory and evidence\", Journal of Economic Perspectives 18(3), 25–46",
+    url: "https://doi.org/10.1257/0895330042162430",
+    finding: "The CAPM is still widely used to estimate the cost of equity and judge fund managers, but its empirical record is poor, poor enough to invalidate the way it is used in applications.",
+  },
+  famaFrench1992: {
+    kind: "study",
+    title: "Fama & French (1992), \"The cross-section of expected stock returns\", Journal of Finance 47(2), 427–465",
+    url: "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x",
+    finding: "Size and book-to-market explained the differences in US average share returns; once beta was allowed to vary separately from size, beta itself had no relation to average returns.",
+  },
+  jegadeeshTitman1993: {
+    kind: "study",
+    title: "Jegadeesh & Titman (1993), \"Returns to buying winners and selling losers\", Journal of Finance 48(1), 65–91",
+    url: "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
+    finding: "Buying recent winners and selling recent losers earned significant returns over 3 to 12 months, not explained by risk; part of the gain reversed over the next two years.",
+  },
+  lakonishok1994: {
+    kind: "study",
+    title: "Lakonishok, Shleifer & Vishny (1994), \"Contrarian investment, extrapolation, and risk\", Journal of Finance 49(5), 1541–1578",
+    url: "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x",
+    finding: "Value strategies (shares cheap relative to earnings, dividends or book value) earned higher returns because they exploit investors\u2019 mistakes, the authors argue, not because they are riskier.",
+  },
+  mcleanPontiff2016: {
+    kind: "study",
+    title: "McLean & Pontiff (2016), \"Does academic research destroy stock return predictability?\", Journal of Finance 71(1), 5–32",
+    url: "https://doi.org/10.1111/jofi.12365",
+    finding: "Across 97 published return predictors, returns were 26% lower out of sample and 58% lower after publication, suggesting investors learn about mispricing from the research.",
+  },
+  malkiel2003: {
+    kind: "review",
+    title: "Malkiel (2003), \"The efficient market hypothesis and its critics\", Journal of Economic Perspectives 17(1), 59–82",
+    url: "https://doi.org/10.1257/089533003321164958",
+    finding: "A survey of the attacks on market efficiency, concluding that share markets are more efficient and less predictable than many academic papers suggest.",
+  },
+  shiller2003: {
+    kind: "review",
+    title: "Shiller (2003), \"From efficient markets theory to behavioral finance\", Journal of Economic Perspectives 17(1), 83–104",
+    url: "https://doi.org/10.1257/089533003321164967",
+    finding: "Faith in efficient markets was eroded by anomalies and evidence that prices move more than later dividends justify, leading to behavioural finance and the study of obstacles to smart money.",
+  },
+  famaFrench2010: {
+    kind: "study",
+    title: "Fama & French (2010), \"Luck versus skill in the cross-section of mutual fund returns\", Journal of Finance 65(5), 1915–1947",
+    url: "https://doi.org/10.1111/j.1540-6261.2010.01598.x",
+    finding: "Taken together, US active equity funds hold close to the market, so their high costs show up as lower returns for investors; few funds earn enough to cover their costs.",
+  },
+  carhart1997: {
+    kind: "study",
+    title: "Carhart (1997), \"On persistence in mutual fund performance\", Journal of Finance 52(1), 57–82",
+    url: "https://doi.org/10.1111/j.1540-6261.1997.tb03808.x",
+    finding: "Common factors and expenses almost completely explain why some funds keep doing well; the only real persistence is among the worst funds, and the results don\u2019t support skilled managers.",
+  },
+  barberOdean2000: {
+    kind: "study",
+    title: "Barber & Odean (2000), \"Trading is hazardous to your wealth\", Journal of Finance 55(2), 773–806",
+    url: "https://doi.org/10.1111/0022-1082.00226",
+    finding: "Among 66,465 US households, those who traded most earned 11.4% a year against the market\u2019s 17.9%; overconfidence can explain the trading and the poor results.",
+  },
+  odean1998: {
+    kind: "study",
+    title: "Odean (1998), \"Are investors reluctant to realize their losses?\", Journal of Finance 53(5), 1775–1798",
+    url: "https://doi.org/10.1111/0022-1082.00072",
+    finding: "In 10,000 brokerage accounts, investors were much more likely to sell winners than losers (the disposition effect), and later returns didn\u2019t justify it.",
   },
   kerrLernerSchoar: {
     kind: "study",

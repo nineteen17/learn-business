@@ -631,6 +631,180 @@ const saleTypeDrill: Drill = {
   make: (rng) => fromBank(rng, SALE_BANK, ["Share sale", "Asset sale"], (s) => `Share sale or asset sale? **${s}.**`),
 };
 
+/* ───────────── Part 8 ───────────── */
+
+const MARKET_BANK = [
+  ["A company floats on the NZX, selling new shares to the public", "Primary market", "New securities, and the company receives the money."],
+  ["The government sells new 10-year bonds", "Primary market", "A new issue: the government receives the money."],
+  ["You buy shares in a listed company from another investor", "Secondary market", "Investor to investor; the company gets nothing."],
+  ["A KiwiSaver fund sells some of the bonds it holds", "Secondary market", "Existing bonds changing hands."],
+  ["A listed company sells extra new shares to raise money for a factory", "Primary market", "New shares, so the company receives the money."],
+] as const;
+const marketDrill: Drill = {
+  key: "fin-market-type", title: "Primary or secondary market?", icon: "🏛️", part: 8, group: "classify", length: 5, learn: learn("bonds-shares", "how-markets-work"),
+  blurb: "Does the issuer get the money?",
+  make: (rng) => fromBank(rng, MARKET_BANK, ["Primary market", "Secondary market"], (s) => `Primary or secondary market? **${s}.**`),
+};
+
+const bondDrill: Drill = {
+  key: "fin-bond-price", title: "Price a bond", icon: "📜", part: 8, group: "calculate", learn: learn("bonds-shares", "bond-prices"),
+  blurb: "Coupons as an annuity, plus the face value, at today's yield.",
+  make: (rng) => {
+    const coupon = int(rng, 2, 8) / 100, years = int(rng, 2, 10), y = int(rng, 2, 9) / 100;
+    const c = 1000 * coupon;
+    const pvC = r2(annuityPV(c, y, years)), pvF = r2(pv(1000, y, years));
+    const ans = r2(pvC + pvF);
+    return num(`A **$1,000** bond pays a **${p(coupon, 0)}** coupon once a year and has **${years} years** to maturity. The market yield is **${p(y, 0)}**. What's it worth? (To the cent.)`, ans,
+      `Coupons: ${$(c)} a year for ${years} years at ${p(y, 0)} = ${$(pvC)}. Face value: ${$(1000)} ÷ ${(1 + y).toFixed(2)}^${years} = ${$(pvF)}. Price = **${$(ans)}**${coupon > y ? ", above face value because the coupon beats the yield" : coupon < y ? ", below face value because the coupon is less than the yield" : ", exactly face value because the coupon equals the yield"}.`, { tolerance: 0.05 });
+  },
+};
+
+const CURVE_BANK = [
+  ["3-month bills yield 3.0%, 10-year bonds 4.5%", "Normal (upward)", "Longer maturities pay more."],
+  ["3-month bills yield 5.5%, 10-year bonds 4.1%", "Inverted (downward)", "Short rates are above long ones."],
+  ["Yields are about 4.2% at every maturity", "Flat", "Much the same at every maturity."],
+  ["The central bank has raised short rates sharply and markets expect cuts", "Inverted (downward)", "High short rates expected to fall pull long yields below short ones."],
+  ["Lenders want extra for tying money up longer, and rates are expected to stay put", "Normal (upward)", "The extra for longer loans tilts the curve up."],
+] as const;
+const curveDrill: Drill = {
+  key: "fin-curve-shape", title: "Name the curve", icon: "📉", part: 8, group: "classify", length: 5, learn: learn("bonds-shares", "yield-curve"),
+  blurb: "Normal, flat or inverted?",
+  make: (rng) => fromBank(rng, CURVE_BANK, ["Normal (upward)", "Flat", "Inverted (downward)"], (s) => `What shape is the [[yield-curve|yield curve]]? **${s}.**`),
+};
+
+const spreadDrill: Drill = {
+  key: "fin-credit-spread", title: "The credit spread", icon: "🛡️", part: 8, group: "calculate", learn: learn("bonds-shares", "credit-risk"),
+  blurb: "A company's yield over the government's.",
+  make: (rng) => {
+    const gov = int(rng, 30, 55) / 10, spread = int(rng, 5, 40) / 10, yrs = pick(rng, [3, 5, 7, 10]);
+    const corp = r2(gov + spread), ans = r2(corp - gov);
+    return num(`A company's ${yrs}-year bond yields **${corp.toFixed(2)}%**. A ${yrs}-year government bond yields **${gov.toFixed(2)}%**. What's the [[credit-spread|credit spread]]? (%, two decimal places.)`, ans,
+      `${corp.toFixed(2)}% − ${gov.toFixed(2)}% = **${ans.toFixed(2)}%**: the extra investors want for the chance the company doesn't pay${ans >= 3 ? ", a spread typical of a bond below investment grade" : ""}.`, { unit: "%", tolerance: 0.01, hint: "%, two decimal places" });
+  },
+};
+
+const gordonDrill: Drill = {
+  key: "fin-gordon", title: "Gordon growth", icon: "📈", part: 8, group: "calculate", learn: learn("bonds-shares", "valuing-shares"),
+  blurb: "Next year's dividend ÷ (required return − growth).",
+  make: (rng) => {
+    const d0 = int(rng, 10, 80) / 100, g = int(rng, 0, 5) / 100, r = int(rng, 7, 12) / 100;
+    const d1 = r2(d0 * (1 + g)), ans = r2(d1 / (r - g));
+    return num(`A company has just paid a dividend of **${$(d0)}** a share. Dividends are expected to grow **${p(g, 0)}** a year forever, and investors want **${p(r, 0)}**. What's a share worth? (To the cent.)`, ans,
+      `Next year's dividend: ${$(d0)} × ${(1 + g).toFixed(2)} = ${$(d1)}. [[dividend-discount-model|Value]] = ${$(d1)} ÷ (${p(r, 0)} − ${p(g, 0)}) = **${$(ans)}**.`, { tolerance: 0.02 });
+  },
+};
+
+const IPO_BANK = [
+  ["The company receives the money from the shares it sells at the issue price", "True", "That's the primary-market sale."],
+  ["The company receives extra money when the price jumps on the first day", "False", "First-day trading is between investors; the company gets only the issue price."],
+  ["On average, IPO prices rise on the first day of trading", "True", "Underpricing: money left on the table."],
+  ["Buying every IPO and holding for three years has usually beaten similar listed companies", "False", "IPOs have tended to lag similar firms over the following years."],
+  ["An underwriter promises to buy any shares investors don't", "True", "That's what underwriting means."],
+  ["Every IPO rises on its first day", "False", "That's only the average; many fall."],
+] as const;
+const ipoDrill: Drill = {
+  key: "fin-ipo", title: "IPO true or false", icon: "🔔", part: 8, group: "classify", length: 6, learn: learn("bonds-shares", "ipos"),
+  blurb: "Floats, underpricing and what happens after.",
+  make: (rng) => fromBank(rng, IPO_BANK, ["True", "False"], (s) => `True or false? **${s}.**`),
+};
+
+/* ───────────── Part 9 ───────────── */
+
+const portfolioDrill: Drill = {
+  key: "fin-portfolio-return", title: "A two-asset mix", icon: "🧺", part: 9, group: "calculate", learn: learn("portfolios", "portfolio-theory"),
+  blurb: "The return is a weighted average; the risk isn't.",
+  make: (rng) => {
+    const w = int(rng, 2, 8) / 10, ra = int(rng, 8, 12) / 100, rb = int(rng, 3, 6) / 100;
+    if (rng() < 0.5) {
+      const ans = Math.round((w * ra + (1 - w) * rb) * 1000) / 10;
+      return num(`You put **${p(w, 0)}** in shares expected to return **${p(ra, 0)}** and the rest in bonds expected to return **${p(rb, 0)}**. What's the expected return of the mix? (%, one decimal place.)`, ans,
+        `${w.toFixed(1)} × ${p(ra, 0)} + ${(1 - w).toFixed(1)} × ${p(rb, 0)} = **${ans.toFixed(1)}%**. The return is just a weighted average.`, { unit: "%", tolerance: 0.05, hint: "%, one decimal place" });
+    }
+    const sa = pick(rng, [0.16, 0.18, 0.2]), sb = pick(rng, [0.06, 0.08]), rho = pick(rng, [0, 0.2, 0.5]);
+    const v = w * w * sa * sa + (1 - w) ** 2 * sb * sb + 2 * w * (1 - w) * rho * sa * sb;
+    const ans = Math.round(Math.sqrt(v) * 1000) / 10;
+    return num(`A mix is **${p(w, 0)}** shares (standard deviation **${p(sa, 0)}**) and the rest bonds (standard deviation **${p(sb, 0)}**), with a [[correlation|correlation]] of **${rho}**. What's the mix's standard deviation? (%, one decimal place.)`, ans,
+      `Variance = ${w.toFixed(1)}² × ${sa}² + ${(1 - w).toFixed(1)}² × ${sb}² + 2 × ${w.toFixed(1)} × ${(1 - w).toFixed(1)} × ${rho} × ${sa} × ${sb} = ${v.toFixed(5)}. Standard deviation = √${v.toFixed(5)} = **${ans.toFixed(1)}%**, below the weighted average of ${p(w * sa + (1 - w) * sb)} because they don't move in lockstep.`, { unit: "%", tolerance: 0.1, hint: "%, one decimal place" });
+  },
+};
+
+const capmDrill: Drill = {
+  key: "fin-capm", title: "Required return by CAPM", icon: "β", part: 9, group: "calculate", learn: learn("portfolios", "capm"),
+  blurb: "Safe rate + beta × market premium.",
+  make: (rng) => {
+    const rf = int(rng, 20, 55) / 1000, beta = int(rng, 5, 18) / 10, mp = int(rng, 40, 70) / 1000;
+    const ans = Math.round((rf + beta * mp) * 10000) / 100;
+    return num(`The safe rate is **${p(rf)}**, the market risk premium **${p(mp)}**, and a share's [[beta|beta]] is **${beta.toFixed(1)}**. What return does [[capm|CAPM]] say investors should require? (%, two decimal places.)`, ans,
+      `${p(rf)} + ${beta.toFixed(1)} × ${p(mp)} = ${p(rf)} + ${p(beta * mp, 2)} = **${ans.toFixed(2)}%**.${beta > 1 ? " Beta above 1, so more than the market." : beta < 1 ? " Beta below 1, so less than the market." : ""}`, { unit: "%", tolerance: 0.01, hint: "%, two decimal places" });
+  },
+};
+
+const FACTOR_BANK = [
+  ["Small companies earned more on average than large ones", "Size", "The size factor."],
+  ["Shares cheap relative to their book value earned more than expensive ones", "Value", "The value premium."],
+  ["Shares that rose over the past year kept rising for a few months", "Momentum", "Recent winners kept winning, for a while."],
+  ["A share that swings 1.5 times as much as the market", "Market (beta)", "Exposure to the market as a whole."],
+  ["A fund holding mostly low price–earnings shares", "Value", "Low P/E means cheap relative to earnings."],
+  ["A strategy buying last year's best performers", "Momentum", "Buying recent winners."],
+] as const;
+const factorDrill: Drill = {
+  key: "fin-factor", title: "Which factor?", icon: "🧮", part: 9, group: "classify", length: 6, learn: learn("portfolios", "factor-models"),
+  blurb: "Market, size, value or momentum.",
+  make: (rng) => fromBank(rng, FACTOR_BANK, ["Market (beta)", "Size", "Value", "Momentum"], (s) => `Which factor is this? **${s}.**`),
+};
+
+const EMH_BANK = [
+  ["Chart patterns in past prices can't predict future prices", "Weak", "Weak form: past prices are already in the price."],
+  ["Reading a company's annual report gives you no edge", "Semi-strong", "Semi-strong: all public information is in the price."],
+  ["Even directors trading on unannounced news can't profit", "Strong", "Strong form: even private information is in the price. Evidence says it's false."],
+  ["A share's price moves within minutes of a profit announcement", "Semi-strong", "Public news is absorbed fast."],
+  ["Last month's rise tells you nothing about next month", "Weak", "Weak form is about past prices."],
+] as const;
+const emhDrill: Drill = {
+  key: "fin-efficiency", title: "Which form of efficiency?", icon: "⚖️", part: 9, group: "classify", length: 5, learn: learn("portfolios", "efficient-markets"),
+  blurb: "Weak, semi-strong or strong.",
+  make: (rng) => fromBank(rng, EMH_BANK, ["Weak", "Semi-strong", "Strong"], (s) => `Which form of the [[efficient-market-hypothesis|efficient market hypothesis]] says this? **${s}.**`),
+};
+
+const feeDrill: Drill = {
+  key: "fin-fee-drag", title: "What fees cost", icon: "🧭", part: 9, group: "calculate", learn: learn("portfolios", "active-passive"),
+  blurb: "A yearly fee, compounded.",
+  make: (rng) => {
+    const amount = int(rng, 5, 50) * 1000, years = pick(rng, [10, 20, 30, 40]), gross = int(rng, 5, 8) / 100, lo = pick(rng, [0.002, 0.003, 0.005]), hi = pick(rng, [0.01, 0.0125, 0.015]);
+    const a = Math.round(amount * Math.pow(1 + gross - lo, years)), b = Math.round(amount * Math.pow(1 + gross - hi, years));
+    const ans = a - b;
+    return num(`**${$$(amount)}** grows at **${p(gross, 0)}** a year before fees for **${years} years**. How much more does a fund charging **${p(lo, 2)}** a year leave you with than one charging **${p(hi, 2)}**? (To the nearest dollar.)`, ans,
+      `Low fee: ${$$(amount)} × (1 + ${p(gross, 0)} − ${p(lo, 2)})^${years} = ${$$(a)}. High fee: ${$$(amount)} × (1 + ${p(gross, 0)} − ${p(hi, 2)})^${years} = ${$$(b)}. Difference: **${$$(ans)}**.`, { tolerance: 2, hint: "Nearest dollar" });
+  },
+};
+
+const BIAS_BANK = [
+  ["Selling a share that's risen to lock in the gain, and keeping one that's fallen to avoid the loss", "Disposition effect", "Selling winners too soon, holding losers too long."],
+  ["Trading every week because you feel you understand the market", "Overconfidence", "Thinking you know more than you do, so trading too much."],
+  ["Buying a share because everyone at work is buying it", "Herding", "Following the crowd."],
+  ["Refusing to sell until a share gets back to the $10 you paid", "Anchoring", "Judging against the price you paid."],
+  ["Being sure you'll pick next year's best fund", "Overconfidence", "Overrating your own judgement."],
+] as const;
+const biasDrill: Drill = {
+  key: "fin-bias", title: "Name the bias", icon: "🧠", part: 9, group: "classify", length: 5, learn: learn("portfolios", "behavioural-finance"),
+  blurb: "Investors' best-documented mistakes.",
+  make: (rng) => fromBank(rng, BIAS_BANK, ["Disposition effect", "Overconfidence", "Herding", "Anchoring"], (s) => `Which bias is this? **${s}.**`),
+};
+
+const PITCH_BANK = [
+  ["\"Returns of 2% a week, guaranteed, with no risk\"", "Red flag", "No return is guaranteed without risk; the FMA says a no-risk claim is likely a scam."],
+  ["\"Pay in Bitcoin to our overseas account\"", "Red flag", "Unusual payment methods are a scam sign."],
+  ["\"The offer closes Friday, so decide now\"", "Red flag", "Pressure to decide fast is a warning sign."],
+  ["\"Here's the Product Disclosure Statement, and our licence on the FMA's register\"", "Good sign", "Legitimate offers come with written disclosure from a licensed provider. Still not a guarantee of a good investment."],
+  ["\"Your account already shows a profit, before you've paid anything\"", "Red flag", "The FMA lists profits shown before payment as a scam sign."],
+  ["\"Fees are 0.3% a year, and the fund holds an index of NZ shares\"", "Good sign", "Clear, low fees and a plain strategy you can explain."],
+] as const;
+const pitchDrill: Drill = {
+  key: "fin-pitch", title: "Red flag or good sign?", icon: "🚩", part: 9, group: "classify", length: 6, learn: learn("portfolios", "judging-a-pitch"),
+  blurb: "Checking an investment offer.",
+  make: (rng) => fromBank(rng, PITCH_BANK, ["Red flag", "Good sign"], (s) => `An investment offer says: ${s}. Red flag or good sign?`),
+};
+
 export const FIN_DRILLS: Drill[] = [
   fvDrill, pvDrill, annuityDrill, loanPayDrill, loanSplitDrill, effectiveDrill, realDrill,
   paybackDrill, npvDrill, irrRule, chooseDrill, relevantDrill, optionDrill, methodDrill,
@@ -639,6 +813,8 @@ export const FIN_DRILLS: Drill[] = [
   profitCashDrill, cycleDrill, discountDrill, gapDrill, gstDrill, surplusDrill,
   leaseBuyDrill, leaseCommitDrill, impliedDrill, debtEquityDrill, sourceDrill, fundTestDrill,
   multipleDrill, normaliseDrill, impliedDrill2, goodwillDrill, dealDrill, recoveryDrill, saleTypeDrill,
+  marketDrill, bondDrill, curveDrill, spreadDrill, gordonDrill, ipoDrill,
+  portfolioDrill, capmDrill, factorDrill, emhDrill, feeDrill, biasDrill, pitchDrill,
 ];
 
 export const FIN_DRILL_MAP: Record<string, Drill> = Object.fromEntries(FIN_DRILLS.map((d) => [d.key, d]));

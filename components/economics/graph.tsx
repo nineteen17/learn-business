@@ -79,6 +79,14 @@ export function Curve({ f, from, to, color, label, labelAt, dashed, width = 2.5 
   );
 }
 
+/** a line through points given in data units (for curves that aren't y = f(x), such as a frontier traced by a weight) */
+export function Path({ points, color, dashed, width = 2.5 }: { points: [number, number][]; color: string; dashed?: boolean; width?: number }) {
+  const { sx, sy } = useG();
+  if (points.length < 2) return null;
+  const d = points.map(([px, py], i) => `${i ? "L" : "M"}${sx(px).toFixed(1)},${sy(py).toFixed(1)}`).join("");
+  return <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dashed ? "7 6" : undefined} />;
+}
+
 /** a text tag at a point, with a white halo so it reads over lines */
 export function Tag({ x, y, children, color = INK.text, dx = 6, dy = -8, anchor = "start" }: { x: number; y: number; children: ReactNode; color?: string; dx?: number; dy?: number; anchor?: "start" | "middle" | "end" }) {
   const { sx, sy } = useG();

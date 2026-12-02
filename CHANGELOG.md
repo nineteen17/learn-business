@@ -11,7 +11,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
 
-- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–4 (the framework and Parts 1–7, the whole small-business half) are built (below). Next: phase 5, Parts 8–9 (bonds and shares; portfolios, prices and market efficiency).
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–5 (the framework and Parts 1–9: the whole small-business half and the first two markets Parts) are built (below). Next: phase 6, Parts 10–11 (capital structure and payout; risk management and derivatives).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -20,6 +20,16 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 💰 Business finance, phase 5: Parts 8–9 (bonds and shares; portfolios, prices and market efficiency)
+
+13 more topics, so Finance now has 55 in nine Parts; the 🏢 companies-and-markets half has begun.
+
+- **Part 8, Bonds and shares (6 topics):** how financial markets work (primary and secondary, debt and equity, the NZX and KiwiSaver); bonds, price and yield; the yield curve and what an inverted one has signalled; default risk, credit ratings and spreads (Kōwhai's own spread over the term deposit); valuing shares (the Gordon growth model and P/E); and IPOs (underpricing and long-run underperformance).
+- **Part 9, Portfolios, prices and market efficiency (7 topics):** portfolio theory and the efficient frontier; CAPM and beta, and the evidence that it predicts returns poorly; factor models (size, value, momentum); efficient markets; active or passive investing and what fees cost; behavioural finance (overconfidence, the disposition effect, herding); and how to judge an investment pitch, from the FMA's scam guidance.
+- **Tools:** a bond's price at every market yield, for any coupon and maturity, against a 2-year bond; and every mix of US shares and bonds from their 1928–2025 record, with the efficient frontier. Their correlation over the period was only 0.02, so the least-risk mix (about 14% shares) was less risky than bonds alone.
+- **Study:** 28 more glossary terms (109 in all) in 2 new study topics, and 13 more drills (57 in all).
+- Sources: OpenStax *Principles of Finance* (1.5, 1.7, 10.1–10.4, 11.2, 11.5, 15.2–15.4) and *Introduction to Business* 16.6; Markowitz (1952); the FMA's scam basics and the Financial Markets Conduct Act; and, for the 🟡 and 🔴 claims, Estrella & Mishkin (1998), Ritter (1991), Ritter & Welch (2002), Fama & French (1992, 2004, 2010), Jegadeesh & Titman (1993), Lakonishok, Shleifer & Vishny (1994), McLean & Pontiff (2016), Malkiel (2003), Shiller (2003), Carhart (1997), Barber & Odean (2000) and Odean (1998), each DOI checked on Crossref and its finding taken from the abstract. 436 tests.
 
 ### 💰 Business finance, phase 4: Part 7 (valuing, buying and selling a small business)
 

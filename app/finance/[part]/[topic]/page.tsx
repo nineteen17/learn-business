@@ -45,6 +45,8 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   leasebuy: { what: "The after-tax cash flows of buying the next espresso machine with a loan or leasing it, year by year, each discounted to today at the after-tax borrowing rate.", terms: ["finance-lease", "operating-lease", "after-tax-cost-of-debt"] },
   funding: { what: "Four ways to pay for the second site, each tested three ways: cash left against a buffer, the bank's interest cover and debt-to-equity tests, and the value left for Ben and Aroha.", terms: ["cash-buffer", "covenant", "debt-to-equity", "equity-finance", "dilution"] },
   valuation: { what: "Kōwhai at the end of year 2 valued three ways: its assets sold one by one, a multiple of its normalised profit, and its future after-tax profit discounted to today. Change the assumptions and see which ones move the value most.", terms: ["normalised-profit", "earnings-multiple", "dcf-valuation", "goodwill", "enterprise-value"] },
+  bond: { what: "The price of a $1,000 bond at every market yield, for the maturity you choose, against a 2-year bond with the same coupon. Change the coupon, the maturity and today's yield.", terms: ["bond", "coupon", "yield-to-maturity", "interest-rate-risk"] },
+  frontier: { what: "Every mix of US shares and government bonds, plotted as risk against average return, from their 1928–2025 record. Move the mix, or change how closely they move together, and watch the efficient frontier bend.", terms: ["correlation", "efficient-frontier", "standard-deviation"] },
 };
 
 export default function Page({ params }: PageProps<"/finance/[part]/[topic]">) {

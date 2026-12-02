@@ -12,6 +12,8 @@ const LINKS = [
   { href: "/finance/cash", label: "5 · Cash" },
   { href: "/finance/raising-money", label: "6 · Funding" },
   { href: "/finance/valuing", label: "7 · Valuing" },
+  { href: "/finance/bonds-shares", label: "8 · Bonds & shares" },
+  { href: "/finance/portfolios", label: "9 · Portfolios" },
   { href: "/finance/study", label: "Study" },
   { href: "/finance/glossary", label: "Glossary" },
 ];

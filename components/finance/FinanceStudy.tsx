@@ -17,6 +17,8 @@ export const FIN_TOPICS: Record<FinCategory, { icon: string; title: string; abou
   cash: { icon: "💧", title: "Cash and working capital", about: "The cash conversion cycle, stock, debtor and creditor days, trade credit, cash runway, overtrading, cash buffers." },
   valuing: { icon: "🏷️", title: "Valuing, buying and selling", about: "Normalised profit, earnings multiples, DCF valuation, enterprise value, goodwill, due diligence, earn-outs, vendor finance, restraints of trade, share and asset sales, purchase price allocation." },
   funding: { icon: "🤝", title: "Leasing and raising money", about: "Finance and operating leases, lease terms, equity finance, dilution, implied valuation, angels, venture capital, crowdfunding, wholesale investors." },
+  markets: { icon: "📜", title: "Bonds and shares", about: "Primary and secondary markets, bonds, coupons, yield to maturity, interest rate risk, the yield curve, credit ratings and spreads, the dividend discount model, P/E ratios, IPOs and underpricing." },
+  portfolios: { icon: "📊", title: "Portfolios and market efficiency", about: "The efficient frontier, CAPM and beta, factor models, value and momentum, efficient markets, index funds, alpha, the Sharpe ratio, overconfidence, the disposition effect, herding." },
 };
 
 /** Finance's deck: its own save keys, so its progress is separate from the other courses' */
@@ -28,7 +30,7 @@ export const FIN_DECK = makeDeck({
   glossary: FIN_GLOSSARY,
   topics: FIN_TOPICS,
   topicOrder: Object.keys(FIN_TOPICS),
-  parts: { 1: "1 · Time value", 2: "2 · Investment", 3: "3 · Risk", 4: "4 · Borrowing", 5: "5 · Cash", 6: "6 · Funding", 7: "7 · Valuing" },
+  parts: { 1: "1 · Time value", 2: "2 · Investment", 3: "3 · Risk", 4: "4 · Borrowing", 5: "5 · Cash", 6: "6 · Funding", 7: "7 · Valuing", 8: "8 · Bonds & shares", 9: "9 · Portfolios" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

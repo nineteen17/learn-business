@@ -1,6 +1,6 @@
 # Plan: 💰 Business finance (course 4)
 
-Status: **phases 1–4 of 6 built** 2026-12-02 (Parts 1–7: the 🏪 small-business half is complete). Parts 8–11 are on the way.
+Status: **phases 1–5 of 6 built** 2026-12-02 (Parts 1–9: the 🏪 small-business half and Parts 8–9 of the 🏢 markets half). Parts 10–11 are on the way.
 
 ## Why
 
@@ -300,3 +300,11 @@ Each phase ends with every test passing, a clean build with no broken links, the
 - Sources: OpenStax *Principles of Finance* 11.1 and 11.3, *Principles of Accounting, Volume 1* 11.1 (goodwill) and *Introduction to Business* 5.4 (buying a small business), each read for what it's cited for; the Income Tax Act 2007 ss CB 4–CB 5, CE 9, EE 6 and Schedule 14, EE 48 and GC 20, and the GST Act 1985 s 11(1)(m), read on legislation.govt.nz; Inland Revenue's pages on tax on business asset and share sales (site goodwill, restrictive covenants, earn-outs); for the 🟡 claim, Koeplin, Sarin & Shapiro (2000), DOI checked on Crossref and its finding taken from the abstract.
 - Tools: `components/finance/ValueTools.tsx` (the three methods with sliders for market pay, the multiple, the required return, growth and the lease renewal).
 - Changes from the plan: none in scope. IRD's guidance that goodwill tied to a restaurant's lease is usually taxable is taught alongside the general rule that goodwill is a capital receipt.
+
+### Built in phase 5 (2026-12-02)
+
+- Topics: `topics8.ts` (Part 8, slug `bonds-shares`, 6 topics) and `topics9.ts` (Part 9, slug `portfolios`, 7 topics); 28 more glossary terms (109 in all) in 2 new study topics, and 13 more drills (57 in all).
+- Figures: `data/finance/markets.ts`. Bond prices and yields, Gordon growth and CAPM are the textbook formulas (tested). The two-asset portfolio uses the same Damodaran US series as Part 3: shares averaged 11.9% (standard deviation 19.4%), bonds 4.8% (7.9%), correlation 0.02, so the least-risk mix is about 14% shares. CAPM's inputs are Kōwhai's term deposit rate (4.5%) and Part 3's long-run premium (6.65%). Assumed and labelled: the example bond, the three stylised yield curves, the listed café chain, the IPO and the fee example.
+- Sources: OpenStax *Principles of Finance* 1.5, 1.7, 10.1–10.4, 11.2, 11.5 and 15.2–15.4 and *Introduction to Business* 16.6, each read for what it's cited for (15.2 doesn't use the phrase "efficient frontier", so Markowitz (1952) is cited with it); the FMA's "Scam basics" page and the Financial Markets Conduct Act; for the 🟡 and 🔴 claims, 14 studies and reviews, each DOI checked on Crossref and its finding taken from the abstract.
+- Tools: `components/finance/MarketTools.tsx` (bond price against yield and maturity; the two-asset frontier with the mix and the correlation on sliders). The economics graph engine gained a `Path` component for curves that aren't y = f(x).
+- Changes from the plan: the yield curve is taught with stylised curves rather than a live NZ curve (the Reserve Bank's data would go out of date and couldn't be kept checked), and the bond tool covers prices only. No KiwiSaver membership figure is quoted: IRD publishes it only in downloadable datasets.
