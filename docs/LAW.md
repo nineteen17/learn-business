@@ -1,6 +1,6 @@
 # Plan: ⚖️ Business law (course 5)
 
-Status: **phase 2 of 6 built** 2026-12-02 (the framework and Parts 1–4). Parts 5–13 are on the way.
+Status: **phase 3 of 6 built** 2026-12-02 (the framework and Parts 1–6). Parts 7–13 are on the way.
 
 ## Why
 
@@ -246,11 +246,20 @@ Its own deck (`law-study-v1`), like the other courses: every glossary term, plus
 - The deck: 41 terms, 18 drills.
 - Changes from the plan: where no Act states a contract rule (offer, acceptance, consideration), the 🟡 claim cites MBIE's Consumer Protection guidance and a NZ decision rather than a textbook.
 
+## Built in phase 3 (2026-12-02)
+
+- **Part 5 · Contracts: terms, problems and remedies** (6 topics, `data/law/topics5.ts`): terms and interpretation (Firm PI 1 v Zurich [2014] NZSC 147, read in the judgment; CCLA ss 34 and 50); misrepresentation and mistake (CCLA ss 24–28, 35, 37); cancellation (ss 36–43), with a **"Can we cancel?" tool**; damages and other remedies (Hadley v Baxendale, BAILII); unfair contract terms (Fair Trading Act ss 26A–26D, 46I, 46L, including the $250,000 small trade contract threshold read from s 26D); third parties (CCLA ss 12–14).
+- **Part 6 · Consumer law** (6 topics, `data/law/topics6.ts`): misleading conduct (FTA ss 9, 10, 13); unsubstantiated claims, pricing and unconscionable conduct (ss 12A, 13(g), 7); consumer guarantees (CGA ss 6–9, 18, 21, 28, 32), with a **"What can the customer claim?" tool**; contracting out between businesses (CGA s 43, FTA s 5D); food law (Food Act 2014 s 28, s 36, Schedule 1); enforcement (FTA ss 40, 41, 43, 46A).
+- **The first 🔴 claim**: the Fair Trading Amendment Bill (Government Bill 299-2, reported back from the Finance and Expenditure Committee) would raise the maximum company fine from $600,000 to the greatest of $5 million, 3 times the gain, or the transaction's value. Read from the bill on legislation.govt.nz; the page states the current maximums apply until it's in force.
+- ACTS adds the Fair Trading Act 1986, the Consumer Guarantees Act 1993 and the Food Act 2014. The rules for both tools are in `data/law/remedies.ts`, and tested.
+- Sites that refuse automated requests, respected and not used as checked sources: the Commerce Commission (403), MBIE's main site and MPI (bot-check pages). Consumer law guidance comes from MBIE's consumerprotection.govt.nz, which can be checked.
+- The deck: 53 terms, 22 drills.
+
 ## Build phases
 
 1. **Framework, plus Parts 1–2** ✅ Built: the course pages, the certainty badges and their test, the link rule and its test, the `law-links` checker, the study deck; the legal system and business structures.
 2. **Parts 3–4**: directors' duties; making contracts. ✅ Built.
-3. **Parts 5–6**: contract problems and remedies; consumer law.
+3. **Parts 5–6**: contract problems and remedies; consumer law. ✅ Built.
 4. **Parts 7–8**: employment; health, safety and ACC.
 5. **Parts 9–10**: torts; leases, property and security.
 6. **Parts 11–13**: intellectual property, competition and privacy; insolvency and disputes; companies and markets law.

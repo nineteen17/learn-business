@@ -11,6 +11,8 @@ export const LAW_TOPICS: Record<LawCategory, { icon: string; title: string; abou
   structures: { icon: "🏢", title: "Business structures and companies", about: "Joint liability, separate legal personality, the corporate veil, constitutions, ordinary and special resolutions, major transactions, minority buy-outs, prejudiced shareholders, shareholder agreements, pre-emption and the share register." },
   directors: { icon: "🧑‍⚖️", title: "Directors' duties", about: "Shadow directors, interested transactions and the interests register, reckless trading, distributions, the solvency certificate and health and safety officers." },
   contracts: { icon: "✍️", title: "Making contracts", about: "Contracts, offers and invitations to treat, acceptance and counter-offers, consideration, deeds, capacity and electronic signatures." },
+  remedies: { icon: "🧩", title: "Contract problems and remedies", about: "Terms, misrepresentation, mistake, cancellation, damages, unfair terms and privity." },
+  consumer: { icon: "🛒", title: "Consumer law", about: "Consumer guarantees, contracting out, unsubstantiated claims, unconscionable conduct and food control plans." },
 };
 
 /** Law's deck: its own save keys, so its progress is separate from the other courses' */
@@ -22,7 +24,7 @@ export const LAW_DECK = makeDeck({
   glossary: LAW_GLOSSARY,
   topics: LAW_TOPICS,
   topicOrder: Object.keys(LAW_TOPICS),
-  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts" },
+  parts: { 1: "1 · Legal system", 2: "2 · Structures", 3: "3 · Directors", 4: "4 · Contracts", 5: "5 · Remedies", 6: "6 · Consumer" },
   aids: [],
   aidGroups: {},
   aidPart: () => 1,

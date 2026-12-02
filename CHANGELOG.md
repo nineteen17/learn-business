@@ -13,7 +13,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. All six phases are built (below): 11 Parts, 69 topics. The course is complete.
 
-- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–2 are built (below): the framework and Parts 1–4. Next: phase 3, Parts 5–6 (contract problems and remedies; consumer law).
+- **⚖️ Business law (6 phases).** Plan in `docs/LAW.md` (decided 2026-12-02): full commercial law in 12 Parts for every business, plus an optional 🏢 Part 13 on companies and markets law; a certainty badge on every rule (🟢 the Act says it plainly, 🟡 depends on the facts, 🔴 under review) and "When to get a lawyer" on every topic; Kōwhai's situations plus the leading NZ cases. **Every law links to its official source** (the user's rule): a test enforces it on every build, and `npm run law-links` checks every link. Phases 1–3 are built (below): the framework and Parts 1–6. Next: phase 4, Parts 7–8 (employment; health, safety and ACC).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -22,6 +22,15 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### ⚖️ Business law, phase 3: Parts 5–6 (contract problems and remedies; consumer law)
+
+- **Part 5 · Contracts: terms, problems and remedies** (6 topics): how contracts are read (the Supreme Court's Firm PI 1 v Zurich, checked in the judgment) and entire agreement clauses; misrepresentation and mistake; cancelling a contract, with a **"Can we cancel?" tool** that follows the Contract and Commercial Law Act's test; damages and other remedies (Hadley v Baxendale); unfair contract terms, including small trade contracts up to $250,000 a year; and third parties.
+- **Part 6 · Consumer law** (6 topics): misleading conduct (Kōwhai's menu claims); unsubstantiated claims, pricing, surcharges and unconscionable conduct; the consumer guarantees, with a **"What can the customer claim?" tool**; contracting out between businesses (Kōwhai's laptop versus its espresso machine); food law and Kōwhai's food control plan; and Commerce Commission enforcement.
+- **The course's first 🔴 "under review" rule**: the Fair Trading Amendment Bill, reported back from select committee, would raise the maximum company fine from $600,000 to the greatest of $5 million, 3 times the gain, or the transaction's value. Read from the bill itself; the page says the current maximums apply until it's law.
+- **Sources**: 43 new sections from the Contract and Commercial Law Act, the Fair Trading Act, the Consumer Guarantees Act and the Food Act; `npm run law` checks 244 sections, all unchanged, and `npm run law-links` passes 18 links with 4 BAILII cases to check by hand. The Commerce Commission, MBIE's main site and MPI block automated requests, so they aren't used as checked sources.
+- **Study**: 12 new terms and 4 new drills (53 terms, 22 drills). 456 tests pass.
+- **Fix**: two glossary definitions (contract, cancellation) showed raw `[[links]]` in the tool guides' "Words you'll meet" box. Fixed, and a test now stops links in short definitions.
 
 ### ⚖️ Business law, phase 2: Parts 3–4 (directors' duties; making contracts)
 

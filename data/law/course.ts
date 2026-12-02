@@ -1,6 +1,6 @@
 /**
  * The Business law course: its Parts, topics and certainty badges. Plan: docs/LAW.md.
- * Phases 1–2 build Parts 1–4; Parts 5–13 are listed as on the way.
+ * Phases 1–3 build Parts 1–6; Parts 7–13 are listed as on the way.
  * Parts 1–12 apply to every business; Part 13 (🏢) is the law only large and listed companies need.
  */
 import { LAW_SOURCES, type LawSourceId } from "./sources";
@@ -8,6 +8,8 @@ import { TOPICS_1 } from "./topics1";
 import { TOPICS_2 } from "./topics2";
 import { TOPICS_3 } from "./topics3";
 import { TOPICS_4 } from "./topics4";
+import { TOPICS_5 } from "./topics5";
+import { TOPICS_6 } from "./topics6";
 
 export type Badge = "plain" | "facts" | "review";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -30,7 +32,7 @@ export interface Claim {
   sources: LawSourceId[];
 }
 
-export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract";
+export type Interactive = "forum" | "deadline" | "solvency" | "liability" | "contract" | "cancel" | "cga";
 
 export interface Topic {
   slug: string;
@@ -66,12 +68,12 @@ export const PARTS: Part[] = [
   { n: 2, slug: "structures", group: "all", title: "Business structures and companies", icon: "🏢", blurb: "Sole trader, partnership or company; separate legal personality and its limits; the constitution and shareholders' votes; shareholder agreements; and keeping a company in good standing.", topics: TOPICS_2 },
   { n: 3, slug: "directors", group: "all", title: "Directors' duties", icon: "🧑‍⚖️", blurb: "Who counts as a director; good faith and conflicts; reckless trading and the Debut Homes and Mainzeal cases; care and reliance on advice; dividends and the solvency test; and when directors are personally liable.", topics: TOPICS_3 },
   { n: 4, slug: "contracts", group: "all", title: "Contracts: making them", icon: "✍️", blurb: "What makes a contract; offer and acceptance; consideration, intention and deeds; minors, companies and the contracts that must be in writing; and electronic contracts and signatures.", topics: TOPICS_4 },
+  { n: 5, slug: "contract-problems", group: "all", title: "Contracts: terms, problems and remedies", icon: "🧩", blurb: "How contracts are read; misrepresentation and mistake; when you can cancel; damages and other remedies; unfair contract terms; and third parties.", topics: TOPICS_5 },
+  { n: 6, slug: "consumer", group: "all", title: "Consumer law", icon: "🛒", blurb: "Misleading conduct; unsubstantiated claims, pricing and unconscionable conduct; consumer guarantees; contracting out between businesses; food law; and the Commerce Commission's enforcement.", topics: TOPICS_6 },
 ];
 
 /** the Parts still to come (docs/LAW.md), shown on the course home */
 export const LATER_PARTS: { n: number; title: string; icon: string; group: Group; blurb: string }[] = [
-  { n: 5, group: "all", title: "Contracts: terms, problems and remedies", icon: "🧩", blurb: "Interpretation, misrepresentation, mistake, cancellation, damages, unfair terms and third parties." },
-  { n: 6, group: "all", title: "Consumer law", icon: "🛒", blurb: "Misleading conduct, unfair practices, consumer guarantees, food law and the Commerce Commission." },
   { n: 7, group: "all", title: "Employment law", icon: "🧑‍🍳", blurb: "Employee or contractor, employment agreements, good faith, trial periods, wages, holidays, personal grievances and restraints." },
   { n: 8, group: "all", title: "Health, safety and accidents", icon: "🦺", blurb: "The PCBU's duty, officers' due diligence, notifiable events, ACC and penalties." },
   { n: 9, group: "all", title: "Torts: civil wrongs", icon: "⚠️", blurb: "Negligence, negligent advice, occupiers, nuisance, defamation and online reviews, and vicarious liability." },

@@ -32,6 +32,8 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   solvency: { what: "Kōwhai's figures against both limbs of the solvency test, for any size of dividend, and whether the board can sign the certificate.", terms: ["distribution", "solvency-certificate"] },
   liability: { what: "The main ways a director becomes personally liable, with the section for each.", terms: ["reckless-trading", "officer", "interests-register"] },
   contract: { what: "The elements of a binding contract: untick one to see what goes wrong, and the law that says so.", terms: ["offer", "acceptance", "consideration", "deed"] },
+  cancel: { what: "Whether a breach, a misrepresentation or a refusal to perform lets you cancel the contract, under the Contract and Commercial Law Act's test.", terms: ["cancellation", "misrepresentation", "damages"] },
+  cga: { what: "What a customer can claim under the Consumer Guarantees Act, by who bought it and what went wrong.", terms: ["consumer-guarantee", "contract-out"] },
 };
 
 export default function Page({ params }: PageProps<"/law/[part]/[topic]">) {

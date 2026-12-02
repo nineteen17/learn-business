@@ -37,7 +37,7 @@ export const COURSES: Course[] = [
   {
     id: "law", icon: "⚖️", title: "Business law", href: "/law", built: true,
     question: "What are we required, and allowed, to do?",
-    blurb: "The NZ legal system, business structures, directors' duties and making contracts, with every rule linked to its section or case; and (on the way) contract remedies, consumer law, employment, health and safety, torts, property, intellectual property, privacy and insolvency.",
+    blurb: "The NZ legal system, business structures, directors' duties, contracts and their remedies, and consumer law, with every rule linked to its section or case; and (on the way) employment, health and safety, torts, property, intellectual property, privacy and insolvency.",
   },
 ];
 

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Slider } from "@/components/economics/graph";
-import { Box } from "@/components/finance/kit";
+import { Box, toggle } from "@/components/finance/kit";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
 import { DIVIDEND, LIABILITY, solvencyAfter, type LiabilityKey } from "@/data/law/directors";
+import { FAULTS, PROBLEMS, canCancel, cgaClaim, type CancelFacts, type ClaimFacts } from "@/data/law/remedies";
 import { cx } from "@/lib/ui";
 import { SourceLine } from "./Badges";
 
@@ -121,6 +122,78 @@ export function ContractTool() {
           )}
       </div>
       <p className="text-xs text-stone-500">A teaching checklist, not legal advice: real disputes turn on the exact words and conduct.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 5 · can we cancel? ───────────── */
+
+function Tick({ on, set, children }: { on: boolean; set: (v: boolean) => void; children: ReactNode }) {
+  return (
+    <label className={cx("flex items-start gap-2 rounded-lg p-2 text-sm ring-1", on ? "bg-kowhai-50 ring-kowhai-300" : "bg-white ring-stone-200")}>
+      <input type="checkbox" className="mt-1" checked={on} onChange={(e) => set(e.target.checked)} /> {children}
+    </label>
+  );
+}
+
+function Answer({ label, head, text, sources }: { label: string; head: string; text: string; sources: readonly Parameters<typeof SourceLine>[0]["id"][] }) {
+  return (
+    <div className="rounded-xl bg-white p-4 ring-1 ring-stone-200">
+      <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">{label}</div>
+      <div className="text-xl font-black">{head}</div>
+      <p className="mt-1 text-[15px] text-stone-700">{text}</p>
+      <ul className="mt-2 space-y-1.5 text-sm">{sources.map((id) => <SourceLine key={id} id={id} showSays={false} />)}</ul>
+    </div>
+  );
+}
+
+export function CancelTool() {
+  const [f, setF] = useState<CancelFacts>({ problem: "breach", essential: false, substantial: true, affirmed: false });
+  const r = canCancel(f);
+  const p = PROBLEMS.find((x) => x.k === f.problem)!;
+  return (
+    <Box>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="What went wrong">
+        {PROBLEMS.map((x) => <button key={x.k} type="button" className={toggle(f.problem === x.k)} aria-pressed={f.problem === x.k} onClick={() => setF({ ...f, problem: x.k })}>{x.label}</button>)}
+      </div>
+      <p className="text-sm text-stone-600">For example: {p.example}</p>
+      {f.problem !== "repudiation" && (
+        <div className="grid gap-2">
+          <Tick on={f.essential} set={(v) => setF({ ...f, essential: v })}>We agreed (in words or by the circumstances) that this was essential to us</Tick>
+          <Tick on={f.substantial} set={(v) => setF({ ...f, substantial: v })}>Its effect is substantial: it substantially reduces what we get, increases what we must do, or makes the deal substantially different</Tick>
+        </div>
+      )}
+      <Tick on={f.affirmed} set={(v) => setF({ ...f, affirmed: v })}>We carried on with the contract after finding out</Tick>
+      <Answer label="Can we cancel?" head={r.cancel ? "Yes" : "No: the contract continues"} text={r.why} sources={r.sources} />
+      <p className="text-xs text-stone-500">The Contract and Commercial Law Act 2017&apos;s test, simplified; the contract may set its own rules (s 34). Cancelling when you&apos;re not entitled to is itself a repudiation: get advice first.</p>
+    </Box>
+  );
+}
+
+/* ───────────── Part 6 · what can the customer claim? ───────────── */
+
+export function CgaTool() {
+  const [f, setF] = useState<ClaimFacts>({ consumer: true, contractedOut: false, fault: "minor" });
+  const r = cgaClaim(f);
+  return (
+    <Box>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Who bought it">
+        <button type="button" className={toggle(f.consumer && !f.contractedOut)} aria-pressed={f.consumer && !f.contractedOut} onClick={() => setF({ ...f, consumer: true, contractedOut: false })}>A customer, for personal use</button>
+        <button type="button" className={toggle(f.consumer && f.contractedOut)} aria-pressed={f.consumer && f.contractedOut} onClick={() => setF({ ...f, consumer: true, contractedOut: true })}>A business that agreed in writing to exclude the Act</button>
+        <button type="button" className={toggle(!f.consumer)} aria-pressed={!f.consumer} onClick={() => setF({ ...f, consumer: false, contractedOut: false })}>Goods not for personal use, or for resale</button>
+      </div>
+      <fieldset>
+        <legend className="text-sm font-semibold">What went wrong?</legend>
+        <div className="mt-2 grid gap-2">
+          {FAULTS.map((x) => (
+            <label key={x.k} className={cx("flex items-start gap-2 rounded-lg p-2 text-sm ring-1", f.fault === x.k ? "bg-kowhai-50 ring-kowhai-300" : "bg-white ring-stone-200")}>
+              <input type="radio" name="cga-fault" className="mt-1" checked={f.fault === x.k} onChange={() => setF({ ...f, fault: x.k })} /> {x.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Answer label="What can they claim?" head={f.consumer && !f.contractedOut && (f.fault === "minor" || f.fault === "substantial") ? "A remedy under the Act" : "Not under the Act"} text={r.remedy} sources={r.sources} />
+      <p className="text-xs text-stone-500">A guide to the Consumer Guarantees Act&apos;s main remedies for goods, not legal advice. Services have similar remedies (s 32).</p>
     </Box>
   );
 }

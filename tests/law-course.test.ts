@@ -7,6 +7,7 @@ import { LAW_DRILLS, LAW_DRILL_MAP } from "@/data/law/drills";
 import { LIMITS, deadline, forum } from "@/data/law/system";
 import { DIVIDEND, LIABILITY, solvencyAfter } from "@/data/law/directors";
 import { ELEMENTS, contractCheck, type Answers } from "@/data/law/contracts";
+import { FAULTS, PROBLEMS, canCancel, cgaClaim } from "@/data/law/remedies";
 import { ACTS } from "@/lib/nz/law";
 import { GLOSSARY_MAP } from "@/data/glossary";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
@@ -108,6 +109,24 @@ describe("law: the rules as functions", () => {
     expect([huge.balanceSheet, huge.liquidity]).toEqual([false, false]);
     expect(solvencyAfter(DIVIDEND.bank - DIVIDEND.current + 1).liquidity).toBe(false);
   });
+  it("can we cancel? follows ss 36–38", () => {
+    const base = { essential: false, substantial: false, affirmed: false };
+    expect(canCancel({ ...base, problem: "repudiation" }).cancel).toBe(true);
+    expect(canCancel({ ...base, problem: "breach" }).cancel).toBe(false);
+    expect(canCancel({ ...base, problem: "breach", substantial: true }).cancel).toBe(true);
+    expect(canCancel({ ...base, problem: "coming", essential: true }).cancel).toBe(true);
+    expect(canCancel({ ...base, problem: "misrepresentation", essential: true, affirmed: true }).cancel).toBe(false);
+    expect(canCancel({ ...base, problem: "misrepresentation" }).sources).toContain("cclaMisrepDamages");
+  });
+  it("what can the customer claim? every path cites a real source", () => {
+    expect(cgaClaim({ consumer: true, contractedOut: false, fault: "minor" }).sources).toContain("cgaGoodsRemedies");
+    expect(cgaClaim({ consumer: true, contractedOut: false, fault: "substantial" }).sources).toContain("cgaSubstantial");
+    expect(cgaClaim({ consumer: true, contractedOut: true, fault: "substantial" }).sources).toEqual(["cgaContractOut"]);
+    for (const consumer of [true, false]) for (const contractedOut of [true, false]) for (const f of FAULTS)
+      for (const id of cgaClaim({ consumer, contractedOut, fault: f.k }).sources) expect(LAW_SOURCES[id]).toBeDefined();
+    for (const p of PROBLEMS) for (const essential of [true, false]) for (const substantial of [true, false]) for (const affirmed of [true, false])
+      for (const id of canCancel({ problem: p.k, essential, substantial, affirmed }).sources) expect(LAW_SOURCES[id]).toBeDefined();
+  });
   it("the contract and liability tools: every element and route cites a real source", () => {
     const all = Object.fromEntries(ELEMENTS.map((e) => [e.k, true])) as Answers;
     expect(contractCheck(all).binding).toBe(true);
@@ -119,7 +138,7 @@ describe("law: the rules as functions", () => {
 
 describe("law: content", () => {
   it("has Parts 1–2 built, and 3–13 on the way", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5]);
+    expect(PARTS.map((p) => p.topics.length)).toEqual([5, 5, 6, 5, 6, 6]);
     expect([...PARTS, ...LATER_PARTS].map((p) => p.n).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     expect(LATER_PARTS.find((p) => p.n === 13)!.group).toBe("markets");
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
@@ -152,6 +171,7 @@ describe("law: glossary", () => {
   });
   it("is ready for study: every term links to its page in its Part, with examples and mistakes where needed", () => {
     for (const e of LAW_GLOSSARY) {
+      expect(e.short, `${e.key}: the short definition is shown as plain text, so no [[links]]`).not.toContain("[[");
       expect(TOPIC_HREFS.has(e.href!), `${e.key} → ${e.href}`).toBe(true);
       expect(ALL_TOPICS.find(({ part, topic }) => topicHref(part, topic) === e.href)!.part.n, e.key).toBe(e.part);
       if (e.level !== "reference") expect(e.example, `${e.key} has no example`).toBeTruthy();

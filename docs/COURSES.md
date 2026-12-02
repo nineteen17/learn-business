@@ -84,4 +84,4 @@ A restructure, with **no new content**. Accounting should look the same to the l
 | 🔬 Economics for business | **All 8 Parts built** 2026-12-01 (phases 1–5): [ECONOMICS.md](ECONOMICS.md) |
 | 🧭 Management | **All 8 Parts built** 2026-12-02 (phases 1–5): [MANAGEMENT.md](MANAGEMENT.md) |
 | 💰 Business finance | **built** 2026-12-02 (all 11 Parts, 69 topics): [FINANCE.md](FINANCE.md) |
-| ⚖️ Business law | **phase 2 of 6 built** 2026-12-02 (Parts 1–4 of 13): [LAW.md](LAW.md) |
+| ⚖️ Business law | **phase 3 of 6 built** 2026-12-02 (Parts 1–6 of 13): [LAW.md](LAW.md) |

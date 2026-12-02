@@ -9,6 +9,8 @@ const LINKS = [
   { href: "/law/structures", label: "2 · Structures" },
   { href: "/law/directors", label: "3 · Directors" },
   { href: "/law/contracts", label: "4 · Contracts" },
+  { href: "/law/contract-problems", label: "5 · Remedies" },
+  { href: "/law/consumer", label: "6 · Consumer" },
   { href: "/law/study", label: "Study" },
   { href: "/law/glossary", label: "Glossary" },
 ];

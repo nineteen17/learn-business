@@ -7,7 +7,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type LawCategory = "system" | "structures" | "directors" | "contracts";
+export type LawCategory = "system" | "structures" | "directors" | "contracts" | "remedies" | "consumer";
 
 export interface LawTerm extends TermEntry {
   category: LawCategory;
@@ -17,6 +17,8 @@ const L = (p: string) => `/law/legal-system/${p}`;
 const S = (p: string) => `/law/structures/${p}`;
 const D = (p: string) => `/law/directors/${p}`;
 const C = (p: string) => `/law/contracts/${p}`;
+const R = (p: string) => `/law/contract-problems/${p}`;
+const K = (p: string) => `/law/consumer/${p}`;
 
 export const LAW_GLOSSARY: LawTerm[] = [
   /* ───── Part 1 ───── */
@@ -170,7 +172,7 @@ export const LAW_GLOSSARY: LawTerm[] = [
 
   /* ───── Part 4 ───── */
   { key: "contract", term: "Contract", category: "contracts", level: "essential", part: 4, href: C("what-is-a-contract"),
-    short: "An agreement the law will enforce: an [[offer]], its [[acceptance]], [[consideration]], an intention to be bound, and certain terms.",
+    short: "An agreement the law will enforce: an offer, its acceptance, consideration, an intention to be bound, and certain terms.",
     body: "Most contracts can be verbal, written or electronic; a few (guarantees, land) must be in writing and signed.",
     example: "A customer ordering and paying for a flat white makes a contract of sale with Kōwhai.",
     mistake: "Thinking there's no contract because nothing was signed." },
@@ -209,6 +211,62 @@ export const LAW_GLOSSARY: LawTerm[] = [
     short: "A signature in electronic form, such as a typed name or an e-signing platform's mark.",
     body: "It meets a legal requirement for a signature if it adequately identifies the signer and their approval, and is as reliable as appropriate (Contract and Commercial Law Act 2017, s 226). It doesn't cover a witness's signature.",
     example: "Kōwhai renews its supplier agreement through an e-signing service." },
+
+  /* ───── Part 5 ───── */
+  { key: "contract-term", term: "Term (of a contract)", category: "remedies", level: "working", part: 5, href: R("terms-interpretation"),
+    short: "A promise that forms part of a contract: express (stated) or implied (added by law or circumstances).",
+    body: "Courts read terms objectively, as a reasonable person with the parties' background knowledge would (Firm PI 1 v Zurich).",
+    example: "\"Delivery weekly\" in Kōwhai's supply agreement with its roaster." },
+  { key: "misrepresentation", term: "Misrepresentation", category: "remedies", level: "essential", part: 5, href: R("misrepresentation-mistake"),
+    short: "A false statement of fact by one party that induces the other to enter a contract.",
+    body: "Innocent or fraudulent, it gives a right to damages as if it were a breached term (Contract and Commercial Law Act 2017, s 35), and to [[cancellation]] if essential or substantial (s 37).",
+    example: "A supplier says an espresso machine makes 300 coffees an hour; it makes 150.",
+    mistake: "Thinking it must be deliberate: an innocent misrepresentation counts too." },
+  { key: "mistake", term: "Mistake (in contract)", category: "remedies", level: "working", part: 5, href: R("misrepresentation-mistake"),
+    short: "A wrong belief, known to the other side or shared, that led to a substantially unequal exchange; a court can grant relief.",
+    body: "Contract and Commercial Law Act 2017, ss 24–28. A mistake about what the contract means doesn't count (s 25).",
+    example: "Both sides believe a second-hand oven is a commercial model when it's a domestic one, and the price reflects the wrong belief." },
+  { key: "repudiation", term: "Repudiation", category: "remedies", level: "working", part: 5, href: R("cancellation"),
+    short: "Making clear, by words or conduct, that you won't perform a contract, or won't finish performing it.",
+    body: "The other side may cancel (Contract and Commercial Law Act 2017, s 36). Wrongly cancelling a contract is itself a repudiation.",
+    example: "A roaster emails: \"We're not supplying you any more\", halfway through a year's contract." },
+  { key: "cancellation", term: "Cancellation", category: "remedies", level: "essential", part: 5, href: R("cancellation"),
+    short: "Ending a contract because of the other side's repudiation, misrepresentation or breach, where the Act allows it.",
+    body: "For a breach or misrepresentation, only if it was agreed to be essential or its effect is substantial (s 37). Lost if you affirm the contract (s 38); takes effect when the other side is told (s 41).",
+    example: "Kōwhai cancels the fit-out contract when the builder admits it'll be six weeks late, and emails a notice saying so.",
+    mistake: "Cancelling for a minor breach, which makes you the party in breach." },
+  { key: "damages", term: "Damages", category: "remedies", level: "essential", part: 5, href: R("remedies"),
+    short: "Money ordered to compensate for a breach: putting you where you'd be if the contract had been performed.",
+    body: "Limited to loss arising naturally or reasonably contemplated (Hadley v Baxendale), and to loss you couldn't reasonably have avoided (mitigation).",
+    example: "The $180 extra Kōwhai paid for cream from a supermarket when its supplier failed to deliver.",
+    mistake: "Claiming knock-on losses the other side couldn't have foreseen, or not reducing your loss." },
+  { key: "unfair-term", term: "Unfair contract term", category: "remedies", level: "working", part: 5, href: R("unfair-terms"),
+    short: "A term in a standard form consumer or small trade contract that a court, on the Commerce Commission's application, declares unfair.",
+    body: "Unfair means a significant imbalance, not reasonably necessary to protect a legitimate interest, and causing detriment (Fair Trading Act 1986, s 46L). Small trade contracts are those in relationships up to $250,000 a year.",
+    example: "A term letting a supplier raise prices at will while the customer is locked in for 3 years." },
+  { key: "privity", term: "Privity of contract", category: "remedies", level: "working", part: 5, href: R("third-parties"),
+    short: "The rule that only the parties to a contract can enforce it or be bound by it.",
+    body: "Exception: a third party named or described can enforce a promise made for their benefit, unless the contract shows otherwise (Contract and Commercial Law Act 2017, ss 12–13).",
+    example: "Seaview Primary enforces Kōwhai's promise, made to Tūī Consulting, to supply the school's Friday lunches." },
+
+  /* ───── Part 6 ───── */
+  { key: "unsubstantiated-claim", term: "Unsubstantiated claim", category: "consumer", level: "working", part: 6, href: K("unfair-practices"),
+    short: "A claim made in trade without reasonable grounds at the time it's made.",
+    body: "Banned by the Fair Trading Act 1986, s 12A, even if the claim turns out to be true.",
+    example: "Putting up \"Wellington's only certified-organic café\" without first checking the certification and the competition." },
+  { key: "consumer-guarantee", term: "Consumer guarantee", category: "consumer", level: "essential", part: 6, href: K("consumer-guarantees"),
+    short: "A guarantee the Consumer Guarantees Act 1993 attaches to goods and services sold to consumers, such as acceptable quality.",
+    body: "Goods: acceptable quality, fit for purpose, matching the description. Services: reasonable care and skill. Remedies depend on whether the fault can be fixed or is substantial.",
+    example: "A $25 reusable cup that cracks after two weeks of normal use isn't durable: Kōwhai replaces or refunds it.",
+    mistake: "Telling a customer to go to the manufacturer: the retailer is responsible." },
+  { key: "contract-out", term: "Contracting out", category: "consumer", level: "working", part: 6, href: K("business-buyers"),
+    short: "Agreeing that a law's protections won't apply to a contract.",
+    body: "Allowed for the Consumer Guarantees Act only between businesses in trade, in writing, and if fair and reasonable (s 43). Never with consumers.",
+    example: "TillTech's terms say \"the CGA does not apply to business purchases\"." },
+  { key: "food-control-plan", term: "Food control plan", category: "consumer", level: "working", part: 6, href: K("food-law"),
+    short: "A food business's registered plan for identifying and controlling food safety hazards, under the Food Act 2014.",
+    body: "Required for higher-risk sectors, including food service (Schedule 1). Most cafés use MPI's template and register with their council.",
+    example: "Kōwhai's plan: daily fridge temperatures, cooking checks, allergen records and cleaning schedules." },
 ];
 
 export const LAW_TERM_MAP = Object.fromEntries(LAW_GLOSSARY.map((e) => [e.key, e])) as Record<string, LawTerm>;

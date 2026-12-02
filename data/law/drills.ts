@@ -302,6 +302,65 @@ const formalityDrill: Drill = {
   make: (rng) => fromBank(rng, FORMALITY_BANK, ["Writing, signed", "A deed", "No formality"], (s) => `What does the law require for this to be enforceable? **${s}**.`),
 };
 
+/* ───────────── Part 5 ───────────── */
+
+const CANCEL_BANK = [
+  ["The roaster emails halfway through a year's contract: \"We're not supplying you any more.\"", "Yes: Kōwhai can cancel", "That's repudiation (Contract and Commercial Law Act 2017, s 36)."],
+  ["One delivery of beans out of fifty arrives a day late; the contract doesn't make timing essential", "No: damages only", "Neither essential nor substantial in its effect (s 37(2)), so the contract continues; Kōwhai can claim any loss."],
+  ["The fit-out builder admits it'll finish six weeks after the agreed opening date", "Yes: Kōwhai can cancel", "A breach that's clearly coming, with a substantial effect on Kōwhai's burden (s 37(1)(c) and (2)(b))."],
+  ["A machine sold as making 300 coffees an hour makes 150, but Kōwhai kept using it for a year after finding out", "No: damages only", "Carrying on knowing of the misrepresentation affirms the contract (s 38); damages remain (s 35)."],
+  ["Kōwhai told the caterer that a gluten-free menu was essential; the caterer says it can't do gluten-free", "Yes: Kōwhai can cancel", "The parties agreed the term was essential (s 37(2)(a))."],
+] as const;
+
+const cancelDrill: Drill = {
+  key: "law-cancel", title: "Can we cancel?", icon: "✂️", part: 5, group: "classify", learn: learn("contract-problems", "cancellation"),
+  blurb: "Cancel, or damages only?",
+  make: (rng) => fromBank(rng, CANCEL_BANK, ["Yes: Kōwhai can cancel", "No: damages only"], (s) => `Can Kōwhai [[cancellation|cancel]] the contract? **${s}**.`),
+};
+
+const REMEDY_BANK = [
+  ["Kōwhai pays $180 more for cream from a supermarket when its supplier fails to deliver", "Damages", "Money to put Kōwhai where it would have been: loss arising naturally from the breach."],
+  ["A seller refuses to complete the sale of the unique heritage building Kōwhai agreed to buy", "Specific performance", "An order to do what was promised, where money isn't enough, classically for land."],
+  ["A departing manager is about to give Kōwhai's recipes to a competitor, in breach of a confidentiality clause", "An injunction", "An order not to do something."],
+  ["A named school wants to enforce Kōwhai's promise, made to a sponsor, to supply its Friday lunches", "Enforcement by a third party", "A non-party can enforce a promise made for its benefit (Contract and Commercial Law Act 2017, s 12)."],
+] as const;
+
+const remedyDrill: Drill = {
+  key: "law-remedy", title: "Which remedy?", icon: "💰", part: 5, group: "classify", learn: learn("contract-problems", "remedies"),
+  blurb: "Damages, specific performance, an injunction, or a third party's claim?",
+  make: (rng) => fromBank(rng, REMEDY_BANK, REMEDY_BANK.map((b) => b[1]), (s) => `What's the fitting remedy? **${s}**.`),
+};
+
+/* ───────────── Part 6 ───────────── */
+
+const MISLEADING_BANK = [
+  ["The menu says \"free-range eggs\", but the supplier switched to cage eggs and no one updated it", "Breach", "Misleading conduct, even though no one meant it (Fair Trading Act 1986, ss 9 and 10)."],
+  ["A sign says \"the happiest coffee in town\"", "No breach", "Obvious puffery no reasonable person takes as a factual claim."],
+  ["A \"was $6.50, now $5\" special on a flat white that was never sold at $6.50", "Breach", "A false or misleading representation about price (s 13(g))."],
+  ["A public holiday surcharge clearly shown on the door and the menu", "No breach", "Customers are told before they order, so the price isn't misleading."],
+  ["\"Certified organic\" put on the menu before checking the roaster's certification, which turns out to be valid", "Breach", "An unsubstantiated claim: no reasonable grounds when it was made, even though it was true (s 12A)."],
+] as const;
+
+const misleadingDrill: Drill = {
+  key: "law-misleading", title: "Misleading or not?", icon: "📣", part: 6, group: "classify", learn: learn("consumer", "misleading-conduct"),
+  blurb: "Does this breach the Fair Trading Act?",
+  make: (rng) => fromBank(rng, MISLEADING_BANK, ["Breach", "No breach"], (s) => `Does this breach the Fair Trading Act? **${s}**.`),
+};
+
+const CGA_BANK = [
+  ["A customer's flat white is lukewarm", "Kōwhai chooses: remake or refund", "A fault that can be fixed: the supplier chooses the remedy (Consumer Guarantees Act 1993, s 18(2))."],
+  ["A reusable cup leaks boiling coffee and burns the customer", "The customer chooses: reject or keep with compensation", "Unsafe goods are a failure of substantial character (s 21(d)), so the customer chooses (s 18(3)), plus foreseeable loss."],
+  ["A customer returns an unused cup because they prefer another colour", "No claim under the Act", "A change of mind isn't a failure of a guarantee."],
+  ["Kōwhai's commercial espresso machine breaks down", "No claim under the Act", "A commercial machine isn't of a kind ordinarily bought for personal use, so Kōwhai isn't a consumer; the contract's warranty applies."],
+] as const;
+
+const cgaDrill: Drill = {
+  key: "law-cga", title: "What can they claim?", icon: "🛡️", part: 6, group: "classify", learn: learn("consumer", "consumer-guarantees"),
+  blurb: "Under the Consumer Guarantees Act.",
+  make: (rng) => fromBank(rng, CGA_BANK, ["Kōwhai chooses: remake or refund", "The customer chooses: reject or keep with compensation", "No claim under the Act"], (s) => `What can be claimed under the [[consumer-guarantee|consumer guarantees]]? **${s}**.`),
+};
+
 export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
-  dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill];
+  dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill,
+  cancelDrill, remedyDrill, misleadingDrill, cgaDrill];
 export const LAW_DRILL_MAP = Object.fromEntries(LAW_DRILLS.map((d) => [d.key, d])) as Record<string, Drill>;
