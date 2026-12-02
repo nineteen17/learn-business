@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt";
+export type FinCategory = "time" | "rates" | "appraisal" | "choosing" | "risk" | "lending" | "debt" | "cash" | "funding";
 
 export interface FinTerm extends TermEntry {
   category: FinCategory;
@@ -16,6 +16,8 @@ const T = (p: string) => `/finance/time-value/${p}`;
 const I = (p: string) => `/finance/investment/${p}`;
 const R = (p: string) => `/finance/risk-return/${p}`;
 const B = (p: string) => `/finance/borrowing/${p}`;
+const C = (p: string) => `/finance/cash/${p}`;
+const F = (p: string) => `/finance/raising-money/${p}`;
 
 export const FIN_GLOSSARY: FinTerm[] = [
   /* ───── Part 1 ───── */
@@ -241,6 +243,83 @@ export const FIN_GLOSSARY: FinTerm[] = [
     body: "Interest is deductible, so for a company paying 28% tax each $1 of interest costs 72c.",
     example: "Kōwhai's 8.5% loan costs 8.5% × 0.72 = 6.12% after tax.",
     mistake: "Counting the tax saving in a year with no taxable profit to save tax on." },
+
+  /* ───── Part 5 ───── */
+  { key: "cash-conversion-cycle", term: "Cash conversion cycle", category: "cash", level: "essential", part: 5, href: C("cash-cycle"),
+    short: "Stock days + debtor days − creditor days: how long a business waits between paying for its inputs and being paid for what it sells.",
+    body: "A positive cycle means the business funds its stock and customers until the cash comes in; a negative one means suppliers are funding it. The longer the cycle and the bigger the sales, the more cash is tied up.",
+    example: "Kōwhai's year 2: about 11 stock days + 1 debtor day − 32 creditor days = about −20 days. A catering business invoicing on 30 days might be +22.",
+    mistake: "Treating long creditor days as good when they come from paying suppliers late." },
+  { key: "stock-days", term: "Stock days", category: "cash", level: "working", part: 5, href: C("cash-cycle"),
+    short: "Stock on hand ÷ cost of sales × 365: how many days' worth of stock the business holds.",
+    body: "Also called inventory days or days inventory outstanding. Use cost of sales, not sales, since stock is held at cost.",
+    example: "Kōwhai: $4,206 ÷ $143,124 × 365 = 10.7 days." },
+  { key: "debtor-days", term: "Debtor days", category: "cash", level: "working", part: 5, href: C("cash-cycle"),
+    short: "Money customers owe ÷ sales × 365: how long, on average, customers take to pay.",
+    body: "Also called days sales outstanding. Compare it with the payment terms: 45 debtor days on 30-day terms means customers pay late.",
+    example: "A caterer owed $19,000 on $200,000 a year of sales: $19,000 ÷ $200,000 × 365 = about 35 days." },
+  { key: "creditor-days", term: "Creditor days", category: "cash", level: "working", part: 5, href: C("cash-cycle"),
+    short: "Money owed to suppliers ÷ purchases × 365: how long, on average, the business takes to pay.",
+    body: "Also called days payable outstanding. Longer means more free credit from suppliers, up to the point where it becomes paying late.",
+    example: "Kōwhai: $14,438 owed ÷ $165,060 of purchases including GST × 365 = about 32 days." },
+  { key: "trade-credit", term: "Trade credit", category: "cash", level: "essential", part: 5, href: C("trade-credit"),
+    short: "Buying from a supplier now and paying later: short-term finance from suppliers.",
+    body: "Free if there's no discount for paying early. If there is one, giving it up has a cost that can be turned into a yearly interest rate, often a high one.",
+    example: "\"2/10, net 30\": skipping a 2% discount to pay 20 days later costs about 37% a year.",
+    mistake: "Paying early when there's no discount, which gives the supplier a free loan." },
+  { key: "cash-runway", term: "Cash runway", category: "cash", level: "working", part: 5, href: C("growth-eats-cash"),
+    short: "How many months the cash on hand will last at the current rate of loss.",
+    body: "Cash (plus any unused overdraft) ÷ monthly cash loss. A new venture needs to reach break-even before its runway ends.",
+    example: "$40,000 of cash and a $5,000 monthly loss: an eight-month runway." },
+  { key: "overtrading", term: "Overtrading", category: "cash", level: "working", part: 5, href: C("growth-eats-cash"),
+    short: "Growing faster than the cash available can support: plenty of sales, not enough cash to fund them.",
+    body: "More sales mean more stock and more money owed by customers before the cash comes in. A profitable business can fail this way.",
+    example: "A caterer who doubles sales on 30-day terms needs about twice the cash tied up in debtors, before any of the new sales are paid." },
+  { key: "cash-buffer", term: "Cash buffer", category: "cash", level: "working", part: 5, href: C("growth-eats-cash"),
+    short: "Cash (or an agreed, unused overdraft) kept back for months that go worse than planned.",
+    body: "Often set as a few weeks' or months' costs. Money already owed (tax, GST, suppliers) isn't part of it.",
+    example: "Kōwhai keeps two months of year 2's cash costs: $66,000." },
+  /* ───── Part 6 ───── */
+  { key: "operating-lease", term: "Operating lease", category: "funding", level: "working", part: 6, href: F("lease-or-buy"),
+    short: "A rental: the business uses an asset for a period, pays for it as an expense, and gives it back.",
+    body: "For tax, an operating lease's payments are deductible as they're paid; the lessor claims the depreciation.",
+    example: "Hiring a coffee grinder for $80 a month, returned whenever the café wants a new one." },
+  { key: "finance-lease", term: "Finance lease", category: "funding", level: "essential", part: 6, href: F("lease-or-buy"),
+    short: "A lease that is really a purchase on credit: the business takes on most of the risks and rewards of owning the asset.",
+    body: "Signs: ownership passes at the end, a bargain option to buy, or a term covering most of the asset's life. NZ tax law treats the lessee as the owner, who claims depreciation and the interest part of the payments.",
+    example: "Leasing an espresso machine for its whole working life, with the option to buy it for $1 at the end.",
+    mistake: "Deducting the whole payment of a finance lease as if it were rent." },
+  { key: "right-of-renewal", term: "Right of renewal", category: "funding", level: "reference", part: 6, href: F("premises-lease"),
+    short: "The tenant's option, in a lease, to extend it for a further term.",
+    body: "It protects a fit-out's value: without one, the landlord can refuse to renew or ask for a much higher rent." },
+  { key: "equity-finance", term: "Equity finance", category: "funding", level: "essential", part: 6, href: F("debt-or-equity"),
+    short: "Raising money by selling shares in the business, rather than borrowing.",
+    body: "Nothing has to be repaid and the investor shares the losses, but they also share the profits and the value, forever, and usually get a say.",
+    example: "An investor puts $70,000 into a new company running Kōwhai's second site for 35% of its shares.",
+    mistake: "Thinking equity is free because there's no interest: the investor gets a share of every future profit." },
+  { key: "dilution", term: "Dilution", category: "funding", level: "working", part: 6, href: F("debt-or-equity"),
+    short: "The fall in the existing owners' percentage when new shares are issued to someone else.",
+    body: "Owners own a smaller share of a (hopefully) bigger business. Whether they're better off depends on the price the new shares are sold at.",
+    example: "If one owner holds all 100 shares and 50 new shares are sold, they go from 100% to 100 ÷ 150 = 67%." },
+  { key: "implied-valuation", term: "Implied valuation", category: "funding", level: "working", part: 6, href: F("debt-or-equity"),
+    short: "What an offer for part of a business says the whole is worth: the amount ÷ the share bought.",
+    body: "Worked out after the new money goes in (the \"post-money\" value). Subtract the new money for the value before it (\"pre-money\").",
+    example: "$70,000 for 35%: $70,000 ÷ 0.35 = $200,000 after the investment; $130,000 before it." },
+  { key: "angel-investor", term: "Angel investor", category: "funding", level: "working", part: 6, href: F("angels-crowdfunding"),
+    short: "A wealthy individual who invests their own money in small, young businesses, often with advice and contacts.",
+    body: "Angels often invest in groups and look for a way to sell their share within some years.",
+    example: "A retired restaurant owner puts $50,000 into a café group for 20% and joins the board." },
+  { key: "venture-capital", term: "Venture capital", category: "funding", level: "working", part: 6, href: F("angels-crowdfunding"),
+    short: "Funds that invest other people's money in young firms that could grow very large, expecting a few big wins to cover many failures.",
+    body: "They want fast growth and a large exit (a sale or share-market listing), so most small businesses aren't what they're looking for.",
+    example: "A fund puts $2 million into a software start-up for 25%, hoping to sell the stake for twenty times that." },
+  { key: "crowdfunding", term: "Crowdfunding", category: "funding", level: "working", part: 6, href: F("angels-crowdfunding"),
+    short: "Raising money from many people, each putting in a little, through a website.",
+    body: "Reward crowdfunding pre-sells products; equity crowdfunding sells shares, in NZ through a licensed platform.",
+    example: "A café pre-sells 300 coffee cards at $50 each to raise $15,000 before opening a second site." },
+  { key: "wholesale-investor", term: "Wholesale investor", category: "funding", level: "reference", part: 6, href: F("angels-crowdfunding"),
+    short: "Under NZ's Financial Markets Conduct Act, an investor who can be offered shares without a disclosure document.",
+    body: "Includes large and professional investors, anyone investing at least $750,000 in the offer, and certified eligible investors." },
 ];
 
 export const FIN_TERM_MAP = Object.fromEntries(FIN_GLOSSARY.map((e) => [e.key, e])) as Record<string, FinTerm>;

@@ -9,6 +9,8 @@ const LINKS = [
   { href: "/finance/investment", label: "2 · Investment" },
   { href: "/finance/risk-return", label: "3 · Risk" },
   { href: "/finance/borrowing", label: "4 · Borrowing" },
+  { href: "/finance/cash", label: "5 · Cash" },
+  { href: "/finance/raising-money", label: "6 · Funding" },
   { href: "/finance/study", label: "Study" },
   { href: "/finance/glossary", label: "Glossary" },
 ];

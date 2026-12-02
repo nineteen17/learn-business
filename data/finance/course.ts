@@ -1,6 +1,6 @@
 /**
  * The Business finance course: its Parts, topics and evidence badges. Plan: docs/FINANCE.md.
- * Built so far: Parts 1–4 (phases 1–2); Parts 5–11 are listed as "on the way".
+ * Built so far: Parts 1–6 (phases 1–3); Parts 7–11 are listed as "on the way".
  * The course has three groups: foundations for both halves (Parts 1–3), 🏪 finance for a small business (4–7) and 🏢 companies and markets (8–11).
  */
 import { SOURCES, type SourceId } from "./sources";
@@ -8,6 +8,8 @@ import { TOPICS_1 } from "./topics1";
 import { TOPICS_2 } from "./topics2";
 import { TOPICS_3 } from "./topics3";
 import { TOPICS_4 } from "./topics4";
+import { TOPICS_5 } from "./topics5";
+import { TOPICS_6 } from "./topics6";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -35,7 +37,8 @@ export type Interactive =
   | "compound" | "tvm" | "loan" | "effective"
   | "payback" | "npv" | "irr" | "compare" | "tornado"
   | "history" | "diversify" | "required"
-  | "lenders" | "covenants";
+  | "lenders" | "covenants"
+  | "cycle" | "runway" | "leasebuy" | "funding";
 
 export interface Topic {
   slug: string;
@@ -69,12 +72,12 @@ export const PARTS: Part[] = [
   { n: 2, slug: "investment", half: "both", title: "Is it worth it? Investment decisions", icon: "🧮", blurb: "Payback, net present value and IRR, choosing between projects, which cash flows count, sensitivity, the value of waiting, and how firms really decide. The second site is the example.", topics: TOPICS_2 },
   { n: 3, slug: "risk-return", half: "both", title: "Risk and return", icon: "🎲", blurb: "Measuring risk, a century of returns from shares, bonds and cash, diversification, and what return the owners of a small business should want.", topics: TOPICS_3 },
   { n: 4, slug: "borrowing", half: "small", title: "Borrowing", icon: "🏦", blurb: "How banks decide, security and personal guarantees, kinds of business borrowing and what each really costs, fixed or floating, covenants, and the after-tax cost.", topics: TOPICS_4 },
+  { n: 5, slug: "cash", half: "small", title: "Cash and working capital", icon: "💧", blurb: "Why profit isn't cash, the cash conversion cycle, trade credit, how growth eats cash, tax and GST timing, and what to do with surplus cash.", topics: TOPICS_5 },
+  { n: 6, slug: "raising-money", half: "small", title: "Lease or buy, and raising money", icon: "🤝", blurb: "Lease or buy, the premises lease, owners' money against debt or a new shareholder, angels and crowdfunding, and funding the second site.", topics: TOPICS_6 },
 ];
 
 /** the Parts still to come (docs/FINANCE.md), shown on the course home */
 export const LATER_PARTS: { n: number; title: string; icon: string; half: Half; blurb: string }[] = [
-  { n: 5, half: "small", title: "Cash and working capital", icon: "💧", blurb: "Why profit isn't cash, the cash conversion cycle, trade credit, how growth eats cash, tax timing and surplus cash." },
-  { n: 6, half: "small", title: "Lease or buy, and raising money", icon: "🤝", blurb: "Lease or buy, the premises lease, owners' money against debt or a new shareholder, angels and crowdfunding, and funding the second site." },
   { n: 7, half: "small", title: "Valuing, buying and selling a small business", icon: "🏷️", blurb: "Three ways to value a business, normalising profit, what Kōwhai is worth, goodwill, due diligence, and selling." },
   { n: 8, half: "markets", title: "Bonds and shares", icon: "📜", blurb: "How markets work, bond prices and yields, the yield curve, credit risk, valuing shares, and IPOs." },
   { n: 9, half: "markets", title: "Portfolios, prices and market efficiency", icon: "📊", blurb: "Portfolio theory, CAPM and its evidence, factor models, efficient markets, active against passive, behavioural finance, and judging a pitch." },

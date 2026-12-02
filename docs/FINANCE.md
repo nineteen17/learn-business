@@ -1,6 +1,6 @@
 # Plan: 💰 Business finance (course 4)
 
-Status: **phases 1–2 of 6 built** 2026-12-02 (Parts 1–4). Parts 5–11 are on the way.
+Status: **phases 1–3 of 6 built** 2026-12-02 (Parts 1–6). Parts 7–11 are on the way.
 
 ## Why
 
@@ -285,3 +285,10 @@ Each phase ends with every test passing, a clean build with no broken links, the
 - Tools: `components/finance/RiskTools.tsx` (a century of returns, diversification, the owners' required return) and `BorrowTools.tsx` (six ways to borrow compared, and the bank's covenant tests). Shared helpers in `components/finance/kit.tsx`.
 - Changes from the plan: "Fixed or floating" has 🟡 rather than 🔴: the evidence found (Campbell & Cocco) says floating is generally cheaper but riskier, which is a caveat rather than a split. No NZ long-run return series was used: none is freely published as yearly data, so the history is the US's, and the page says why that flatters shares.
 
+### Built in phase 3 (2026-12-02)
+
+- Topics: `topics5.ts` (Part 5, slug `cash`, 6 topics) and `topics6.ts` (Part 6, slug `raising-money`, 5 topics); 18 more glossary terms (68 in all) in 2 new study topics, and 12 more drills (37 in all).
+- Figures: `data/finance/cash.ts`, from Kōwhai's year 2 books (tested through the existing engine): profit after tax $51,213 against a $68,999 rise in the bank, reconciled through the cash flow statement; the cash conversion cycle of about −20 days (stock 10.7, card takings 0.8, creditors 31.9); every GST and income tax payment in year 2 with its due date. Assumed and labelled: the catering comparison, the second site's opening spend ($14,000) and ramp-up, the $30,000 surplus and a break fee. `funding.ts`: lease or buy for the espresso machine (after-tax cash flows with Investment Boost, DV depreciation and recovery on sale; the lease terms are assumed), the premises lease from the books ($216,000 of rent, $153,451 in today's dollars), and four ways to fund the second site's $156,000, tested against year 2's free cash ($163,904), a two-month buffer ($66,000) and the example covenants. All-bank fails debt-to-equity (1.06); the investor's $70,000 for 35% costs Ben and Aroha about $11,000 of value.
+- Sources: OpenStax *Principles of Finance* 6.2, 19.1, 19.2, 19.3 and 19.5, *Introduction to Business* 14.6 and 16.5, and *Entrepreneurship* 9.1–9.2, each section read for what it's cited for; the GST Act 1985 ss 15–16, Income Tax Act 2007 ss RC 9 and FA 6, Companies Act 1993 ss 4 and 52, and the Financial Markets Conduct Act 2013 Schedule 1 clauses 3, 6 and 12, read on legislation.govt.nz; for the 🟡 claims, Berger & Udell (1998), Kerr, Lerner & Schoar (2014) and Mollick (2014), each DOI checked on Crossref and its finding taken from the abstract.
+- Tools: `components/finance/CashTools.tsx` (the cash conversion cycle, the second site's first-year cash against an overdraft limit) and `FundingTools.tsx` (lease or buy, and the four funding plans under a bad year).
+- Changes from the plan: the "Government and other support" topic is left out. NZ support schemes change often and are mostly grants and advice rather than finance; a page listing them would go out of date and couldn't be kept checked. Part 6 has 5 topics instead of 6.

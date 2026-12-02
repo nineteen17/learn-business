@@ -62,6 +62,23 @@ export const SOURCES = {
   plaGuarantee: { kind: "law", title: "Property Law Act 2007, s 27 (a guarantee must be in writing and signed)", url: `${LEG}2007/0091/latest/whole.html` },
   itaInterest: { kind: "law", title: "Income Tax Act 2007, s DB 7 (a company is allowed a deduction for interest)", url: `${LEG}2007/0097/latest/DLM1512385.html` },
 
+  // Part 5 · cash and working capital
+  pfWorkingCapital: pf("19-1-what-is-working-capital", "19.1", "What Is Working Capital?"),
+  pfTradeCredit: pf("19-2-what-is-trade-credit", "19.2", "What Is Trade Credit?"),
+  pfCashMgmt: pf("19-3-cash-management", "19.3", "Cash Management"),
+  pfInventory: pf("19-5-inventory-management", "19.5", "Inventory Management"),
+  pfEfficiency: pf("6-2-operating-efficiency-ratios", "6.2", "Operating Efficiency Ratios"),
+  ibCashFlows: ib("14-6-the-statement-of-cash-flows", "14.6", "The Statement of Cash Flows"),
+  gstReturns: { kind: "law", title: "Goods and Services Tax Act 1985, ss 15–16 (taxable periods; returns and payment due on the 28th of the month after the period, 15 January for November, 7 May for March)", url: `${LEG}1985/0141/latest/DLM83422.html` },
+  itaProvisional: { kind: "law", title: "Income Tax Act 2007, s RC 9 (provisional tax payable in instalments)", url: `${LEG}2007/0097/latest/DLM1519822.html` },
+  companiesSolvency: { kind: "law", title: "Companies Act 1993, ss 4 and 52 (a distribution needs the board to be satisfied the company will pass the solvency test)", url: `${LEG}1993/0105/latest/DLM320170.html` },
+  // Part 6 · lease or buy, raising money
+  itaFinanceLease: { kind: "law", title: "Income Tax Act 2007, s FA 6 (a finance lease is treated as a sale to the lessee with a loan from the lessor)", url: `${LEG}2007/0097/latest/DLM1516278.html` },
+  ibEquity: ib("16-5-equity-financing", "16.5", "Equity Financing"),
+  entFinance: { kind: "textbook", title: "OpenStax, Entrepreneurship, 9.1 \"Overview of Entrepreneurial Finance and Accounting Strategies\"", url: "https://openstax.org/books/entrepreneurship/pages/9-1-overview-of-entrepreneurial-finance-and-accounting-strategies" },
+  entFunding: { kind: "textbook", title: "OpenStax, Entrepreneurship, 9.2 \"Special Funding Strategies\" (bootstrapping, crowdfunding, grants)", url: "https://openstax.org/books/entrepreneurship/pages/9-2-special-funding-strategies" },
+  fmca: { kind: "law", title: "Financial Markets Conduct Act 2013, Schedule 1, clauses 3 (wholesale investors), 6 (offers through licensed intermediaries, such as crowdfunding platforms) and 12 (small offers: up to 20 investors and $2 million in 12 months)", url: `${LEG}2013/0069/latest/whole.html` },
+
   bmaRealOptions: { kind: "textbook", title: "Brealey, Myers & Allen, Principles of Corporate Finance (McGraw-Hill), the chapter on real options" },
 
   grahamHarvey: {
@@ -110,6 +127,24 @@ export const SOURCES = {
     title: "Campbell & Cocco (2003), \"Household risk management and optimal mortgage choice\", Quarterly Journal of Economics 118(4), 1449–1494",
     url: "https://doi.org/10.1162/003355303322552847",
     finding: "A model of home borrowers finds floating (adjustable) rates generally attractive, but less so for a borrower who is risk-averse, has a large loan relative to income, risky income, or a high cost if they default.",
+  },
+  bergerUdell1998: {
+    kind: "review",
+    title: "Berger & Udell (1998), \"The economics of small business finance: the roles of private equity and debt markets in the financial growth cycle\", Journal of Banking & Finance 22(6–8), 613–673",
+    url: "https://doi.org/10.1016/S0378-4266(98)00038-7",
+    finding: "A review of small business finance in the US: firms move through a \"financial growth cycle\", and the best mix of owners' money, borrowing and outside equity changes with the firm's size and age.",
+  },
+  kerrLernerSchoar: {
+    kind: "study",
+    title: "Kerr, Lerner & Schoar (2014), \"The consequences of entrepreneurial finance: evidence from angel financings\", Review of Financial Studies 27(1), 20–55",
+    url: "https://doi.org/10.1093/rfs/hhr098",
+    finding: "Ventures funded by two successful US angel groups did better than ventures they only just rejected: better survival, growth and later exits. But being funded didn't make it easier to raise money later, suggesting the angels' advice and connections mattered more than the money.",
+  },
+  mollick2014: {
+    kind: "study",
+    title: "Mollick (2014), \"The dynamics of crowdfunding: an exploratory study\", Journal of Business Venturing 29(1), 1–16",
+    url: "https://doi.org/10.1016/j.jbusvent.2013.06.005",
+    finding: "Across 48,500 Kickstarter projects, success went with the founders' personal networks and the project's quality. Most founders delivered what they promised, but over 75% delivered late.",
   },
 } satisfies Record<string, Source>;
 

@@ -40,6 +40,10 @@ const GUIDES: Record<Interactive, { what: string; terms: string[] }> = {
   required: { what: "The return Ben and Aroha should want from Kōwhai, built up from a safe rate and two premiums for risk, and what it does to the second site's NPV.", terms: ["risk-premium", "hurdle-rate"] },
   lenders: { what: "Six ways to borrow $20,000 for a year, each turned into its true yearly cost from the actual payments and fees. The merchant cash advance's cost depends on how fast card sales repay it.", terms: ["effective-annual-rate", "term-loan", "overdraft", "merchant-cash-advance"] },
   covenants: { what: "Kōwhai's year 1 interest cover and debt-to-equity, against a bank's example limits. Borrow more, change the rate, or have a bad year, and see which test breaks first.", terms: ["covenant", "interest-cover", "debt-to-equity"] },
+  cycle: { what: "How long a dollar is tied up between paying for stock and being paid for it. Kōwhai's café counter against a catering business that invoices on 30 days: change the days and the sales, and see the cash tied up.", terms: ["cash-conversion-cycle", "stock-days", "debtor-days", "creditor-days"] },
+  runway: { what: "The second site's first 12 months, month by month: each month's cash in or out as sales build up, and the running bank balance against an overdraft limit.", terms: ["cash-runway", "overtrading", "cash-buffer"] },
+  leasebuy: { what: "The after-tax cash flows of buying the next espresso machine with a loan or leasing it, year by year, each discounted to today at the after-tax borrowing rate.", terms: ["finance-lease", "operating-lease", "after-tax-cost-of-debt"] },
+  funding: { what: "Four ways to pay for the second site, each tested three ways: cash left against a buffer, the bank's interest cover and debt-to-equity tests, and the value left for Ben and Aroha.", terms: ["cash-buffer", "covenant", "debt-to-equity", "equity-finance", "dilution"] },
 };
 
 export default function Page({ params }: PageProps<"/finance/[part]/[topic]">) {

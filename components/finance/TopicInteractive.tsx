@@ -5,6 +5,8 @@ import { CompoundTool, EffectiveRateTool, LoanTool, TvmTool } from "./TimeTools"
 import { CompareTool, IrrTool, NpvTool, PaybackTool, TornadoTool } from "./InvestTools";
 import { DiversifyTool, HistoryTool, RequiredTool } from "./RiskTools";
 import { CovenantTool, LendersTool } from "./BorrowTools";
+import { CycleTool, RunwayTool } from "./CashTools";
+import { FundingTool, LeaseBuyTool } from "./FundingTools";
 
 /** the interactive tool for a Finance topic page */
 export function TopicInteractive({ kind }: { kind: Interactive }) {
@@ -23,5 +25,9 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "required": return <RequiredTool />;
     case "lenders": return <LendersTool />;
     case "covenants": return <CovenantTool />;
+    case "cycle": return <CycleTool />;
+    case "runway": return <RunwayTool />;
+    case "leasebuy": return <LeaseBuyTool />;
+    case "funding": return <FundingTool />;
   }
 }

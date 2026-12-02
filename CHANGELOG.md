@@ -11,7 +11,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 - **🧭 Management (5 phases).** Plan in `docs/MANAGEMENT.md` (agreed 2026-12-01): numbers-led (costing, pricing, break-even, budgets, variances, rosters, stock, KPIs) plus people and strategy Parts, an evidence badge on every topic, and Kōwhai as the running case with its real figures. All five phases are built (Parts 1–8, below).
 
-- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–2 (the framework and Parts 1–4) are built (below). Next: phase 3, Parts 5–6 (cash and working capital; lease or buy and raising money, ending with the funding decision for the second site).
+- **💰 Business finance (6 phases).** Plan in `docs/FINANCE.md` (agreed 2026-12-02): the full corporate finance of a degree in two labelled halves, 🏪 finance for a small business (Parts 4–7) and 🏢 companies and markets (Parts 8–11), on shared foundations (Parts 1–3: money over time, investment decisions, risk and return). An evidence badge on every topic; Kōwhai's real books plus a year-3 story about funding the second site, ending with what Kōwhai is worth. Phases 1–3 (the framework and Parts 1–6) are built (below). Next: phase 4, Part 7 (valuing, buying and selling a small business, ending with what Kōwhai is worth).
 
 - **IR4 2027 form (around March 2027)**: when IRD publishes it, re-check `ir4Boxes()` in `lib/engine/ir4.ts` against it (box numbers and wording), and update `IR4_SOURCE` to the new form and guide.
 
@@ -20,6 +20,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-02
+
+### 💰 Business finance, phase 3: Parts 5–6 (cash; lease or buy and raising money)
+
+11 more topics, so Finance now has 36 in six Parts; 4 more have a tool. The small-business half now runs from borrowing through to the year-3 decision on funding the second site.
+
+- **Part 5, Cash and working capital (6 topics):** why profit isn't cash (Kōwhai's year 2: $51,213 of profit, the bank up $68,999, reconciled line by line); the cash conversion cycle (Kōwhai's is about −20 days: suppliers fund it); trade credit and what skipping an early-payment discount really costs (2/10 net 30 is about 37% a year); how growth eats cash (the second site's first year, month by month); tax and GST timing (every payment to IRD in year 2, with its date); and what to do with surplus cash.
+- **Part 6, Lease or buy, and raising money (5 topics):** lease or buy for the next espresso machine (after tax, discounted at the cost of borrowing); the premises lease as a commitment ($216,000 of rent, about $153,000 in today's dollars); owners' money, debt or a new shareholder; angels, venture capital and crowdfunding, with the NZ rules on offering shares; and funding the second site: four plans tested against a cash buffer, the bank's covenants and what Ben and Aroha keep.
+- **4 tools:** the cash conversion cycle (Kōwhai against a catering business); the second site's first-year cash against an overdraft limit; lease or buy; and the four funding plans, with a bad year and lower sales.
+- **Figures:** year 2's from the books; the lease, investor and plan terms are assumed and labelled. The planned "government support" topic was left out: the schemes change too often to keep checked.
+- **Study:** 18 more glossary terms (68 in all) and 12 more drills (37 in all).
+- Sources: OpenStax *Principles of Finance*, *Introduction to Business* and *Entrepreneurship*; the GST Act 1985, Income Tax Act 2007 (RC 9, FA 6), Companies Act 1993 (ss 4, 52) and Financial Markets Conduct Act 2013 Schedule 1; and three studies for the 🟡 claims (Berger & Udell 1998; Kerr, Lerner & Schoar 2014; Mollick 2014). 436 tests.
 
 ### 💰 Business finance, phase 2: Parts 3–4 (risk and return; borrowing)
 

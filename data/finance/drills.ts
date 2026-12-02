@@ -384,11 +384,168 @@ const afterTaxDrill: Drill = {
   },
 };
 
+/* ───────────── Part 5 ───────────── */
+
+const profitCashDrill: Drill = {
+  key: "fin-profit-to-cash", title: "From profit to cash", icon: "💧", part: 5, group: "calculate", learn: learn("cash", "profit-isnt-cash"),
+  blurb: "Add back non-cash costs, adjust for timing, take off what isn't an expense.",
+  make: (rng) => {
+    const profit = int(rng, 20, 90) * 1000, dep = int(rng, 4, 20) * 500, debtors = int(rng, 1, 12) * 500, repaid = int(rng, 2, 15) * 1000;
+    const ans = profit + dep - debtors - repaid;
+    return num(`A company made **${$$(profit)}** of profit. Depreciation was **${$$(dep)}**, money owed by customers rose by **${$$(debtors)}**, and it repaid **${$$(repaid)}** of a loan. Nothing else changed. By how much did its bank balance change?`, ans,
+      `Start with profit, ${$$(profit)}. Add depreciation, which wasn't cash: +${$$(dep)}. Customers owe ${$$(debtors)} more, so that much of the sales hasn't arrived yet: −${$$(debtors)}. The loan repayment is cash out but not an expense: −${$$(repaid)}. Change in cash: **${$$(ans)}**.`, { hint: "Whole dollars" });
+  },
+};
+
+const cycleDrill: Drill = {
+  key: "fin-cash-cycle", title: "Cash conversion cycle", icon: "🔄", part: 5, group: "calculate", learn: learn("cash", "cash-cycle"),
+  blurb: "Stock days + debtor days − creditor days.",
+  make: (rng) => {
+    const cogs = int(rng, 10, 60) * 10_000, sales = Math.round(cogs * (1.5 + int(rng, 0, 10) / 10) / 1000) * 1000, purchases = cogs;
+    const stock = int(rng, 4, 40) * 1000, debtors = int(rng, 0, 50) * 1000, creditors = int(rng, 4, 40) * 1000;
+    const sd = (stock / cogs) * 365, dd = (debtors / sales) * 365, cd = (creditors / purchases) * 365;
+    const ans = Math.round((sd + dd - cd) * 10) / 10;
+    return num(`A business has **${$$(stock)}** of stock, customers owe it **${$$(debtors)}** and it owes suppliers **${$$(creditors)}**. Sales are **${$$(sales)}** a year, cost of sales and purchases both **${$$(cogs)}**. What's its [[cash-conversion-cycle|cash conversion cycle]]? (Days, one decimal place.)`, ans,
+      `[[stock-days|Stock days]] = ${$$(stock)} ÷ ${$$(cogs)} × 365 = ${sd.toFixed(1)}. [[debtor-days|Debtor days]] = ${$$(debtors)} ÷ ${$$(sales)} × 365 = ${dd.toFixed(1)}. [[creditor-days|Creditor days]] = ${$$(creditors)} ÷ ${$$(purchases)} × 365 = ${cd.toFixed(1)}. Cycle = ${sd.toFixed(1)} + ${dd.toFixed(1)} − ${cd.toFixed(1)} = **${ans.toFixed(1)} days**${ans < 0 ? ": suppliers are funding the business" : ""}.`, { unit: "", tolerance: 0.3, hint: "Days, one decimal place" });
+  },
+};
+
+const discountDrill: Drill = {
+  key: "fin-discount-rate", title: "Cost of skipping a discount", icon: "🤝", part: 5, group: "calculate", learn: learn("cash", "trade-credit"),
+  blurb: "An early-payment discount as a yearly rate.",
+  make: (rng) => {
+    const d = pick(rng, [1, 1.5, 2, 2.5, 3]), early = pick(rng, [7, 10, 14]), net = pick(rng, [30, 45, 60]);
+    const per = d / (100 - d), periods = 365 / (net - early);
+    const ans = Math.round(per * periods * 1000) / 10;
+    return num(`A supplier offers **${d}/${early}, net ${net}**: ${d}% off if you pay within ${early} days, otherwise the full price by day ${net}. What yearly rate does skipping the discount cost? (Simple rate, %, one decimal place.)`, ans,
+      `Skipping the discount means paying ${d}% more on ${100 - d}% for ${net - early} extra days: ${d} ÷ ${100 - d} = ${(per * 100).toFixed(3)}% per ${net - early} days. There are 365 ÷ ${net - early} = ${periods.toFixed(2)} of those in a year: ${(per * 100).toFixed(3)}% × ${periods.toFixed(2)} = **${ans.toFixed(1)}%** a year. Take the discount unless money costs more than that.`, { unit: "%", tolerance: 0.3, hint: "%, one decimal place" });
+  },
+};
+
+const gapDrill: Drill = {
+  key: "fin-cash-gap", title: "Monthly break-even and runway", icon: "📈", part: 5, group: "calculate", learn: learn("cash", "growth-eats-cash"),
+  blurb: "Below break-even, every month uses cash.",
+  make: (rng) => {
+    const fixed = int(rng, 6, 20) * 1000, ratio = int(rng, 4, 8) / 10, sales = int(rng, 5, 20) * 1000;
+    const be = r2(fixed / ratio);
+    const loss = fixed - sales * ratio;
+    if (rng() < 0.5 || loss <= 0) {
+      return num(`A new site has **${$$(fixed)}** of fixed cash costs a month and a **${p(ratio, 0)}** contribution margin. What monthly sales does it need to break even on cash?`, be,
+        `Each $1 of sales leaves ${ratio.toFixed(1)} after variable costs. Break-even sales = ${$$(fixed)} ÷ ${ratio.toFixed(1)} = **${$$(be)}** a month.`, { tolerance: 1, hint: "To the dollar" });
+    }
+    const cash = Math.round(loss * int(rng, 3, 10) / 1000) * 1000 + 1000;
+    const ans = Math.round((cash / loss) * 10) / 10;
+    return num(`A new site sells **${$$(sales)}** a month with a **${p(ratio, 0)}** contribution margin and **${$$(fixed)}** of fixed cash costs. It has **${$$(cash)}** of cash. If nothing changes, how many months will the cash last? (One decimal place.)`, ans,
+      `Monthly loss = ${$$(fixed)} − ${$$(sales)} × ${ratio.toFixed(1)} = ${$$(loss)}. [[cash-runway|Runway]] = ${$$(cash)} ÷ ${$$(loss)} = **${ans.toFixed(1)} months**. Break-even is ${$$(be)} of sales a month.`, { unit: "", tolerance: 0.1, hint: "Months, one decimal place" });
+  },
+};
+
+const gstDrill: Drill = {
+  key: "fin-gst-share", title: "The GST in the till", icon: "🗓️", part: 5, group: "calculate", learn: learn("cash", "tax-and-gst"),
+  blurb: "How much of the takings belongs to IRD?",
+  make: (rng) => {
+    const takings = int(rng, 20, 200) * 115;
+    const ans = r2((takings * 3) / 23);
+    return num(`A café's takings for the week were **${$$(takings)}**, including GST at 15%. How much of that is GST to set aside for IRD?`, ans,
+      `GST is 15% of the price before GST, so it's 15/115 = 3/23 of a GST-inclusive amount: ${$$(takings)} × 3 ÷ 23 = **${$(ans)}**. Less the GST on purchases when the return is filed, but set it aside now.`);
+  },
+};
+
+const surplusDrill: Drill = {
+  key: "fin-surplus", title: "Deposit or repay?", icon: "🏦", part: 5, group: "calculate", learn: learn("cash", "surplus-cash"),
+  blurb: "Spare cash: which earns more after tax?",
+  make: (rng) => {
+    const amount = int(rng, 10, 80) * 1000, dep = int(rng, 30, 60) / 10, loan = int(rng, 65, 120) / 10;
+    const ans = r2(amount * (loan - dep) / 100 * 0.72);
+    return num(`A company has **${$$(amount)}** spare for a year. A term deposit pays **${dep}%**; its loan costs **${loan}%** and can be repaid without a fee. It pays 28% tax. How much better off after tax is it from repaying the loan instead of depositing?`, ans,
+      `Repaying saves ${loan}% interest; depositing earns ${dep}%. Both are taxed (or deductible) at 28%: (${loan}% − ${dep}%) × 0.72 × ${$$(amount)} = **${$$(ans)}**.`, { tolerance: 1, hint: "To the dollar" });
+  },
+};
+
+/* ───────────── Part 6 ───────────── */
+
+const LEASE_BANK = [
+  ["Ownership of the machine passes to the café at the end of the lease", "Finance lease", "If it ends up yours, it was really a purchase on credit."],
+  ["A grinder hired month to month, returned whenever the café wants", "Operating lease", "A rental: the owner keeps the risks of owning it."],
+  ["The lease runs for nearly all of the oven's working life", "Finance lease", "Using it up for its whole life is like owning it."],
+  ["A 6-month hire of a marquee for summer events", "Operating lease", "A short rental of part of the asset's life."],
+  ["The café can buy the van for $1 at the end of the lease", "Finance lease", "A bargain option to buy makes ownership near-certain."],
+] as const;
+const leaseBuyDrill: Drill = {
+  key: "fin-lease-buy", title: "Finance or operating lease?", icon: "☕", part: 6, group: "classify", length: 5, learn: learn("raising-money", "lease-or-buy"),
+  blurb: "Is it really a rental, or a purchase on credit?",
+  make: (rng) => fromBank(rng, LEASE_BANK, ["Finance lease", "Operating lease"], (s) => `Which kind of lease is this, most likely? **${s}.**`),
+};
+
+const leaseCommitDrill: Drill = {
+  key: "fin-lease-commitment", title: "A lease's total rent", icon: "🏠", part: 6, group: "calculate", learn: learn("raising-money", "premises-lease"),
+  blurb: "The size of a lease commitment.",
+  make: (rng) => {
+    const monthly = int(rng, 15, 60) * 100, years = int(rng, 2, 9), done = int(rng, 0, years - 1);
+    const ans = monthly * 12 * (years - done);
+    return num(`A café signed a **${years}-year** lease at **${$$(monthly)}** a month (plus GST). **${done}** year${done === 1 ? "" : "s"} have passed. How much rent (excluding GST) is it still committed to?`, ans,
+      `${years - done} years left × 12 months × ${$$(monthly)} = **${$$(ans)}**. In today's dollars it's less, since later rent is discounted, but it's a promise like a loan's repayments.`);
+  },
+};
+
+const impliedDrill: Drill = {
+  key: "fin-implied-value", title: "Implied valuation", icon: "🏷️", part: 6, group: "calculate", learn: learn("raising-money", "debt-or-equity"),
+  blurb: "What an offer for part of a business says the whole is worth.",
+  make: (rng) => {
+    const share = pick(rng, [10, 15, 20, 25, 30, 35, 40]), money = int(rng, 4, 40) * 5000;
+    const post = (money * 100) / share;
+    const pre = rng() < 0.5;
+    const ans = Math.round(pre ? post - money : post);
+    return num(`An investor offers **${$$(money)}** for **${share}%** of a company, paid in as new shares. What [[implied-valuation|value]] does that put on the company ${pre ? "**before** the new money goes in" : "**after** the new money goes in"}? (To the dollar.)`, ans,
+      `After: ${$$(money)} ÷ ${(share / 100).toFixed(2)} = ${$$(Math.round(post))}. ${pre ? `Before: ${$$(Math.round(post))} − ${$$(money)} = **${$$(ans)}**.` : `That's **${$$(ans)}** after the investment.`}`, { tolerance: 1, hint: "To the dollar" });
+  },
+};
+
+const DE_BANK = [
+  ["Nothing has to be repaid, but the investor shares every future profit", "Equity", "New shareholders own part of the business for good."],
+  ["Payments are fixed whether trade is good or bad", "Debt", "Interest and principal are owed regardless."],
+  ["The owners keep 100% of the business", "Debt", "A lender gets interest, not ownership."],
+  ["The existing owners' percentage falls", "Equity", "That's dilution."],
+  ["Interest is deductible for tax", "Debt", "Dividends aren't deductible; interest is."],
+  ["Comes with covenants and often a personal guarantee", "Debt", "Banks protect their loan with tests and security."],
+] as const;
+const debtEquityDrill: Drill = {
+  key: "fin-debt-equity", title: "Debt or equity?", icon: "🧩", part: 6, group: "classify", length: 6, learn: learn("raising-money", "debt-or-equity"),
+  blurb: "Which kind of money has this feature?",
+  make: (rng) => fromBank(rng, DE_BANK, ["Debt", "Equity"], (s) => `Debt or equity? **${s}.**`),
+};
+
+const SOURCE_BANK = [
+  ["A retired business owner invests their own money and joins the board", "Angel investor", "An individual investing personally, with advice."],
+  ["A fund backs a software start-up hoping for a twenty-fold return", "Venture capital", "Funds chase a few very large wins."],
+  ["A café pre-sells 300 coffee cards online to fund a new site", "Reward crowdfunding", "Customers pay in advance for products: money owed in coffee, not shares."],
+  ["Hundreds of people buy shares through a licensed online platform", "Equity crowdfunding", "Shares sold to the public through a licensed intermediary."],
+  ["The company borrows from its bank, secured over its assets", "Bank loan", "Debt, with security and covenants."],
+] as const;
+const sourceDrill: Drill = {
+  key: "fin-funding-source", title: "Who's investing?", icon: "👼", part: 6, group: "classify", length: 5, learn: learn("raising-money", "angels-crowdfunding"),
+  blurb: "Name the source of money.",
+  make: (rng) => fromBank(rng, SOURCE_BANK, ["Angel investor", "Venture capital", "Reward crowdfunding", "Equity crowdfunding", "Bank loan"], (s) => `What kind of funding is this? **${s}.**`),
+};
+
+const fundTestDrill: Drill = {
+  key: "fin-funding-test", title: "Spare cash for a project", icon: "🧭", part: 6, group: "calculate", learn: learn("raising-money", "funding-the-second-site"),
+  blurb: "The bank balance, less what's owed, less a buffer.",
+  make: (rng) => {
+    const bank = int(rng, 100, 300) * 1000, owed = int(rng, 20, 90) * 1000, buffer = int(rng, 10, 60) * 1000;
+    const ans = Math.max(0, bank - owed - buffer);
+    return num(`A company has **${$$(bank)}** in the bank. It owes **${$$(owed)}** within the year (tax, GST, suppliers) and wants a **${$$(buffer)}** buffer. How much could it put into a new project from its own cash?`, ans,
+      `${$$(bank)} − ${$$(owed)} already owed − ${$$(buffer)} [[cash-buffer|buffer]] = **${$$(ans)}**. The rest would have to be borrowed or raised.`);
+  },
+};
+
 export const FIN_DRILLS: Drill[] = [
   fvDrill, pvDrill, annuityDrill, loanPayDrill, loanSplitDrill, effectiveDrill, realDrill,
   paybackDrill, npvDrill, irrRule, chooseDrill, relevantDrill, optionDrill, methodDrill,
   avgDrill, sdDrill, diversifyDrill, requiredDrill,
   fiveCsDrill, securityDrill, borrowCostDrill, fixFloatDrill, coverDrill, gearingDrill, afterTaxDrill,
+  profitCashDrill, cycleDrill, discountDrill, gapDrill, gstDrill, surplusDrill,
+  leaseBuyDrill, leaseCommitDrill, impliedDrill, debtEquityDrill, sourceDrill, fundTestDrill,
 ];
 
 export const FIN_DRILL_MAP: Record<string, Drill> = Object.fromEntries(FIN_DRILLS.map((d) => [d.key, d]));
