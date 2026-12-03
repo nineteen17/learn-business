@@ -6,7 +6,7 @@
  */
 import type { CourseMenu, MenuLink } from "@/lib/courseMenus";
 
-export interface MapLesson { href: string; label: string; terms: string[] }
+export interface MapLesson { href: string; label: string; terms: string[]; blurb?: string }
 export interface MapPart { href: string; label: string; lessons: MapLesson[] }
 
 /** a page path without its query, #section or trailing slash */
@@ -16,7 +16,7 @@ export const pagePath = (href: string) => href.split(/[?#]/)[0].replace(/\/$/, "
  * Build the map. `extra` names pages outside the menu that teach terms (shown as a last Part, "More").
  * Lessons with no terms are left out; a term on a Part's own page goes under "<Part> overview".
  */
-export function buildMap(menu: CourseMenu, terms: { key: string; href?: string }[], extra: MenuLink[] = []): MapPart[] {
+export function buildMap(menu: CourseMenu, terms: { key: string; href?: string }[], extra: MenuLink[] = [], blurbs: Record<string, string> = {}): MapPart[] {
   // a section with a single Part (Accounting's "Explore the books") is named after the section
   const parts: MapPart[] = menu.sections.flatMap((s) => s.parts.map((p) => ({ p, label: s.parts.length === 1 && s.label !== "Parts" ? s.label : p.label }))).map(({ p, label }) => ({
     href: p.href, label,
@@ -32,5 +32,5 @@ export function buildMap(menu: CourseMenu, terms: { key: string; href?: string }
     else loose.push(t.key);
   }
   if (loose.length) parts.push({ href: "", label: "Other", lessons: [{ href: "", label: "Other terms", terms: loose }] });
-  return parts.map((p) => ({ ...p, lessons: p.lessons.filter((l) => l.terms.length) })).filter((p) => p.lessons.length);
+  return parts.map((p) => ({ ...p, lessons: p.lessons.filter((l) => l.terms.length).map((l) => (blurbs[l.href] ? { ...l, blurb: blurbs[l.href] } : l)) })).filter((p) => p.lessons.length);
 }

@@ -27,6 +27,12 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-03
 
+### Mind map: now a real map, with a dialog per term
+- Rebuilt after the first look ("more like a simple list"). One Part at a time, chosen with chips: the Part branches into its lessons, and the chosen lesson into its terms, joined by curved lines. On a phone it's two columns.
+- Tap a term: a small dialog with its one-line meaning and whether you've studied it, plus "Example and more" and "Open the lesson".
+- Each lesson's one-line description shows under the map.
+- Recall shows hidden items as "?" boxes until you reveal them.
+
 ### Mind map: a pilot in Accounting
 - **`/accounting/map`** (menu: Mind map): every one of the 210 terms, under the lesson that teaches it, Part by Part. It's generated from the lessons and glossary, so it stays in sync by itself.
 - **Explore:** open a Part, then a lesson, then tap a term to see its flashcard. A dot shows each term's state: not studied, learning or known. The page says plainly that looking isn't studying.

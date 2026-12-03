@@ -105,6 +105,15 @@ About a day's work in total. No new content to write.
 
 If the answer to 1 and 2 is yes, the rollout is small: the other four courses need only a page and a wrapper each (their menus already have the right shape).
 
+### Change after the first look (2026-12-04)
+The user's feedback: "this is more like a simple list", and they wanted to click a concept and get "a little dialog with a simple description".
+- **The layout is now a branch diagram, one Part at a time.** Chips pick the Part. On wide screens, the Part is a root node joined by curved lines to its lessons, and the chosen lesson to its terms. On a phone, it's two columns: lessons → terms.
+  - This replaces the plan's "nested tree" decision. No study favours either layout, so it's chosen for what the user will actually use.
+  - A whole course on one canvas (210 terms) would still be unreadable, so it stays one Part at a time.
+- **Tapping a term opens a small dialog** with its one-line meaning (the card's ≤20-word answer) and its state. "Example and more" shows the full card; "Open the lesson" goes to the lesson.
+- **Each lesson has a one-line description** below the diagram. These are the lessons' own blurbs, collected in `lib/study/mapPages.ts`; the Part descriptions come from each Part page's intro.
+- **Recall:** the terms (or the Part's lessons) show as dashed "?" boxes, so you can see how many there are, until you tap Show.
+
 ## 5. Sources
 - Schroeder, Nesbit, Anguiano and Adesope (2018), *Studying and constructing concept maps: a meta-analysis*, Educational Psychology Review 30, 431–455: [Springer](https://link.springer.com/article/10.1007/s10648-017-9403-9)
 - Nesbit and Adesope (2006), *Learning with concept and knowledge maps: a meta-analysis*, Review of Educational Research 76, 413–448: [abstract (SFU)](https://www.sfu.ca/~jcnesbit/articles/nesbitadesope2006.htm)
