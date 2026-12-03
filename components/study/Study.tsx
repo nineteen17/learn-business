@@ -96,7 +96,7 @@ function StudyTool() {
     setReady(loadReady(localStorage.getItem(readyKey(STORAGE_KEY))));
     setChecks(loadChecks(localStorage.getItem(checksKey(STORAGE_KEY))));
     setToday(todayLocal());
-    // ?go=1 (the Continue button in the menu and on the course home) starts the round straight away
+    // ?go=1 (the Continue button on the course home and the How to study page) starts the round straight away
     if (q.get("go")) setGo(true);
     // ?cards=f:a,f:b (from the mind map's Recall) studies just those flashcards
     const cards = (q.get("cards") ?? "").split(",").filter((id) => /^[fr]:/.test(id) && GLOSSARY_MAP[cardKey(id)]);

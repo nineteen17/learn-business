@@ -206,7 +206,7 @@ Anything that couldn't be given a 🟢 or 🟡 reason, or a ⚪ reason that serv
 
 | # | Feature | Notes | Evidence |
 |---|---|---|---|
-| **F1** | **One Continue button** | On the Study page, each course home and the menu. One tap starts a round chosen for you: what's due and most at risk first, then new items from where you are in the course. It shows how long the round will take ("about 5 min"). No settings screen first; the current settings become defaults you rarely touch. | ⚪ Makes retrieval and spacing the default, instead of rereading |
+| **F1** | **One Continue button** | On the Study page and each course home (it was in the menu too, until 2026-12-04). One tap starts a round chosen for you: what's due and most at risk first, then new items from where you are in the course. It shows how long the round will take ("about 5 min"). No settings screen first; the current settings become defaults you rarely touch. | ⚪ Makes retrieval and spacing the default, instead of rereading |
 | **F2** | **Short rounds, stop any time** | A round is about 5 minutes (roughly 10 items). Every answer is saved the moment you give it. Leaving halfway loses nothing and costs nothing. A round ends with "Another round" or "Done for now", both one tap. | 🟢 Spacing: short sessions spread over days beat one long block. (⚪ 5 minutes is a default.) |
 | **F3** | **Resume exactly where you were** | The round in progress (which questions, which one you're on) is saved. Close the tab, come back tomorrow on your phone's browser, and Continue picks up from that question. | ⚪ No learning claim; it just stops lost work |
 | **F4** | **Coming back after a break** | After days away, the due pile can be huge. Continue never shows the whole pile. It takes the items most at risk first, spreads the rest over the next few days, and pauses new items until you've caught up. The message is friendly ("Welcome back: 3 short rounds catches you up"), with no streaks and no guilt. | 🟡 Recall drops only gradually when a review is late (Cepeda 2008), so spreading a backlog costs little; riskiest first (Lindsey 2014). (⚪ how many days to spread it over) |
@@ -312,7 +312,7 @@ The research says a map helps learning only when you **recall** it. So the mind 
 ## 4. Decisions (2026-12-03)
 
 1. **Round length:** about 5 minutes (10 items), with "Another round" one tap away. **Yes.**
-2. **▶ Continue in every course's menu**, so it's always one tap away. **Yes.**
+2. **▶ Continue in every course's menu**, so it's always one tap away. **Yes**, then reversed on 2026-12-04: it crowded the header, and the Study menu item opens on the Continue box, one tap further.
 3. **Known vs learned:** no new label, and "Known" stays. The three-days rule works silently in the scheduler (E2). Instead there's a quiet right / wrong tally per card, viewable from Progress when you want it (L7).
 4. **Card at the top of the screen on phones** (K4). **Yes.**
 5. **Two grades** (Forgot / Got it), **no emojis on cards**, **the full card back stays**, **no warm-up questions**, **no "add your own card"**.

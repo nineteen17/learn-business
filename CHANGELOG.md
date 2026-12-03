@@ -25,6 +25,11 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ---
 
+## 2026-12-04
+
+### Header: Continue is out of the menu
+- The ▶ Continue menu item is gone from every course's header: it crowded it. **Study** opens on the Continue box, and each course home still has its Continue button.
+
 ## 2026-12-03
 
 ### Mind map: four Parts, and Recall tests meanings
