@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACCOUNTS } from "@/data/chartOfAccounts";
 import { useDeck } from "./deck";
+import { useToTop } from "./Card";
 import { $, formatAnswer, type Drill, isRight, newSeed, parseAnswer, seeded, shuffle, type ChoiceQ, type EntryLine, type EntryQ, type NumberQ, type OrderQ, type Question } from "@/data/study/core";
 import { RichText } from "@/components/learn/RichText";
 import { SourceDoc } from "@/components/documents/SourceDoc";
@@ -57,42 +58,23 @@ const HARD_KEY = "study-entry-hard-v1";
 
 export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish, onExit, again }: RunProps) {
   const [items, setItems] = useState(start);
-  // DrillRun only renders after the page has loaded in the browser, so localStorage is available here
-  const [hard, setHardState] = useState(() => typeof window !== "undefined" && localStorage.getItem(HARD_KEY) === "1");
-  const setHard = useCallback((v: boolean) => { setHardState(v); localStorage.setItem(HARD_KEY, v ? "1" : "0"); }, []);
   const { DRILL_MAP } = useDeck();
   const qs = useMemo(() => items.map((it) => makeQuestion(DRILL_MAP, it)), [items, DRILL_MAP]);
   const [i, setI] = useState(0);
-  const [result, setResult] = useState<boolean | null>(null);
   const [results, setResults] = useState<boolean[]>([]);
+  const top = useToTop<HTMLDivElement>();
   const q = qs[i];
   const it = items[i];
-  const promptRef = useRef<HTMLDivElement>(null);
-  const nextRef = useRef<HTMLButtonElement>(null);
-  // keyboard and screen-reader users start each question at its prompt (a typed answer focuses its own box)
-  useEffect(() => { if (q && q.kind !== "number") promptRef.current?.focus({ preventScroll: true }); }, [i, q]);
-  useEffect(() => { if (result !== null) nextRef.current?.focus(); }, [result]);
 
   const answer = useCallback((right: boolean) => {
-    setResult(right);
     setResults((r) => [...r, right]);
     onAnswer(it, right);
   }, [it, onAnswer]);
   const next = useCallback(() => {
-    if (result === null) return;
     if (i + 1 >= qs.length) onFinish(results.filter(Boolean).length, qs.length);
-    setResult(null);
     setI((n) => n + 1);
-    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [result, i, qs.length, results, onFinish]);
-
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (ev.key === "Enter" && result !== null && pageKey(ev, true)) { ev.preventDefault(); next(); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [next, result]);
+    top.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [i, qs.length, results, onFinish, top]);
 
   if (!q) {
     const score = results.filter(Boolean).length;
@@ -100,14 +82,14 @@ export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish
     const restart = () => {
       const fresh = again?.run();
       if (!fresh) return;
-      setItems(fresh); setI(0); setResults([]); setResult(null);
+      setItems(fresh); setI(0); setResults([]);
     };
     return (
-      <div className="mx-auto max-w-3xl">
+      <div ref={top} className="mx-auto max-w-3xl min-h-[100dvh] scroll-mt-20">
         <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
           <h2 className="mt-2 text-2xl font-bold">{title}: {score} / {qs.length}</h2>
-          <p className="mt-1 text-stone-600">{score === qs.length ? "Perfect." : score >= qs.length * 0.7 ? "Nearly there. Look over the ones you missed below." : "Worth another go after a look at the explanations below."}</p>
-          {missed.length > 0 && <p className="mt-1 text-sm text-stone-500">The {missed.length === 1 ? "one" : missed.length} you missed {missed.length === 1 ? "is" : "are"} saved and will come back in <strong>Today&apos;s review</strong> tomorrow.</p>}
+          <p className="mt-1 text-stone-600">{score === qs.length ? "All right." : `${qs.length - score} to look over below.`}</p>
+          {missed.length > 0 && <p className="mt-1 text-sm text-stone-500">The {missed.length === 1 ? "one" : missed.length} you missed {missed.length === 1 ? "is" : "are"} saved and will come back when you tap <strong>Continue</strong> tomorrow.</p>}
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             {again && <button onClick={restart} className="rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300">{again.label}</button>}
             <button onClick={onExit} className="rounded-xl border border-stone-300 px-5 py-2.5 font-semibold hover:bg-stone-100">Back to study</button>
@@ -132,29 +114,59 @@ export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish
     );
   }
 
-  const d = DRILL_MAP[it.drill];
   return (
-    <div className="mx-auto max-w-3xl">
+    <div ref={top} className="mx-auto max-w-3xl min-h-[100dvh] scroll-mt-20">
       <div className="mb-3 flex items-center justify-between gap-3 text-sm text-stone-500">
         <button onClick={onExit} className="shrink-0 underline">← Back to study</button>
         <span className="text-right">{title} · {i + 1} / {qs.length} · {results.filter(Boolean).length} right</span>
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-kowhai-400 transition-all" style={{ width: `${(i / qs.length) * 100}%` }} /></div>
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-8">
-        {mixed && <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{d.title}</div>}
-        <div ref={promptRef} tabIndex={-1} className="text-lg leading-relaxed"><RichText text={q.prompt} /></div>
-        {q.kind === "choice" && <ChoiceView key={i} q={q} onAnswer={answer} />}
-        {q.kind === "number" && <NumberView key={i} q={q} onAnswer={answer} />}
-        {q.kind === "entry" && <EntryView key={i} q={q} hard={hard} onHard={setHard} onAnswer={answer} />}
-        {q.kind === "order" && <OrderView key={i} q={q} seed={it.seed} onAnswer={answer} />}
-        {result !== null && (
-          <div role="status" className={cx("mt-5 rounded-xl px-4 py-3 text-[15px] leading-relaxed", result ? "bg-emerald-50" : "bg-rose-50")}>
-            <div className={cx("font-bold", result ? "text-emerald-800" : "text-rose-800")}>{result ? "✓ Right" : q.kind === "entry" || q.kind === "order" ? "✗ Not quite: the right answer is shown above" : `✗ Not quite: it's ${answerText(q)}`}</div>
-            <div className="mt-1 text-stone-700"><RichText text={q.explain} /></div>
-            <button ref={nextRef} onClick={next} className="mt-3 rounded-xl bg-ink px-5 py-2 font-bold text-white hover:bg-ink/85">{i + 1 >= qs.length ? "See your score →" : "Next →"} <span className="font-normal text-stone-400">(Enter)</span></button>
-          </div>
-        )}
-      </div>
+      <QuestionCard key={`${i}-${it.seed}`} item={it} label={mixed ? DRILL_MAP[it.drill].title : undefined} onAnswer={answer} onNext={next} nextLabel={i + 1 >= qs.length ? "See your score →" : "Next →"} />
+    </div>
+  );
+}
+
+/**
+ * One drill question: answer it, see whether you were right and why, then Next (Enter).
+ * Used by a drill's run and by Continue's rounds.
+ */
+export function QuestionCard({ item, label, onAnswer, onNext, nextLabel = "Next →" }: { item: RunItem; label?: string; onAnswer: (right: boolean) => void; onNext: () => void; nextLabel?: string }) {
+  const { DRILL_MAP } = useDeck();
+  const { drill, seed } = item;
+  const q = useMemo(() => makeQuestion(DRILL_MAP, { drill, seed }), [DRILL_MAP, drill, seed]);
+  // DrillRun only renders after the page has loaded in the browser, so localStorage is available here
+  const [hard, setHardState] = useState(() => typeof window !== "undefined" && localStorage.getItem(HARD_KEY) === "1");
+  const setHard = useCallback((v: boolean) => { setHardState(v); localStorage.setItem(HARD_KEY, v ? "1" : "0"); }, []);
+  const [result, setResult] = useState<boolean | null>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  // keyboard and screen-reader users start each question at its prompt (a typed answer focuses its own box)
+  useEffect(() => { if (q.kind !== "number") promptRef.current?.focus({ preventScroll: true }); }, [q]);
+  useEffect(() => { if (result !== null) nextRef.current?.focus({ preventScroll: true }); }, [result]);
+  const answer = useCallback((right: boolean) => { setResult(right); onAnswer(right); }, [onAnswer]);
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === "Enter" && result !== null && pageKey(ev, true)) { ev.preventDefault(); onNext(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onNext, result]);
+
+  return (
+    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-8">
+      {label && <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{label}</div>}
+      <div ref={promptRef} tabIndex={-1} className="text-lg leading-relaxed"><RichText text={q.prompt} /></div>
+      {q.kind === "choice" && <ChoiceView q={q} onAnswer={answer} />}
+      {q.kind === "number" && <NumberView q={q} onAnswer={answer} />}
+      {q.kind === "entry" && <EntryView q={q} hard={hard} onHard={setHard} onAnswer={answer} />}
+      {q.kind === "order" && <OrderView q={q} seed={item.seed} onAnswer={answer} />}
+      {result !== null && (
+        <div role="status" className={cx("mt-5 rounded-xl px-4 py-3 text-[15px] leading-relaxed", result ? "bg-emerald-50" : "bg-rose-50")}>
+          <div className={cx("font-bold", result ? "text-emerald-800" : "text-rose-800")}>{result ? "✓ Right" : q.kind === "entry" || q.kind === "order" ? "✗ Not quite: the right answer is shown above" : `✗ Not quite: it's ${answerText(q)}`}</div>
+          <div className="mt-1 text-stone-700"><RichText text={q.explain} /></div>
+          <button ref={nextRef} onClick={onNext} className="mt-3 rounded-xl bg-ink px-5 py-2 font-bold text-white hover:bg-ink/85">{nextLabel} <span className="font-normal text-stone-400">(Enter)</span></button>
+        </div>
+      )}
     </div>
   );
 }

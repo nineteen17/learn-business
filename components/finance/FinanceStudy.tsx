@@ -3,6 +3,7 @@
 import { FIN_GLOSSARY, type FinCategory } from "@/data/finance/glossary";
 import { FIN_DRILLS, FIN_DRILL_GROUPS } from "@/data/finance/drills";
 import { maskTerm } from "@/data/study/drills";
+import { STUDY_KEYS } from "@/lib/study/keys";
 import { makeDeck } from "@/components/study/deck";
 import { Study } from "@/components/study/Study";
 
@@ -26,7 +27,7 @@ export const FIN_TOPICS: Record<FinCategory, { title: string; about: string }> =
 /** Finance's deck: its own save keys, so its progress is separate from the other courses' */
 export const FIN_DECK = makeDeck({
   course: "finance",
-  storageKey: "fin-study-v1",
+  storageKey: STUDY_KEYS.finance,
   settingsKey: "fin-study-settings-v1",
   fileName: "kowhai-finance-progress",
   glossary: FIN_GLOSSARY,

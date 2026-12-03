@@ -10,8 +10,10 @@ import { SectionNav } from "@/components/learn/SectionNav";
 import { ClaimCard, ConsensusPanel } from "@/components/economics/Badges";
 import { TopicInteractive } from "@/components/economics/TopicInteractive";
 import { ALL_TOPICS, BADGES, PARTS, findTopic, partOf, topicHref, type Badge, type Interactive } from "@/data/economics/course";
-import { ECON_TERM_MAP } from "@/data/economics/glossary";
-import { ECON_DRILL_MAP } from "@/data/economics/drills";
+import { ECON_GLOSSARY, ECON_TERM_MAP } from "@/data/economics/glossary";
+import { ECON_DRILLS, ECON_DRILL_MAP } from "@/data/economics/drills";
+import { MarkReady } from "@/components/study/MarkReady";
+import { readyIds } from "@/lib/study/keys";
 import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
@@ -82,6 +84,7 @@ async function Content({ params }: { params: PageProps<"/economics/[part]/[topic
         items={part.topics.map((t, k) => ({ href: topicHref(part, t), n: k + 1, label: t.title.split(":")[0], title: t.title }))}
       />
       <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.title}`}>{topic.blurb}</PageHeader>
+      <MarkReady course="economics" ids={readyIds(topicHref(part, topic), ECON_GLOSSARY, ECON_DRILLS, topic.drills)} />
 
       <div className="space-y-8">
         <ConsensusPanel topic={topic} />

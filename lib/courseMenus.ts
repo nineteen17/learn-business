@@ -16,7 +16,8 @@ export interface MenuPart extends MenuLink { topics: MenuLink[] }
 export interface MenuSection { label: string; parts: MenuPart[] }
 export interface CourseMenu { id: string; sections: MenuSection[]; links: MenuLink[] }
 
-const tail = (base: string): MenuLink[] => [{ href: `${base}/study`, label: "Study" }, { href: `${base}/glossary`, label: "Glossary" }];
+/** every course's menu ends with Continue (one tap to a study round, docs/STUDY-GUIDE.md F1), Study and the Glossary */
+const tail = (base: string): MenuLink[] => [{ href: `${base}/study?go=1`, label: "▶ Continue" }, { href: `${base}/study`, label: "Study" }, { href: `${base}/glossary`, label: "Glossary" }];
 
 /** a course whose Parts all have the same shape: number, slug, title and topics */
 function partsOf<P extends { n: number; slug: string; title: string; topics: { slug: string; title: string }[] }>(base: string, parts: P[], href: (p: P, t: P["topics"][number]) => string): MenuPart[] {

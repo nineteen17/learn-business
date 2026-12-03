@@ -3,6 +3,7 @@
 import { ECON_GLOSSARY, type EconCategory } from "@/data/economics/glossary";
 import { ECON_DRILLS, ECON_DRILL_GROUPS } from "@/data/economics/drills";
 import { maskTerm } from "@/data/study/drills";
+import { STUDY_KEYS } from "@/lib/study/keys";
 import { makeDeck } from "@/components/study/deck";
 import { Study } from "@/components/study/Study";
 
@@ -29,7 +30,7 @@ export const ECON_TOPICS: Record<EconCategory, { title: string; about: string }>
 /** economics' deck: its own save keys, so its progress is separate from Accounting's */
 export const ECON_DECK = makeDeck({
   course: "economics",
-  storageKey: "econ-study-v1",
+  storageKey: STUDY_KEYS.economics,
   settingsKey: "econ-study-settings-v1",
   fileName: "kowhai-economics-progress",
   glossary: ECON_GLOSSARY,

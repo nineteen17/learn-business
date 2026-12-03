@@ -17,7 +17,7 @@ export default function EconomicsHome() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href={topicHref(first, first.topics[0])} className="rounded-xl bg-kowhai-400 px-5 py-3 font-bold hover:bg-kowhai-300">Start with Part 1 →</Link>
-          <Link href="/economics/study" className="rounded-xl bg-white px-5 py-3 font-bold ring-1 ring-stone-300 hover:bg-stone-100">Study</Link>
+          <Link href="/economics/study?go=1" className="rounded-xl bg-white px-5 py-3 font-bold ring-1 ring-stone-300 hover:bg-stone-100">▶ Continue studying</Link>
         </div>
       </section>
 

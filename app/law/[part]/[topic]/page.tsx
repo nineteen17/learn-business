@@ -12,8 +12,10 @@ import { CertaintyPanel } from "@/components/law/Badges";
 import { TopicInteractive } from "@/components/law/TopicInteractive";
 import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Interactive } from "@/data/law/course";
 import { LAW_SOURCES, type LawSource } from "@/data/law/sources";
-import { LAW_TERM_MAP } from "@/data/law/glossary";
-import { LAW_DRILL_MAP } from "@/data/law/drills";
+import { LAW_GLOSSARY, LAW_TERM_MAP } from "@/data/law/glossary";
+import { LAW_DRILLS, LAW_DRILL_MAP } from "@/data/law/drills";
+import { MarkReady } from "@/components/study/MarkReady";
+import { readyIds } from "@/lib/study/keys";
 import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
@@ -73,6 +75,7 @@ async function Content({ params }: { params: PageProps<"/law/[part]/[topic]">["p
         items={part.topics.map((t, k) => ({ href: topicHref(part, t), n: k + 1, label: t.title.split(":")[0], title: t.title }))}
       />
       <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.title}`}>{topic.blurb}</PageHeader>
+      <MarkReady course="law" ids={readyIds(topicHref(part, topic), LAW_GLOSSARY, LAW_DRILLS, topic.drills)} />
 
       <div className="space-y-8">
         <CertaintyPanel topic={topic} />

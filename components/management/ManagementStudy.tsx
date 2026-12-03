@@ -3,6 +3,7 @@
 import { MGMT_GLOSSARY, type MgmtCategory } from "@/data/management/glossary";
 import { MGMT_DRILLS, MGMT_DRILL_GROUPS } from "@/data/management/drills";
 import { maskTerm } from "@/data/study/drills";
+import { STUDY_KEYS } from "@/lib/study/keys";
 import { makeDeck } from "@/components/study/deck";
 import { Study } from "@/components/study/Study";
 
@@ -26,7 +27,7 @@ export const MGMT_TOPICS: Record<MgmtCategory, { title: string; about: string }>
 /** Management's deck: its own save keys, so its progress is separate from the other courses' */
 export const MGMT_DECK = makeDeck({
   course: "management",
-  storageKey: "mgmt-study-v1",
+  storageKey: STUDY_KEYS.management,
   settingsKey: "mgmt-study-settings-v1",
   fileName: "kowhai-management-progress",
   glossary: MGMT_GLOSSARY,

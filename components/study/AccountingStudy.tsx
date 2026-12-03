@@ -5,13 +5,14 @@ import { AID_GROUPS, MEMORY_AIDS, aidPart, aidsForTerm } from "@/data/memoryAids
 import { DRILLS, maskTerm } from "@/data/study/drills";
 import { DRILL_GROUPS } from "@/data/study/core";
 import { TOPICS, TOPIC_ORDER } from "@/data/studyTopics";
+import { STUDY_KEYS } from "@/lib/study/keys";
 import { makeDeck } from "./deck";
 import { Study } from "./Study";
 
 /** accounting's deck: the original save keys, so progress from before the courses is kept */
 export const ACCOUNTING_DECK = makeDeck({
   course: "accounting",
-  storageKey: "study-v1",
+  storageKey: STUDY_KEYS.accounting,
   settingsKey: "study-settings-v1",
   fileName: "kowhai-study-progress",
   glossary: GLOSSARY,

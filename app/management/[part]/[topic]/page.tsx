@@ -10,8 +10,10 @@ import { SectionNav } from "@/components/learn/SectionNav";
 import { EvidencePanel } from "@/components/management/Badges";
 import { TopicInteractive } from "@/components/management/TopicInteractive";
 import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Interactive } from "@/data/management/course";
-import { MGMT_TERM_MAP } from "@/data/management/glossary";
-import { MGMT_DRILL_MAP } from "@/data/management/drills";
+import { MGMT_GLOSSARY, MGMT_TERM_MAP } from "@/data/management/glossary";
+import { MGMT_DRILLS, MGMT_DRILL_MAP } from "@/data/management/drills";
+import { MarkReady } from "@/components/study/MarkReady";
+import { readyIds } from "@/lib/study/keys";
 import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
@@ -98,6 +100,7 @@ async function Content({ params }: { params: PageProps<"/management/[part]/[topi
         items={part.topics.map((t, k) => ({ href: topicHref(part, t), n: k + 1, label: t.title.split(":")[0], title: t.title }))}
       />
       <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.title}`}>{topic.blurb}</PageHeader>
+      <MarkReady course="management" ids={readyIds(topicHref(part, topic), MGMT_GLOSSARY, MGMT_DRILLS, topic.drills)} />
 
       <div className="space-y-8">
         <EvidencePanel topic={topic} />

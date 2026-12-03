@@ -5,11 +5,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TermEntry } from "@/lib/terms";
 import { DrillRun, makeSet, type RunItem } from "./DrillRun";
 import { DeckProvider, useDeck, type StudyDeck } from "./deck";
+import { CardBack, FlashCard, LEVELS, cardKey, useToTop } from "./Card";
+import { Round } from "./Round";
 import {
-  KNOWN_BOX, MASTERED_SCORE, dueMissed, isMastered, emptyStudy, exportStudy, parseImport, intervalLabel, isDue, isKnown, loadStudy, markStudied, recordAnswer, schedule, streak, todayLocal,
+  KNOWN_BOX, MASTERED_SCORE, isMastered, emptyStudy, exportStudy, parseImport, isDue, isKnown, loadStudy, markStudied, recordAnswer, schedule, todayLocal,
   type Grade, type StudyData,
 } from "@/lib/study/srs";
-import { checkRecall, type RecallResult } from "@/lib/study/recall";
+import { ROUND_SIZE, advance, buildRound, loadReady, loadRound, minutes, newRound, readyKey, roundDone, roundKey, type SavedRound } from "@/lib/study/round";
 import { RichText } from "@/components/learn/RichText";
 import { MemoryAid } from "@/components/learn/MemoryAid";
 import { cx, pageKey } from "@/lib/ui";
@@ -37,9 +39,7 @@ function cleanSettings(raw: Record<string, unknown> | undefined, base: Settings,
   };
 }
 
-const LEVELS: Record<Level, string> = { essential: "Essential", working: "Working knowledge", reference: "Reference" };
 const LEVEL_RANK: Record<Level, number> = { essential: 0, working: 1, reference: 2 };
-const cardKey = (id: string) => id.slice(2);
 
 /** a run of drill questions: one drill, or a mixed review */
 interface Run {
@@ -51,8 +51,6 @@ interface Run {
   again?: { label: string; run: () => RunItem[] | void };
 }
 
-const TODAY_NEW = 5;
-const MAX_TODAY_MISSED = 10;
 /** a toggle button: aria-pressed tells screen readers whether it's on */
 const chipProps = (on: boolean) => ({ "aria-pressed": on, className: chip(on) });
 const chip = (on: boolean) => cx("rounded-lg px-3 py-1.5 text-sm font-medium transition", on ? "bg-ink text-white" : "bg-white ring-1 ring-stone-200 hover:bg-stone-100");
@@ -75,6 +73,11 @@ function StudyTool() {
   const [session, setSession] = useState<string[] | null>(null);
   const [browse, setBrowse] = useState<string[] | null>(null);
   const [run, setRun] = useState<Run | null>(null);
+  // Continue: the round on screen, the saved one (to resume), and the cards and drills opened lessons marked ready
+  const [round, setRound] = useState<SavedRound | null>(null);
+  const [saved, setSaved] = useState<SavedRound | null>(null);
+  const [ready, setReady] = useState<Record<string, string>>({});
+  const [go, setGo] = useState(false);
 
   useEffect(() => {
     const saved = (() => { try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "{}") } as Settings; } catch { return DEFAULT_SETTINGS; } })();
@@ -86,7 +89,11 @@ function StudyTool() {
     setSettings(partNums.includes(part) ? { ...saved, parts: [part] } : topic && TOPIC_ORDER.includes(topic) ? { ...saved, parts: partNums, topics: [topic], aids: false } : saved);
     if (q.get("tab") === "drills" || q.get("tab") === "progress") setTab(q.get("tab") as "drills" | "progress");
     setData(loadStudy(localStorage.getItem(STORAGE_KEY)));
+    setSaved(loadRound(localStorage.getItem(roundKey(STORAGE_KEY))));
+    setReady(loadReady(localStorage.getItem(readyKey(STORAGE_KEY))));
     setToday(todayLocal());
+    // ?go=1 (the Continue button in the menu and on the course home) starts the round straight away
+    if (q.get("go")) setGo(true);
     // ?drill=key (a lesson's "Practise this" link) starts that drill straight away
     const k = q.get("drill");
     if (k && DRILL_MAP[k]) setRun(drillRun(k));
@@ -124,22 +131,43 @@ function StudyTool() {
   const aidIds = ids.filter((id) => id.startsWith("a:"));
   const knownTotal = scope.length + aidIds.length;
   const known = scope.filter((e) => isKnown(data.cards[`f:${e.key}`])).length + aidIds.filter((id) => isKnown(data.cards[id])).length;
-  const missedDue = today ? dueMissed(data, today).filter((m) => DRILL_MAP[m.drill]) : [];
 
-  /** Today's review: missed questions that are due, then a few new ones from across the course, weakest drills first */
-  const todayRun = (): Run => {
-    const retry = shuffled(missedDue).slice(0, MAX_TODAY_MISSED).map((m) => ({ drill: m.drill, seed: m.seed }));
+  /** drills to draw new questions from: those of opened lessons first, then the weakest, in Parts you've started */
+  const drillPicks = useMemo(() => {
+    const started = new Set<number>([
+      ...Object.keys(data.cards).map((id) => (id.startsWith("a:") ? (deck.AID_MAP[cardKey(id)] ? aidPart(deck.AID_MAP[cardKey(id)]) : 0) : deck.GLOSSARY_MAP[cardKey(id)]?.part ?? 0)),
+      ...Object.keys(data.drills).map((k) => DRILL_MAP[k]?.part ?? 0),
+      ...Object.keys(ready).filter((id) => id.startsWith("d:")).map((id) => DRILL_MAP[id.slice(2)]?.part ?? 0),
+    ]);
     const score = (k: string) => { const st = data.drills[k]; return st ? st.last / st.total : 0.6; };
-    const picks = DRILLS.filter((d) => settings.parts.includes(d.part))
-      .map((d) => ({ k: d.key, w: score(d.key) + Math.random() * 0.5 }))
-      .sort((a, b) => a.w - b.w).slice(0, TODAY_NEW)
-      .flatMap((x) => makeSet(DRILL_MAP, x.k, 1));
-    const dueCards = shuffled(due);
-    return {
-      title: "Today's review", mixed: true, items: [...retry, ...shuffled(picks)],
-      again: dueCards.length ? { label: `Now your ${dueCards.length} due flashcard${dueCards.length === 1 ? "" : "s"} →`, run: () => { setRun(null); setSession(dueCards); } } : undefined,
-    };
-  };
+    return DRILLS.filter((d) => settings.parts.includes(d.part) && (started.has(d.part) || ready[`d:${d.key}`]) && !isMastered(data, d.key))
+      // drills of opened lessons you haven't tried yet come first, then the weakest
+      .sort((a, b) => Number(!ready[`d:${a.key}`] || !!data.drills[a.key]) - Number(!ready[`d:${b.key}`] || !!data.drills[b.key]) || score(a.key) - score(b.key) || a.key.localeCompare(b.key))
+      .map((d) => d.key);
+  }, [data, ready, DRILLS, DRILL_MAP, settings.parts, deck, aidPart]);
+  // a lesson you've opened counts whatever its cards' level: they join the chosen cards for Continue
+  const continueIds = useMemo(() => {
+    const dirs = settings.dir === "both" ? ["f", "r"] : [settings.dir === "forward" ? "f" : "r"];
+    const have = new Set(ids);
+    const extra = Object.keys(ready).filter((id) => dirs.includes(id[0]) && id[1] === ":" && !have.has(id) && deck.GLOSSARY_MAP[cardKey(id)]);
+    return [...ids, ...extra];
+  }, [ids, ready, settings.dir, deck]);
+  const plan = (questions: { drill: string; seed: number }[]) =>
+    buildRound({ cardIds: continueIds, data, today, ready, newQuestions: questions, drillExists: (k) => !!DRILL_MAP[k] });
+  /** what Continue would do now (seeds don't matter for the counts) */
+  const preview = today ? plan(drillPicks.map((k) => ({ drill: k, seed: 0 }))) : null;
+  const inProgress = saved && !roundDone(saved) ? saved : null;
+  const saveRound = useCallback((r: SavedRound) => { localStorage.setItem(roundKey(STORAGE_KEY), JSON.stringify(r)); setSaved(r); setRound(r); }, [STORAGE_KEY]);
+  const startNew = () => saveRound(newRound(plan(drillPicks.map((k) => ({ drill: k, seed: makeSet(DRILL_MAP, k, 1)[0].seed }))).items, today));
+  const startContinue = () => (inProgress ? setRound(inProgress) : startNew());
+  useEffect(() => {
+    if (!go || !today) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- ?go=1 starts once the saved progress has loaded
+    setGo(false);
+    startContinue();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once, when the page asks for it
+  }, [go, today]);
+
   const retryRun = (): Run => ({
     title: "Missed questions", mixed: true,
     items: shuffled(Object.values(data.missed).filter((m) => DRILL_MAP[m.drill])).slice(0, 20).map((m) => ({ drill: m.drill, seed: m.seed })),
@@ -147,6 +175,21 @@ function StudyTool() {
 
   if (!today) return <div className="h-96 animate-pulse rounded-2xl bg-stone-100" />;
 
+  if (round) {
+    return (
+      <Round
+        round={round}
+        data={data}
+        typed={settings.typed}
+        howHref={`/${deck.course}/study/how`}
+        onCard={(id, g) => update((d) => markStudied({ ...d, cards: { ...d.cards, [id]: schedule(d.cards[id], g, today) } }, today))}
+        onQuestion={(drill, seed, right) => update((d) => markStudied(recordAnswer(d, drill, seed, right, todayLocal()), todayLocal()))}
+        onNext={(right) => saveRound(advance(round, right))}
+        onAnother={startNew}
+        onExit={() => setRound(null)}
+      />
+    );
+  }
   if (session) {
     return (
       <CardSession
@@ -184,23 +227,20 @@ function StudyTool() {
 
   return (
     <div>
-      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <ContinueBox
+        inProgress={inProgress}
+        due={preview?.dueTotal ?? 0}
+        catchUp={preview?.catchUpRounds ?? 0}
+        items={preview?.items.length ?? 0}
+        fresh={preview?.items.filter((x) => !x.review).length ?? 0}
+        howHref={`/${deck.course}/study/how`}
+        onGo={startContinue}
+      />
+
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Stat label="Due for review" value={due.length} note="cards you've seen before, ready to recall again" />
         <Stat label="Seen" value={`${ids.length - fresh.length} / ${ids.length}`} note={`cards you've studied at least once. ${fresh.length} not seen yet: up to ${Math.min(settings.newCount, fresh.length)} join each session`} />
         <Stat label="Known" value={`${known} / ${knownTotal}`} note={aidIds.length ? "terms and memory aids you've recalled well over a week or more" : "terms you've recalled well over a week or more"} />
-        <Stat label="Streak" value={`${streak(data.days, today)} day${streak(data.days, today) === 1 ? "" : "s"}`} note="days in a row you've studied" />
-      </div>
-
-      <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200 sm:flex-row sm:items-center">
-        <div className="min-w-0 flex-1">
-          <div className="text-lg font-bold">Today&apos;s review</div>
-          <p className="text-sm text-stone-600">
-            {missedDue.length > 0 ? <><strong>{Math.min(missedDue.length, MAX_TODAY_MISSED)}</strong> question{missedDue.length === 1 ? "" : "s"} you missed before, then </> : null}
-            <strong>{TODAY_NEW}</strong> new questions from across {settings.parts.length === allParts ? "the course" : settings.parts.length === 1 ? `Part ${settings.parts[0]}` : `Parts ${settings.parts.join(", ")}`}, weakest topics first
-            {due.length > 0 ? <>, then your <strong>{due.length}</strong> due flashcard{due.length === 1 ? "" : "s"}</> : null}. About ten minutes.
-          </p>
-        </div>
-        <button onClick={() => setRun(todayRun())} className="shrink-0 rounded-xl bg-kowhai-400 px-5 py-3 font-bold text-ink hover:bg-kowhai-300">Start today&apos;s review →</button>
       </div>
 
       <div className="mb-6 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
@@ -350,6 +390,28 @@ function Stat({ label, value, note }: { label: string; value: string | number; n
   );
 }
 
+/** F1: one button that always does the right next thing */
+function ContinueBox({ inProgress, due, catchUp, items, fresh, howHref, onGo }: { inProgress: SavedRound | null; due: number; catchUp: number; items: number; fresh: number; howHref: string; onGo: () => void }) {
+  const left = inProgress ? inProgress.items.length - inProgress.i : items;
+  const text = inProgress
+    ? <>You stopped at <strong>{inProgress.i + 1} of {inProgress.items.length}</strong>. Continue picks up from there.</>
+    : due > ROUND_SIZE
+      ? <>Welcome back. <strong>{due}</strong> reviews are waiting: <strong>{catchUp}</strong> short rounds catch you up, most at risk first. New cards wait until then.</>
+      : items === 0
+        ? <>You&apos;re all caught up, and there&apos;s nothing new in the cards you&apos;ve chosen. Come back tomorrow, or choose more cards below.</>
+        : <>{due > 0 ? <><strong>{due}</strong> review{due === 1 ? "" : "s"} due{fresh ? ", then " : "."}</> : null}{fresh ? <><strong>{fresh}</strong> new {due ? "" : "to learn"}.</> : null}</>;
+  return (
+    <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200 sm:flex-row sm:items-center">
+      <div className="min-w-0 flex-1">
+        <div className="text-lg font-bold">Continue</div>
+        <p className="text-[15px] text-stone-700">{text}{left > 0 && <> About {minutes(left)} min, and you can stop any time.</>}</p>
+        <Link href={howHref} className="mt-1 inline-block text-sm font-semibold text-kowhai-700 underline">How to study</Link>
+      </div>
+      <button onClick={onGo} disabled={left === 0} className="shrink-0 rounded-xl bg-kowhai-400 px-6 py-3 text-lg font-bold text-ink hover:bg-kowhai-300 disabled:opacity-50">Continue →</button>
+    </div>
+  );
+}
+
 function TopicTile({ on, title, about, count, onClick }: { on: boolean; title: string; about: string; count: string; onClick: () => void }) {
   return (
     <button onClick={onClick} aria-pressed={on}
@@ -377,144 +439,50 @@ function HowItWorks() {
       <div className="text-xs font-semibold uppercase tracking-wider text-teal-700">How testing works</div>
       <ol className="mt-2 list-decimal space-y-2 pl-5">
         <li><strong>Recall first.</strong> You see a term and try to remember what it means <em>before</em> you look. Pulling it out of memory is what makes it stick: much more than re-reading.</li>
-        <li><strong>Then check, and be honest.</strong> Mark yourself <em>Again</em>, <em>Hard</em>, <em>Good</em> or <em>Easy</em>.</li>
+        <li><strong>Then check, and be honest.</strong> Mark it <em>Got it</em> or <em>Forgot</em>. Half remembered counts as Forgot.</li>
         <li><strong>Spaced repetition.</strong> Cards you know come back less often (1 day, 3 days, a week, two weeks, a month…). Cards you forget come back straight away. A term is <strong>known</strong> once you&apos;ve recalled it well for a week or more.</li>
         <li><strong>A little often.</strong> Ten minutes a day beats an hour once a week. Your progress is saved in this browser.</li>
       </ol>
-      <p className="mt-3 text-sm">Keys: <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">Space</kbd> to show the answer, <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">1</kbd>–<kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">4</kbd> to mark it. With <em>Type it</em> on, type the term and press <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">Enter</kbd>.</p>
+      <p className="mt-3 text-sm">Keys: <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">Space</kbd> to show the answer, <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">1</kbd> Forgot, <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">2</kbd> Got it. With <em>Type it</em> on, type the term and press <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">Enter</kbd>.</p>
     </div>
   );
 }
 
 /* ───────────── flashcard session ───────────── */
 
-const GRADES: { g: Grade; label: string; cls: string }[] = [
-  { g: "again", label: "Again", cls: "bg-rose-100 text-rose-800 hover:bg-rose-200" },
-  { g: "hard", label: "Hard", cls: "bg-amber-100 text-amber-800 hover:bg-amber-200" },
-  { g: "good", label: "Good", cls: "bg-emerald-100 text-emerald-800 hover:bg-emerald-200" },
-  { g: "easy", label: "Easy", cls: "bg-sky-100 text-sky-800 hover:bg-sky-200" },
-];
-
 function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { queue: string[]; data: StudyData; today: string; typed: boolean; onGrade: (id: string, g: Grade) => void; onExit: () => void }) {
-  const { AID_MAP, GLOSSARY_MAP, AID_GROUPS, TOPICS, maskTerm } = useDeck();
   const [queue, setQueue] = useState(start);
   const [i, setI] = useState(0);
-  const [shown, setShown] = useState(false);
-  const [tally, setTally] = useState<Record<Grade, number>>({ again: 0, hard: 0, good: 0, easy: 0 });
+  const [tally, setTally] = useState({ got: 0, forgot: 0 });
+  const top = useToTop<HTMLDivElement>();
   const id = queue[i];
-  const aid = id?.startsWith("a:") ? AID_MAP[cardKey(id)] : undefined;
-  const e = id && !aid ? GLOSSARY_MAP[cardKey(id)] : undefined;
-  const reverse = id?.startsWith("r:");
-  // "Type it": meaning → term cards ask you to type the term, and check it before you mark yourself
-  const typing = typed && reverse && !!e;
-  const [answer, setAnswer] = useState("");
-  const [recall, setRecall] = useState<RecallResult | null>(null);
-  const suggested: Grade | null = recall === "wrong" ? "again" : recall ? "good" : null;
-  const reveal = (text = answer) => {
-    if (typing) setRecall(text.trim() ? checkRecall(e!.term, text) : "wrong");
-    setShown(true);
-  };
-  const front = useRef<HTMLDivElement>(null);
-  const back = useRef<HTMLDivElement>(null);
-  // focus follows the card: its question when it appears, the answer once shown
-  useEffect(() => {
-    if (!shown && typing) document.getElementById("typed-term")?.focus({ preventScroll: true });
-    else (shown ? back : front).current?.focus({ preventScroll: true });
-  }, [i, shown, typing]);
-
-  const grade = useCallback((g: Grade) => {
-    if (!id || !shown) return;
+  const grade = (g: Grade) => {
     onGrade(id, g);
-    setTally((t) => ({ ...t, [g]: t[g] + 1 }));
+    setTally((t) => (g === "again" ? { ...t, forgot: t.forgot + 1 } : { ...t, got: t.got + 1 }));
     if (g === "again") setQueue((q) => [...q, id]); // see it again before the session ends
-    setShown(false);
-    setAnswer("");
-    setRecall(null);
     setI((n) => n + 1);
-  }, [id, shown, onGrade]);
+    top.current?.scrollIntoView({ block: "start" });
+  };
 
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if ((ev.key === " " || ev.key === "Enter") && !shown && !typing && pageKey(ev, true)) { ev.preventDefault(); setShown(true); }
-      const n = Number(ev.key);
-      if (shown && n >= 1 && n <= 4 && pageKey(ev)) grade(GRADES[n - 1].g);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [shown, grade, typing]);
-
-  if (!e && !aid) {
-    const total = Object.values(tally).reduce((a, b) => a + b, 0);
+  if (!id) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-8 text-center">
+      <div ref={top} className="mx-auto max-w-xl scroll-mt-20 rounded-2xl border border-stone-200 bg-white p-8 text-center">
         <h2 className="mt-2 text-2xl font-bold">Session done</h2>
-        <p className="mt-2 text-stone-600">{total} answers: {tally.easy} easy, {tally.good} good, {tally.hard} hard, {tally.again} again.</p>
-        <p className="mt-1 text-sm text-stone-500">The cards you found hard will come back sooner. Come back tomorrow for your next reviews.</p>
+        <p className="mt-2 text-stone-600">{tally.got + tally.forgot} answers: {tally.got} got, {tally.forgot} forgot.</p>
+        <p className="mt-1 text-sm text-stone-500">The cards you forgot come back sooner.</p>
         <button onClick={onExit} className="mt-5 rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300">Back to study</button>
       </div>
     );
   }
 
-  const prev = data.cards[id];
   return (
-    <div className="mx-auto max-w-3xl">
+    <div ref={top} className="mx-auto max-w-3xl min-h-[100dvh] scroll-mt-20">
       <div className="mb-3 flex items-center justify-between text-sm text-stone-500">
         <button onClick={onExit} className="underline">← End session</button>
-        <span>{Math.min(i + 1, queue.length)} / {queue.length}{prev ? "" : " · not seen before"}</span>
+        <span>{Math.min(i + 1, queue.length)} / {queue.length}</span>
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-kowhai-400 transition-all" style={{ width: `${(i / queue.length) * 100}%` }} /></div>
-
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap justify-end gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].title}`}</span>
-          <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "Memory aid" : LEVELS[e!.level]}</span>
-        </div>
-        <div ref={front} tabIndex={-1}>
-        {aid ? (
-          <>
-            <div className="mt-4 text-sm font-semibold uppercase tracking-wider text-stone-500">What does this help you remember, and how?</div>
-            <div className="mt-2 text-3xl font-bold tracking-tight">{aid.hook}</div>
-          </>
-        ) : (
-          <>
-            <div className="mt-4 text-sm font-semibold uppercase tracking-wider text-stone-500">{reverse ? "Which term is this?" : "What does this mean?"}</div>
-            {reverse
-              ? <div className="mt-2 text-xl leading-snug"><RichText text={maskTerm(e!, e!.short)} inlineOnly /></div>
-              : <div className="mt-2 text-3xl font-bold tracking-tight">{e!.term}</div>}
-          </>
-        )}
-        </div>
-
-        {!shown && typing ? (
-          <form className="mt-6 flex flex-wrap gap-2" onSubmit={(ev) => { ev.preventDefault(); reveal(); }}>
-            <input id="typed-term" value={answer} onChange={(ev) => setAnswer(ev.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false}
-              placeholder="Type the term" aria-label="Type the term"
-              className="min-w-0 flex-1 basis-56 rounded-xl bg-white px-4 py-3 text-lg ring-2 ring-stone-300 focus:ring-kowhai-500 outline-none" />
-            <button type="submit" className="rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85">Check <span className="font-normal text-stone-400">(Enter)</span></button>
-            <button type="button" onClick={() => reveal("")} className="rounded-xl px-4 py-3 font-semibold text-stone-600 ring-1 ring-stone-300 hover:bg-stone-100">I don&apos;t know</button>
-          </form>
-        ) : !shown ? (
-          <button onClick={() => setShown(true)} className="mt-8 w-full rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85">Show answer <span className="font-normal text-stone-400">(Space)</span></button>
-        ) : (
-          <div ref={back} tabIndex={-1} className="mt-6 border-t border-stone-200 pt-5">
-            {recall && (
-              <div role="status" className={cx("mb-4 rounded-lg px-4 py-2.5 text-[15px] font-semibold", recall === "wrong" ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800")}>
-                {recall === "right" ? "✓ Right" : recall === "close" ? <>✓ Close enough: you typed <span className="font-mono">{answer.trim()}</span>. Check the spelling below.</> : answer.trim() ? <>✗ You typed <span className="font-mono">{answer.trim()}</span>.</> : "The answer:"}
-              </div>
-            )}
-            {aid ? <MemoryAid k={aid.key} className="my-0" /> : <CardBack e={e!} reverse={reverse} />}
-            <div className="mt-6 text-sm font-semibold text-stone-600">How well did you remember it?{suggested && <span className="font-normal text-stone-500"> Suggested: {suggested === "again" ? "Again, so it comes back soon" : "Good (or Easy if it came instantly)"}.</span>}</div>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {GRADES.map(({ g, label, cls }, n) => (
-                <button key={g} onClick={() => grade(g)} className={cx("rounded-xl px-3 py-2.5 text-center font-bold", cls, suggested === g && "ring-2 ring-ink")}>
-                  <span className="block">{n + 1} · {label}</span>
-                  <span className="block text-xs font-medium opacity-80">{intervalLabel(prev, g)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+      <FlashCard key={`${i}-${id}`} id={id} prev={data.cards[id]} typed={typed} onGrade={grade} />
       <p className="mt-3 text-center text-xs text-stone-500">Due for review on {today} or earlier: {Object.values(data.cards).filter((c) => isDue(c, today)).length} cards in all</p>
     </div>
   );
@@ -668,24 +636,6 @@ function CardRow({ x, n, on, dot, go }: { x: string; n: number; on: boolean; dot
         <span className="min-w-0 truncate">{cardName(x)}{x.startsWith("r:") ? " ↩" : ""}</span>
       </button>
     </li>
-  );
-}
-
-function CardBack({ e, reverse }: { e: TermEntry; reverse?: boolean }) {
-  const { exampleLabel, aidsForTerm } = useDeck();
-  return (
-    <>
-      {reverse && <div className="text-3xl font-bold tracking-tight">{e.term}</div>}
-      <div className={cx("rounded-lg bg-kowhai-50 px-4 py-3 text-lg leading-snug", reverse && "mt-3")}><RichText text={e.short} inlineOnly /></div>
-      {e.example && <div className="mt-3 text-[15px] text-stone-700"><span className="font-semibold text-stone-500">{exampleLabel}</span><RichText text={e.example} inlineOnly /></div>}
-      {e.mistake && <div className="mt-2 text-[15px] text-stone-700"><span className="font-semibold text-rose-700">Common mistake: </span><RichText text={e.mistake} inlineOnly /></div>}
-      {aidsForTerm(e.key).slice(0, 1).map((a) => <MemoryAid key={a.key} k={a.key} compact link={false} />)}
-      <details className="mt-3 text-[15px]">
-        <summary className="cursor-pointer text-sm font-semibold text-stone-600 hover:underline">Full explanation</summary>
-        <div className="prose-learn mt-2"><RichText text={e.body} /></div>
-        {e.href && <Link href={e.href} className="mt-2 inline-block text-sm font-semibold text-kowhai-700 underline">Learn it in full →</Link>}
-      </details>
-    </>
   );
 }
 

@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **📖 How to study (building, go-ahead 2026-12-03; phase 0 done).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
+- **📖 How to study (building, go-ahead 2026-12-03; phases 0 and 1 done).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
@@ -24,6 +24,18 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### ▶ Continue: one button to study (study plan phase 1)
+From `docs/STUDY-GUIDE.md` (F1–F5, L1, G1, K1, K4), in all five courses.
+- **Continue** on the Study page, each course home and the menu (▶ Continue). One tap starts a round of about 10 items (about 5 minutes), chosen for you: reviews that are due first, the ones you're most likely to have forgotten first; then new cards, mixed with questions from drills in the Parts you've started. It replaces "Today's review".
+- **Stop any time.** Every answer is saved as you give it, and so is your place in the round: Continue picks up from the same question, even after closing the tab.
+- **Coming back after a break:** Continue never shows the whole pile. It says how many short rounds catch you up, takes the riskiest first, and holds back new cards until then.
+- **Lessons feed the queue:** opening a lesson queues its cards (whatever their level) and its drills, so the next round starts with them.
+- **End of a round:** one line of facts, such as "8 reviewed, 7 remembered · 2 new", then Another round or Done for now.
+- **Two grades:** cards are marked **Forgot** or **Got it** (keys 1 and 2), instead of four. Half remembered counts as Forgot. Saved progress loads as before.
+- **On phones**, a round, a card session or a drill brings the card to the top of the screen, under the header.
+- **How to study** (`/<course>/study/how`): the study loop, four rules, and the research behind each part with an evidence badge and its sources.
+- The streak counter is gone: the plan leaves out streak pressure, which has no learning evidence behind it.
 
 ### Flashcards: shorter, and the missing ones added (study plan phase 0)
 From `docs/STUDY-GUIDE.md` (W1, W2, C1).

@@ -3,6 +3,7 @@
 import { LAW_GLOSSARY, type LawCategory } from "@/data/law/glossary";
 import { LAW_DRILLS, LAW_DRILL_GROUPS } from "@/data/law/drills";
 import { maskTerm } from "@/data/study/drills";
+import { STUDY_KEYS } from "@/lib/study/keys";
 import { makeDeck } from "@/components/study/deck";
 import { Study } from "@/components/study/Study";
 
@@ -25,7 +26,7 @@ export const LAW_TOPICS: Record<LawCategory, { title: string; about: string }> =
 /** Law's deck: its own save keys, so its progress is separate from the other courses' */
 export const LAW_DECK = makeDeck({
   course: "law",
-  storageKey: "law-study-v1",
+  storageKey: STUDY_KEYS.law,
   settingsKey: "law-study-settings-v1",
   fileName: "kowhai-law-progress",
   glossary: LAW_GLOSSARY,

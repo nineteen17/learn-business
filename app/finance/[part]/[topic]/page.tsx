@@ -10,8 +10,10 @@ import { SectionNav } from "@/components/learn/SectionNav";
 import { EvidencePanel } from "@/components/finance/Badges";
 import { TopicInteractive } from "@/components/finance/TopicInteractive";
 import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Interactive } from "@/data/finance/course";
-import { FIN_TERM_MAP } from "@/data/finance/glossary";
-import { FIN_DRILL_MAP } from "@/data/finance/drills";
+import { FIN_GLOSSARY, FIN_TERM_MAP } from "@/data/finance/glossary";
+import { FIN_DRILLS, FIN_DRILL_MAP } from "@/data/finance/drills";
+import { MarkReady } from "@/components/study/MarkReady";
+import { readyIds } from "@/lib/study/keys";
 import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
@@ -82,6 +84,7 @@ async function Content({ params }: { params: PageProps<"/finance/[part]/[topic]"
         items={part.topics.map((t, k) => ({ href: topicHref(part, t), n: k + 1, label: t.title.split(":")[0], title: t.title }))}
       />
       <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.title}`}>{topic.blurb}</PageHeader>
+      <MarkReady course="finance" ids={readyIds(topicHref(part, topic), FIN_GLOSSARY, FIN_DRILLS, topic.drills)} />
 
       <div className="space-y-8">
         <EvidencePanel topic={topic} />
