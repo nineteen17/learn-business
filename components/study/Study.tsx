@@ -8,10 +8,10 @@ import { DeckProvider, useDeck, type StudyDeck } from "./deck";
 import { CardBack, FlashCard, LEVELS, cardKey, useToTop } from "./Card";
 import { Round } from "./Round";
 import {
-  KNOWN_BOX, MASTERED_SCORE, isMastered, emptyStudy, exportStudy, parseImport, isDue, isKnown, loadStudy, markStudied, recordAnswer, schedule, todayLocal,
-  type Grade, type StudyData,
+  KNOWN_BOX, MASTERED_SCORE, isMastered, emptyStudy, exportStudy, parseImport, isDue, isKnown, loadStudy, markStudied, recordAnswer, todayLocal, gradeCard, pace, rememberingRate, stillRemembered, RATE_LOW, RATE_HIGH, PACE_MIN,
+  type Grade, type Pace, type StudyData,
 } from "@/lib/study/srs";
-import { CHECK_SIZE, ROUND_SIZE, advance, buildRound, checkDue, checkPlan, checksKey, loadChecks, loadReady, loadRound, minutes, mixAcrossParts, newRound, readyKey, roundDone, roundKey, type CheckResult, type SavedRound } from "@/lib/study/round";
+import { CHECK_SIZE, PACE_ROUND, ROUND_SIZE, advance, buildRound, checkDue, checkPlan, checksKey, loadChecks, loadReady, loadRound, minutes, mixAcrossParts, newRound, readyKey, roundDone, roundKey, type CheckResult, type SavedRound } from "@/lib/study/round";
 import { RichText } from "@/components/learn/RichText";
 import { MemoryAid } from "@/components/learn/MemoryAid";
 import { cx, pageKey } from "@/lib/ui";
@@ -157,8 +157,10 @@ function StudyTool() {
     const extra = Object.keys(ready).filter((id) => dirs.includes(id[0]) && id[1] === ":" && !have.has(id) && deck.GLOSSARY_MAP[cardKey(id)]);
     return [...ids, ...extra];
   }, [ids, ready, settings.dir, deck]);
+  /** L3: fewer new items while the remembering rate is low, more when it's been very high */
+  const speed: Pace = today ? pace(data, today) : "normal";
   const plan = (questions: { drill: string; seed: number }[]) =>
-    buildRound({ cardIds: continueIds, data, today, ready, newQuestions: questions, drillExists: (k) => !!DRILL_MAP[k] });
+    buildRound({ cardIds: continueIds, data, today, ready, newQuestions: questions, drillExists: (k) => !!DRILL_MAP[k], ...PACE_ROUND[speed] });
   /** what Continue would do now (seeds don't matter for the counts) */
   const preview = today ? plan(drillPicks.map((k) => ({ drill: k, seed: 0 }))) : null;
   const inProgress = saved && !roundDone(saved) ? saved : null;
@@ -199,7 +201,7 @@ function StudyTool() {
         data={data}
         typed={settings.typed}
         howHref={`/${deck.course}/study/how`}
-        onCard={(id, g) => update((d) => markStudied({ ...d, cards: { ...d.cards, [id]: schedule(d.cards[id], g, today) } }, today))}
+        onCard={(id, g) => update((d) => markStudied(gradeCard(d, id, g, today), today))}
         onQuestion={(drill, seed, right) => update((d) => markStudied(recordAnswer(d, drill, seed, right, todayLocal()), todayLocal()))}
         onNext={(right) => saveRound(advance(round, right))}
         onAnother={startNew}
@@ -214,7 +216,7 @@ function StudyTool() {
         data={data}
         today={today}
         typed={settings.typed}
-        onGrade={(id, g) => update((d) => markStudied({ ...d, cards: { ...d.cards, [id]: schedule(d.cards[id], g, today) } }, today))}
+        onGrade={(id, g) => update((d) => markStudied(gradeCard(d, id, g, today), today))}
         onExit={() => setSession(null)}
       />
     );
@@ -253,6 +255,7 @@ function StudyTool() {
     <div>
       <ContinueBox
         inProgress={inProgress}
+        speed={speed}
         due={preview?.dueTotal ?? 0}
         catchUp={preview?.catchUpRounds ?? 0}
         items={preview?.items.length ?? 0}
@@ -421,7 +424,7 @@ function Stat({ label, value, note }: { label: string; value: string | number; n
 }
 
 /** F1: one button that always does the right next thing */
-function ContinueBox({ inProgress, due, catchUp, items, fresh, howHref, onGo }: { inProgress: SavedRound | null; due: number; catchUp: number; items: number; fresh: number; howHref: string; onGo: () => void }) {
+function ContinueBox({ inProgress, speed, due, catchUp, items, fresh, howHref, onGo }: { inProgress: SavedRound | null; speed: Pace; due: number; catchUp: number; items: number; fresh: number; howHref: string; onGo: () => void }) {
   const left = inProgress ? inProgress.items.length - inProgress.i : items;
   const text = inProgress
     ? <>You stopped at <strong>{inProgress.i + 1} of {inProgress.items.length}</strong>. Continue picks up from there.</>
@@ -429,12 +432,14 @@ function ContinueBox({ inProgress, due, catchUp, items, fresh, howHref, onGo }: 
       ? <>Welcome back. <strong>{due}</strong> reviews are waiting: <strong>{catchUp}</strong> short rounds catch you up, most at risk first. New cards wait until then.</>
       : items === 0
         ? <>You&apos;re all caught up, and there&apos;s nothing new in the cards you&apos;ve chosen. Come back tomorrow, or choose more cards below.</>
-        : <>{due > 0 ? <><strong>{due}</strong> review{due === 1 ? "" : "s"} due{fresh ? ", then " : "."}</> : null}{fresh ? <><strong>{fresh}</strong> new {due ? "" : "to learn"}.</> : null}</>;
+        : <>{due > 0 ? <><strong>{due}</strong> review{due === 1 ? "" : "s"} due{fresh ? ", then " : "."}</> : null}{fresh ? <><strong>{fresh}</strong> new{due ? "" : " to learn"}.</> : null}</>;
   return (
     <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
         <div className="text-lg font-bold">Continue</div>
         <p className="text-[15px] text-stone-700">{text}{left > 0 && <> About {minutes(left)} min, and you can stop any time.</>}</p>
+        {!inProgress && speed === "slower" && <p className="mt-1 text-sm text-stone-600">Fewer new items for now: you&apos;ve remembered under {Math.round(RATE_LOW * 100)}% of your reviews these last two weeks, so the time goes to keeping what you&apos;ve learned. New items pick up again once it recovers.</p>}
+        {!inProgress && speed === "faster" && <p className="mt-1 text-sm text-stone-600">Slightly longer rounds with more new items: you&apos;ve remembered over {Math.round(RATE_HIGH * 100)}% of your reviews for four weeks, so you can take on more.</p>}
         <Link href={howHref} className="mt-1 inline-block text-sm font-semibold text-kowhai-700 underline">How to study</Link>
       </div>
       <button onClick={onGo} disabled={left === 0} className="shrink-0 rounded-xl bg-kowhai-400 px-6 py-3 text-lg font-bold text-ink hover:bg-kowhai-300 disabled:opacity-50">Continue →</button>
@@ -700,9 +705,10 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
   const aidsKnown = MEMORY_AIDS.filter((a) => isKnown(data.cards[`a:${a.key}`])).length;
   return (
     <div className="space-y-6">
+      <Working data={data} today={today} />
       <div className="rounded-2xl border border-stone-200 bg-white p-5">
         <h3 className="font-bold">Your weakest topics</h3>
-        <p className="text-sm text-stone-500">Where to spend the next ten minutes.</p>
+        <p className="text-sm text-stone-500">Where you slip most. You don&apos;t have to act on this: Continue already brings these back first.</p>
         {!weakDrills.length && !weakCards.length ? (
           <p className="mt-3 text-[15px] text-stone-600">Nothing yet. Try a few drills and flashcards, and the ones that trip you up will show here.</p>
         ) : (
@@ -841,6 +847,68 @@ function SaveProgress({ data, today, settings, onImport, onReset }: { data: Stud
         <button onClick={onReset} className="rounded-lg border border-rose-300 px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-50 sm:ml-auto">Reset progress</button>
       </div>
       {msg && <p role="status" className={cx("mt-3 text-sm font-medium", msg.ok ? "text-emerald-700" : "text-rose-700")}>{msg.ok ? "✓ " : "✗ "}{msg.text}</p>}
+    </div>
+  );
+}
+
+/**
+ * Is it working? (docs/STUDY-GUIDE.md, L2, L4, L7): the remembering rate, what's still remembered after a week,
+ * a month and three months, and a quiet right / wrong tally for every card.
+ */
+function Working({ data, today }: { data: StudyData; today: string }) {
+  const { cardName, AID_MAP, GLOSSARY_MAP } = useDeck();
+  const [sort, setSort] = useState<"wrong" | "name">("wrong");
+  const r = rememberingRate(data, today);
+  const later = ([[7, "1 week"], [30, "1 month"], [90, "3 months"]] as const).map(([days, label]) => ({ label, ...stillRemembered(data.cards, today, days) }));
+  const tally = Object.entries(data.cards)
+    .filter(([id, c]) => (c.right ?? 0) + (c.wrong ?? 0) > 0 && (id.startsWith("a:") ? AID_MAP[cardKey(id)] : GLOSSARY_MAP[cardKey(id)]))
+    .map(([id, c]) => ({ id, name: `${cardName(id)}${id.startsWith("r:") ? " (meaning → term)" : ""}`, right: c.right ?? 0, wrong: c.wrong ?? 0 }))
+    .sort((a, b) => (sort === "wrong" ? b.wrong - a.wrong || a.right - b.right : 0) || a.name.localeCompare(b.name));
+  const enough = r.due >= PACE_MIN / 2;
+  return (
+    <div className="rounded-2xl border border-stone-200 bg-white p-5">
+      <h3 className="font-bold">Is it working?</h3>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div>
+          <div className="text-sm font-semibold text-stone-600">Your remembering rate (last 30 days)</div>
+          <div className="num mt-1 text-3xl font-bold">{enough && r.rate !== null ? `${Math.round(r.rate * 100)}%` : "–"}</div>
+          <p className="mt-1 text-sm leading-relaxed text-stone-600">
+            {enough
+              ? <>Of the <strong>{r.due}</strong> reviews that were due, you remembered <strong>{r.right}</strong>. </>
+              : <>Not enough reviews yet: it shows after {PACE_MIN / 2} (you&apos;ve done {r.due}). </>}
+            This is the honest test of whether the method works: recall when it was due, not how familiar things feel. About {Math.round(RATE_LOW * 100)}–{Math.round(RATE_HIGH * 100)}% is healthy. Under 100% is the point: a little forgetting means the gaps are long enough to do their job. (Apps often aim for 90%; that&apos;s a convention, not a research result.)
+          </p>
+        </div>
+        <div>
+          <div className="text-sm font-semibold text-stone-600">Still remembered after…</div>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {later.map((x) => (
+              <li key={x.label} className="flex justify-between gap-3 border-b border-stone-100 pb-1.5">
+                <span>{x.label}</span>
+                <span className="num font-semibold">{x.n ? `${x.ok} of ${x.n} (${Math.round((x.ok / x.n) * 100)}%)` : <span className="font-normal text-stone-400">not yet</span>}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs leading-relaxed text-stone-500">Cards you first remembered that long ago, and were asked again at least that long after: how many you got right the last time. This is the proof that studying now still counts later.</p>
+        </div>
+      </div>
+      <details className="mt-4 border-t border-stone-100 pt-3 text-sm">
+        <summary className="cursor-pointer font-semibold text-stone-600 hover:underline">Every card: right and wrong ({tally.length})</summary>
+        {tally.length ? (
+          <>
+            <div className="mt-2 flex gap-2 text-xs">
+              <span className="text-stone-500">Sort:</span>
+              {([["wrong", "Most wrong"], ["name", "A–Z"]] as const).map(([k, l]) => (
+                <button key={k} onClick={() => setSort(k)} aria-pressed={sort === k} className={cx("rounded px-2 py-0.5 font-semibold", sort === k ? "bg-ink text-white" : "ring-1 ring-stone-300")}>{l}</button>
+              ))}
+            </div>
+            <table className="mt-2 w-full text-sm">
+              <thead><tr className="text-left text-xs uppercase tracking-wider text-stone-500"><th className="py-1">Card</th><th className="py-1 text-right">Right</th><th className="py-1 text-right">Wrong</th></tr></thead>
+              <tbody>{tally.map((t) => <tr key={t.id} className="border-t border-stone-100"><td className="py-1 pr-2">{t.name}</td><td className="num py-1 text-right text-emerald-700">{t.right}</td><td className="num py-1 text-right text-rose-700">{t.wrong}</td></tr>)}</tbody>
+            </table>
+          </>
+        ) : <p className="mt-2 text-stone-500">No answers counted yet. Counting started on 3 December 2026.</p>}
+      </details>
     </div>
   );
 }

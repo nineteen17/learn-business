@@ -1,6 +1,6 @@
 # How to study: research and a blueprint for every course
 
-**Status: building (go-ahead 2026-12-03).** Phases 0 (deck quality), 1 (the frictionless core) and 2 (efficient) are done (2026-12-03). Phase 3, proof it works, is next. From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
+**Status: built (go-ahead and build 2026-12-03).** **Built (2026-12-03):** all four phases, 0 (deck quality), 1 (the frictionless core), 2 (efficient) and 3 (proof). From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
 
 **Your ideas, checked against the evidence** (2026-12-03). They were inputs to test, not rules. The evidence decides.
 

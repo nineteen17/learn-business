@@ -28,6 +28,12 @@ export interface SavedRound {
 
 /** about 5 minutes (a default, not a research result) */
 export const ROUND_SIZE = 10;
+/** L3: the round's size and its most new items, by pace (a design choice, not a research result) */
+export const PACE_ROUND = {
+  slower: { size: ROUND_SIZE, newCap: 2 },
+  normal: { size: ROUND_SIZE, newCap: ROUND_SIZE },
+  faster: { size: 12, newCap: 12 },
+} as const;
 /** a rough time per item, for "about 5 min" */
 export const SECONDS_PER_ITEM = 30;
 
@@ -56,6 +62,8 @@ export interface RoundInput {
   /** drills that still exist (missed questions from removed drills are skipped) */
   drillExists: (k: string) => boolean;
   size?: number;
+  /** most new items in the round (L3 lowers it while the remembering rate recovers) */
+  newCap?: number;
 }
 
 export interface Planned {
@@ -67,7 +75,7 @@ export interface Planned {
 }
 
 /** build the next round */
-export function buildRound({ cardIds, data, today, ready, newQuestions, drillExists, size = ROUND_SIZE }: RoundInput): Planned {
+export function buildRound({ cardIds, data, today, ready, newQuestions, drillExists, size = ROUND_SIZE, newCap = size }: RoundInput): Planned {
   const dueCards = cardIds.filter((id) => data.cards[id] && data.cards[id].due <= today)
     .map((id) => ({ item: { kind: "card", id, review: true } as RoundItem, r: risk(data.cards[id], today) }));
   const dueQs = Object.values(data.missed).filter((m) => m.state.due <= today && drillExists(m.drill))
@@ -76,7 +84,7 @@ export function buildRound({ cardIds, data, today, ready, newQuestions, drillExi
   const items = reviews.slice(0, size);
 
   // new items fill what's left: cards from opened lessons first, then course order, mixed with drill questions
-  const slots = size - items.length;
+  const slots = Math.min(size - items.length, newCap);
   if (slots > 0) {
     const fresh = cardIds.filter((id) => !data.cards[id]);
     const newCards = [...fresh.filter((id) => ready[id]), ...fresh.filter((id) => !ready[id])];

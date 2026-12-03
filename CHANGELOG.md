@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **📖 How to study (building, go-ahead 2026-12-03; phases 0–2 done).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
+- **📖 How to study (built 2026-12-03, all four phases).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
@@ -24,6 +24,14 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### Is it working? (study plan phase 3)
+From `docs/STUDY-GUIDE.md` (L2–L4, L6, L7), in all five courses. Counting starts now, so the figures fill in as you study.
+- **Your remembering rate:** Progress shows the share of due reviews you remembered over the last 30 days, with what it means. About 80–95% is healthy; the page says the usual 90% target is a convention, not a research result. Each review counts once a day, so a card repeated in a round isn't counted twice. Due missed drill questions count too.
+- **It adjusts itself:** under 80% over two weeks, Continue takes at most 2 new items a round until it recovers. Over 95% for four weeks, rounds grow to 12 with more new items. The Continue box says when either happens, and why.
+- **Still remembered after 1 week, 1 month and 3 months:** of the cards you first remembered that long ago, and were asked again at least that long after, how many were right the last time.
+- **Weak spots fix themselves:** the weakest-topics list stays, and now says Continue already brings these back first.
+- **A quiet tally per card:** under Progress, "Every card: right and wrong", sortable by most wrong or A–Z. It's never shown while you study.
 
 ### Study time goes further (study plan phase 2)
 From `docs/STUDY-GUIDE.md` (E1–E7), in all five courses.

@@ -18,6 +18,13 @@ export interface CardState {
   /** separate days it was remembered since it was last forgotten, and the last of them (E2) */
   rightDays?: number;
   lastRight?: string;
+  /** L7: a quiet tally of answers, never shown while studying */
+  right?: number;
+  wrong?: number;
+  /** L4: the first day it was remembered, the last day it was answered, and whether that last answer was right */
+  firstRight?: string;
+  seen?: string;
+  ok?: boolean;
 }
 
 /** days to wait before a card in each box comes back */
@@ -69,6 +76,11 @@ export function schedule(prev: CardState | undefined, grade: Grade, today: strin
     lapses: (prev?.lapses ?? 0) + (grade === "again" && prev && prev.box > 0 ? 1 : 0),
     rightDays,
     ...(remembered ? { lastRight: today } : {}),
+    right: (prev?.right ?? 0) + (remembered ? 1 : 0),
+    wrong: (prev?.wrong ?? 0) + (remembered ? 0 : 1),
+    ...(prev?.firstRight || remembered ? { firstRight: prev?.firstRight ?? today } : {}),
+    seen: today,
+    ok: remembered,
   };
 }
 
@@ -112,6 +124,8 @@ export interface StudyData {
   missed: Record<string, MissedQ>;
   /** days (yyyy-mm-dd) the learner studied, for the streak */
   days: string[];
+  /** L2: per day, [reviews that were due, how many of those were remembered] (last 120 days kept) */
+  log?: Record<string, [number, number]>;
 }
 
 export const STORAGE_KEY = "study-v1";
@@ -140,6 +154,64 @@ export function streak(days: string[], today: string) {
   return n;
 }
 
+/* ───────────── remembering rate (L2, L3) and still remembered (L4) ───────────── */
+
+/** count one review that was due (its first answer of the day only, so a card repeated in a round counts once) */
+export function logReview(d: StudyData, prev: CardState | undefined, right: boolean, today: string): StudyData {
+  if (!prev || prev.due > today || prev.seen === today) return d;
+  const [due, ok] = d.log?.[today] ?? [0, 0];
+  const cutoff = addDays(today, -120);
+  const log = Object.fromEntries(Object.entries(d.log ?? {}).filter(([day]) => day >= cutoff));
+  return { ...d, log: { ...log, [today]: [due + 1, ok + (right ? 1 : 0)] } };
+}
+
+/** mark a card, and count it toward the remembering rate when it was a due review */
+export function gradeCard(d: StudyData, id: string, g: Grade, today: string): StudyData {
+  const prev = d.cards[id];
+  return logReview({ ...d, cards: { ...d.cards, [id]: schedule(prev, g, today) } }, prev, g !== "again", today);
+}
+
+/** of the reviews that were due in the last `days` days, how many were remembered */
+export function rememberingRate(d: Pick<StudyData, "log">, today: string, days = 30) {
+  const from = addDays(today, -(days - 1));
+  let due = 0, right = 0;
+  for (const [day, [n, ok]] of Object.entries(d.log ?? {})) if (day >= from && day <= today) { due += n; right += ok; }
+  return { due, right, rate: due ? right / due : null };
+}
+
+/** a healthy remembering rate: below it, fewer new items; well above it for weeks, more (a convention, not a research result) */
+export const RATE_LOW = 0.8;
+export const RATE_HIGH = 0.95;
+/** enough reviews to judge by */
+export const PACE_MIN = 20;
+
+export type Pace = "slower" | "normal" | "faster";
+/**
+ * L3, it adjusts itself: under 80% over the last two weeks, Continue adds fewer new items until it recovers;
+ * over 95% across four weeks, it adds more.
+ */
+export function pace(d: Pick<StudyData, "log">, today: string): Pace {
+  const two = rememberingRate(d, today, 14);
+  if (two.rate !== null && two.due >= PACE_MIN && two.rate < RATE_LOW) return "slower";
+  const four = rememberingRate(d, today, 28);
+  if (four.rate !== null && four.due >= PACE_MIN * 3 && four.rate > RATE_HIGH) return "faster";
+  return "normal";
+}
+
+/**
+ * L4: of the cards first remembered at least `days` ago, and answered again at least that long after,
+ * how many were right the last time.
+ */
+export function stillRemembered(cards: Record<string, CardState>, today: string, days: number) {
+  let n = 0, ok = 0;
+  for (const c of Object.values(cards)) {
+    if (!c.firstRight || !c.seen || addDays(c.firstRight, days) > today || c.seen < addDays(c.firstRight, days)) continue;
+    n++;
+    if (c.ok) ok++;
+  }
+  return { n, ok };
+}
+
 /* ───────────── missed drill questions ───────────── */
 
 export const MAX_MISSED = 200;
@@ -156,6 +228,7 @@ export function recordAnswer(d: StudyData, drill: string, seed: number, right: b
   const k = missedKey(drill, seed);
   const prev = d.missed[k];
   if (right && !prev) return d;
+  d = logReview(d, prev?.state, right, today);
   const missed = { ...d.missed };
   if (right) {
     const state = schedule(prev.state, "good", today);
@@ -163,7 +236,7 @@ export function recordAnswer(d: StudyData, drill: string, seed: number, right: b
     else missed[k] = { ...prev, state };
   } else {
     delete missed[k]; // re-insert so it counts as the newest
-    missed[k] = { drill, seed, state: { box: 1, due: addDays(today, 1), reps: (prev?.state.reps ?? 0) + 1, lapses: (prev?.state.lapses ?? 0) + 1 } };
+    missed[k] = { drill, seed, state: { box: 1, due: addDays(today, 1), reps: (prev?.state.reps ?? 0) + 1, lapses: (prev?.state.lapses ?? 0) + 1, seen: today } };
     const keys = Object.keys(missed);
     for (const old of keys.slice(0, Math.max(0, keys.length - MAX_MISSED))) delete missed[old];
   }

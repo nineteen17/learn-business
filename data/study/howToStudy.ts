@@ -16,6 +16,7 @@ export const LOOP: { when: string; what: string; why: string }[] = [
   { when: "Any time you have a few minutes", what: "Tap Continue. You get a short round of about 5 minutes: reviews that are due first, then the next new things.", why: "Testing yourself, spaced over days" },
   { when: "After a lesson", what: "Its cards and practice questions are queued, so your next Continue includes them. You don't have to do anything.", why: "Testing yourself soon after learning" },
   { when: "After every round", what: "One line tells you what the round did, such as \"8 reviewed, 7 remembered · 2 new\".", why: "Feedback that carries information" },
+  { when: "Whenever you want to check", what: "Progress shows your remembering rate (of the reviews that were due, how many you remembered) and how much you still remember after a week, a month and three months. If the rate drops, Continue slows down on new items by itself.", why: "Knowing what you really know" },
   { when: "After a break", what: "Continue never shows you the whole pile. It takes what you're most likely to have forgotten first, and tells you how many short rounds catch you up.", why: "Putting the time where forgetting is likeliest" },
 ];
 
