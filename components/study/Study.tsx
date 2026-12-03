@@ -64,7 +64,7 @@ export function Study({ deck }: { deck: StudyDeck }) {
 
 function StudyTool() {
   const deck = useDeck();
-  const { GLOSSARY, AID_GROUPS, MEMORY_AIDS, aidPart, DRILLS, DRILL_MAP, DRILL_GROUPS, TOPICS, TOPIC_ORDER, PARTS, partNums, byCurriculum, storageKey: STORAGE_KEY, settingsKey: SETTINGS_KEY } = deck;
+  const { GLOSSARY, GLOSSARY_MAP, AID_GROUPS, MEMORY_AIDS, aidPart, DRILLS, DRILL_MAP, DRILL_GROUPS, TOPICS, TOPIC_ORDER, PARTS, partNums, byCurriculum, storageKey: STORAGE_KEY, settingsKey: SETTINGS_KEY } = deck;
   const DEFAULT_SETTINGS = defaultSettings(deck);
   const allParts = partNums.length;
   const drillRun = (k: string) => makeDrillRun(DRILL_MAP, k);
@@ -98,6 +98,9 @@ function StudyTool() {
     setToday(todayLocal());
     // ?go=1 (the Continue button in the menu and on the course home) starts the round straight away
     if (q.get("go")) setGo(true);
+    // ?cards=f:a,f:b (from the mind map's Recall) studies just those flashcards
+    const cards = (q.get("cards") ?? "").split(",").filter((id) => /^[fr]:/.test(id) && GLOSSARY_MAP[cardKey(id)]);
+    if (cards.length) setSession(cards);
     // ?drill=key (a lesson's "Practise this" link) starts that drill straight away
     const k = q.get("drill");
     if (k && DRILL_MAP[k]) setRun(drillRun(k));

@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **Mind map per course (plan, waiting for approval 2026-12-03).** Plan and verdict in `docs/MIND-MAP.md`. Just looking at a map is a weak way to study (🔴), so the plan is a generated map with two modes. Explore is for finding things and seeing the big picture. Recall (🟡) hides a lesson's terms so you name them, then check and study the ones you missed. No map editor, and not part of Continue.
+- **Mind map per course (pilot in Accounting, 2026-12-03; roll out to the other courses only if it proves useful).** Plan, verdict and the questions to decide it in `docs/MIND-MAP.md`.
 
 - **📖 How to study (built 2026-12-03, all four phases).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
@@ -26,6 +26,13 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### Mind map: a pilot in Accounting
+- **`/accounting/map`** (menu: Mind map): every one of the 210 terms, under the lesson that teaches it, Part by Part. It's generated from the lessons and glossary, so it stays in sync by itself.
+- **Explore:** open a Part, then a lesson, then tap a term to see its flashcard. A dot shows each term's state: not studied, learning or known. The page says plainly that looking isn't studying.
+- **Recall:** pick a lesson and name its terms (or a Part and name its lessons) in your head. Then reveal them and mark each one Had it or Missed it. "Study the N you missed" opens those flashcards straight away.
+- It's a test. Whether it goes to the other courses depends on whether Recall turns out useful (`docs/MIND-MAP.md`, section 6). The research verdict: just looking at a map is a weak way to study, and recalling from it is real retrieval practice but no better than flashcards. Its one extra is testing what belongs together.
+- The Study page now accepts `?cards=` to study a chosen set of cards.
 
 ### Is it working? (study plan phase 3)
 From `docs/STUDY-GUIDE.md` (L2–L4, L6, L7), in all five courses. Counting starts now, so the figures fill in as you study.

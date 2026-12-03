@@ -1,6 +1,6 @@
 # Mind map per course: plan and verdict
 
-**Status: plan, waiting for approval (2026-12-03).** Nothing built yet. From notes item 4:
+**Status: pilot built in Accounting (2026-12-03): `/accounting/map`, linked from the Accounting menu.** The user approved one course as a test, to decide afterwards whether it's worth rolling out (see section 6). From notes item 4:
 
 > "Thoughts on adding a mind map per course. Where it maps out all the concepts and the ideas / subconcepts and are nested. then you can click on these ideas and it shows the flashcard info"
 
@@ -89,6 +89,21 @@ Decisions:
 5. CHANGELOG, `docs/STUDY.md` log, and this doc's status.
 
 About a day's work in total. No new content to write.
+
+## 6. The pilot (2026-12-03)
+**Built:** Accounting only, at `/accounting/map`, with a "Mind map" link in the Accounting menu.
+- `lib/study/map.ts` builds the tree from the course menu and the glossary, so it works for every course. `lib/study/mapPages.ts` adds Accounting's two pages outside the menu (US GAAP vs NZ, and the IR4 exercise).
+- `components/map/CourseMap.tsx` has the Explore and Recall modes. `components/map/AccountingMap.tsx` passes it the Accounting deck.
+- In Accounting: 6 Parts and 210 terms, every term placed exactly once (`tests/map.test.ts`).
+- Recall's "Study the N you missed" opens `/<course>/study?cards=f:…`. The Study page now accepts `?cards=` to start a card session of just those cards.
+- **Not in the pilot:** the How to study entry, and the "see how Part N fits together" offer after a Part check. Both come with a rollout.
+
+**Deciding whether to roll it out.** Use it for a week or two, then judge:
+1. **Did you use Recall at all, unprompted?** If you only ever Explored, it's a navigation page. Keep it in Accounting or drop it, but don't copy it to the other courses.
+2. **Did Recall show you gaps your flashcards hadn't?** For example, terms you know on a card but couldn't place under their lesson. That's the one thing it adds.
+3. **Did it take time away from Continue?** The research says Continue's recall is at least as good, so the map should be extra time, not a replacement.
+
+If the answer to 1 and 2 is yes, the rollout is small: the other four courses need only a page and a wrapper each (their menus already have the right shape).
 
 ## 5. Sources
 - Schroeder, Nesbit, Anguiano and Adesope (2018), *Studying and constructing concept maps: a meta-analysis*, Educational Psychology Review 30, 431–455: [Springer](https://link.springer.com/article/10.1007/s10648-017-9403-9)

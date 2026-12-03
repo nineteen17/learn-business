@@ -40,7 +40,8 @@ export function accountingMenu(): CourseMenu {
       },
       { label: "Explore the books", parts: [{ href: `${b}/explore`, label: "All the tools", topics: EXPLORE_TOOLS.map((t) => ({ href: `${b}/explore/${t.slug}`, label: t.title })) }] },
     ],
-    links: tail(b),
+    // the mind map is a pilot in Accounting only (docs/MIND-MAP.md)
+    links: [...tail(b), { href: `${b}/map`, label: "Mind map" }],
   };
 }
 
