@@ -27,6 +27,10 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-04
 
+### Fixed: every term tooltip popping up at once
+- On the Explore tools (and anywhere a term sat inside a "How to use this" box), hovering the box opened the tooltip of every term in it at once. Now each term's tooltip opens only when you hover that term. The cause: the box and the term tooltips shared the same hover "group"; each tooltip now has its own.
+- The month tooltips on the year charts got the same fix. `tests/tooltips.test.ts` stops it coming back.
+
 ### Header: Continue is out of the menu
 - The ▶ Continue menu item is gone from every course's header: it crowded it. **Study** opens on the Continue box, and each course home still has its Continue button.
 
