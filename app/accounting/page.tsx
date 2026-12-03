@@ -62,7 +62,7 @@ const LEARN: Section[] = [
 
 const TOOLS: Section[] = [
   {
-    href: "/accounting/explore", badge: "🔍", nav: "Explore the books",
+    href: "/accounting/explore", badge: "", nav: "Explore the books",
     what: "The café's complete books, open for you to look through freely. Nothing to read in order: just tools.",
     doing: "Search the journal, open any account's history, pick a date and see the trial balance or statements on that day.",
     inside: EXPLORE_TOOLS.map((t) => t.title),
@@ -70,7 +70,7 @@ const TOOLS: Section[] = [
     size: `${EXPLORE_TOOLS.length} tools`, cta: "Open the books",
   },
   {
-    href: "/accounting/study", badge: "🎯", nav: "Study",
+    href: "/accounting/study", badge: "", nav: "Study",
     what: "Practice that makes it stick. Flashcards test you on the glossary terms and bring each one back just before you'd forget it. Drills are made from the café's books and marked straight away with the reason for each answer: write journal entries, work out the numbers, and sort things into the right place. The questions you miss come back until you've got them.",
     doing: "Choose the Parts you've done and how deep to go (start with Essential), then spend ten minutes a day: recall each term before you look, and mark how well you remembered it.",
     inside: ["Today's review: ten minutes a day", "Flashcards and memory aids, spaced out", "Missed questions come back", "Journal entries: everyday, year end, closing", "GST, depreciation, payroll & tax maths", "Cash flows, TB errors, bank rec", "The NZ tax calendar", "Your weakest topics"],
@@ -78,7 +78,7 @@ const TOOLS: Section[] = [
     size: `${GLOSSARY.filter((e) => e.level === "essential").length} essential terms · ${DRILLS.length} drills`, cta: "Start studying",
   },
   {
-    href: "/accounting/glossary", badge: "📖", nav: "Glossary",
+    href: "/accounting/glossary", badge: "", nav: "Glossary",
     what: "Every accounting and tax word used in this tool, A to Z, each with a plain-English meaning and a café example.",
     doing: "Search for a word. Underlined words on every page also open their glossary entry when you click them.",
     inside: ["A–Z definitions", "Café examples", "Links to the full lesson", "US vs NZ differences"],
@@ -87,12 +87,12 @@ const TOOLS: Section[] = [
   },
 ];
 
-function SectionCard({ s, tool }: { s: Section; tool?: boolean }) {
+function SectionCard({ s }: { s: Section }) {
   return (
     <Link href={s.href} className="group grid gap-5 rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow-lg sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div>
         <div className="flex items-center gap-3">
-          <span className={tool ? "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-stone-100 text-lg" : "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-kowhai-100 text-lg font-black text-kowhai-700"}>{s.badge}</span>
+          {s.badge && <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-kowhai-100 text-lg font-black text-kowhai-700">{s.badge}</span>}
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">In the menu: “{s.nav}”</div>
             <div className="text-xl font-bold group-hover:underline">{s.nav.replace(/^\d · /, "")}</div>
@@ -166,7 +166,7 @@ export default function Home() {
 
         <h3 className="mb-3 mt-10 text-sm font-semibold uppercase tracking-wider text-stone-500">Tools: use these any time</h3>
         <div className="grid gap-4">
-          {TOOLS.map((s) => <SectionCard key={s.href} s={s} tool />)}
+          {TOOLS.map((s) => <SectionCard key={s.href} s={s} />)}
         </div>
       </section>
 
@@ -179,7 +179,7 @@ export default function Home() {
       <section className="border-y border-stone-200 bg-white">
         <div className={cx(FRAME, "grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr]")}>
           <div>
-            <h2 className="text-2xl font-bold">Meet Kōwhai Café ☕</h2>
+            <h2 className="text-2xl font-bold">Meet Kōwhai Café</h2>
             <p className="mt-3 text-stone-700">{BUSINESS.story}</p>
             <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
               <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Structure</dt><dd className="font-semibold">Limited company (two shareholders)</dd></div>

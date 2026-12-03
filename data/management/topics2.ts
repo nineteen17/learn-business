@@ -19,7 +19,6 @@ export const TOPICS_2: Topic[] = [
   {
     slug: "recipe-costing",
     title: "Recipe costing and food cost %",
-    icon: "🧾",
     blurb: "What a flat white, a bacon and egg sandwich and a slice of banana bread really cost to make, waste included.",
     claims: [
       { badge: "settled", claim: "A product's direct materials cost is the quantity of each material used times its price, including the normal waste that can't be avoided; direct materials and direct labour traced to the product, plus a share of overhead, make up its full cost.", sources: ["osProductCosts"] },
@@ -70,7 +69,6 @@ Across Kōwhai's whole menu on an average day (${DAY.items} items, ${$0(DAY.sale
   {
     slug: "overheads-and-abc",
     title: "Overheads: one rate, or activity-based costing",
-    icon: "🏭",
     blurb: "Kōwhai's coffee roaster spreads its overheads two ways, and one of its products turns out to lose money.",
     claims: [
       { badge: "settled", claim: "Traditional costing spreads overhead with one rate based on volume (such as machine hours or kilos); activity-based costing (ABC) groups overhead into activities and assigns each with its own cost driver, so products that use more of an activity (more batches, more set-ups) carry more of its cost.", sources: ["osTraditional", "osAbc", "osAbcCompare"] },
@@ -114,7 +112,6 @@ Single origin isn't necessarily a mistake: it may bring in cafés that then buy 
   {
     slug: "job-and-process-costing",
     title: "Job and process costing",
-    icon: "📋",
     blurb: "Quoting Kōwhai's catering (each job different) against a roaster's cost per kilo (every kilo the same).",
     claims: [
       { badge: "settled", claim: "Job costing gathers costs for each distinct job or order (common in services and custom work); process costing averages costs over many identical units moving through a process.", sources: ["osJobVsProcess", "osJobCost", "osJobService", "osProcess"] },
@@ -161,7 +158,6 @@ Cost: **${money(CATERING_QUOTE.cost)}**. With a ${pct(CATERING.markup, 0)} marku
   {
     slug: "pricing-methods",
     title: "Pricing: cost-plus, competitors, or value",
-    icon: "🏷️",
     blurb: "Three ways to price a new iced latte, and what each one misses.",
     claims: [
       { badge: "settled", claim: "Prices can be set from cost (cost plus a markup), from competitors' prices, or from the value customers place on the product; cost sets a floor and customer value a ceiling, and the textbooks favour starting from value.", sources: ["kotlerPricing"] },
@@ -205,7 +201,6 @@ Here cost-plus would have overpriced it, because Kōwhai's regulars care more ab
   {
     slug: "menu-engineering",
     title: "Menu engineering: stars, plowhorses, puzzles and dogs",
-    icon: "⭐",
     blurb: "Kōwhai's menu sorted by popularity and contribution: what to keep, reprice, promote or drop.",
     claims: [
       { badge: "settled", claim: "What an item adds to profit is its contribution (price less variable cost) times the number sold, not its cost as a percentage of price; a lower-percentage item can earn less in total than a higher-percentage one.", sources: ["osContribution"] },
@@ -253,7 +248,6 @@ The grid says reprice the pie and promote the eggs. It also calls the coffees pl
   {
     slug: "discounts",
     title: "Discounts and promotions",
-    icon: "🎟️",
     blurb: "How many extra sales a discount needs just to break even, from the contribution margin.",
     claims: [
       { badge: "settled", claim: "A price cut reduces contribution per unit by the full amount of the cut, so to keep total contribution unchanged, volume must rise by the cut divided by the new contribution per unit.", sources: ["osContribution", "osSensitivity"] },
@@ -293,7 +287,6 @@ If a quiet 2–4pm brings in ${$0(150)} of sales a day, the discount costs ${$0(
   {
     slug: "commissions",
     title: "Delivery apps and other commissions",
-    icon: "🛵",
     blurb: "A 30% commission against Kōwhai's margin: what's left on a bacon and egg sandwich delivered.",
     claims: [
       { badge: "settled", claim: "A commission charged as a share of the selling price is a variable cost: it reduces the contribution of every sale it applies to, so it should be compared with the item's contribution, not its price.", sources: ["osContribution"] },

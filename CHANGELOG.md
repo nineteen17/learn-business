@@ -7,8 +7,6 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **🧹 UI fix: emojis (plan, 2026-12-03).** Plan in `docs/UI-FIX.md`. Page sizing is done (see 2026-12-03). Still to do: remove decorative emojis (about 1,000 in the source, plus 614 `icon` fields), keeping those with a real purpose (✓ ✗, the 🟢🟡🔴 badge dots, consistent markers, the ☕ logo). The audit list goes to the user before anything is deleted, then a test stops them coming back.
-
 - **📖 How to study (plan complete 2026-12-03, waiting for the go-ahead).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
@@ -26,6 +24,14 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### 🧹 Decorative emojis removed
+The UI fix's second half (`docs/UI-FIX.md`, audit in `docs/EMOJI-AUDIT.md`, approved by the user).
+- **Icons gone:** the icon on every Part, topic, tool, drill, glossary topic, menu section and course (about 700) is deleted from the data, so it can't creep back. Part numbers and titles do the job.
+- **Labels cleaned:** "☕ At Kōwhai", "💡 Example", "🧠 Remember it", "⚠️ Common mistakes", "🎯 Practise this", the Accounting home's section badges, 🏪/🏢 on Finance's halves and ⚖️/🏢 on Law's groups (the words "Small business", "Markets" and "Every business" stay), and the 🎉/🏆 end-of-round faces. Flashcards no longer show emojis (study plan item K2).
+- **Changed:** cycle step 11 marks an item that doesn't match with ✗ (was ⚑), the same mark used for wrong everywhere else. On the year-end checklist, "☕" and "⚖️" became the words "Kōwhai:" and "The law:".
+- **Kept, because they mean something:** ✓ ✗, the 🟢🟡🔴 badge dots, the ☕ logo, controls (☰ ✕ ▶ ⏸ ⏩ ⬇ ⬆), ↩ on reverse cards, ★ Featured, ☐ checklist boxes, ™ and ® in the trade-marks lesson, and ⚠ on a ratio to watch.
+- **Guard:** `tests/emoji.test.ts` fails if any other emoji appears in `app/`, `components/`, `data/` or `lib/`.
 
 ### 📐 Pages no longer jump in width
 

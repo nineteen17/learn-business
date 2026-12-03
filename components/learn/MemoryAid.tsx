@@ -4,7 +4,7 @@ import { RichText } from "./RichText";
 import { cx } from "@/lib/ui";
 
 /**
- * A "🧠 Remember it" card: the memory aid, what each part stands for, why it works,
+ * A "Remember it" card: the memory aid, what each part stands for, why it works,
  * and a café example. `compact` folds the explanation away (for tasks and the glossary panel).
  */
 export function MemoryAid({ k, compact, link = true, className }: { k: string; compact?: boolean; link?: boolean; className?: string }) {
@@ -12,7 +12,7 @@ export function MemoryAid({ k, compact, link = true, className }: { k: string; c
   if (!a) return null;
   return (
     <div className={cx("my-4 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3", className)}>
-      <div className="text-xs font-semibold uppercase tracking-wider text-teal-700">🧠 Remember it · {a.topic}</div>
+      <div className="text-xs font-semibold uppercase tracking-wider text-teal-700">Remember it · {a.topic}</div>
       <div className="mt-1 text-lg font-bold leading-snug text-ink">{a.hook}</div>
       {a.parts && <Parts a={a} />}
       {compact ? (
@@ -59,7 +59,7 @@ function Body({ a, link }: { a: Aid; link: boolean }) {
     <div className="mt-2 space-y-2 text-[15px] leading-relaxed text-stone-700">
       <div><RichText text={a.why} inlineOnly /></div>
       {a.example && (
-        <div className="text-sm"><span className="font-semibold text-stone-500">☕ At Kōwhai: </span><RichText text={a.example} inlineOnly /></div>
+        <div className="text-sm"><span className="font-semibold text-stone-500">At Kōwhai: </span><RichText text={a.example} inlineOnly /></div>
       )}
       {link && (
         <Link href={a.learn.href} className="inline-block text-sm font-semibold text-teal-800 underline">Learn it in full: {a.learn.label} →</Link>

@@ -63,5 +63,5 @@ function budgetQuestion(rng: Rng): Question {
 }
 
 export const BUDGET_DRILLS: Drill[] = [
-  { key: "budget", group: "calculate", part: 4, title: "Budget vs actual", icon: "🎯", blurb: "Favourable or unfavourable, the size of a variance, flexing the budget, and why it happened.", learn: { href: "/accounting/explore/budget", label: "Budget vs actual" }, make: budgetQuestion },
+  { key: "budget", group: "calculate", part: 4, title: "Budget vs actual", blurb: "Favourable or unfavourable, the size of a variance, flexing the budget, and why it happened.", learn: { href: "/accounting/explore/budget", label: "Budget vs actual" }, make: budgetQuestion },
 ];

@@ -20,28 +20,28 @@ export type CourseId = "accounting" | "economics" | "management" | "finance" | "
 export const TERM_SOURCES: Record<CourseId, TermSource> = {
   accounting: {
     lookup: resolver(GLOSSARY_MAP),
-    exampleTitle: () => "☕ At Kōwhai Café",
+    exampleTitle: () => "At Kōwhai Café",
     aidsFor: (k) => aidsForTerm(k).map((a) => a.key),
   },
   economics: {
     lookup: resolver(ECON_TERM_MAP),
     // an accounting term reached from economics keeps its café heading
-    exampleTitle: (e) => (ECON_TERM_MAP[e.key] === e ? "💡 Example" : "☕ At Kōwhai Café"),
+    exampleTitle: (e) => (ECON_TERM_MAP[e.key] === e ? "Example" : "At Kōwhai Café"),
     aidsFor: () => [],
   },
   management: {
     lookup: resolver(MGMT_TERM_MAP),
-    exampleTitle: (e) => (MGMT_TERM_MAP[e.key] === e ? "💡 Example" : "☕ At Kōwhai Café"),
+    exampleTitle: (e) => (MGMT_TERM_MAP[e.key] === e ? "Example" : "At Kōwhai Café"),
     aidsFor: () => [],
   },
   finance: {
     lookup: resolver(FIN_TERM_MAP),
-    exampleTitle: (e) => (FIN_TERM_MAP[e.key] === e ? "💡 Example" : "☕ At Kōwhai Café"),
+    exampleTitle: (e) => (FIN_TERM_MAP[e.key] === e ? "Example" : "At Kōwhai Café"),
     aidsFor: () => [],
   },
   law: {
     lookup: resolver(LAW_TERM_MAP),
-    exampleTitle: (e) => (LAW_TERM_MAP[e.key] === e ? "💡 Example" : "☕ At Kōwhai Café"),
+    exampleTitle: (e) => (LAW_TERM_MAP[e.key] === e ? "Example" : "At Kōwhai Café"),
     aidsFor: () => [],
   },
 };

@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 5 · Contracts: terms, problems and remedies */
 export const TOPICS_5: Topic[] = [
   {
-    slug: "terms-interpretation", title: "Terms and how contracts are read", icon: "🔎",
+    slug: "terms-interpretation", title: "Terms and how contracts are read", 
     blurb: "What's in a contract, and how a court decides what its words mean.",
     claims: [
       { badge: "facts", claim: "A contract is read objectively: for the meaning it would convey to a reasonable person with all the background knowledge reasonably available to the parties when they made it.", sources: ["firmPi"] },
@@ -37,7 +37,7 @@ The agreement also has an entire agreement clause, but the roaster's salesperson
     drills: ["law-cancel"],
   },
   {
-    slug: "misrepresentation-mistake", title: "Misrepresentation and mistake", icon: "🎭",
+    slug: "misrepresentation-mistake", title: "Misrepresentation and mistake", 
     blurb: "When you were misled into a contract, or both sides got the facts wrong.",
     claims: [
       { badge: "plain", claim: "A party induced into a contract by the other party's misrepresentation, innocent or fraudulent, can claim damages as if it were a breached term.", sources: ["cclaMisrepDamages"] },
@@ -75,7 +75,7 @@ That's a statement of fact, and it induced the purchase: a **misrepresentation**
     drills: ["law-cancel"],
   },
   {
-    slug: "cancellation", title: "Cancelling a contract", icon: "✂️",
+    slug: "cancellation", title: "Cancelling a contract", 
     blurb: "When a breach or misrepresentation lets you end the contract, and how to do it.",
     claims: [
       { badge: "plain", claim: "A party may cancel if the other side makes clear it won't perform (repudiation).", sources: ["cclaRepudiation"] },
@@ -116,7 +116,7 @@ If Kōwhai cancels, it emails Totara a clear notice, hires another builder, and 
     drills: ["law-cancel"],
   },
   {
-    slug: "remedies", title: "Damages and other remedies", icon: "💰",
+    slug: "remedies", title: "Damages and other remedies", 
     blurb: "What a court can order when a contract is broken.",
     claims: [
       { badge: "facts", claim: "Damages cover loss arising naturally from the breach, or loss both sides would reasonably have contemplated as likely when they made the contract.", sources: ["hadley"] },
@@ -155,7 +155,7 @@ Other remedies:
     drills: ["law-remedy"],
   },
   {
-    slug: "unfair-terms", title: "Unfair contract terms", icon: "🚫",
+    slug: "unfair-terms", title: "Unfair contract terms", 
     blurb: "Standard-form terms a court can declare unfair, in consumer and small business contracts.",
     claims: [
       { badge: "plain", claim: "Once a court declares a term in a standard form consumer contract or small trade contract unfair, a business mustn't include, apply or rely on it.", sources: ["ftaStandardConsumer", "ftaStandardTrade"] },
@@ -188,7 +188,7 @@ The court also considers how **transparent** the term is, and the contract as a 
     drills: ["law-remedy"],
   },
   {
-    slug: "third-parties", title: "Third parties and privity", icon: "👥",
+    slug: "third-parties", title: "Third parties and privity", 
     blurb: "When someone who isn't a party to a contract can enforce it.",
     claims: [
       { badge: "plain", claim: "A person who isn't a party can enforce a promise in a contract or deed that confers a benefit on them, named or described, unless the contract shows that wasn't intended.", sources: ["cclaThirdParty", "cclaThirdPartyIntent"] },

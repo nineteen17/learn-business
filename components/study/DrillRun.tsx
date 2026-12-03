@@ -41,7 +41,6 @@ export function answerText(q: Question) {
 
 interface RunProps {
   title: string;
-  icon: string;
   items: RunItem[];
   /** questions from several drills: label each one with its drill */
   mixed?: boolean;
@@ -56,7 +55,7 @@ interface RunProps {
 /** harder entry mode: amounts are never shown up front (saved in this browser) */
 const HARD_KEY = "study-entry-hard-v1";
 
-export function DrillRun({ title, icon, items: start, mixed, learn, onAnswer, onFinish, onExit, again }: RunProps) {
+export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish, onExit, again }: RunProps) {
   const [items, setItems] = useState(start);
   // DrillRun only renders after the page has loaded in the browser, so localStorage is available here
   const [hard, setHardState] = useState(() => typeof window !== "undefined" && localStorage.getItem(HARD_KEY) === "1");
@@ -106,7 +105,6 @@ export function DrillRun({ title, icon, items: start, mixed, learn, onAnswer, on
     return (
       <div className="mx-auto max-w-3xl">
         <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
-          <div className="text-4xl">{score === qs.length ? "🏆" : score >= qs.length * 0.7 ? "👏" : "💪"}</div>
           <h2 className="mt-2 text-2xl font-bold">{title}: {score} / {qs.length}</h2>
           <p className="mt-1 text-stone-600">{score === qs.length ? "Perfect." : score >= qs.length * 0.7 ? "Nearly there. Look over the ones you missed below." : "Worth another go after a look at the explanations below."}</p>
           {missed.length > 0 && <p className="mt-1 text-sm text-stone-500">The {missed.length === 1 ? "one" : missed.length} you missed {missed.length === 1 ? "is" : "are"} saved and will come back in <strong>Today&apos;s review</strong> tomorrow.</p>}
@@ -121,7 +119,7 @@ export function DrillRun({ title, icon, items: start, mixed, learn, onAnswer, on
             <h3 className="font-bold">The ones you missed</h3>
             {missed.map(({ m, it: mi }, n) => (
               <div key={n} className="rounded-xl border border-stone-200 bg-white p-4 text-[15px]">
-                {mixed && <div className="mb-1 text-xs font-semibold text-stone-500">{DRILL_MAP[mi.drill].icon} {DRILL_MAP[mi.drill].title}</div>}
+                {mixed && <div className="mb-1 text-xs font-semibold text-stone-500">{DRILL_MAP[mi.drill].title}</div>}
                 <RichText text={m.prompt} />
                 <div className="mt-2 font-semibold text-emerald-700">Answer: {answerText(m)}</div>
                 <div className="mt-1 text-stone-700"><RichText text={m.explain} /></div>
@@ -139,11 +137,11 @@ export function DrillRun({ title, icon, items: start, mixed, learn, onAnswer, on
     <div className="mx-auto max-w-3xl">
       <div className="mb-3 flex items-center justify-between gap-3 text-sm text-stone-500">
         <button onClick={onExit} className="shrink-0 underline">← Back to study</button>
-        <span className="text-right">{icon} {title} · {i + 1} / {qs.length} · {results.filter(Boolean).length} right</span>
+        <span className="text-right">{title} · {i + 1} / {qs.length} · {results.filter(Boolean).length} right</span>
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-kowhai-400 transition-all" style={{ width: `${(i / qs.length) * 100}%` }} /></div>
       <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-8">
-        {mixed && <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{d.icon} {d.title}</div>}
+        {mixed && <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{d.title}</div>}
         <div ref={promptRef} tabIndex={-1} className="text-lg leading-relaxed"><RichText text={q.prompt} /></div>
         {q.kind === "choice" && <ChoiceView key={i} q={q} onAnswer={answer} />}
         {q.kind === "number" && <NumberView key={i} q={q} onAnswer={answer} />}

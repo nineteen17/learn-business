@@ -10,7 +10,7 @@ export default function EconomicsHome() {
   return (
     <div className={PAGE}>
       <section className="max-w-3xl">
-        <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">🔬 Economics for business</div>
+        <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">Economics for business</div>
         <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">Why do markets, prices and the economy behave as they do?</h1>
         <p className="mt-4 text-lg leading-relaxed text-stone-700">
           Accounting tells you what happened. Economics tells you <strong>why</strong>: why a price rise loses some customers but not others, why the cost of each coffee falls and then rises, why café profits attract new cafés, and (in later Parts) why interest rates rise with inflation and why recessions happen.
@@ -24,7 +24,7 @@ export default function EconomicsHome() {
       <section aria-labelledby="how" className="mt-12 grid gap-4 md:grid-cols-3">
         <h2 id="how" className="sr-only">How this course works</h2>
         <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <div className="font-bold">📘 The mainstream, in depth</div>
+          <div className="font-bold">The mainstream, in depth</div>
           <p className="mt-1 text-[15px] text-stone-600">The economics that textbooks, central banks and most economists use, explained without calculus: algebra, graphs, tables and sliders. Other schools of thought get a fair page each in Part 8, and their ideas that are now in the mainstream are taught in full where they belong.</p>
         </div>
         <div className="rounded-2xl border border-stone-200 bg-white p-5">
@@ -35,7 +35,7 @@ export default function EconomicsHome() {
           <Link href="/economics/thinking/consensus-badges" className="mt-2 inline-block text-sm font-semibold text-kowhai-700 underline">Where the badges come from</Link>
         </div>
         <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <div className="font-bold">🧩 Models, with their limits</div>
+          <div className="font-bold">Models, with their limits</div>
           <p className="mt-1 text-[15px] text-stone-600">Every model has an interactive version to play with and a &ldquo;Where this model breaks&rdquo; box. Kōwhai Café is the example where it genuinely helps (costs, prices, staffing); elsewhere the best example wins.</p>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default function EconomicsHome() {
             <div key={p.slug} className="rounded-2xl border border-stone-200 bg-white p-5">
               <Link href={`/economics/${p.slug}`} className="group">
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">Part {p.n}</div>
-                <div className="text-xl font-bold group-hover:underline">{p.icon} {p.title}</div>
+                <div className="text-xl font-bold group-hover:underline">{p.title}</div>
               </Link>
               <p className="text-[15px] text-stone-600">{p.blurb}</p>
               <ol className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">

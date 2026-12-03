@@ -17,7 +17,7 @@ export default function CyclePage() {
       </PageHeader>
       <MemoryAid k="cycle-order" link={false} className="mb-8" />
       <section className="mb-10 rounded-2xl border border-stone-200 bg-white p-5">
-        <h2 className="text-xl font-bold">🗺️ How it all fits together</h2>
+        <h2 className="text-xl font-bold">How it all fits together</h2>
         <p className="mb-4 mt-1 text-sm text-stone-600">Every step below is one part of this system. Documents become journal entries, entries are posted to the ledger, and at balance date the ledger becomes the financial statements. The checks and IRD filings read the books along the way.</p>
         <SystemFlow linked note="Click any box to open the step or topic that explains it." />
       </section>

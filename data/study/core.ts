@@ -72,7 +72,6 @@ export const DRILL_GROUPS: Record<DrillGroup, { title: string; blurb: string }> 
 export interface Drill {
   key: string;
   title: string;
-  icon: string;
   blurb: string;
   /** the course Part it practises */
   part: number;

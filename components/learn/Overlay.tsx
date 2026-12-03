@@ -148,7 +148,7 @@ function TermPanel({ k, onNavigate }: { k: string; onNavigate: () => void }) {
       )}
       {e.mistake && (
         <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-rose-700">⚠ Common mistake</div>
+          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-rose-700">Common mistake</div>
           <div className="text-sm leading-relaxed"><RichText text={e.mistake} /></div>
         </div>
       )}

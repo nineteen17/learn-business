@@ -53,5 +53,5 @@ function orderQ(rng: Rng): OrderQ {
 }
 
 export const ORDER_DRILLS: Drill[] = [
-  { key: "order", group: "classify", part: 2, title: "Put it in order", icon: "🔢", length: 5, blurb: "The accounting cycle, a transaction's journey, closing, a pay run, a GST period and the tax year.", learn: { href: "/accounting/cycle", label: "The accounting cycle" }, make: orderQ },
+  { key: "order", group: "classify", part: 2, title: "Put it in order", length: 5, blurb: "The accounting cycle, a transaction's journey, closing, a pay run, a GST period and the tax year.", learn: { href: "/accounting/cycle", label: "The accounting cycle" }, make: orderQ },
 ];

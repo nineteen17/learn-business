@@ -225,7 +225,7 @@ export function JobYear({ year = 1 }: { year?: YearNo }) {
               <div className="num text-2xl font-black">{nzDate(step.date)}</div>
             </div>
             <div className="flex flex-wrap gap-2 pb-1">
-              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">👤 {step.who}</span>
+              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">{step.who}</span>
               <span className={cx("rounded-full px-2.5 py-0.5 text-xs font-semibold", cat.cls)}>{cat.label}</span>
               {step.txns.length === 0 && <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-600">No journal entry: a job, not a transaction</span>}
               {firstStep && <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600">↺ Repeat. First done {nzDate(firstStep.date)}</span>}
@@ -255,7 +255,7 @@ export function JobYear({ year = 1 }: { year?: YearNo }) {
               )}
               {docTxn?.doc && (
                 <details open={!step.skippable} className="rounded-xl border border-stone-200 bg-white">
-                  <summary className="cursor-pointer px-4 py-2 text-sm font-semibold text-stone-600">📄 Source document</summary>
+                  <summary className="cursor-pointer px-4 py-2 text-sm font-semibold text-stone-600">Source document</summary>
                   <div className="p-3"><SourceDoc doc={docTxn.doc} /></div>
                 </details>
               )}
@@ -303,7 +303,7 @@ export function JobYear({ year = 1 }: { year?: YearNo }) {
         </div>
       </div>
       <details className="mt-4 rounded-xl border border-stone-200 bg-white">
-        <summary className="cursor-pointer px-4 py-2 text-sm font-semibold text-stone-600">⚖️ Trial balance so far ({nzDate(step.date)}). Accounts touched by this step are highlighted.</summary>
+        <summary className="cursor-pointer px-4 py-2 text-sm font-semibold text-stone-600">Trial balance so far ({nzDate(step.date)}). Accounts touched by this step are highlighted.</summary>
         <div className="p-3"><TrialBalanceTable {...tb} highlight={new Set(touched)} /></div>
       </details>
 

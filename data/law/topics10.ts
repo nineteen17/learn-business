@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 10 · Leases, property and security */
 export const TOPICS_10: Topic[] = [
   {
-    slug: "commercial-leases", title: "Commercial leases", icon: "🔑",
+    slug: "commercial-leases", title: "Commercial leases", 
     blurb: "What's in a café's lease: rent and reviews, outgoings, security, assignment and making good.",
     claims: [
       { badge: "plain", claim: "Every lease contains the covenants, conditions and powers implied by the Property Law Act, including the tenant's right to quiet enjoyment, unless the lease changes them.", sources: ["plaImplied"] },
@@ -46,7 +46,7 @@ Things Aroha and Ben negotiated, or should have checked:
     drills: ["law-property"],
   },
   {
-    slug: "lease-problems", title: "When a lease goes wrong", icon: "🚧",
+    slug: "lease-problems", title: "When a lease goes wrong", 
     blurb: "Unpaid rent, cancellation notices, relief from the court, and damage when the landlord is insured.",
     claims: [
       { badge: "plain", claim: "A landlord can cancel a lease for unpaid rent only after it's been in arrears for at least 10 working days, and after serving a notice giving at least 10 working days to pay, which isn't met.", sources: ["plaCancelRent"] },
@@ -87,7 +87,7 @@ If Kōwhai hadn't paid and Esplanade re-entered, Kōwhai could still apply to th
     drills: ["law-property"],
   },
   {
-    slug: "security-interests", title: "Personal property securities", icon: "🏦",
+    slug: "security-interests", title: "Personal property securities", 
     blurb: "How lenders and suppliers take security over a business's equipment and stock, and why registering on the PPSR matters.",
     claims: [
       { badge: "plain", claim: "A security interest is any interest in personal property that in substance secures payment of a debt, whatever its form and whoever holds title, and includes a lease of goods for more than a year.", sources: ["ppsaInterest"] },
@@ -130,7 +130,7 @@ If Kōwhai later buys a delivery van on finance, the finance company registers i
     drills: ["law-property"],
   },
   {
-    slug: "retention-of-title", title: "Retention of title", icon: "📦",
+    slug: "retention-of-title", title: "Retention of title", 
     blurb: "Suppliers' \"we own it until you pay\" clauses, and the super-priority they get if registered in time.",
     claims: [
       { badge: "facts", claim: "Terms of trade, including retention of title, don't protect a supplier's rights to the goods if the customer defaults unless the interest is registered on the PPSR.", sources: ["ppsrGuide"] },
@@ -170,7 +170,7 @@ Customers who already bought a coffee are unaffected: they bought in the ordinar
     drills: ["law-priority", "law-property"],
   },
   {
-    slug: "guarantees", title: "Guarantees", icon: "✍️",
+    slug: "guarantees", title: "Guarantees", 
     blurb: "Personal guarantees for the company's lease and loan: what they mean, the writing rule, and when a guarantor is released.",
     claims: [
       { badge: "plain", claim: "A guarantee must be in writing and signed by the guarantor.", sources: ["plaGuarantee"] },

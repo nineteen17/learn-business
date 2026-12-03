@@ -23,14 +23,14 @@ function Item({ item, ticked, onTick }: { item: CheckItem; ticked: boolean; onTi
               <div className="min-w-0">
                 <div className={cx("font-semibold", ticked && "text-stone-500 line-through decoration-stone-300")}>{item.title}</div>
                 <div className="text-sm text-stone-500">{item.when}</div>
-                {item.figure && <div className="mt-1 text-[15px] text-stone-700">☕ {item.figure}</div>}
+                {item.figure && <div className="mt-1 text-[15px] text-stone-700"><span className="font-semibold text-stone-500">Kōwhai: </span>{item.figure}</div>}
               </div>
               <span aria-hidden className="shrink-0 text-stone-400 transition-transform group-open:rotate-180">▾</span>
             </div>
           </summary>
           <div className="mt-2 space-y-2 border-t border-stone-100 pt-2 text-[15px] leading-relaxed">
             <p><strong>Why:</strong> {item.why}</p>
-            {item.law && <p className="text-sm text-stone-600">⚖️ {item.law}</p>}
+            {item.law && <p className="text-sm text-stone-600"><span className="font-semibold">The law: </span>{item.law}</p>}
             {item.link && (
               <Link href={item.link.href} className="inline-block rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-white hover:bg-stone-700">
                 {item.link.label} →
@@ -70,7 +70,7 @@ export function YearEndTool() {
           <>Tap an item to see <strong>why</strong> it matters, the law behind it, and a link to the tool or exercise where you can do it yourself.</>,
           <>Tick items off as you work through them. Ticks are saved on this device only.</>,
         ]}
-        read={<>Each item shows <strong>when</strong> it&apos;s due and, after ☕, <strong>Kōwhai&apos;s own figure</strong> for that year, worked out from its books. ⚖️ is the law.</>}
+        read={<>Each item shows <strong>when</strong> it&apos;s due and <strong>Kōwhai&apos;s own figure</strong> for that year, worked out from its books, then the law behind it.</>}
         terms={[
           { k: "balance-date", says: "the last day of the company's financial year. Kōwhai's is 31 March, like most NZ businesses." },
           { k: "stocktake", says: "counting and valuing the stock on hand at balance date." },
@@ -122,7 +122,7 @@ export function YearEndTool() {
               <ul className="mt-3 space-y-2">
                 {s.items.map((i) => <Item key={i.id} item={i} ticked={isTicked(i.id)} onTick={() => tick(i.id)} />)}
               </ul>
-              <p className="mt-2 text-sm text-rose-800">⚠️ <strong>Common mistake:</strong> {s.mistake}</p>
+              <p className="mt-2 text-sm text-rose-800"><strong>Common mistake:</strong> {s.mistake}</p>
             </section>
           ))}
         </div>

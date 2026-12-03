@@ -6,12 +6,12 @@ import { cx } from "@/lib/ui";
 import { RichText } from "./RichText";
 
 const CALLOUT = {
-  why: { icon: "💡", title: "Why?", cls: "border-kowhai-400 bg-kowhai-50" },
-  tip: { icon: "✅", title: "Tip", cls: "border-emerald-300 bg-emerald-50" },
-  warn: { icon: "⚠️", title: "Watch out", cls: "border-rose-300 bg-rose-50" },
-  nz: { icon: "🇳🇿", title: "NZ specific", cls: "border-sky-300 bg-sky-50" },
-  example: { icon: "☕", title: "At Kōwhai Café", cls: "border-stone-300 bg-white" },
-  rule: { icon: "📏", title: "The rule", cls: "border-violet-300 bg-violet-50" },
+  why: { title: "Why?", cls: "border-kowhai-400 bg-kowhai-50" },
+  tip: { title: "Tip", cls: "border-emerald-300 bg-emerald-50" },
+  warn: { title: "Watch out", cls: "border-rose-300 bg-rose-50" },
+  nz: { title: "NZ specific", cls: "border-sky-300 bg-sky-50" },
+  example: { title: "At Kōwhai Café", cls: "border-stone-300 bg-white" },
+  rule: { title: "The rule", cls: "border-violet-300 bg-violet-50" },
 };
 
 export function Callout({ kind = "why", title, children }: { kind?: keyof typeof CALLOUT; title?: string; children: ReactNode }) {
@@ -19,8 +19,7 @@ export function Callout({ kind = "why", title, children }: { kind?: keyof typeof
   return (
     <div className={cx("my-4 rounded-xl border-l-4 px-4 py-3", c.cls)}>
       <div className="mb-1 text-sm font-semibold">
-        <span className="mr-1.5">{c.icon}</span>
-        {title ?? c.title}
+                {title ?? c.title}
       </div>
       <div className="text-[15px] leading-relaxed [&>p]:my-1">{typeof children === "string" ? <RichText text={children} /> : children}</div>
     </div>
@@ -70,7 +69,7 @@ export function DeepDives({ links }: { links: { href: string; label: string }[] 
     <div className="flex flex-wrap gap-2">
       {links.map((l) => (
         <Link key={l.href} href={l.href} className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-white px-3 py-1 text-sm hover:border-ink hover:bg-stone-50">
-          📖 {l.label} →
+          {l.label} →
         </Link>
       ))}
     </div>

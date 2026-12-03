@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 6 · Consumer law */
 export const TOPICS_6: Topic[] = [
   {
-    slug: "misleading-conduct", title: "Misleading and deceptive conduct", icon: "📣",
+    slug: "misleading-conduct", title: "Misleading and deceptive conduct", 
     blurb: "The Fair Trading Act's core rule: in trade, don't mislead, by words, pictures or silence.",
     claims: [
       { badge: "plain", claim: "No person shall, in trade, engage in conduct that is misleading or deceptive or likely to mislead or deceive.", sources: ["ftaMisleading"] },
@@ -42,7 +42,7 @@ The fix is to keep claims accurate, and check them when suppliers change.` },
     drills: ["law-misleading"],
   },
   {
-    slug: "unfair-practices", title: "Unsubstantiated claims, pricing and unfair practices", icon: "🏷️",
+    slug: "unfair-practices", title: "Unsubstantiated claims, pricing and unfair practices", 
     blurb: "Having grounds for your claims, honest prices and specials, and unconscionable conduct.",
     claims: [
       { badge: "plain", claim: "A business must not make a claim it doesn't have reasonable grounds for when it makes it, even if the claim turns out to be true.", sources: ["ftaUnsubstantiated"] },
@@ -74,7 +74,7 @@ Other parts of the Act regulate particular sales: layby sales, door-to-door sale
     drills: ["law-misleading"],
   },
   {
-    slug: "consumer-guarantees", title: "Consumer guarantees", icon: "🛡️",
+    slug: "consumer-guarantees", title: "Consumer guarantees", 
     blurb: "The guarantees that come with goods and services sold to consumers, and what a customer can claim.",
     claims: [
       { badge: "plain", claim: "Goods supplied to a consumer are guaranteed to be of acceptable quality: fit for common purposes, acceptable in appearance and finish, free from minor defects, safe and durable, as a reasonable consumer would regard as acceptable.", sources: ["cgaQuality", "cgaQualityMeaning"] },
@@ -118,7 +118,7 @@ It doesn't cover a change of mind, misuse, or a fault pointed out before the sal
     drills: ["law-cga"],
   },
   {
-    slug: "business-buyers", title: "Contracting out between businesses", icon: "🤝",
+    slug: "business-buyers", title: "Contracting out between businesses", 
     blurb: "When a supplier to a business can exclude the consumer guarantees and the misleading-conduct rules.",
     claims: [
       { badge: "plain", claim: "Businesses in trade can agree in writing that the Consumer Guarantees Act won't apply, if it's fair and reasonable.", sources: ["cgaContractOut"] },
@@ -149,7 +149,7 @@ A consumer can **never** be contracted out of the guarantees.`,
     drills: ["law-cga"],
   },
   {
-    slug: "food-law", title: "Food law", icon: "🥪",
+    slug: "food-law", title: "Food law", 
     blurb: "The Food Act 2014: why a café operates under a registered food control plan.",
     claims: [
       { badge: "plain", claim: "A person who trades in food in a sector to which a risk-based measure applies must operate under it.", sources: ["foodRiskMeasure"] },
@@ -179,7 +179,7 @@ If Kōwhai only sold pre-packaged snacks made elsewhere, a lower-risk national p
     drills: ["law-misleading"],
   },
   {
-    slug: "enforcement", title: "Enforcement: the Commerce Commission and penalties", icon: "⚖️",
+    slug: "enforcement", title: "Enforcement: the Commerce Commission and penalties", 
     blurb: "Who enforces consumer law, what happens on a breach, and the larger penalties before Parliament.",
     claims: [
       { badge: "plain", claim: "Breaching most of the Fair Trading Act's rules (not s 9 itself) is an offence: up to $200,000 for an individual and $600,000 for a company.", sources: ["ftaOffence"] },

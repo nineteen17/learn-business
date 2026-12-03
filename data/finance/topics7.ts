@@ -18,7 +18,6 @@ export const TOPICS_7: Topic[] = [
   {
     slug: "three-ways",
     title: "Three ways to value a business",
-    icon: "🏷️",
     blurb: "What its assets would fetch, a multiple of its profit, or its future cash in today's dollars. Each answers a different question.",
     claims: [
       { badge: "settled", claim: "Businesses are valued by multiples of earnings or book value compared with similar businesses, or by discounting their expected future cash flows; the value of the assets sets a floor.", sources: ["pfMultiples", "pfDcfValue"] },
@@ -51,7 +50,6 @@ The earning methods are ten times the assets. The difference is [[goodwill|goodw
   {
     slug: "normalising-profit",
     title: "Normalising profit",
-    icon: "🧽",
     blurb: "Before valuing, adjust the profit to what a new owner would earn: market pay for the owners' work, no one-offs, no interest.",
     claims: [
       { badge: "settled", claim: "Valuation by multiples or discounted cash flow starts from a measure of ongoing earnings, adjusted to remove items that won't continue under a new owner.", sources: ["pfMultiples", "ibBuying"] },
@@ -84,7 +82,6 @@ Ben and Aroha paid themselves close to market, so the adjustments nearly cancel.
   {
     slug: "what-is-kowhai-worth",
     title: "What is Kōwhai worth?",
-    icon: "☕",
     blurb: "All three methods side by side, with the assumptions on sliders. The lease turns out to matter as much as the profit.",
     claims: [
       { badge: "settled", claim: "A business's value by discounted cash flow is the present value of the cash it is expected to produce over its life, discounted at the investor's required return.", sources: ["pfDcfValue", "pfNpv"] },
@@ -124,7 +121,6 @@ This is also the starting point for pricing a new shareholder (Part 6): selling 
   {
     slug: "goodwill",
     title: "Goodwill and what you're really buying",
-    icon: "🤝",
     blurb: "The price above the assets pays for customers, staff, a name and a site. Some of it walks out the door with the seller.",
     claims: [
       { badge: "settled", claim: "Goodwill is the value of a business beyond its identifiable assets, from things such as reputation, customers, skilled staff and location; it's recorded only when a business is bought.", sources: ["paGoodwill"] },
@@ -157,7 +153,6 @@ How much of it transfers? The lease (${LEASE_LEFT} years left) and the staff, Mi
   {
     slug: "buying-a-business",
     title: "Buying a business: due diligence and deal terms",
-    icon: "🔍",
     blurb: "Check the numbers, the lease and the staff before you sign. Then use the deal terms to share the risk with the seller.",
     claims: [
       { badge: "settled", claim: "A buyer should find out why the owner is selling, whether the profit is real and can continue, how the price was set, and whether customers are loyal to the owner; a non-compete clause stops the seller opening a rival business.", sources: ["ibBuying"] },
@@ -199,7 +194,6 @@ For Ben and Aroha, the earn-out moves risk onto them: they'd want it tied to thi
   {
     slug: "selling-and-tax",
     title: "Selling, tax and succession",
-    icon: "🔑",
     blurb: "Selling the shares or the café's assets: two kinds of sale, taxed differently. NZ has no general capital gains tax, but depreciation comes back.",
     claims: [
       { badge: "settled", claim: "In an asset sale, the price is split between classes of property (stock, depreciable property, goodwill and so on), and buyer and seller must use the same split; equipment sold above its tax value gives depreciation recovery income.", sources: ["itaAllocation", "itaRecovery", "irdBusinessSale"] },

@@ -1,6 +1,6 @@
 # UI fix: fewer emojis, and pages that don't jump
 
-**Status: part 2, page sizing, built (2026-12-03). Part 1, emojis, next: the audit list goes to the user first.** Separate from the study plan (`docs/STUDY-GUIDE.md`).
+**Status: done (2026-12-03).** Part 2, page sizing, is built. Part 1, emojis: the audit (`docs/EMOJI-AUDIT.md`) was approved and carried out, and `tests/emoji.test.ts` keeps it that way. Separate from the study plan (`docs/STUDY-GUIDE.md`).
 
 The two problems, in the user's words:
 - "get rid of all the unnecessary emojis that are littering the app";

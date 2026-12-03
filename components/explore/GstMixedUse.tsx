@@ -16,7 +16,7 @@ const $0 = (x: number) => money(x, { dp: 0 });
 const SMALL = $0(A.smallItem);
 
 function Mistake({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-sm text-rose-800">⚠️ <strong>Common mistake:</strong> {children}</p>;
+  return <p className="mt-3 text-sm text-rose-800"><strong>Common mistake:</strong> {children}</p>;
 }
 
 function Choice<T extends string>({ value, options, onChange, label }: { value: T; options: { key: T; label: string }[]; onChange: (v: T) => void; label: string }) {

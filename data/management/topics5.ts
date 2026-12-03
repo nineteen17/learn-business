@@ -23,7 +23,6 @@ export const TOPICS_5: Topic[] = [
   {
     slug: "forecasting-demand",
     title: "Forecasting demand by hour and day",
-    icon: "🔮",
     blurb: "When Kōwhai's customers come: by hour, weekday against weekend, and summer against winter.",
     claims: [
       { badge: "settled", claim: "Demand forecasts for operations combine a level, a trend and seasonal patterns (by time of day, day of week and time of year); simple methods such as moving averages and same-period-last-year often work well for short horizons.", sources: ["slackOps"] },
@@ -68,7 +67,6 @@ Within a day, the shape matters as much. On a December weekday the 8–9am hour 
   {
     slug: "rosters",
     title: "Rosters and labour cost",
-    icon: "📅",
     blurb: "Staff each hour against forecast demand, with the wage cost % and sales per labour hour, inside NZ's rules.",
     claims: [
       { badge: "settled", claim: "Labour scheduling matches staff to forecast demand by period; common controls are labour cost as a % of sales and sales per labour hour.", sources: ["slackOps"] },
@@ -116,7 +114,6 @@ Across a week, the rule asks for about **${decRule}** person-hours in December, 
   {
     slug: "stable-schedules",
     title: "Stable schedules",
-    icon: "🧱",
     blurb: "Changing shifts at short notice saves wages on paper. A retail experiment tested what stable shifts do to sales.",
     claims: [
       { badge: "mostly", claim: "In a randomised experiment in retail stores, giving staff more stable and predictable schedules raised sales and labour productivity rather than costing money; it's one large study in one company, so the size of the effect elsewhere is uncertain.", sources: ["gapScheduling"] },
@@ -149,7 +146,6 @@ What stable scheduling would ask of Aroha: post the roster two weeks ahead, keep
   {
     slug: "queues",
     title: "Capacity and queues",
-    icon: "🚶",
     blurb: "Why the queue explodes as the espresso machine gets busy, and Little's law.",
     claims: [
       { badge: "settled", claim: "When arrivals and service times vary, waiting time rises steeply as utilisation approaches 100%; average number in the system = arrival rate × average time in the system (Little's law).", sources: ["slackOps"] },
@@ -190,7 +186,6 @@ That's why the roster in the last topic puts two people on at 8am even though th
   {
     slug: "stock-levels",
     title: "Stock: par levels, reorder points and order size",
-    icon: "🥛",
     blurb: "Milk, beans and cups: when to order and how much, the EOQ formula, and why a café mostly uses par levels instead.",
     claims: [
       { badge: "settled", claim: "Inventory policies balance the costs of ordering and holding stock against the risk of running out: the economic order quantity (EOQ) = √(2 × annual demand × cost per order ÷ holding cost per unit per year); the reorder point = usage during the lead time plus safety stock.", sources: ["slackOps", "osbResources"] },
@@ -239,7 +234,6 @@ Reorder when stock falls to ${CUPS.leadDays} days' delivery time plus ${CUPS.saf
   {
     slug: "waste-and-stocktake",
     title: "Waste and stock control",
-    icon: "⚖️",
     blurb: "Theoretical against actual usage: what the stocktake variance tells you.",
     claims: [
       { badge: "settled", claim: "Comparing actual usage (opening stock + purchases − closing stock) with theoretical usage (what the recorded sales should have used, from standard recipes) reveals waste, over-portioning, errors and theft.", sources: ["osStandard", "slackOps"] },
@@ -282,7 +276,6 @@ Counting weekly for the expensive items (beans, milk, meat) catches a problem in
   {
     slug: "suppliers",
     title: "Suppliers",
-    icon: "🚚",
     blurb: "One supplier or two, payment terms and early-payment discounts, and the cost of running out.",
     claims: [
       { badge: "settled", claim: "Turning down an early-payment discount is a way of borrowing from the supplier; its cost as a yearly rate is discount ÷ (1 − discount) × 365 ÷ the extra days of credit, usually well above bank rates.", sources: ["osfTradeCredit"] },
@@ -325,7 +318,6 @@ On ${$0(BEANS_A_YEAR)} of beans a year, that's about **${$0(BEANS_A_YEAR * EARLY
   {
     slug: "lean",
     title: "Quality and process improvement (lean)",
-    icon: "🔧",
     blurb: "Mapping the order-to-cup process, checklists, and what lean's evidence does and doesn't show outside factories.",
     claims: [
       { badge: "settled", claim: "Lean thinking (from the Toyota Production System) looks for steps that don't add value for the customer (waiting, movement, rework, excess stock) and removes them; quality programmes build checks into each step rather than inspecting at the end.", sources: ["osbImproving", "slackOps"] },

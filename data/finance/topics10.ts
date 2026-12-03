@@ -14,7 +14,6 @@ export const TOPICS_10: Topic[] = [
   {
     slug: "wacc",
     title: "The cost of capital (WACC)",
-    icon: "⚖️",
     blurb: "What a company's money costs, averaged across its lenders and owners. And why one rate doesn't fit every project.",
     claims: [
       { badge: "settled", claim: "The weighted average cost of capital weights the after-tax cost of debt and the cost of equity by their shares of the company's financing.", sources: ["pfWacc", "pfCostOfDebt"] },
@@ -55,7 +54,6 @@ WACC = ${pc(W.wd)} × ${pc(W.afterTaxDebt, 2)} + ${pc(W.we)} × ${pc(K.re, 2)} =
   {
     slug: "does-borrowing-matter",
     title: "Does borrowing change a firm's value?",
-    icon: "🧩",
     blurb: "Modigliani and Miller: in a perfect market, how a firm is financed doesn't change what it's worth. Every real-world reason it does is a departure from that.",
     claims: [
       { badge: "settled", claim: "In perfect capital markets with no taxes, a firm's value doesn't depend on how it's financed (Modigliani–Miller Proposition I): borrowing raises the shareholders' required return so that the overall cost of capital is unchanged.", sources: ["pfStructure", "pfStructureChoices"] },
@@ -97,7 +95,6 @@ The cheap debt is exactly offset by riskier, dearer equity.`,
   {
     slug: "debt-tax-imputation",
     title: "Debt, tax and imputation",
-    icon: "🧾",
     blurb: "Interest saves company tax, so textbooks say debt adds value. NZ's imputation system takes most of that advantage away for NZ shareholders.",
     claims: [
       { badge: "settled", claim: "Interest is deductible for a company, so debt creates an interest tax shield; in the textbook model, borrowing adds the value of the tax saved.", sources: ["pfOptimal", "itaInterest"] },
@@ -131,7 +128,6 @@ The same. At 39%, both routes leave ${$0(io39.interestKept)}. Under a classical 
   {
     slug: "trade-off-pecking-order",
     title: "Trade-off and pecking order",
-    icon: "🪜",
     blurb: "Two theories of how firms choose their debt: balance its benefits against the risk of distress, or use the cheapest money first. Each fits some firms.",
     claims: [
       { badge: "settled", claim: "Trade-off theory: firms weigh the tax benefit of debt against the rising costs of financial distress, so there's an optimal level of debt, lower for firms whose distress would be more costly.", sources: ["pfOptimal"] },
@@ -167,7 +163,6 @@ For a small business the reasons are practical: keeping control, and the cost an
   {
     slug: "dividends-buybacks",
     title: "Dividends and buybacks",
-    icon: "💸",
     blurb: "Two ways to return cash to owners. Whether the choice changes a firm's value is argued; how managers actually decide is clearer.",
     claims: [
       { badge: "settled", claim: "A company can return cash by paying dividends or by buying back its own shares (repurchased shares are held as treasury stock or cancelled).", sources: ["paTreasury", "companiesBuyback"] },
@@ -205,7 +200,6 @@ Either way, owners are no richer: the cash was already theirs.`,
   {
     slug: "kowhai-dividend",
     title: "Imputation, the solvency test and Kōwhai's dividend",
-    icon: "📜",
     blurb: "The NZ rules for paying a dividend, worked through on Kōwhai's $20,000: the solvency test, the imputation credits and where they come from.",
     claims: [
       { badge: "settled", claim: "A company may pay a distribution only if the board is satisfied it will pass the solvency test afterwards: able to pay its debts as they fall due, with assets greater than liabilities.", sources: ["companiesSolvency"] },
@@ -235,7 +229,6 @@ From finance's side, the dividend is the last link in the chain: Part 5's cash, 
   {
     slug: "agency-costs",
     title: "Agency costs and governance",
-    icon: "🕴️",
     blurb: "When managers aren't the owners, their interests differ. Debt, pay and boards are the tools for lining them up, each with costs of its own.",
     claims: [
       { badge: "settled", claim: "Agency problems arise when managers (agents) act in their own interest rather than shareholders' (principals'), and between shareholders and lenders when risky projects threaten repayment.", sources: ["pfAgency"] },

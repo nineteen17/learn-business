@@ -16,7 +16,6 @@ export const TOPICS_8: Topic[] = [
   {
     slug: "mission-and-plans",
     title: "Mission, goals and plans",
-    icon: "🗺️",
     blurb: "What a mission and goals are for, and whether writing a business plan helps (the meta-analysis says a little).",
     claims: [
       { badge: "settled", claim: "Planning links a mission (what the business is for) to goals and to the actions, budgets and measures that carry them out; plans are reviewed and revised as results come in.", sources: ["osmMission", "osmPlanning"] },
@@ -53,7 +52,6 @@ Does writing one help? A meta-analysis of small-firm studies found that planning
   {
     slug: "business-model",
     title: "The business model",
-    icon: "🧩",
     blurb: "Kōwhai's business model on one page: customers, what they get, how it makes money, and what it costs.",
     claims: [
       { badge: "settled", claim: "A business model describes how a business creates value for customers and captures some of it: who the customers are, what it offers them, how it reaches them, how it earns revenue, and the resources and costs needed.", sources: ["oseModel"] },
@@ -87,7 +85,6 @@ The weak points it shows: the lease, and Mia's skill on the machine. Both turn u
   {
     slug: "competitive-strategy",
     title: "Competitive strategy: cost, difference or focus",
-    icon: "♟️",
     blurb: "Porter's generic strategies, and the contested claim that being \"stuck in the middle\" always fails.",
     claims: [
       { badge: "settled", claim: "Firms compete mainly by having lower costs than rivals or by offering something different that customers will pay more for, across a broad market or a narrow focus (Porter's generic strategies).", sources: ["osmCompetitive", "porterStrategy"] },
@@ -119,7 +116,6 @@ Kōwhai also keeps costs tight: Part 2's recipe costing, Part 5's rosters and st
   {
     slug: "five-forces",
     title: "The five forces",
-    icon: "🖐️",
     blurb: "Kōwhai's street: rivals, new entrants, substitutes, customers and suppliers.",
     claims: [
       { badge: "settled", claim: "An industry's profitability is shaped by five forces: rivalry among existing firms, the threat of new entrants, the threat of substitutes, and the bargaining power of buyers and of suppliers.", sources: ["osmFiveForces", "porterStrategy"] },
@@ -157,7 +153,6 @@ Rivals and new entrants are the strongest forces: a typical café market. The su
   {
     slug: "swot",
     title: "SWOT and other frameworks",
-    icon: "🗂️",
     blurb: "Widely used, little evidence it improves decisions, and how to use it well anyway.",
     claims: [
       { badge: "contested", claim: "SWOT analysis is one of the most widely taught strategy tools, but there's little evidence it improves decisions; a study of company SWOTs found long, vague, unprioritised lists that nobody used afterwards.", sources: ["hillWestbrookSwot", "osmSwot"] },
@@ -201,7 +196,6 @@ Three lines, each with an owner and a date: more use than forty bullet points.`,
   {
     slug: "growth",
     title: "Growth: a second site, catering, wholesale",
-    icon: "🌱",
     blurb: "Contribution and capacity first; the funding decision links to the Finance course.",
     claims: [
       { badge: "settled", claim: "Growth options should be judged on the extra contribution they bring, the extra fixed costs and investment they need, and whether existing capacity can absorb them; growth also strains cash, systems and people.", sources: ["oseGrowth", "osRelevant"] },
@@ -241,7 +235,6 @@ Catering is the safe first step: small, using spare capacity. The second site ma
   {
     slug: "risk-and-scenarios",
     title: "Risk and scenarios",
-    icon: "🌦️",
     blurb: "A risk register and three scenarios for year 3.",
     claims: [
       { badge: "settled", claim: "Risk management identifies what could go wrong, rates each risk by likelihood and impact, and plans responses (avoid, reduce, insure or accept); scenario planning tests plans against several possible futures rather than one forecast.", sources: ["oseRisk"] },
@@ -286,7 +279,6 @@ The top three risks by score: ${topRisks.map((r) => `${r.risk.toLowerCase()} (${
   {
     slug: "business-survival",
     title: "Why small businesses fail (and survive)",
-    icon: "🏁",
     blurb: "New Zealand business survival rates from Stats NZ, and why closing isn't always failing.",
     claims: [
       { badge: "mostly", claim: "Most new businesses close within ten years: of NZ enterprises born in 2015, 44% were still operating after five years and 27% after ten; hospitality was a little lower (40% and 23%). But closure isn't the same as failure: in US data, about a third of owners of closed businesses said they were successful when they closed.", sources: ["statsNzSurvival", "headdClosure"] },
@@ -326,7 +318,6 @@ But averages include businesses that never had a plan, a budget or a margin of s
   {
     slug: "spotting-fads",
     title: "How to spot a management fad",
-    icon: "🔎",
     blurb: "The checks: evidence, who's selling it, and what it costs to try.",
     claims: [
       { badge: "mostly", claim: "Popular management techniques spread partly as fashion: large firms associated with them were more admired and paid their chief executives more, but didn't perform better economically.", sources: ["stawBandwagons"] },

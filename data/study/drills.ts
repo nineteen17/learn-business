@@ -52,7 +52,7 @@ const ACC = Object.fromEntries(ACCOUNTS.map((a) => [a.code, a]));
 
 const BASIC_DRILLS: Drill[] = [
   {
-    key: "debit-credit", group: "record", title: "Debit or credit?", icon: "⚖️", part: 1,
+    key: "debit-credit", group: "record", title: "Debit or credit?", part: 1,
     blurb: "A real line from Kōwhai's journal: is it a debit or a credit?",
     learn: { href: "/accounting/foundations/debits-credits", label: "Debits & credits" },
     make(rng) {
@@ -71,7 +71,7 @@ const BASIC_DRILLS: Drill[] = [
     },
   },
   {
-    key: "element", group: "classify", title: "Which element?", icon: "🧩", part: 1,
+    key: "element", group: "classify", title: "Which element?", part: 1,
     blurb: "Name the type of account: asset, liability, equity, income or expense.",
     learn: { href: "/accounting/foundations/five-elements", label: "The five elements" },
     make(rng) {
@@ -82,7 +82,7 @@ const BASIC_DRILLS: Drill[] = [
     },
   },
   {
-    key: "current", group: "classify", title: "Current or non-current?", icon: "⏳", part: 2,
+    key: "current", group: "classify", title: "Current or non-current?", part: 2,
     blurb: "Will it turn into cash, or have to be paid, within 12 months?",
     learn: { href: "/accounting/cycle/statements", label: "Step 9 · Financial statements" },
     make(rng) {
@@ -96,7 +96,7 @@ const BASIC_DRILLS: Drill[] = [
     },
   },
   {
-    key: "statement", group: "classify", title: "Which statement?", icon: "📊", part: 2,
+    key: "statement", group: "classify", title: "Which statement?", part: 2,
     blurb: "Does the account belong on the profit & loss or the balance sheet?",
     learn: { href: "/accounting/cycle/statements", label: "Step 9 · Financial statements" },
     make(rng) {
@@ -110,7 +110,7 @@ const BASIC_DRILLS: Drill[] = [
     },
   },
   {
-    key: "gst", group: "calculate", title: "GST maths", icon: "🧾", part: 3,
+    key: "gst", group: "calculate", title: "GST maths", part: 3,
     blurb: "Type the GST in a price, the price with GST added, or the price before GST.",
     learn: { href: "/accounting/nz/gst", label: "GST" },
     make(rng) {
@@ -130,7 +130,7 @@ const BASIC_DRILLS: Drill[] = [
     },
   },
   {
-    key: "deadlines", group: "nz", title: "When is it due?", icon: "📅", part: 3,
+    key: "deadlines", group: "nz", title: "When is it due?", part: 3,
     blurb: "The NZ tax calendar: GST, PAYE, payday filing, KiwiSaver, provisional and terminal tax, the IR4, the annual return.",
     learn: { href: "/accounting/glossary/memory-aids?group=nz", label: "Memory aids: NZ dates" },
     make(rng) {
@@ -199,7 +199,7 @@ const BASIC_DRILLS: Drill[] = [
     },
   },
   {
-    key: "match-term", group: "nz", title: "Match the term", icon: "📖", part: 1,
+    key: "match-term", group: "nz", title: "Match the term", part: 1,
     blurb: "Pick the right meaning for an essential or working-knowledge term.",
     learn: { href: "/accounting/glossary", label: "Glossary" },
     make(rng) {
@@ -209,7 +209,7 @@ const BASIC_DRILLS: Drill[] = [
       const other = shuffle(rng, pool.filter((x) => x.key !== e.key && x.category !== e.category));
       const wrong = [...same, ...other].slice(0, 3).map((x) => plain(x.short));
       return mc(rng, plain(e.short), wrong, `What does **${e.term}** mean?`,
-        `**${e.term}**: ${plain(e.short)}` + (e.example ? `\n\n☕ ${e.example}` : ""));
+        `**${e.term}**: ${plain(e.short)}` + (e.example ? `\n\n${e.example}` : ""));
     },
   },
 ];

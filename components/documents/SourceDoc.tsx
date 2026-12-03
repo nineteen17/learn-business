@@ -8,7 +8,7 @@ export function SourceDoc({ doc }: { doc: Doc }) {
   const receiptLike = doc.kind === "receipt" || doc.kind === "z-report" || doc.kind === "deposit-slip";
   return (
     <div>
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">📄 {KIND_LABEL[doc.kind]}</div>
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{KIND_LABEL[doc.kind]}</div>
       <div className={cx("relative mx-auto rounded-sm text-ink", receiptLike ? "doc-receipt max-w-sm px-6 py-6" : "doc-paper max-w-xl px-4 py-5 sm:px-7 sm:py-6")}>
         {doc.stamp && (
           <div className="absolute right-6 top-16 rotate-[-12deg] rounded border-4 border-emerald-600/70 px-3 py-1 text-lg font-black tracking-widest text-emerald-600/70">

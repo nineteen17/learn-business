@@ -36,7 +36,7 @@ const SOURCE_BANK = [
 ] as const;
 
 const sourceDrill: Drill = {
-  key: "law-which-source", title: "Act, regulation or case law?", icon: "📜", part: 1, group: "classify", learn: learn("legal-system", "where-law-comes-from"),
+  key: "law-which-source", title: "Act, regulation or case law?", part: 1, group: "classify", learn: learn("legal-system", "where-law-comes-from"),
   blurb: "Where does this rule come from?",
   make: (rng) => fromBank(rng, SOURCE_BANK, ["An Act", "A regulation", "Case law"], (s) => `Where does this rule come from? **${s}**.`),
 };
@@ -51,7 +51,7 @@ const KINDS: { k: DisputeKind; say: (a: string) => string }[] = [
 const FORUMS = ["Disputes Tribunal", "District Court", "High Court", "Employment Relations Authority", "ACC, not a court"];
 
 const forumDrill: Drill = {
-  key: "law-forum", title: "Which court or tribunal?", icon: "🏛️", part: 1, group: "classify", learn: learn("legal-system", "courts-tribunals"),
+  key: "law-forum", title: "Which court or tribunal?", part: 1, group: "classify", learn: learn("legal-system", "courts-tribunals"),
   blurb: "Where a dispute starts, by kind and size.",
   make: (rng) => {
     const kind = pick(rng, KINDS);
@@ -72,7 +72,7 @@ const PRECEDENT_BANK = [
 ] as const;
 
 const precedentDrill: Drill = {
-  key: "law-precedent", title: "Binding or persuasive?", icon: "🧭", part: 1, group: "classify", learn: learn("legal-system", "precedent"),
+  key: "law-precedent", title: "Binding or persuasive?", part: 1, group: "classify", learn: learn("legal-system", "precedent"),
   blurb: "Does the High Court have to follow it?",
   make: (rng) => fromBank(rng, PRECEDENT_BANK, ["Binding", "Persuasive only"], (s) => `A High Court judge is deciding a case. Is ${s} on the same point binding on them, or only persuasive?`),
 };
@@ -85,13 +85,13 @@ const TREATY_BANK = [
 ] as const;
 
 const treatyDrill: Drill = {
-  key: "law-treaty", title: "Which body?", icon: "🌿", part: 1, group: "classify", learn: learn("legal-system", "te-tiriti"),
+  key: "law-treaty", title: "Which body?", part: 1, group: "classify", learn: learn("legal-system", "te-tiriti"),
   blurb: "Who does what, from the Waitangi Tribunal to trade marks.",
   make: (rng) => fromBank(rng, TREATY_BANK, TREATY_BANK.map((b) => b[1]), (s) => `Which body does this? **${s}**.`),
 };
 
 const deadlineDrill: Drill = {
-  key: "law-deadline", title: "When does the claim run out?", icon: "⏱️", part: 1, group: "calculate", learn: learn("legal-system", "limitation"),
+  key: "law-deadline", title: "When does the claim run out?", part: 1, group: "calculate", learn: learn("legal-system", "limitation"),
   blurb: "Six years, late knowledge, and the 15-year longstop.",
   make: (rng) => {
     const event = int(rng, 2015, 2030);
@@ -123,7 +123,7 @@ const STRUCTURE_BANK = [
 ] as const;
 
 const structureDrill: Drill = {
-  key: "law-structure", title: "Which structure?", icon: "🧱", part: 2, group: "classify", learn: learn("structures", "sole-trader-partnership-company"),
+  key: "law-structure", title: "Which structure?", part: 2, group: "classify", learn: learn("structures", "sole-trader-partnership-company"),
   blurb: "Sole trader, partnership or company?",
   make: (rng) => fromBank(rng, STRUCTURE_BANK, ["Sole trader", "Partnership", "Company"], (s) => `Which structure is this? **${s}**.`),
 };
@@ -137,7 +137,7 @@ const VEIL_BANK = [
 ] as const;
 
 const veilDrill: Drill = {
-  key: "law-veil", title: "Who pays?", icon: "🪪", part: 2, group: "classify", learn: learn("structures", "separate-legal-personality"),
+  key: "law-veil", title: "Who pays?", part: 2, group: "classify", learn: learn("structures", "separate-legal-personality"),
   blurb: "The company, or its owners personally?",
   make: (rng) => fromBank(rng, VEIL_BANK, ["No: only from the company", "Yes: they're personally liable"], (s) => s),
 };
@@ -151,7 +151,7 @@ const RESOLUTIONS = [
 ] as const;
 
 const votesDrill: Drill = {
-  key: "law-votes", title: "Can they pass it?", icon: "🗳️", part: 2, group: "classify", learn: learn("structures", "constitution-shareholders"),
+  key: "law-votes", title: "Can they pass it?", part: 2, group: "classify", learn: learn("structures", "constitution-shareholders"),
   blurb: "Ordinary or special resolution, and does the majority have enough votes?",
   make: (rng) => {
     const big = pick(rng, [51, 55, 60, 65, 70, 74, 75, 80, 85]);
@@ -173,7 +173,7 @@ const AGREEMENT_BANK = [
 ] as const;
 
 const agreementDrill: Drill = {
-  key: "law-agreement", title: "Which clause?", icon: "🤝", part: 2, group: "classify", learn: learn("structures", "shareholder-agreements"),
+  key: "law-agreement", title: "Which clause?", part: 2, group: "classify", learn: learn("structures", "shareholder-agreements"),
   blurb: "The common clauses in a shareholder agreement.",
   make: (rng) => fromBank(rng, AGREEMENT_BANK, AGREEMENT_BANK.map((b) => b[1]), (s) => `Which clause in a [[shareholder-agreement|shareholder agreement]] does this? **${s}**.`),
 };
@@ -186,7 +186,7 @@ const RECORDS_BANK = [
 ] as const;
 
 const recordsDrill: Drill = {
-  key: "law-records", title: "Which record?", icon: "🗂️", part: 2, group: "classify", learn: learn("structures", "companies-office"),
+  key: "law-records", title: "Which record?", part: 2, group: "classify", learn: learn("structures", "companies-office"),
   blurb: "What a company must keep, and where to find what.",
   make: (rng) => fromBank(rng, RECORDS_BANK, RECORDS_BANK.map((b) => b[1]), (s) => `Where would you find this? **${s}**.`),
 };
@@ -203,7 +203,7 @@ const DUTY_BANK = [
 ] as const;
 
 const dutyDrill: Drill = {
-  key: "law-duty", title: "Which duty?", icon: "🧑‍⚖️", part: 3, group: "classify", learn: learn("directors", "who-is-a-director"),
+  key: "law-duty", title: "Which duty?", part: 3, group: "classify", learn: learn("directors", "who-is-a-director"),
   blurb: "Match the conduct to the director's duty it breaches.",
   make: (rng) => fromBank(rng, DUTY_BANK, DUTY_BANK.map((b) => b[1]), (s) => `Which of the Companies Act 1993 duties does this breach? **${s}**.`),
 };
@@ -217,7 +217,7 @@ const INTEREST_BANK = [
 ] as const;
 
 const interestDrill: Drill = {
-  key: "law-interested", title: "Interested or not?", icon: "🤝", part: 3, group: "classify", learn: learn("directors", "good-faith-conflicts"),
+  key: "law-interested", title: "Interested or not?", part: 3, group: "classify", learn: learn("directors", "good-faith-conflicts"),
   blurb: "Must the director disclose an interest?",
   make: (rng) => fromBank(rng, INTEREST_BANK, ["Interested: disclose it", "No: no interest to disclose"], (s) => `Is the director [[interested-transaction|interested]] in this transaction? **${s}**.`),
 };
@@ -230,13 +230,13 @@ const RECKLESS_BANK = [
 ] as const;
 
 const recklessDrill: Drill = {
-  key: "law-reckless", title: "Reckless or not?", icon: "🚨", part: 3, group: "classify", learn: learn("directors", "reckless-trading"),
+  key: "law-reckless", title: "Reckless or not?", part: 3, group: "classify", learn: learn("directors", "reckless-trading"),
   blurb: "Did the directors breach the duty against reckless trading?",
   make: (rng) => fromBank(rng, RECKLESS_BANK, ["Breached s 135", "No breach"], (s) => `[[reckless-trading|Reckless trading]]? **${s}**.`),
 };
 
 const solvencyDrill: Drill = {
-  key: "law-solvency", title: "The solvency test", icon: "💸", part: 3, group: "calculate", learn: learn("directors", "distributions"),
+  key: "law-solvency", title: "The solvency test", part: 3, group: "calculate", learn: learn("directors", "distributions"),
   blurb: "Work out the balance-sheet limb after a dividend.",
   make: (rng) => {
     const assets = int(rng, 30, 90) * 5_000, liabilities = int(rng, 10, Math.floor(assets / 5_000) - 2) * 5_000;
@@ -255,7 +255,7 @@ const LIABLE_BANK = [
 ] as const;
 
 const liableDrill: Drill = {
-  key: "law-liable", title: "Is the director liable?", icon: "🧾", part: 3, group: "classify", learn: learn("directors", "personal-liability"),
+  key: "law-liable", title: "Is the director liable?", part: 3, group: "classify", learn: learn("directors", "personal-liability"),
   blurb: "Limited liability, or personal exposure?",
   make: (rng) => fromBank(rng, LIABLE_BANK, ["Yes: personally liable", "No: the company's debt"], (s) => `Is the director personally liable? **${s}**.`),
 };
@@ -271,7 +271,7 @@ const CONTRACT_BANK = [
 ] as const;
 
 const contractDrill: Drill = {
-  key: "law-contract", title: "Is it a contract?", icon: "✍️", part: 4, group: "classify", learn: learn("contracts", "what-is-a-contract"),
+  key: "law-contract", title: "Is it a contract?", part: 4, group: "classify", learn: learn("contracts", "what-is-a-contract"),
   blurb: "Every element there, or something missing?",
   make: (rng) => fromBank(rng, CONTRACT_BANK, ["A binding contract", "Not binding: no consideration", "Not binding: no intention", "Not binding: terms not certain"], (s) => `Is this a binding [[contract]]? **${s}**.`),
 };
@@ -286,7 +286,7 @@ const OFFER_BANK = [
 ] as const;
 
 const offerDrill: Drill = {
-  key: "law-offer", title: "Offer or not?", icon: "🤝", part: 4, group: "classify", learn: learn("contracts", "offer-acceptance"),
+  key: "law-offer", title: "Offer or not?", part: 4, group: "classify", learn: learn("contracts", "offer-acceptance"),
   blurb: "Invitation to treat, offer, counter-offer or acceptance?",
   make: (rng) => fromBank(rng, OFFER_BANK, ["An invitation to treat", "An offer", "A counter-offer", "An acceptance"], (s) => `What is this in law? **${s}**.`),
 };
@@ -300,7 +300,7 @@ const FORMALITY_BANK = [
 ] as const;
 
 const formalityDrill: Drill = {
-  key: "law-formality", title: "What form must it take?", icon: "🖊️", part: 4, group: "classify", learn: learn("contracts", "capacity-formality"),
+  key: "law-formality", title: "What form must it take?", part: 4, group: "classify", learn: learn("contracts", "capacity-formality"),
   blurb: "Oral, in writing and signed, or a deed?",
   make: (rng) => fromBank(rng, FORMALITY_BANK, ["Writing, signed", "A deed", "No formality"], (s) => `What does the law require for this to be enforceable? **${s}**.`),
 };
@@ -316,7 +316,7 @@ const CANCEL_BANK = [
 ] as const;
 
 const cancelDrill: Drill = {
-  key: "law-cancel", title: "Can we cancel?", icon: "✂️", part: 5, group: "classify", learn: learn("contract-problems", "cancellation"),
+  key: "law-cancel", title: "Can we cancel?", part: 5, group: "classify", learn: learn("contract-problems", "cancellation"),
   blurb: "Cancel, or damages only?",
   make: (rng) => fromBank(rng, CANCEL_BANK, ["Yes: Kōwhai can cancel", "No: damages only"], (s) => `Can Kōwhai [[cancellation|cancel]] the contract? **${s}**.`),
 };
@@ -329,7 +329,7 @@ const REMEDY_BANK = [
 ] as const;
 
 const remedyDrill: Drill = {
-  key: "law-remedy", title: "Which remedy?", icon: "💰", part: 5, group: "classify", learn: learn("contract-problems", "remedies"),
+  key: "law-remedy", title: "Which remedy?", part: 5, group: "classify", learn: learn("contract-problems", "remedies"),
   blurb: "Damages, specific performance, an injunction, or a third party's claim?",
   make: (rng) => fromBank(rng, REMEDY_BANK, REMEDY_BANK.map((b) => b[1]), (s) => `What's the fitting remedy? **${s}**.`),
 };
@@ -345,7 +345,7 @@ const MISLEADING_BANK = [
 ] as const;
 
 const misleadingDrill: Drill = {
-  key: "law-misleading", title: "Misleading or not?", icon: "📣", part: 6, group: "classify", learn: learn("consumer", "misleading-conduct"),
+  key: "law-misleading", title: "Misleading or not?", part: 6, group: "classify", learn: learn("consumer", "misleading-conduct"),
   blurb: "Does this breach the Fair Trading Act?",
   make: (rng) => fromBank(rng, MISLEADING_BANK, ["Breach", "No breach"], (s) => `Does this breach the Fair Trading Act? **${s}**.`),
 };
@@ -358,7 +358,7 @@ const CGA_BANK = [
 ] as const;
 
 const cgaDrill: Drill = {
-  key: "law-cga", title: "What can they claim?", icon: "🛡️", part: 6, group: "classify", learn: learn("consumer", "consumer-guarantees"),
+  key: "law-cga", title: "What can they claim?", part: 6, group: "classify", learn: learn("consumer", "consumer-guarantees"),
   blurb: "Under the Consumer Guarantees Act.",
   make: (rng) => fromBank(rng, CGA_BANK, ["Kōwhai chooses: remake or refund", "The customer chooses: reject or keep with compensation", "No claim under the Act"], (s) => `What can be claimed under the [[consumer-guarantee|consumer guarantees]]? **${s}**.`),
 };
@@ -373,7 +373,7 @@ const WORKER_BANK = [
 ] as const;
 
 const workerDrill: Drill = {
-  key: "law-worker", title: "Employee or contractor?", icon: "🧑‍🍳", part: 7, group: "classify", learn: learn("employment", "employee-or-contractor"),
+  key: "law-worker", title: "Employee or contractor?", part: 7, group: "classify", learn: learn("employment", "employee-or-contractor"),
   blurb: "The gateway test, then the real nature of the relationship.",
   make: (rng) => fromBank(rng, WORKER_BANK, ["Specified contractor", "Contractor", "Employee"], (s) => `Is this person an [[employee]] or a contractor? **${s}**.`),
 };
@@ -389,13 +389,13 @@ const EMPLOYMENT_BANK = [
 ] as const;
 
 const employmentDrill: Drill = {
-  key: "law-employment", title: "Allowed or not?", icon: "📝", part: 7, group: "classify", learn: learn("employment", "employment-agreements"),
+  key: "law-employment", title: "Allowed or not?", part: 7, group: "classify", learn: learn("employment", "employment-agreements"),
   blurb: "Trial periods, deductions, minimum wage, breaks, holiday pay and good faith.",
   make: (rng) => fromBank(rng, EMPLOYMENT_BANK, ["Allowed", "Not allowed"], (s) => `Is this allowed under employment law? **${s}**.`),
 };
 
 const breaksDrill: Drill = {
-  key: "law-breaks", title: "Rest breaks", icon: "☕", part: 7, group: "calculate", learn: learn("employment", "pay-breaks"),
+  key: "law-breaks", title: "Rest breaks", part: 7, group: "calculate", learn: learn("employment", "pay-breaks"),
   blurb: "How many paid rest breaks for a work period?",
   make: (rng) => {
     const h = pick(rng, [3, 4, 5, 6, 7, 8] as const);
@@ -414,7 +414,7 @@ const DISMISSAL_BANK = [
 ] as const;
 
 const dismissalDrill: Drill = {
-  key: "law-dismissal", title: "Was the dismissal fair?", icon: "🚪", part: 7, group: "classify", learn: learn("employment", "dismissal"),
+  key: "law-dismissal", title: "Was the dismissal fair?", part: 7, group: "classify", learn: learn("employment", "dismissal"),
   blurb: "Unjustified, justified, or no claim at all?",
   make: (rng) => fromBank(rng, DISMISSAL_BANK, ["Likely unjustified", "Likely justified", "No unjustified dismissal claim"], (s) => `How does this dismissal stand? **${s}**.`),
 };
@@ -427,7 +427,7 @@ const SAFETY_BANK = [
 ] as const;
 
 const safetyDrill: Drill = {
-  key: "law-safety", title: "Notifiable or not?", icon: "🚑", part: 8, group: "classify", learn: learn("health-safety", "notifiable-events"),
+  key: "law-safety", title: "Notifiable or not?", part: 8, group: "classify", learn: learn("health-safety", "notifiable-events"),
   blurb: "Must WorkSafe be told?",
   make: (rng) => fromBank(rng, SAFETY_BANK, ["Notifiable", "Not notifiable"], (s) => `Is this a [[notifiable-event|notifiable event]]? **${s}**.`),
 };
@@ -443,7 +443,7 @@ const TORT_BANK = [
 ] as const;
 
 const tortDrill: Drill = {
-  key: "law-tort", title: "Which tort?", icon: "⚠️", part: 9, group: "classify", learn: learn("torts", "negligence"),
+  key: "law-tort", title: "Which tort?", part: 9, group: "classify", learn: learn("torts", "negligence"),
   blurb: "Negligence, nuisance or defamation?",
   make: (rng) => fromBank(rng, TORT_BANK, ["Negligence", "Nuisance", "Defamation"], (s) => `Which [[tort]] is this? **${s}**.`),
 };
@@ -457,7 +457,7 @@ const REVIEW_BANK = [
 ] as const;
 
 const reviewDrill: Drill = {
-  key: "law-review", title: "Can Kōwhai sue over the review?", icon: "💬", part: 9, group: "classify", learn: learn("torts", "defamation"),
+  key: "law-review", title: "Can Kōwhai sue over the review?", part: 9, group: "classify", learn: learn("torts", "defamation"),
   blurb: "Honest opinion, truth, or defamatory?",
   make: (rng) => fromBank(rng, REVIEW_BANK, ["Honest opinion", "True: the defence of truth", "Defamatory: no defence"], (s) => `How does this online review stand in [[defamation]] law? **${s}**`),
 };
@@ -474,13 +474,13 @@ const PROPERTY_BANK = [
 ] as const;
 
 const propertyDrill: Drill = {
-  key: "law-property", title: "Allowed or not?", icon: "🔑", part: 10, group: "classify", learn: learn("property", "commercial-leases"),
+  key: "law-property", title: "Allowed or not?", part: 10, group: "classify", learn: learn("property", "commercial-leases"),
   blurb: "Leases, guarantees and security.",
   make: (rng) => fromBank(rng, PROPERTY_BANK, ["Allowed", "Not allowed"], (s) => `Is this allowed? **${s}**.`),
 };
 
 const priorityDrill: Drill = {
-  key: "law-priority", title: "Who gets the goods?", icon: "📦", part: 10, group: "classify", learn: learn("property", "retention-of-title"),
+  key: "law-priority", title: "Who gets the goods?", part: 10, group: "classify", learn: learn("property", "retention-of-title"),
   blurb: "A supplier's retention of title against the bank's general security.",
   make: (rng) => {
     const r = pick(rng, REGISTRATIONS);
@@ -505,7 +505,7 @@ const IP_BANK = [
 ] as const;
 
 const ipDrill: Drill = {
-  key: "law-ip", title: "Allowed or not? (IP and competition)", icon: "™️", part: 11, group: "classify", learn: learn("ip-privacy", "competition"),
+  key: "law-ip", title: "Allowed or not? (IP and competition)", part: 11, group: "classify", learn: learn("ip-privacy", "competition"),
   blurb: "Trade marks, copyright and cartels.",
   make: (rng) => fromBank(rng, IP_BANK, ["Allowed", "Not allowed"], (s) => `Is this allowed? **${s}**.`),
 };
@@ -520,7 +520,7 @@ const BREACH_BANK: { s: string; f: BreachFacts }[] = [
 ];
 
 const breachDrill: Drill = {
-  key: "law-breach", title: "Must Kōwhai notify?", icon: "🚨", part: 11, group: "classify", learn: learn("ip-privacy", "privacy-breaches"),
+  key: "law-breach", title: "Must Kōwhai notify?", part: 11, group: "classify", learn: learn("ip-privacy", "privacy-breaches"),
   blurb: "Is it a notifiable privacy breach?",
   make: (rng) => {
     const { s, f } = pick(rng, BREACH_BANK);
@@ -543,7 +543,7 @@ const RANK_ORDER = [
 ] as const;
 
 const rankDrill: Drill = {
-  key: "law-rank", title: "Who's paid first?", icon: "📉", part: 12, group: "classify", learn: learn("insolvency", "customer-fails"),
+  key: "law-rank", title: "Who's paid first?", part: 12, group: "classify", learn: learn("insolvency", "customer-fails"),
   blurb: "The order of payment in a liquidation.",
   make: (rng) => {
     const i = int(rng, 0, RANK_ORDER.length - 2), j = int(rng, i + 1, RANK_ORDER.length - 1);
@@ -567,7 +567,7 @@ const MARKETS_BANK = [
 ] as const;
 
 const marketsDrill: Drill = {
-  key: "law-markets", title: "Which law applies?", icon: "📈", part: 13, group: "classify", learn: learn("markets", "raising-money"),
+  key: "law-markets", title: "Which law applies?", part: 13, group: "classify", learn: learn("markets", "raising-money"),
   blurb: "Markets, takeovers, mergers or overseas investment?",
   make: (rng) => fromBank(rng, MARKETS_BANK, ["The Financial Markets Conduct Act", "The Takeovers Code", "The Commerce Act", "The Overseas Investment Act"], (s) => `Which law is the main one here? **${s}**.`),
 };

@@ -29,7 +29,7 @@ export function accountingMenu(): CourseMenu {
     id: "accounting",
     sections: [
       {
-        label: "📚 Parts",
+        label: "Parts",
         parts: [
           { href: `${b}/foundations`, label: "1 · Foundations", topics: FOUNDATIONS.map((t) => ({ href: `${b}/foundations/${t.slug}`, label: t.title })) },
           { href: `${b}/cycle`, label: "2 · The accounting cycle", topics: CYCLE_STEPS.map((s) => ({ href: `${b}/cycle/${s.slug}`, label: `${s.n}. ${s.title}` })) },
@@ -37,18 +37,18 @@ export function accountingMenu(): CourseMenu {
           { href: `${b}/on-the-job`, label: "4 · A year on the job", topics: [] },
         ],
       },
-      { label: "🔍 Explore the books", parts: [{ href: `${b}/explore`, label: "All the tools", topics: EXPLORE_TOOLS.map((t) => ({ href: `${b}/explore/${t.slug}`, label: t.title })) }] },
+      { label: "Explore the books", parts: [{ href: `${b}/explore`, label: "All the tools", topics: EXPLORE_TOOLS.map((t) => ({ href: `${b}/explore/${t.slug}`, label: t.title })) }] },
     ],
     links: tail(b),
   };
 }
 
 export function economicsMenu(): CourseMenu {
-  return { id: "economics", sections: [{ label: "📚 Parts", parts: partsOf("/economics", econ.PARTS, econ.topicHref) }], links: tail("/economics") };
+  return { id: "economics", sections: [{ label: "Parts", parts: partsOf("/economics", econ.PARTS, econ.topicHref) }], links: tail("/economics") };
 }
 
 export function managementMenu(): CourseMenu {
-  return { id: "management", sections: [{ label: "📚 Parts", parts: partsOf("/management", mgmt.PARTS, mgmt.topicHref) }], links: tail("/management") };
+  return { id: "management", sections: [{ label: "Parts", parts: partsOf("/management", mgmt.PARTS, mgmt.topicHref) }], links: tail("/management") };
 }
 
 export function financeMenu(): CourseMenu {
@@ -56,7 +56,7 @@ export function financeMenu(): CourseMenu {
   const short: Record<fin.Half, string> = { both: "Foundations", small: "Small business", markets: "Markets" };
   return {
     id: "finance",
-    sections: halves.map((h) => ({ label: `${fin.HALVES[h].icon} ${short[h]}`, parts: partsOf("/finance", fin.PARTS.filter((p) => p.half === h), fin.topicHref) })),
+    sections: halves.map((h) => ({ label: `${short[h]}`, parts: partsOf("/finance", fin.PARTS.filter((p) => p.half === h), fin.topicHref) })),
     links: tail("/finance"),
   };
 }
@@ -66,7 +66,7 @@ export function lawMenu(): CourseMenu {
   const short: Record<law.Group, string> = { all: "Every business", markets: "Markets" };
   return {
     id: "law",
-    sections: groups.map((g) => ({ label: `${law.GROUPS[g].icon} ${short[g]}`, parts: partsOf("/law", law.PARTS.filter((p) => p.group === g), law.topicHref) })),
+    sections: groups.map((g) => ({ label: `${short[g]}`, parts: partsOf("/law", law.PARTS.filter((p) => p.group === g), law.topicHref) })),
     links: tail("/law"),
   };
 }

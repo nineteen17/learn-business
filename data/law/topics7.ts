@@ -6,7 +6,7 @@ const wage = (n: number) => `$${n.toFixed(2)}`;
 /** Part 7 · Employment law */
 export const TOPICS_7: Topic[] = [
   {
-    slug: "employee-or-contractor", title: "Employee or contractor?", icon: "🧑‍🍳",
+    slug: "employee-or-contractor", title: "Employee or contractor?", 
     blurb: "Who counts as an employee, the 2026 gateway test, the real-nature test, and the Uber drivers case.",
     claims: [
       { badge: "plain", claim: "An employee is a person employed to do work for hire or reward under a contract of service. A specified contractor, who meets every criterion of the gateway test, is not an employee.", sources: ["eraEmployee"] },
@@ -53,7 +53,7 @@ Getting it wrong is expensive: a "contractor" found to be an employee can claim 
     drills: ["law-worker"],
   },
   {
-    slug: "employment-agreements", title: "Employment agreements and trial periods", icon: "📝",
+    slug: "employment-agreements", title: "Employment agreements and trial periods", 
     blurb: "What must be in writing, keeping a copy, and how a 90-day trial period works.",
     claims: [
       { badge: "plain", claim: "An individual employment agreement must be in writing and include the parties' names, the work, where it's done, the hours, the pay, and a plain explanation of how to resolve problems, including the 90-day limit for raising a personal grievance.", sources: ["eraAgreementForm"] },
@@ -90,7 +90,7 @@ If Leo had started on Monday and signed on Wednesday, the trial clause would be 
     drills: ["law-employment"],
   },
   {
-    slug: "good-faith", title: "Good faith", icon: "🤝",
+    slug: "good-faith", title: "Good faith", 
     blurb: "The duty at the heart of employment law: honest, open and constructive dealing.",
     claims: [
       { badge: "plain", claim: "Employers and employees must deal with each other in good faith, and must not mislead or deceive each other. The duty is wider than trust and confidence: they must be active and constructive in keeping a productive relationship.", sources: ["eraGoodFaith"] },
@@ -128,7 +128,7 @@ Mia's hours are in her agreement, so cutting them also needs her agreement, or a
     drills: ["law-employment"],
   },
   {
-    slug: "pay-breaks", title: "Wages, deductions and breaks", icon: "💵",
+    slug: "pay-breaks", title: "Wages, deductions and breaks", 
     blurb: "The minimum wage, deductions only with consent, and rest and meal breaks.",
     claims: [
       { badge: "plain", claim: "Every worker covered by a prescribed minimum rate must be paid at least that rate, whatever any agreement says.", sources: ["minwagePay"] },
@@ -167,7 +167,7 @@ Meal breaks are unpaid unless the agreement says otherwise. Holidays and leave c
     drills: ["law-employment", "law-breaks"],
   },
   {
-    slug: "holidays-leave", title: "Holidays and leave", icon: "🏖️",
+    slug: "holidays-leave", title: "Holidays and leave", 
     blurb: "Annual holidays and sick leave under the Holidays Act, and the Employment Leave Act that replaces it in 2028.",
     claims: [
       { badge: "plain", claim: "After each completed 12 months of continuous employment, an employee is entitled to at least 4 weeks' paid annual holidays.", sources: ["holAnnual"] },
@@ -197,7 +197,7 @@ Meal breaks are unpaid unless the agreement says otherwise. Holidays and leave c
     drills: ["law-employment"],
   },
   {
-    slug: "dismissal", title: "Personal grievances and dismissal", icon: "🚪",
+    slug: "dismissal", title: "Personal grievances and dismissal", 
     blurb: "The grounds for a grievance, the fair-and-reasonable-employer test, the $200,000 threshold, and remedies.",
     claims: [
       { badge: "plain", claim: "A personal grievance is a claim that the employee was unjustifiably dismissed, unjustifiably disadvantaged, discriminated against, or harassed, among other grounds.", sources: ["eraGrievanceMeaning"] },
@@ -252,7 +252,7 @@ If Aroha had sacked Leo by text after the third week, that would almost certainl
     drills: ["law-dismissal"],
   },
   {
-    slug: "restraints-confidentiality", title: "Restraints and confidential information", icon: "🔒",
+    slug: "restraints-confidentiality", title: "Restraints and confidential information", 
     blurb: "When a non-compete or non-solicitation clause is enforced, and protecting confidential information.",
     claims: [
       { badge: "facts", claim: "A restraint of trade is enforceable only if it's in the employment agreement and reasonable: usually limited to an area and a period after the job ends, to protect commercially sensitive information.", sources: ["restraintGuide"] },

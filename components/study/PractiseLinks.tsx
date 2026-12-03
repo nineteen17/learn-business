@@ -11,38 +11,38 @@ export function PractiseLinks({ href, part }: { href: string; part?: 1 | 2 | 3 |
   if (!drills.length && !part) return null;
   return (
     <div className="mt-12 rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200">
-      <div className="text-xs font-semibold uppercase tracking-wider text-kowhai-700">🎯 Make it stick</div>
+      <div className="text-xs font-semibold uppercase tracking-wider text-kowhai-700">Make it stick</div>
       <p className="mt-1 text-[15px] text-stone-700">
         {drills.length ? "Practise this lesson with questions made from Kōwhai's books, marked straight away:" : "Test yourself on the terms from this Part:"}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {drills.map((d) => (
           <Link key={d.key} href={`/accounting/study?drill=${d.key}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
-            {d.icon} {d.title}
+            {d.title}
           </Link>
         ))}
         {href === "/accounting/cycle/adjustments" && (
           <Link href="/accounting/study/year-end" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
-            📒 Do the whole year-end yourself
+            Do the whole year-end yourself
           </Link>
         )}
         {["/accounting/nz/paye", "/accounting/nz/kiwisaver", "/accounting/nz/holidays"].includes(href) && (
           <Link href="/accounting/study/pay-run" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
-            💸 Do a pay run yourself
+            Do a pay run yourself
           </Link>
         )}
         {["/accounting/nz/income-tax", "/accounting/nz/provisional-tax", "/accounting/nz/shareholders"].includes(href) && (
           <Link href="/accounting/study/ir4" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
-            🏛️ Do the company tax return (IR4) yourself
+            Do the company tax return (IR4) yourself
           </Link>
         )}
         {href === "/accounting/nz/gst-return" && (
           <Link href="/accounting/study/gst-return" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
-            🧾 Do the GST return yourself
+            Do the GST return yourself
           </Link>
         )}
         {part && <Link href={`/accounting/study?part=${part}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:ring-kowhai-500">
-          🃏 Flashcards for Part {part}
+          Flashcards for Part {part}
         </Link>}
       </div>
     </div>

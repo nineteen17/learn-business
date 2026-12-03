@@ -11,7 +11,6 @@ export const TOPICS_7: Topic[] = [
   {
     slug: "turnover-cost",
     title: "The cost of staff turnover",
-    icon: "🚪",
     blurb: "What it costs to replace a barista: hiring, training and lost speed, from Kōwhai's figures.",
     claims: [
       { badge: "settled", claim: "Replacing an employee has costs beyond the job ad: hiring time, administration, training, lower productivity while the new person learns, and the gap while the job is empty.", sources: ["osmHr"] },
@@ -53,7 +52,6 @@ Total: **${$0(REPLACE_LEO.total)}**, about **${pc(share, 0)}** of his year's pay
   {
     slug: "hiring",
     title: "Hiring: what predicts good performance",
-    icon: "🤝",
     blurb: "Structured interviews and work samples against unstructured chats, with the revised meta-analysis.",
     claims: [
       { badge: "mostly", claim: "Structured interviews, work samples and ability tests predict job performance better than unstructured interviews; a 2022 re-analysis cut the classic estimates by .10–.20, with structured interviews now top (about .42) and unstructured ones much lower (.19).", sources: ["sackettSelection", "schmidtHunter"] },
@@ -91,7 +89,6 @@ It takes about an hour more per candidate than a chat. Against the ${$0(REPLACE_
   {
     slug: "training",
     title: "Onboarding and training",
-    icon: "🎓",
     blurb: "Training's payback for a new barista.",
     claims: [
       { badge: "mostly", claim: "Workplace training improves learning, behaviour on the job and results, with a medium-to-large average effect (d about 0.6) that varies with the method, the skill trained and how results are measured.", sources: ["arthurTraining"] },
@@ -130,7 +127,6 @@ That ignores the gains that are harder to count (faster service, happier custome
   {
     slug: "pay-and-incentives",
     title: "Pay and incentives",
-    icon: "💵",
     blurb: "Hourly pay, bonuses, tips and team incentives, and when incentives backfire.",
     claims: [
       { badge: "settled", claim: "Incentive plans pay for results (piece rates, bonuses, profit-sharing, team or gainsharing plans); individual incentives can raise output while sacrificing quality or teamwork when quality isn't measured.", sources: ["osobIncentives"] },
@@ -168,7 +164,6 @@ The alternative she picks: a share of any month where sales beat last year's sam
   {
     slug: "goals-and-feedback",
     title: "Goals and feedback",
-    icon: "🗣️",
     blurb: "Specific, hard goals (well supported), and feedback that hurts performance more often than people think.",
     claims: [
       { badge: "mostly", claim: "Specific, difficult goals lead to higher performance than vague \"do your best\" goals, when people are committed, have the skill, and get feedback; very narrow or very hard goals can encourage shortcuts.", sources: ["lockeLatham", "ordonezGoals"] },
@@ -205,7 +200,6 @@ The risk to watch: speed bought with rushed milk. So the Friday chat also looks 
   {
     slug: "management-practices",
     title: "What managers actually do",
-    icon: "🧭",
     blurb: "The World Management Survey and the textile-firm experiment: monitoring, targets and incentives, and productivity.",
     claims: [
       { badge: "mostly", claim: "Firms with better basic management practices (monitoring performance, setting targets, rewarding and developing people) are more productive and profitable, and an experiment that introduced such practices raised productivity; how much the practices cause the gap elsewhere is still debated.", sources: ["bloomWms", "bloomIndia"] },
@@ -242,7 +236,6 @@ None of these needs money: they need a few hours a week of Aroha's and Ben's tim
   {
     slug: "weak-theories",
     title: "Popular theories with weak evidence",
-    icon: "🧪",
     blurb: "Maslow's hierarchy, Herzberg's two factors and personality type tests in hiring: what they claim and what the evidence shows.",
     claims: [
       { badge: "contested", claim: "Maslow's hierarchy of needs (people satisfy needs in a fixed order, from physical to self-actualisation) is widely taught, but studies testing it found little support for the ranking or the order.", sources: ["wahbaMaslow", "osmMotivation"] },

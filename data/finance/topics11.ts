@@ -16,7 +16,6 @@ export const TOPICS_11: Topic[] = [
   {
     slug: "business-risks",
     title: "What risks a business faces",
-    icon: "🌪️",
     blurb: "Prices it pays, prices it charges, exchange rates and interest rates. Some risks are worth managing; hedging and speculating use the same tools for opposite ends.",
     claims: [
       { badge: "settled", claim: "Firms face risks from commodity prices, exchange rates and interest rates; reducing exposure to a risk is hedging, while betting on the direction of a price is speculating.", sources: ["pfRiskMgmt", "pfCommodity"] },
@@ -49,7 +48,6 @@ Not every risk is worth hedging. Small, frequent ones (a few cents on milk) are 
   {
     slug: "forwards-futures",
     title: "Forwards and futures",
-    icon: "📅",
     blurb: "Agree a price today for something you'll buy later. You give up any gain to remove the loss.",
     claims: [
       { badge: "settled", claim: "A forward contract fixes today the price of an exchange at a future date; futures are standardised forward contracts traded on an exchange. Either can hedge a commodity or currency exposure, removing losses and gains alike.", sources: ["pfCommodity", "pfFx", "mitForwards"] },
@@ -90,7 +88,6 @@ With a forward at US$${IMPORT.forward.toFixed(3)}, it costs **${$0(fwdCost)}** w
   {
     slug: "swaps",
     title: "Swaps",
-    icon: "🔄",
     blurb: "Exchange one stream of payments for another. The usual one turns a floating-rate loan into a fixed one.",
     claims: [
       { badge: "settled", claim: "In an interest rate swap, two parties exchange interest payments on a notional amount, one paying a fixed rate and the other a floating rate; a borrower with a floating loan can use one to fix its cost.", sources: ["pfInterestRisk"] },
@@ -122,7 +119,6 @@ Whatever the floating rate does, the cost is ${$0(swapYear(SWAP.fixed).total)}: 
   {
     slug: "options",
     title: "Options",
-    icon: "🎟️",
     blurb: "The right, but not the duty, to buy or sell at a set price. Calls, puts, payoff diagrams, and why a call and a put are linked.",
     claims: [
       { badge: "settled", claim: "A call option gives the right to buy, and a put the right to sell, an asset at a set strike price on or before an expiry date; the buyer pays a premium for the right, and exercises only when it pays to.", sources: ["pfFx", "mitOptions"] },
@@ -167,7 +163,6 @@ The buyer of the call can't lose more than $${OX.callPremium}. The writer of the
   {
     slug: "pricing-options",
     title: "Pricing options",
-    icon: "🌳",
     blurb: "An option can be copied with the share and a loan, so it must cost the same as the copy. The binomial model step by step, and Black–Scholes in words.",
     claims: [
       { badge: "settled", claim: "In the binomial model, an option's payoffs can be replicated by holding some of the share and borrowing or lending; to avoid arbitrage the option must cost the same as that portfolio, so its price doesn't depend on investors' views of the probability of a rise.", sources: ["mitOptions", "coxRossRubinstein1979"] },
@@ -204,7 +199,6 @@ The shortcut agrees: q = (1.05 − 0.80) ÷ (1.20 − 0.80) = ${call.q.toFixed(3
   {
     slug: "does-hedging-add-value",
     title: "Does hedging add value?",
-    icon: "🤔",
     blurb: "Shareholders can diversify for themselves, so why should a firm hedge? Theory says only when it saves real costs. The evidence is split.",
     claims: [
       { badge: "settled", claim: "In theory, hedging adds value only when risk itself is costly to the firm, for example when outside finance is expensive and hedging keeps cash available for good investments.", sources: ["pfRiskMgmt", "frootScharfsteinStein1993"] },
@@ -239,7 +233,6 @@ Same risk, different answers: what matters is what the risk would cost each firm
   {
     slug: "insurance",
     title: "Insurance as risk management",
-    icon: "☂️",
     blurb: "Insurance pools many firms' risks, and works like a put option on disaster. Excesses and checks are there because insurance changes behaviour.",
     claims: [
       { badge: "settled", claim: "Insurance pools risk: policyholders pay premiums into a pool that pays those who suffer the insured event. Moral hazard and adverse selection are reasons for excesses, checks and pricing by risk.", sources: ["peInsurance"] },

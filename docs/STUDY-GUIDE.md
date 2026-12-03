@@ -242,7 +242,7 @@ A phone-width check of the current cards found the front clean (one question, on
 | # | Change | Notes | Evidence |
 |---|---|---|---|
 | **K1** | **Two grades: Forgot / Got it** | Replaces Again / Hard / Good / Easy. Keys 1 and 2. "Half remembered" counts as Forgot. Got it moves the card up one box. Saved data with the old grades still loads. The old Easy jump isn't needed, because E1 (skip what you already know) does that automatically. | ⚪ No evidence that four grades help memory, and each one is an extra decision per card. The remembering rate (L2) only needs right or wrong. |
-| **K2** | **No emojis on cards** | Removed from the topic and Memory aid chips, the example label ("At Kōwhai:" / "Example:"), the common-mistake label, the memory-aid label on cards and the end-of-session screen. ✓ and ✗ stay, because they mark right and wrong. | ⚪ The user's preference |
+| **K2** | **No emojis on cards** (done 2026-12-03, with the UI fix) | Removed from the topic and Memory aid chips, the example label ("At Kōwhai:" / "Example:"), the common-mistake label, the memory-aid label on cards and the end-of-session screen. ✓ and ✗ stay, because they mark right and wrong. | ⚪ The user's preference |
 | **K3** | **The full back stays** | Answer, example and common mistake on every card, every time. | ⚪ The user's call. Fading it on known cards would save some reading per review (expertise reversal), at no cost to learning, but it's a small gain. |
 | **K4** | **Card at the top of the screen on phones** | When a session starts, scroll so the card sits just under the header, so the whole card and the grade buttons fit on one phone screen (the page intro currently pushes it halfway down). | ⚪ Mobile layout. Agreed 2026-12-03. |
 

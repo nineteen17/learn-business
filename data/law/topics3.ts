@@ -8,7 +8,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en
 /** Part 3 · Directors' duties */
 export const TOPICS_3: Topic[] = [
   {
-    slug: "who-is-a-director", title: "Who is a director, and what they owe", icon: "🧑‍⚖️",
+    slug: "who-is-a-director", title: "Who is a director, and what they owe", 
     blurb: "Directors run the company and owe it duties set in the Companies Act, including people who act as directors without the title.",
     claims: [
       { badge: "plain", claim: "\"Director\" includes anyone occupying the position, whatever it's called, and, for the duties, a person whose instructions the directors are accustomed to follow.", sources: ["coDirector"] },
@@ -40,7 +40,7 @@ Ben does the books, but that doesn't make the duties his alone. If Kōwhai got i
     drills: ["law-duty"],
   },
   {
-    slug: "good-faith-conflicts", title: "Good faith, proper purpose and conflicts of interest", icon: "🤝",
+    slug: "good-faith-conflicts", title: "Good faith, proper purpose and conflicts of interest", 
     blurb: "Acting in the company's best interests, and what to do when a deal benefits you personally.",
     claims: [
       { badge: "plain", claim: "A director must act in good faith and in what they believe to be the company's best interests, and use powers only for a proper purpose.", sources: ["coGoodFaith", "coProperPurpose"] },
@@ -77,7 +77,7 @@ And if, as a director, Aroha learned that the café next door was about to close
     drills: ["law-interested"],
   },
   {
-    slug: "reckless-trading", title: "Reckless trading and new obligations", icon: "🚨",
+    slug: "reckless-trading", title: "Reckless trading and new obligations", 
     blurb: "The duties that protect creditors, and the two Supreme Court cases that made them bite.",
     claims: [
       { badge: "plain", claim: "A director must not agree to or allow trading likely to create a substantial risk of serious loss to creditors, nor agree to obligations the company can't reasonably be expected to meet.", sources: ["coReckless", "coObligations"] },
@@ -116,7 +116,7 @@ What they should do: get an accountant's honest view of the figures and insolven
     drills: ["law-reckless"],
   },
   {
-    slug: "care-diligence", title: "Care, diligence and skill; relying on others", icon: "🔍",
+    slug: "care-diligence", title: "Care, diligence and skill; relying on others", 
     blurb: "The standard of a reasonable director, and when you can rely on your accountant.",
     claims: [
       { badge: "plain", claim: "A director must exercise the care, diligence and skill a reasonable director would in the same circumstances, considering the company, the decision and their role.", sources: ["coCare"] },
@@ -153,7 +153,7 @@ When they decide whether to open the second site, a reasonable director would wa
     drills: ["law-duty"],
   },
   {
-    slug: "distributions", title: "Dividends and the solvency test", icon: "💸",
+    slug: "distributions", title: "Dividends and the solvency test", 
     blurb: "Before any dividend, the board must be satisfied the company stays solvent, and sign to say so.",
     claims: [
       { badge: "plain", claim: "A company passes the solvency test if it can pay its debts as they become due, and its assets exceed its liabilities.", sources: ["coSolvencyTest"] },
@@ -194,7 +194,7 @@ So they both signed a certificate: "In our opinion, the company will, immediatel
     drills: ["law-solvency"],
   },
   {
-    slug: "personal-liability", title: "When directors are personally liable", icon: "🧾",
+    slug: "personal-liability", title: "When directors are personally liable", 
     blurb: "Limited liability protects shareholders; these are the ways directors end up paying anyway.",
     claims: [
       { badge: "plain", claim: "A shareholder isn't liable for the company's debts just because they're a shareholder.", sources: ["coShareholderLiability"] },

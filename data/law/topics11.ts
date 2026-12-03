@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 11 · Intellectual property, competition and privacy */
 export const TOPICS_11: Topic[] = [
   {
-    slug: "trade-marks", title: "Trade marks and passing off", icon: "™️",
+    slug: "trade-marks", title: "Trade marks and passing off", 
     blurb: "Protecting a café's name and logo: registering a trade mark, and what to do about a copycat.",
     claims: [
       { badge: "plain", claim: "The owner of a registered trade mark has the exclusive right to use it, and to license others to use it, for the goods or services it's registered for.", sources: ["tmRights"] },
@@ -46,7 +46,7 @@ It's harder and more expensive to prove than infringing a registration, and limi
     drills: ["law-ip"],
   },
   {
-    slug: "copyright", title: "Copyright", icon: "©️",
+    slug: "copyright", title: "Copyright", 
     blurb: "Music in the café, photos on the menu, and who owns what staff and contractors create.",
     claims: [
       { badge: "plain", claim: "Copyright protects original works, including writing, music, art, photos, sound recordings and films, automatically, without registration.", sources: ["crOriginal", "copyrightGuide"] },
@@ -87,7 +87,7 @@ It protects the **expression**, not the idea: a recipe's list of ingredients isn
     drills: ["law-ip"],
   },
   {
-    slug: "competition", title: "Competition law", icon: "🤝",
+    slug: "competition", title: "Competition law", 
     blurb: "Cartels are crimes: why Kōwhai mustn't agree prices with the café next door, and the rules for big businesses.",
     claims: [
       { badge: "plain", claim: "Competitors must not agree to fix prices (including discounts and rebates), restrict output or share out customers or areas: these are cartel provisions.", sources: ["comCartel", "comCartelMeaning"] },
@@ -131,7 +131,7 @@ There are narrow **exceptions**: a genuine joint venture or collaboration where 
     drills: ["law-ip"],
   },
   {
-    slug: "privacy", title: "Privacy", icon: "🔒",
+    slug: "privacy", title: "Privacy", 
     blurb: "The Privacy Act 2020's principles for customer lists, CCTV and staff records.",
     claims: [
       { badge: "plain", claim: "A business may collect personal information only for a lawful purpose connected with its activities, and only if it's necessary for that purpose, and must tell people why it's collecting it.", sources: ["privIpps", "privacyGuide"] },
@@ -181,7 +181,7 @@ It works through 13 [[privacy-principles|information privacy principles]] (IPPs)
     drills: ["law-breach"],
   },
   {
-    slug: "privacy-breaches", title: "Privacy breaches", icon: "🚨",
+    slug: "privacy-breaches", title: "Privacy breaches", 
     blurb: "A lost laptop or a misdirected email: when it's a notifiable privacy breach, and what to do.",
     claims: [
       { badge: "plain", claim: "A privacy breach is notifiable if it's reasonable to believe it has caused, or is likely to cause, serious harm to someone.", sources: ["privNotifiable"] },

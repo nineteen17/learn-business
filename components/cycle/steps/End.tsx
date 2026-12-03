@@ -95,7 +95,7 @@ export function BankRecStep() {
     return (
       <button onClick={() => toggle(id)} className={cx("grid w-full grid-cols-[3.5rem_1fr_6.5rem] gap-2 border-b border-stone-100 px-2 py-1 text-left text-xs", st === "matched" && "bg-emerald-50", st === "books-only" && "bg-kowhai-100", st === "bank-only" && "bg-rose-100")}>
         <span className="num text-stone-500">{nzDate(date, false)}</span>
-        <span className="truncate" title={title}>{st === "matched" ? "✓ " : st ? "⚑ " : ""}{title}</span>
+        <span className="truncate" title={title}>{st === "matched" ? "✓ " : st ? "✗ " : ""}{title}</span>
         <span className={cx("num text-right", amount < 0 && "text-rose-700")}>{num(amount)}</span>
       </button>
     );
@@ -116,14 +116,14 @@ export function BankRecStep() {
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="!p-0">
-          <div className="border-b border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">📒 Cashbook (account 100), March 2027</div>
+          <div className="border-b border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">Cashbook (account 100), March 2027</div>
           <div className="max-h-80 overflow-y-auto">
             {rec.cashbookMonth.map((i) => <Row key={i.txn.id} id={i.txn.id} date={i.bookDate} title={i.txn.title} amount={i.amount} side="book" />)}
           </div>
           <div className="flex justify-between border-t border-stone-200 px-3 py-2 text-sm font-semibold"><span>Cashbook balance 31 Mar</span><span className="num">{money(rec.cashbookClosing)}</span></div>
         </Card>
         <Card className="!p-0">
-          <div className="border-b border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">🏦 {BUSINESS.bank} statement, March 2027</div>
+          <div className="border-b border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">{BUSINESS.bank} statement, March 2027</div>
           <div className="max-h-80 overflow-y-auto">
             {rec.statementMonth.map((i) => <Row key={i.txn.id} id={i.txn.id} date={i.bankDate} title={i.txn.title.toUpperCase()} amount={i.amount} side="bank" />)}
           </div>

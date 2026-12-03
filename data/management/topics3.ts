@@ -21,7 +21,6 @@ export const TOPICS_3: Topic[] = [
   {
     slug: "break-even",
     title: "Cost–volume–profit and break-even",
-    icon: "⚖️",
     blurb: "How sales, costs and profit move together, and the sales Kōwhai needs before it makes a cent.",
     claims: [
       { badge: "settled", claim: "Break-even sales = fixed costs ÷ the contribution margin ratio (or, in units, fixed costs ÷ contribution per unit). Above break-even, each sale adds its contribution to profit.", sources: ["osBreakEven", "osSensitivity"] },
@@ -68,7 +67,6 @@ One thing to notice: the fixed costs include Aroha's and Ben's **$90,000 of sala
   {
     slug: "sales-mix",
     title: "Several products: the sales mix",
-    icon: "🥧",
     blurb: "Coffee, food and catering each leave a different margin, so break-even moves when the mix does.",
     claims: [
       { badge: "settled", claim: "With several products, break-even uses a weighted-average contribution margin based on the sales mix; if the mix shifts towards lower-margin products, break-even rises.", sources: ["osMultiProduct"] },
@@ -110,7 +108,6 @@ Food is ${pc(FOOD_SHARE_NOW, 0)} of café sales now. If it rose to 50% (a new lu
   {
     slug: "margin-of-safety",
     title: "Margin of safety and operating leverage",
-    icon: "🛟",
     blurb: "How far sales can fall before a loss, and why profit swings more than sales do.",
     claims: [
       { badge: "settled", claim: "The margin of safety is actual (or budgeted) sales less break-even sales. The degree of operating leverage is contribution ÷ profit: the % change in profit for each 1% change in sales. High fixed costs mean high leverage.", sources: ["osMarginOfSafety"] },
@@ -148,7 +145,6 @@ Compare a coffee stall with the same sales and the same profit, but only ${$0(ST
   {
     slug: "special-orders",
     title: "Special orders",
-    icon: "📦",
     blurb: "A one-off order for 200 coffees at a discount: yes or no?",
     claims: [
       { badge: "settled", claim: "For a one-off special order with spare capacity, accept if the price covers the extra (incremental) costs; fixed costs that don't change are irrelevant. If the order displaces regular sales, their lost contribution is an extra cost.", sources: ["osSpecialOrder", "osRelevant"] },
@@ -196,7 +192,6 @@ Gain: **${money(CONFERENCE_RESULT.gain)}**. The rent is paid either way. But if 
   {
     slug: "make-or-buy",
     title: "Make or buy",
-    icon: "🍞",
     blurb: "Bake the banana bread in-house, or buy it from a bakery? It depends which costs really change.",
     claims: [
       { badge: "settled", claim: "In a make-or-buy decision, compare the purchase price with the costs that would be avoided by not making (relevant costs); allocated fixed costs that continue either way are irrelevant. Qualitative factors (quality, reliability, control) also matter.", sources: ["osMakeOrBuy"] },
@@ -241,7 +236,6 @@ But if Aroha has to pay Mia ${BAKE.hours} extra hours at ${money(BAKE.hourly)} (
   {
     slug: "keep-or-drop",
     title: "Keep or drop a product, or extend the hours",
-    icon: "✂️",
     blurb: "A report says the pies lose money. Would dropping them make Kōwhai better off?",
     claims: [
       { badge: "settled", claim: "Drop a product or segment only if the fixed costs avoided exceed the contribution lost (including any lost sales of other products); allocated common fixed costs remain after dropping and are irrelevant.", sources: ["osKeepOrDrop", "osRelevant"] },
@@ -288,7 +282,6 @@ Change in profit: **−${money(-PIE_DROP.change)} a day**, about ${$0(-PIE_DROP.
   {
     slug: "bottleneck",
     title: "The bottleneck (limiting factor)",
-    icon: "⏱️",
     blurb: "One espresso machine at 8am: which drinks earn the most per minute of machine time?",
     claims: [
       { badge: "settled", claim: "When a resource is constrained, rank products by contribution per unit of the scarce resource, not by contribution per unit sold.", sources: ["osConstrained"] },

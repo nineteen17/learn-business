@@ -14,7 +14,7 @@ interface Entry { key: string; term: string; short: string; category: string; le
  * A course glossary (Economics, Management, Finance, Law): a search box, then a tab per topic so you can jump
  * straight to one topic's terms instead of scrolling. On phones the tabs are one row that scrolls sideways.
  */
-export function TopicGlossary({ glossary, topics, placeholder }: { glossary: readonly Entry[]; topics: Record<string, { icon: string; title: string }>; placeholder: string }) {
+export function TopicGlossary({ glossary, topics, placeholder }: { glossary: readonly Entry[]; topics: Record<string, { title: string }>; placeholder: string }) {
   const [q, setQ] = useState("");
   const [topic, setTopic] = useState("all");
   const s = q.trim().toLowerCase();
@@ -33,7 +33,7 @@ export function TopicGlossary({ glossary, topics, placeholder }: { glossary: rea
         <button type="button" role="tab" aria-selected={!s && topic === "all"} onClick={() => { setTopic("all"); setQ(""); }} className={tab(!s && topic === "all")}>All</button>
         {Object.entries(topics).map(([k, t]) => (
           <button key={k} type="button" role="tab" aria-selected={!s && topic === k} onClick={() => { setTopic(k); setQ(""); }} className={tab(!s && topic === k)}>
-            {t.icon} {t.title} <span className={cx("font-normal", !s && topic === k ? "text-stone-300" : "text-stone-400")}>{count(k)}</span>
+            {t.title} <span className={cx("font-normal", !s && topic === k ? "text-stone-300" : "text-stone-400")}>{count(k)}</span>
           </button>
         ))}
       </div>
@@ -46,7 +46,7 @@ export function TopicGlossary({ glossary, topics, placeholder }: { glossary: rea
           if (!xs.length) return null;
           return (
             <section key={c}>
-              <h2 className="text-lg font-bold">{topics[c].icon} {topics[c].title}</h2>
+              <h2 className="text-lg font-bold">{topics[c].title}</h2>
               <dl className="mt-2 divide-y divide-stone-100 rounded-2xl border border-stone-200 bg-white">
                 {xs.map((e) => (
                   <div key={e.key} className="grid gap-1 px-4 py-3 sm:grid-cols-[14rem_minmax(0,1fr)]">

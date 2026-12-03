@@ -18,7 +18,7 @@ const CAANZ = "https://www.charteredaccountantsanz.com/tools-and-resources/clien
 const IAS12 = "https://www.xrb.govt.nz/dmsdocument/1013/";
 
 function Mistake({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-sm text-rose-800">⚠️ <strong>Common mistake:</strong> {children}</p>;
+  return <p className="mt-3 text-sm text-rose-800"><strong>Common mistake:</strong> {children}</p>;
 }
 
 export function DeferredTaxTool() {

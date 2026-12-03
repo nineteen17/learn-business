@@ -25,7 +25,7 @@ const whole = (n: number) => Math.round(n);
 /* ───────────── Part 1 ───────────── */
 
 const fvDrill: Drill = {
-  key: "fin-future-value", title: "Future value", icon: "📈", part: 1, group: "calculate", learn: learn("time-value", "compound-interest"),
+  key: "fin-future-value", title: "Future value", part: 1, group: "calculate", learn: learn("time-value", "compound-interest"),
   blurb: "What an amount grows to with compound interest.",
   make: (rng) => {
     const amount = int(rng, 2, 50) * 1000, rate = int(rng, 20, 90) / 1000, years = int(rng, 2, 15);
@@ -36,7 +36,7 @@ const fvDrill: Drill = {
 };
 
 const pvDrill: Drill = {
-  key: "fin-present-value", title: "Present value", icon: "🔁", part: 1, group: "calculate", learn: learn("time-value", "present-value"),
+  key: "fin-present-value", title: "Present value", part: 1, group: "calculate", learn: learn("time-value", "present-value"),
   blurb: "What a later payment is worth today.",
   make: (rng) => {
     const amount = int(rng, 2, 60) * 1000, rate = int(rng, 4, 15) / 100, years = int(rng, 1, 12);
@@ -47,7 +47,7 @@ const pvDrill: Drill = {
 };
 
 const annuityDrill: Drill = {
-  key: "fin-annuity", title: "Annuities and perpetuities", icon: "🔂", part: 1, group: "calculate", learn: learn("time-value", "annuities"),
+  key: "fin-annuity", title: "Annuities and perpetuities", part: 1, group: "calculate", learn: learn("time-value", "annuities"),
   blurb: "The value today of a row of equal payments, or payments forever.",
   make: (rng) => {
     const pay = int(rng, 1, 60) * 500, rate = int(rng, 4, 14) / 100;
@@ -64,7 +64,7 @@ const annuityDrill: Drill = {
 };
 
 const loanPayDrill: Drill = {
-  key: "fin-loan-payment", title: "Loan payment", icon: "🏦", part: 1, group: "calculate", learn: learn("time-value", "loans"),
+  key: "fin-loan-payment", title: "Loan payment", part: 1, group: "calculate", learn: learn("time-value", "loans"),
   blurb: "The equal monthly payment that repays a loan.",
   make: (rng) => {
     const amount = int(rng, 5, 80) * 1000, rate = int(rng, 50, 140) / 1000, years = int(rng, 2, 7);
@@ -76,7 +76,7 @@ const loanPayDrill: Drill = {
 };
 
 const loanSplitDrill: Drill = {
-  key: "fin-loan-interest", title: "Interest or principal?", icon: "✂️", part: 1, group: "calculate", learn: learn("time-value", "loans"),
+  key: "fin-loan-interest", title: "Interest or principal?", part: 1, group: "calculate", learn: learn("time-value", "loans"),
   blurb: "Split a loan payment into interest and the part that repays the loan.",
   make: (rng) => {
     const balance = int(rng, 10, 90) * 1000, rate = int(rng, 60, 120) / 1000, pay = int(rng, 8, 30) * 100;
@@ -89,7 +89,7 @@ const loanSplitDrill: Drill = {
 };
 
 const effectiveDrill: Drill = {
-  key: "fin-effective-rate", title: "Effective rate", icon: "🔍", part: 1, group: "calculate", learn: learn("time-value", "effective-rates"),
+  key: "fin-effective-rate", title: "Effective rate", part: 1, group: "calculate", learn: learn("time-value", "effective-rates"),
   blurb: "The true yearly rate when interest is charged more often than yearly.",
   make: (rng) => {
     const stated = int(rng, 30, 240) / 1000;
@@ -101,7 +101,7 @@ const effectiveDrill: Drill = {
 };
 
 const realDrill: Drill = {
-  key: "fin-real-rate", title: "Real rate", icon: "🎈", part: 1, group: "calculate", learn: learn("time-value", "inflation"),
+  key: "fin-real-rate", title: "Real rate", part: 1, group: "calculate", learn: learn("time-value", "inflation"),
   blurb: "What money grows by once inflation is taken out.",
   make: (rng) => {
     const nominal = int(rng, 20, 120) / 1000, inflation = int(rng, 5, 60) / 1000;
@@ -116,7 +116,7 @@ const realDrill: Drill = {
 const flowsText = (flows: number[]) => flows.map((c, t) => `• Year ${t}: ${c < 0 ? `−${$$(-c)}` : $$(c)}`).join("\n");
 
 const paybackDrill: Drill = {
-  key: "fin-payback", title: "Payback period", icon: "⏱️", part: 2, group: "calculate", learn: learn("investment", "payback"),
+  key: "fin-payback", title: "Payback period", part: 2, group: "calculate", learn: learn("investment", "payback"),
   blurb: "How long until a project's cash repays its cost.",
   make: (rng) => {
     const cost = int(rng, 10, 100) * 1000;
@@ -133,7 +133,7 @@ const paybackDrill: Drill = {
 };
 
 const npvDrill: Drill = {
-  key: "fin-npv", title: "Net present value", icon: "✅", part: 2, group: "calculate", learn: learn("investment", "npv"),
+  key: "fin-npv", title: "Net present value", part: 2, group: "calculate", learn: learn("investment", "npv"),
   blurb: "Discount each cash flow and add them up.",
   make: (rng) => {
     const cost = int(rng, 10, 80) * 1000, rate = int(rng, 6, 15) / 100, n = int(rng, 2, 4);
@@ -146,7 +146,7 @@ const npvDrill: Drill = {
 };
 
 const irrRule: Drill = {
-  key: "fin-irr-rule", title: "Accept or reject?", icon: "🎯", part: 2, group: "classify", length: 6, learn: learn("investment", "irr"),
+  key: "fin-irr-rule", title: "Accept or reject?", part: 2, group: "classify", length: 6, learn: learn("investment", "irr"),
   blurb: "Use IRR and NPV to decide, and spot when IRR misleads.",
   make: (rng) => {
     const kind = int(rng, 0, 2);
@@ -179,7 +179,7 @@ const CHOOSE = [
 ] as const;
 
 const chooseDrill: Drill = {
-  key: "fin-choose-project", title: "Which way to choose?", icon: "⚖️", part: 2, group: "classify", length: 5, learn: learn("investment", "choosing-projects"),
+  key: "fin-choose-project", title: "Which way to choose?", part: 2, group: "classify", length: 5, learn: learn("investment", "choosing-projects"),
   blurb: "Different sizes, different lives, limited money: which comparison fits?",
   make: (rng) => fromBank(rng, CHOOSE, ["Choose the higher NPV", "Compare equivalent annual costs", "Rank by profitability index", "Choose the higher IRR"], (s) => `**${s}.** How should the choice be made?`),
 };
@@ -196,7 +196,7 @@ const RELEVANT = [
 ] as const;
 
 const relevantDrill: Drill = {
-  key: "fin-relevant-cash", title: "Does it count?", icon: "🧾", part: 2, group: "classify", length: 6, learn: learn("investment", "which-cash-flows"),
+  key: "fin-relevant-cash", title: "Does it count?", part: 2, group: "classify", length: 6, learn: learn("investment", "which-cash-flows"),
   blurb: "Include it in the NPV, or leave it out?",
   make: (rng) => fromBank(rng, RELEVANT, ["Include it", "Leave it out"], (s) => `Kōwhai is working out the NPV of a second site. Should this go in the [[relevant-cash-flow|cash flows]]? **${s}**`),
 };
@@ -210,7 +210,7 @@ const OPTIONS = [
 ] as const;
 
 const optionDrill: Drill = {
-  key: "fin-real-option", title: "Which real option?", icon: "🚪", part: 2, group: "classify", length: 5, learn: learn("investment", "real-options"),
+  key: "fin-real-option", title: "Which real option?", part: 2, group: "classify", length: 5, learn: learn("investment", "real-options"),
   blurb: "Name the flexibility a choice gives.",
   make: (rng) => fromBank(rng, OPTIONS, ["Option to wait", "Option to expand", "Option to abandon"], (s) => `Which [[real-option|real option]] does this give? **${s}**`),
 };
@@ -224,7 +224,7 @@ const METHODS = [
 ] as const;
 
 const methodDrill: Drill = {
-  key: "fin-method", title: "Name the method", icon: "🏢", part: 2, group: "classify", length: 5, learn: learn("investment", "how-firms-decide"),
+  key: "fin-method", title: "Name the method", part: 2, group: "classify", length: 5, learn: learn("investment", "how-firms-decide"),
   blurb: "Which investment measure is being described?",
   make: (rng) => fromBank(rng, METHODS, METHODS.map((m) => m[1]), (s) => `Which method is this? **${s}**`),
 };
@@ -234,7 +234,7 @@ const methodDrill: Drill = {
 const returnsList = (xs: number[]) => xs.map((x) => `${x}%`).join(", ");
 
 const avgDrill: Drill = {
-  key: "fin-average-return", title: "Average return", icon: "📏", part: 3, group: "calculate", learn: learn("risk-return", "measuring-risk"),
+  key: "fin-average-return", title: "Average return", part: 3, group: "calculate", learn: learn("risk-return", "measuring-risk"),
   blurb: "Add up the years' returns and divide.",
   make: (rng) => {
     const n = int(rng, 4, 6);
@@ -246,7 +246,7 @@ const avgDrill: Drill = {
 };
 
 const sdDrill: Drill = {
-  key: "fin-std-dev", title: "Standard deviation", icon: "📊", part: 3, group: "calculate", learn: learn("risk-return", "measuring-risk"),
+  key: "fin-std-dev", title: "Standard deviation", part: 3, group: "calculate", learn: learn("risk-return", "measuring-risk"),
   blurb: "How widely the returns spread around their average.",
   make: (rng) => {
     const mean = int(rng, 2, 12), d = int(rng, 3, 20), e = int(rng, 1, d);
@@ -275,13 +275,13 @@ const RISKS = [
 ] as const;
 
 const diversifyDrill: Drill = {
-  key: "fin-diversify", title: "Can you diversify it away?", icon: "🧺", part: 3, group: "classify", length: 6, learn: learn("risk-return", "diversification"),
+  key: "fin-diversify", title: "Can you diversify it away?", part: 3, group: "classify", length: 6, learn: learn("risk-return", "diversification"),
   blurb: "Specific risk or market risk?",
   make: (rng) => fromBank(rng, RISKS, ["Specific risk", "Market risk"], (s) => `**${s}.** Is this [[specific-risk|specific risk]] (diversifiable) or [[market-risk|market risk]] (not)?`),
 };
 
 const requiredDrill: Drill = {
-  key: "fin-required-return", title: "Required return", icon: "🎯", part: 3, group: "calculate", learn: learn("risk-return", "owners-return"),
+  key: "fin-required-return", title: "Required return", part: 3, group: "calculate", learn: learn("risk-return", "owners-return"),
   blurb: "Build up the return owners should want: a safe rate plus premiums for risk.",
   make: (rng) => {
     const safe = int(rng, 20, 60) / 10, prem = int(rng, 40, 80) / 10, small = int(rng, 0, 6);
@@ -305,7 +305,7 @@ const FIVE_CS = [
 ] as const;
 
 const fiveCsDrill: Drill = {
-  key: "fin-five-cs", title: "Which C?", icon: "🏦", part: 4, group: "classify", length: 6, learn: learn("borrowing", "how-banks-lend"),
+  key: "fin-five-cs", title: "Which C?", part: 4, group: "classify", length: 6, learn: learn("borrowing", "how-banks-lend"),
   blurb: "Name the factor in the five Cs of credit.",
   make: (rng) => fromBank(rng, FIVE_CS, ["Character", "Capacity", "Capital", "Collateral", "Conditions"], (s) => `A bank is deciding whether to lend. Which of the [[five-cs|five Cs]] is this? **${s}.**`),
 };
@@ -319,13 +319,13 @@ const SECURITY = [
 ] as const;
 
 const securityDrill: Drill = {
-  key: "fin-security", title: "What kind of security?", icon: "🔐", part: 4, group: "classify", length: 5, learn: learn("borrowing", "security"),
+  key: "fin-security", title: "What kind of security?", part: 4, group: "classify", length: 5, learn: learn("borrowing", "security"),
   blurb: "GSA, guarantee, mortgage or one asset?",
   make: (rng) => fromBank(rng, SECURITY, ["General security agreement", "Personal guarantee", "Mortgage", "Security over one asset"], (s) => `What kind of security is this? **${s}.**`),
 };
 
 const borrowCostDrill: Drill = {
-  key: "fin-borrowing-cost", title: "What does it really cost?", icon: "🧾", part: 4, group: "calculate", learn: learn("borrowing", "kinds-of-borrowing"),
+  key: "fin-borrowing-cost", title: "What does it really cost?", part: 4, group: "calculate", learn: learn("borrowing", "kinds-of-borrowing"),
   blurb: "Turn a monthly fee into a yearly cost.",
   make: (rng) => {
     const f = int(rng, 8, 30) / 10;
@@ -345,13 +345,13 @@ const FIXFLOAT = [
 ] as const;
 
 const fixFloatDrill: Drill = {
-  key: "fin-fixed-floating", title: "Fixed or floating?", icon: "📌", part: 4, group: "classify", length: 5, learn: learn("borrowing", "fixed-or-floating"),
+  key: "fin-fixed-floating", title: "Fixed or floating?", part: 4, group: "classify", length: 5, learn: learn("borrowing", "fixed-or-floating"),
   blurb: "Which suits the borrower?",
   make: (rng) => fromBank(rng, FIXFLOAT, ["Fixed", "Floating", "Split it"], (s) => `Which suits this borrower best: a [[fixed-rate|fixed]] or [[floating-rate|floating]] rate, or splitting the loan? **${s}.**`),
 };
 
 const coverDrill: Drill = {
-  key: "fin-interest-cover", title: "Interest cover", icon: "📐", part: 4, group: "calculate", learn: learn("borrowing", "covenants"),
+  key: "fin-interest-cover", title: "Interest cover", part: 4, group: "calculate", learn: learn("borrowing", "covenants"),
   blurb: "How many times over can the business pay its interest?",
   make: (rng) => {
     const interest = int(rng, 20, 200) * 100, pbt = int(rng, 10, 400) * 250;
@@ -363,7 +363,7 @@ const coverDrill: Drill = {
 };
 
 const gearingDrill: Drill = {
-  key: "fin-gearing", title: "Debt-to-equity", icon: "⚖️", part: 4, group: "calculate", learn: learn("borrowing", "covenants"),
+  key: "fin-gearing", title: "Debt-to-equity", part: 4, group: "calculate", learn: learn("borrowing", "covenants"),
   blurb: "Borrowing for each dollar of the owners' money.",
   make: (rng) => {
     const debt = int(rng, 10, 300) * 1000, equity = int(rng, 50, 300) * 1000;
@@ -374,7 +374,7 @@ const gearingDrill: Drill = {
 };
 
 const afterTaxDrill: Drill = {
-  key: "fin-after-tax-rate", title: "After-tax cost of debt", icon: "🧮", part: 4, group: "calculate", learn: learn("borrowing", "after-tax-cost"),
+  key: "fin-after-tax-rate", title: "After-tax cost of debt", part: 4, group: "calculate", learn: learn("borrowing", "after-tax-cost"),
   blurb: "Interest is deductible: what does it really cost?",
   make: (rng) => {
     const rate = int(rng, 50, 220) / 10;
@@ -387,7 +387,7 @@ const afterTaxDrill: Drill = {
 /* ───────────── Part 5 ───────────── */
 
 const profitCashDrill: Drill = {
-  key: "fin-profit-to-cash", title: "From profit to cash", icon: "💧", part: 5, group: "calculate", learn: learn("cash", "profit-isnt-cash"),
+  key: "fin-profit-to-cash", title: "From profit to cash", part: 5, group: "calculate", learn: learn("cash", "profit-isnt-cash"),
   blurb: "Add back non-cash costs, adjust for timing, take off what isn't an expense.",
   make: (rng) => {
     const profit = int(rng, 20, 90) * 1000, dep = int(rng, 4, 20) * 500, debtors = int(rng, 1, 12) * 500, repaid = int(rng, 2, 15) * 1000;
@@ -398,7 +398,7 @@ const profitCashDrill: Drill = {
 };
 
 const cycleDrill: Drill = {
-  key: "fin-cash-cycle", title: "Cash conversion cycle", icon: "🔄", part: 5, group: "calculate", learn: learn("cash", "cash-cycle"),
+  key: "fin-cash-cycle", title: "Cash conversion cycle", part: 5, group: "calculate", learn: learn("cash", "cash-cycle"),
   blurb: "Stock days + debtor days − creditor days.",
   make: (rng) => {
     const cogs = int(rng, 10, 60) * 10_000, sales = Math.round(cogs * (1.5 + int(rng, 0, 10) / 10) / 1000) * 1000, purchases = cogs;
@@ -411,7 +411,7 @@ const cycleDrill: Drill = {
 };
 
 const discountDrill: Drill = {
-  key: "fin-discount-rate", title: "Cost of skipping a discount", icon: "🤝", part: 5, group: "calculate", learn: learn("cash", "trade-credit"),
+  key: "fin-discount-rate", title: "Cost of skipping a discount", part: 5, group: "calculate", learn: learn("cash", "trade-credit"),
   blurb: "An early-payment discount as a yearly rate.",
   make: (rng) => {
     const d = pick(rng, [1, 1.5, 2, 2.5, 3]), early = pick(rng, [7, 10, 14]), net = pick(rng, [30, 45, 60]);
@@ -423,7 +423,7 @@ const discountDrill: Drill = {
 };
 
 const gapDrill: Drill = {
-  key: "fin-cash-gap", title: "Monthly break-even and runway", icon: "📈", part: 5, group: "calculate", learn: learn("cash", "growth-eats-cash"),
+  key: "fin-cash-gap", title: "Monthly break-even and runway", part: 5, group: "calculate", learn: learn("cash", "growth-eats-cash"),
   blurb: "Below break-even, every month uses cash.",
   make: (rng) => {
     const fixed = int(rng, 6, 20) * 1000, ratio = int(rng, 4, 8) / 10, sales = int(rng, 5, 20) * 1000;
@@ -441,7 +441,7 @@ const gapDrill: Drill = {
 };
 
 const gstDrill: Drill = {
-  key: "fin-gst-share", title: "The GST in the till", icon: "🗓️", part: 5, group: "calculate", learn: learn("cash", "tax-and-gst"),
+  key: "fin-gst-share", title: "The GST in the till", part: 5, group: "calculate", learn: learn("cash", "tax-and-gst"),
   blurb: "How much of the takings belongs to IRD?",
   make: (rng) => {
     const takings = int(rng, 20, 200) * 115;
@@ -452,7 +452,7 @@ const gstDrill: Drill = {
 };
 
 const surplusDrill: Drill = {
-  key: "fin-surplus", title: "Deposit or repay?", icon: "🏦", part: 5, group: "calculate", learn: learn("cash", "surplus-cash"),
+  key: "fin-surplus", title: "Deposit or repay?", part: 5, group: "calculate", learn: learn("cash", "surplus-cash"),
   blurb: "Spare cash: which earns more after tax?",
   make: (rng) => {
     const amount = int(rng, 10, 80) * 1000, dep = int(rng, 30, 60) / 10, loan = int(rng, 65, 120) / 10;
@@ -472,13 +472,13 @@ const LEASE_BANK = [
   ["The café can buy the van for $1 at the end of the lease", "Finance lease", "A bargain option to buy makes ownership near-certain."],
 ] as const;
 const leaseBuyDrill: Drill = {
-  key: "fin-lease-buy", title: "Finance or operating lease?", icon: "☕", part: 6, group: "classify", length: 5, learn: learn("raising-money", "lease-or-buy"),
+  key: "fin-lease-buy", title: "Finance or operating lease?", part: 6, group: "classify", length: 5, learn: learn("raising-money", "lease-or-buy"),
   blurb: "Is it really a rental, or a purchase on credit?",
   make: (rng) => fromBank(rng, LEASE_BANK, ["Finance lease", "Operating lease"], (s) => `Which kind of lease is this, most likely? **${s}.**`),
 };
 
 const leaseCommitDrill: Drill = {
-  key: "fin-lease-commitment", title: "A lease's total rent", icon: "🏠", part: 6, group: "calculate", learn: learn("raising-money", "premises-lease"),
+  key: "fin-lease-commitment", title: "A lease's total rent", part: 6, group: "calculate", learn: learn("raising-money", "premises-lease"),
   blurb: "The size of a lease commitment.",
   make: (rng) => {
     const monthly = int(rng, 15, 60) * 100, years = int(rng, 2, 9), done = int(rng, 0, years - 1);
@@ -489,7 +489,7 @@ const leaseCommitDrill: Drill = {
 };
 
 const impliedDrill: Drill = {
-  key: "fin-implied-value", title: "Implied valuation", icon: "🏷️", part: 6, group: "calculate", learn: learn("raising-money", "debt-or-equity"),
+  key: "fin-implied-value", title: "Implied valuation", part: 6, group: "calculate", learn: learn("raising-money", "debt-or-equity"),
   blurb: "What an offer for part of a business says the whole is worth.",
   make: (rng) => {
     const share = pick(rng, [10, 15, 20, 25, 30, 35, 40]), money = int(rng, 4, 40) * 5000;
@@ -510,7 +510,7 @@ const DE_BANK = [
   ["Comes with covenants and often a personal guarantee", "Debt", "Banks protect their loan with tests and security."],
 ] as const;
 const debtEquityDrill: Drill = {
-  key: "fin-debt-equity", title: "Debt or equity?", icon: "🧩", part: 6, group: "classify", length: 6, learn: learn("raising-money", "debt-or-equity"),
+  key: "fin-debt-equity", title: "Debt or equity?", part: 6, group: "classify", length: 6, learn: learn("raising-money", "debt-or-equity"),
   blurb: "Which kind of money has this feature?",
   make: (rng) => fromBank(rng, DE_BANK, ["Debt", "Equity"], (s) => `Debt or equity? **${s}.**`),
 };
@@ -523,13 +523,13 @@ const SOURCE_BANK = [
   ["The company borrows from its bank, secured over its assets", "Bank loan", "Debt, with security and covenants."],
 ] as const;
 const sourceDrill: Drill = {
-  key: "fin-funding-source", title: "Who's investing?", icon: "👼", part: 6, group: "classify", length: 5, learn: learn("raising-money", "angels-crowdfunding"),
+  key: "fin-funding-source", title: "Who's investing?", part: 6, group: "classify", length: 5, learn: learn("raising-money", "angels-crowdfunding"),
   blurb: "Name the source of money.",
   make: (rng) => fromBank(rng, SOURCE_BANK, ["Angel investor", "Venture capital", "Reward crowdfunding", "Equity crowdfunding", "Bank loan"], (s) => `What kind of funding is this? **${s}.**`),
 };
 
 const fundTestDrill: Drill = {
-  key: "fin-funding-test", title: "Spare cash for a project", icon: "🧭", part: 6, group: "calculate", learn: learn("raising-money", "funding-the-second-site"),
+  key: "fin-funding-test", title: "Spare cash for a project", part: 6, group: "calculate", learn: learn("raising-money", "funding-the-second-site"),
   blurb: "The bank balance, less what's owed, less a buffer.",
   make: (rng) => {
     const bank = int(rng, 100, 300) * 1000, owed = int(rng, 20, 90) * 1000, buffer = int(rng, 10, 60) * 1000;
@@ -542,7 +542,7 @@ const fundTestDrill: Drill = {
 /* ───────────── Part 7 ───────────── */
 
 const multipleDrill: Drill = {
-  key: "fin-multiple-value", title: "Value by a multiple", icon: "🏷️", part: 7, group: "calculate", learn: learn("valuing", "three-ways"),
+  key: "fin-multiple-value", title: "Value by a multiple", part: 7, group: "calculate", learn: learn("valuing", "three-ways"),
   blurb: "Profit × multiple, then add the cash and take off the debt for the shares.",
   make: (rng) => {
     const ebit = int(rng, 30, 150) * 1000, m = pick(rng, [2, 2.5, 3, 3.5, 4]), cash = int(rng, 0, 80) * 1000, debt = int(rng, 0, 80) * 1000;
@@ -553,7 +553,7 @@ const multipleDrill: Drill = {
 };
 
 const normaliseDrill: Drill = {
-  key: "fin-normalise", title: "Normalise the profit", icon: "🧽", part: 7, group: "calculate", learn: learn("valuing", "normalising-profit"),
+  key: "fin-normalise", title: "Normalise the profit", part: 7, group: "calculate", learn: learn("valuing", "normalising-profit"),
   blurb: "Owners' pay at market rates, one-offs and interest out.",
   make: (rng) => {
     const pbt = int(rng, 20, 120) * 1000, paid = int(rng, 0, 8) * 10_000, market = int(rng, 6, 12) * 10_000, interest = int(rng, 1, 10) * 500, gain = int(rng, 0, 10) * 500;
@@ -564,7 +564,7 @@ const normaliseDrill: Drill = {
 };
 
 const impliedDrill2: Drill = {
-  key: "fin-implied-return", title: "What a multiple implies", icon: "☕", part: 7, group: "calculate", learn: learn("valuing", "what-is-kowhai-worth"),
+  key: "fin-implied-return", title: "What a multiple implies", part: 7, group: "calculate", learn: learn("valuing", "what-is-kowhai-worth"),
   blurb: "A multiple of profit is a required return in disguise.",
   make: (rng) => {
     if (rng() < 0.5) {
@@ -581,7 +581,7 @@ const impliedDrill2: Drill = {
 };
 
 const goodwillDrill: Drill = {
-  key: "fin-goodwill", title: "How much is goodwill?", icon: "🤝", part: 7, group: "calculate", learn: learn("valuing", "goodwill"),
+  key: "fin-goodwill", title: "How much is goodwill?", part: 7, group: "calculate", learn: learn("valuing", "goodwill"),
   blurb: "The price above what the assets are worth.",
   make: (rng) => {
     const equip = int(rng, 5, 60) * 1000, stock = int(rng, 2, 15) * 500, price = int(rng, 60, 400) * 1000;
@@ -599,13 +599,13 @@ const DEAL_BANK = [
   ["The seller promises the accounts are correct, with money back if not", "Warranty", "A promise backed by a refund."],
 ] as const;
 const dealDrill: Drill = {
-  key: "fin-deal-terms", title: "Name the deal term", icon: "🔍", part: 7, group: "classify", length: 5, learn: learn("valuing", "buying-a-business"),
+  key: "fin-deal-terms", title: "Name the deal term", part: 7, group: "classify", length: 5, learn: learn("valuing", "buying-a-business"),
   blurb: "Ways a buyer and seller share the risk.",
   make: (rng) => fromBank(rng, DEAL_BANK, ["Earn-out", "Vendor finance", "Restraint of trade", "Due diligence", "Warranty"], (s) => `Which deal term is this? **${s}.**`),
 };
 
 const recoveryDrill: Drill = {
-  key: "fin-recovery", title: "Depreciation recovered on a sale", icon: "🔑", part: 7, group: "calculate", learn: learn("valuing", "selling-and-tax"),
+  key: "fin-recovery", title: "Depreciation recovered on a sale", part: 7, group: "calculate", learn: learn("valuing", "selling-and-tax"),
   blurb: "Equipment sold above its tax value.",
   make: (rng) => {
     const cost = int(rng, 10, 40) * 1000, tax = Math.round(cost * int(rng, 20, 60) / 100), sold = Math.round(cost * int(rng, 10, 120) / 100);
@@ -626,7 +626,7 @@ const SALE_BANK = [
   ["The buyer takes on any hidden debts of the company", "Share sale", "The company's history comes with it."],
 ] as const;
 const saleTypeDrill: Drill = {
-  key: "fin-sale-type", title: "Share sale or asset sale?", icon: "🔑", part: 7, group: "classify", length: 6, learn: learn("valuing", "selling-and-tax"),
+  key: "fin-sale-type", title: "Share sale or asset sale?", part: 7, group: "classify", length: 6, learn: learn("valuing", "selling-and-tax"),
   blurb: "Two ways to sell a company's business.",
   make: (rng) => fromBank(rng, SALE_BANK, ["Share sale", "Asset sale"], (s) => `Share sale or asset sale? **${s}.**`),
 };
@@ -641,13 +641,13 @@ const MARKET_BANK = [
   ["A listed company sells extra new shares to raise money for a factory", "Primary market", "New shares, so the company receives the money."],
 ] as const;
 const marketDrill: Drill = {
-  key: "fin-market-type", title: "Primary or secondary market?", icon: "🏛️", part: 8, group: "classify", length: 5, learn: learn("bonds-shares", "how-markets-work"),
+  key: "fin-market-type", title: "Primary or secondary market?", part: 8, group: "classify", length: 5, learn: learn("bonds-shares", "how-markets-work"),
   blurb: "Does the issuer get the money?",
   make: (rng) => fromBank(rng, MARKET_BANK, ["Primary market", "Secondary market"], (s) => `Primary or secondary market? **${s}.**`),
 };
 
 const bondDrill: Drill = {
-  key: "fin-bond-price", title: "Price a bond", icon: "📜", part: 8, group: "calculate", learn: learn("bonds-shares", "bond-prices"),
+  key: "fin-bond-price", title: "Price a bond", part: 8, group: "calculate", learn: learn("bonds-shares", "bond-prices"),
   blurb: "Coupons as an annuity, plus the face value, at today's yield.",
   make: (rng) => {
     const coupon = int(rng, 2, 8) / 100, years = int(rng, 2, 10), y = int(rng, 2, 9) / 100;
@@ -667,13 +667,13 @@ const CURVE_BANK = [
   ["Lenders want extra for tying money up longer, and rates are expected to stay put", "Normal (upward)", "The extra for longer loans tilts the curve up."],
 ] as const;
 const curveDrill: Drill = {
-  key: "fin-curve-shape", title: "Name the curve", icon: "📉", part: 8, group: "classify", length: 5, learn: learn("bonds-shares", "yield-curve"),
+  key: "fin-curve-shape", title: "Name the curve", part: 8, group: "classify", length: 5, learn: learn("bonds-shares", "yield-curve"),
   blurb: "Normal, flat or inverted?",
   make: (rng) => fromBank(rng, CURVE_BANK, ["Normal (upward)", "Flat", "Inverted (downward)"], (s) => `What shape is the [[yield-curve|yield curve]]? **${s}.**`),
 };
 
 const spreadDrill: Drill = {
-  key: "fin-credit-spread", title: "The credit spread", icon: "🛡️", part: 8, group: "calculate", learn: learn("bonds-shares", "credit-risk"),
+  key: "fin-credit-spread", title: "The credit spread", part: 8, group: "calculate", learn: learn("bonds-shares", "credit-risk"),
   blurb: "A company's yield over the government's.",
   make: (rng) => {
     const gov = int(rng, 30, 55) / 10, spread = int(rng, 5, 40) / 10, yrs = pick(rng, [3, 5, 7, 10]);
@@ -684,7 +684,7 @@ const spreadDrill: Drill = {
 };
 
 const gordonDrill: Drill = {
-  key: "fin-gordon", title: "Gordon growth", icon: "📈", part: 8, group: "calculate", learn: learn("bonds-shares", "valuing-shares"),
+  key: "fin-gordon", title: "Gordon growth", part: 8, group: "calculate", learn: learn("bonds-shares", "valuing-shares"),
   blurb: "Next year's dividend ÷ (required return − growth).",
   make: (rng) => {
     const d0 = int(rng, 10, 80) / 100, g = int(rng, 0, 5) / 100, r = int(rng, 7, 12) / 100;
@@ -703,7 +703,7 @@ const IPO_BANK = [
   ["Every IPO rises on its first day", "False", "That's only the average; many fall."],
 ] as const;
 const ipoDrill: Drill = {
-  key: "fin-ipo", title: "IPO true or false", icon: "🔔", part: 8, group: "classify", length: 6, learn: learn("bonds-shares", "ipos"),
+  key: "fin-ipo", title: "IPO true or false", part: 8, group: "classify", length: 6, learn: learn("bonds-shares", "ipos"),
   blurb: "Floats, underpricing and what happens after.",
   make: (rng) => fromBank(rng, IPO_BANK, ["True", "False"], (s) => `True or false? **${s}.**`),
 };
@@ -711,7 +711,7 @@ const ipoDrill: Drill = {
 /* ───────────── Part 9 ───────────── */
 
 const portfolioDrill: Drill = {
-  key: "fin-portfolio-return", title: "A two-asset mix", icon: "🧺", part: 9, group: "calculate", learn: learn("portfolios", "portfolio-theory"),
+  key: "fin-portfolio-return", title: "A two-asset mix", part: 9, group: "calculate", learn: learn("portfolios", "portfolio-theory"),
   blurb: "The return is a weighted average; the risk isn't.",
   make: (rng) => {
     const w = int(rng, 2, 8) / 10, ra = int(rng, 8, 12) / 100, rb = int(rng, 3, 6) / 100;
@@ -729,7 +729,7 @@ const portfolioDrill: Drill = {
 };
 
 const capmDrill: Drill = {
-  key: "fin-capm", title: "Required return by CAPM", icon: "β", part: 9, group: "calculate", learn: learn("portfolios", "capm"),
+  key: "fin-capm", title: "Required return by CAPM", part: 9, group: "calculate", learn: learn("portfolios", "capm"),
   blurb: "Safe rate + beta × market premium.",
   make: (rng) => {
     const rf = int(rng, 20, 55) / 1000, beta = int(rng, 5, 18) / 10, mp = int(rng, 40, 70) / 1000;
@@ -748,7 +748,7 @@ const FACTOR_BANK = [
   ["A strategy buying last year's best performers", "Momentum", "Buying recent winners."],
 ] as const;
 const factorDrill: Drill = {
-  key: "fin-factor", title: "Which factor?", icon: "🧮", part: 9, group: "classify", length: 6, learn: learn("portfolios", "factor-models"),
+  key: "fin-factor", title: "Which factor?", part: 9, group: "classify", length: 6, learn: learn("portfolios", "factor-models"),
   blurb: "Market, size, value or momentum.",
   make: (rng) => fromBank(rng, FACTOR_BANK, ["Market (beta)", "Size", "Value", "Momentum"], (s) => `Which factor is this? **${s}.**`),
 };
@@ -761,13 +761,13 @@ const EMH_BANK = [
   ["Last month's rise tells you nothing about next month", "Weak", "Weak form is about past prices."],
 ] as const;
 const emhDrill: Drill = {
-  key: "fin-efficiency", title: "Which form of efficiency?", icon: "⚖️", part: 9, group: "classify", length: 5, learn: learn("portfolios", "efficient-markets"),
+  key: "fin-efficiency", title: "Which form of efficiency?", part: 9, group: "classify", length: 5, learn: learn("portfolios", "efficient-markets"),
   blurb: "Weak, semi-strong or strong.",
   make: (rng) => fromBank(rng, EMH_BANK, ["Weak", "Semi-strong", "Strong"], (s) => `Which form of the [[efficient-market-hypothesis|efficient market hypothesis]] says this? **${s}.**`),
 };
 
 const feeDrill: Drill = {
-  key: "fin-fee-drag", title: "What fees cost", icon: "🧭", part: 9, group: "calculate", learn: learn("portfolios", "active-passive"),
+  key: "fin-fee-drag", title: "What fees cost", part: 9, group: "calculate", learn: learn("portfolios", "active-passive"),
   blurb: "A yearly fee, compounded.",
   make: (rng) => {
     const amount = int(rng, 5, 50) * 1000, years = pick(rng, [10, 20, 30, 40]), gross = int(rng, 5, 8) / 100, lo = pick(rng, [0.002, 0.003, 0.005]), hi = pick(rng, [0.01, 0.0125, 0.015]);
@@ -786,7 +786,7 @@ const BIAS_BANK = [
   ["Being sure you'll pick next year's best fund", "Overconfidence", "Overrating your own judgement."],
 ] as const;
 const biasDrill: Drill = {
-  key: "fin-bias", title: "Name the bias", icon: "🧠", part: 9, group: "classify", length: 5, learn: learn("portfolios", "behavioural-finance"),
+  key: "fin-bias", title: "Name the bias", part: 9, group: "classify", length: 5, learn: learn("portfolios", "behavioural-finance"),
   blurb: "Investors' best-documented mistakes.",
   make: (rng) => fromBank(rng, BIAS_BANK, ["Disposition effect", "Overconfidence", "Herding", "Anchoring"], (s) => `Which bias is this? **${s}.**`),
 };
@@ -800,7 +800,7 @@ const PITCH_BANK = [
   ["\"Fees are 0.3% a year, and the fund holds an index of NZ shares\"", "Good sign", "Clear, low fees and a plain strategy you can explain."],
 ] as const;
 const pitchDrill: Drill = {
-  key: "fin-pitch", title: "Red flag or good sign?", icon: "🚩", part: 9, group: "classify", length: 6, learn: learn("portfolios", "judging-a-pitch"),
+  key: "fin-pitch", title: "Red flag or good sign?", part: 9, group: "classify", length: 6, learn: learn("portfolios", "judging-a-pitch"),
   blurb: "Checking an investment offer.",
   make: (rng) => fromBank(rng, PITCH_BANK, ["Red flag", "Good sign"], (s) => `An investment offer says: ${s}. Red flag or good sign?`),
 };
@@ -808,7 +808,7 @@ const pitchDrill: Drill = {
 /* ───────────── Part 10 ───────────── */
 
 const waccDrill: Drill = {
-  key: "fin-wacc", title: "Work out the WACC", icon: "⚖️", part: 10, group: "calculate", learn: learn("capital-structure", "wacc"),
+  key: "fin-wacc", title: "Work out the WACC", part: 10, group: "calculate", learn: learn("capital-structure", "wacc"),
   blurb: "Debt after tax and equity, weighted.",
   make: (rng) => {
     const wd = int(rng, 1, 6) / 10, rd = int(rng, 50, 90) / 1000, re = int(rng, 90, 160) / 1000, t = 0.28;
@@ -819,7 +819,7 @@ const waccDrill: Drill = {
 };
 
 const leveredDrill: Drill = {
-  key: "fin-levered-equity", title: "The cost of equity with debt", icon: "🧩", part: 10, group: "calculate", learn: learn("capital-structure", "does-borrowing-matter"),
+  key: "fin-levered-equity", title: "The cost of equity with debt", part: 10, group: "calculate", learn: learn("capital-structure", "does-borrowing-matter"),
   blurb: "Modigliani–Miller: owners want more as debt rises.",
   make: (rng) => {
     const ru = int(rng, 8, 14) / 100, rd = int(rng, 4, 7) / 100, de = pick(rng, [0.25, 0.5, 1, 1.5, 2]);
@@ -830,7 +830,7 @@ const leveredDrill: Drill = {
 };
 
 const shieldDrill: Drill = {
-  key: "fin-tax-shield", title: "The interest tax shield", icon: "🧾", part: 10, group: "calculate", learn: learn("capital-structure", "debt-tax-imputation"),
+  key: "fin-tax-shield", title: "The interest tax shield", part: 10, group: "calculate", learn: learn("capital-structure", "debt-tax-imputation"),
   blurb: "Interest × the company tax rate.",
   make: (rng) => {
     const debt = int(rng, 5, 50) * 10_000, rate = int(rng, 50, 100) / 1000;
@@ -841,7 +841,7 @@ const shieldDrill: Drill = {
 };
 
 const routeDrill: Drill = {
-  key: "fin-imputation-route", title: "Interest or imputed dividend", icon: "🧾", part: 10, group: "calculate", learn: learn("capital-structure", "debt-tax-imputation"),
+  key: "fin-imputation-route", title: "Interest or imputed dividend", part: 10, group: "calculate", learn: learn("capital-structure", "debt-tax-imputation"),
   blurb: "What an investor keeps from $1,000 of profit.",
   make: (rng) => {
     const rate = pick(rng, [0.3, 0.33, 0.39]), profit = int(rng, 1, 10) * 1000;
@@ -860,7 +860,7 @@ const THEORY_BANK = [
   ["A firm's debt simply rises in years when its spending exceeds its cash flow", "Pecking order", "Debt fills the gap; there's no target."],
 ] as const;
 const theoryDrill: Drill = {
-  key: "fin-structure-theory", title: "Trade-off or pecking order?", icon: "🪜", part: 10, group: "classify", length: 6, learn: learn("capital-structure", "trade-off-pecking-order"),
+  key: "fin-structure-theory", title: "Trade-off or pecking order?", part: 10, group: "classify", length: 6, learn: learn("capital-structure", "trade-off-pecking-order"),
   blurb: "Which theory does this behaviour fit?",
   make: (rng) => fromBank(rng, THEORY_BANK, ["Trade-off theory", "Pecking order"], (s) => `Which theory does this fit best? **${s}.**`),
 };
@@ -873,13 +873,13 @@ const PAYOUT_BANK = [
   ["In NZ, it needs the company's constitution to allow it", "Share buyback", "Companies Act s 59."],
 ] as const;
 const payoutDrill: Drill = {
-  key: "fin-payout", title: "Dividend or buyback?", icon: "💸", part: 10, group: "classify", length: 5, learn: learn("capital-structure", "dividends-buybacks"),
+  key: "fin-payout", title: "Dividend or buyback?", part: 10, group: "classify", length: 5, learn: learn("capital-structure", "dividends-buybacks"),
   blurb: "Two ways to return cash.",
   make: (rng) => fromBank(rng, PAYOUT_BANK, ["Dividend", "Share buyback"], (s) => `Dividend or share buyback? **${s}.**`),
 };
 
 const maxImpDrill: Drill = {
-  key: "fin-max-imputation", title: "Imputation credits on a dividend", icon: "📜", part: 10, group: "calculate", learn: learn("capital-structure", "kowhai-dividend"),
+  key: "fin-max-imputation", title: "Imputation credits on a dividend", part: 10, group: "calculate", learn: learn("capital-structure", "kowhai-dividend"),
   blurb: "At most 28/72 of the cash dividend.",
   make: (rng) => {
     const cash = int(rng, 2, 80) * 1000, ans = r2((cash * 28) / 72);
@@ -896,7 +896,7 @@ const AGENCY_BANK = [
   ["Managers turn down a good but risky project to protect their own jobs", "Managers against owners", "Managers' own risk isn't diversified."],
 ] as const;
 const agencyDrill: Drill = {
-  key: "fin-agency", title: "Which agency problem?", icon: "🕴️", part: 10, group: "classify", length: 5, learn: learn("capital-structure", "agency-costs"),
+  key: "fin-agency", title: "Which agency problem?", part: 10, group: "classify", length: 5, learn: learn("capital-structure", "agency-costs"),
   blurb: "Whose interests clash?",
   make: (rng) => fromBank(rng, AGENCY_BANK, ["Managers against owners", "Owners against lenders"], (s) => `Which [[agency-cost|agency problem]] is this? **${s}.**`),
 };
@@ -911,13 +911,13 @@ const HEDGE_BANK = [
   ["A business with a fixed loan also swaps to pay floating, hoping rates fall", "Speculating", "It adds rate risk it didn't have."],
 ] as const;
 const hedgeDrill: Drill = {
-  key: "fin-hedge-or-bet", title: "Hedging or speculating?", icon: "🌪️", part: 11, group: "classify", length: 5, learn: learn("risk-management", "business-risks"),
+  key: "fin-hedge-or-bet", title: "Hedging or speculating?", part: 11, group: "classify", length: 5, learn: learn("risk-management", "business-risks"),
   blurb: "Does it cancel a risk or create one?",
   make: (rng) => fromBank(rng, HEDGE_BANK, ["Hedging", "Speculating"], (s) => `[[hedging|Hedging]] or [[speculation|speculating]]? **${s}.**`),
 };
 
 const forwardDrill: Drill = {
-  key: "fin-forward", title: "A forward in NZ dollars", icon: "📅", part: 11, group: "calculate", learn: learn("risk-management", "forwards-futures"),
+  key: "fin-forward", title: "A forward in NZ dollars", part: 11, group: "calculate", learn: learn("risk-management", "forwards-futures"),
   blurb: "US dollars ÷ the forward rate.",
   make: (rng) => {
     const usd = int(rng, 4, 40) * 1000, rate = int(rng, 540, 660) / 1000;
@@ -928,7 +928,7 @@ const forwardDrill: Drill = {
 };
 
 const swapDrill: Drill = {
-  key: "fin-swap", title: "A swap payment", icon: "🔄", part: 11, group: "calculate", learn: learn("risk-management", "swaps"),
+  key: "fin-swap", title: "A swap payment", part: 11, group: "calculate", learn: learn("risk-management", "swaps"),
   blurb: "Fixed minus floating, on the notional amount.",
   make: (rng) => {
     const notional = int(rng, 5, 50) * 10_000, fixed = int(rng, 35, 60) / 1000, floating = int(rng, 25, 70) / 1000;
@@ -939,7 +939,7 @@ const swapDrill: Drill = {
 };
 
 const payoffDrill: Drill = {
-  key: "fin-option-payoff", title: "Option profit at expiry", icon: "🎟️", part: 11, group: "calculate", learn: learn("risk-management", "options"),
+  key: "fin-option-payoff", title: "Option profit at expiry", part: 11, group: "calculate", learn: learn("risk-management", "options"),
   blurb: "Payoff at expiry, less the premium.",
   make: (rng) => {
     const kind = pick(rng, ["call", "put"] as const), strike = int(rng, 4, 12) * 5, price = int(rng, 2, 16) * 5, prem = int(rng, 1, 8);
@@ -951,7 +951,7 @@ const payoffDrill: Drill = {
 };
 
 const parityDrill: Drill = {
-  key: "fin-put-call", title: "Put–call parity", icon: "🎟️", part: 11, group: "calculate", learn: learn("risk-management", "options"),
+  key: "fin-put-call", title: "Put–call parity", part: 11, group: "calculate", learn: learn("risk-management", "options"),
   blurb: "Put = call − share + strike ÷ (1 + r).",
   make: (rng) => {
     const S = int(rng, 8, 16) * 5, K = int(rng, 8, 16) * 5, r = pick(rng, [0.03, 0.04, 0.05, 0.06]), C = int(rng, 20, 120) / 10;
@@ -964,7 +964,7 @@ const parityDrill: Drill = {
 };
 
 const binomialDrill: Drill = {
-  key: "fin-binomial", title: "One-step binomial price", icon: "🌳", part: 11, group: "calculate", learn: learn("risk-management", "pricing-options"),
+  key: "fin-binomial", title: "One-step binomial price", part: 11, group: "calculate", learn: learn("risk-management", "pricing-options"),
   blurb: "q = (1 + r − down) ÷ (up − down), then discount.",
   make: (rng) => {
     const S = int(rng, 4, 12) * 10, up = pick(rng, [1.1, 1.2, 1.25, 1.3]), down = pick(rng, [0.75, 0.8, 0.9]), r = pick(rng, [0.02, 0.04, 0.05]);
@@ -986,7 +986,7 @@ const HV_BANK = [
   ["A firm hedges because its competitors do, with no sense of what the risk costs it", "Unlikely to add value", "Less risk isn't automatically more value."],
 ] as const;
 const hvDrill: Drill = {
-  key: "fin-hedge-value", title: "Will hedging add value?", icon: "🤔", part: 11, group: "classify", length: 5, learn: learn("risk-management", "does-hedging-add-value"),
+  key: "fin-hedge-value", title: "Will hedging add value?", part: 11, group: "classify", length: 5, learn: learn("risk-management", "does-hedging-add-value"),
   blurb: "Only when the risk itself is costly.",
   make: (rng) => fromBank(rng, HV_BANK, ["Likely to add value", "Unlikely to add value"], (s) => `Is hedging likely to add value here? **${s}.**`),
 };
@@ -999,7 +999,7 @@ const INS_BANK = [
   ["A policy requires a sprinkler system to be inspected yearly", "Moral hazard", "A condition that keeps the insured taking care."],
 ] as const;
 const insDrill: Drill = {
-  key: "fin-insurance", title: "Moral hazard or adverse selection?", icon: "☂️", part: 11, group: "classify", length: 5, learn: learn("risk-management", "insurance"),
+  key: "fin-insurance", title: "Moral hazard or adverse selection?", part: 11, group: "classify", length: 5, learn: learn("risk-management", "insurance"),
   blurb: "The two problems that shape every policy.",
   make: (rng) => fromBank(rng, INS_BANK, ["Moral hazard", "Adverse selection"], (s) => `Which problem is this about: [[economics:moral-hazard|moral hazard]] or [[economics:adverse-selection|adverse selection]]? **${s}.**`),
 };

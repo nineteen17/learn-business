@@ -1,4 +1,6 @@
-# Emoji audit (2026-12-03): for the user to approve before anything is deleted
+# Emoji audit (2026-12-03)
+
+**Status: approved and done (2026-12-03).** Every recommendation was taken. While building, a few more symbols turned out to be controls or the subject of the text, so they stay too: ▶ ⏸ ⏩ (play, pause, skip on A year on the job), ⬇ ⬆ (download, upload your study data), ↩ (marks a reverse flashcard), ☐ (checklist boxes), ® (the trade-marks lesson), and ⚠ on the ratios' "watch" status. `tests/emoji.test.ts` fails on anything else.
 
 From `docs/UI-FIX.md`. **The rule:** an emoji stays if it serves a real purpose. That means one of three things:
 1. it carries information the words beside it don't;

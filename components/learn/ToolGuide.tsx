@@ -22,7 +22,7 @@ export function ToolGuide({ what, steps, terms, read }: {
   return (
     <details open className="group rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200 sm:p-5">
       <summary className="cursor-pointer list-none font-bold text-sky-900">
-        <span aria-hidden className="mr-1.5">🧭</span>New here? How to use this
+        New here? How to use this
         <span className="ml-2 text-xs font-normal text-sky-700 group-open:hidden">(show)</span>
         <span className="ml-2 hidden text-xs font-normal text-sky-700 group-open:inline">(hide)</span>
       </summary>

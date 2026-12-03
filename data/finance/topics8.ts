@@ -20,7 +20,6 @@ export const TOPICS_8: Topic[] = [
   {
     slug: "how-markets-work",
     title: "How financial markets work",
-    icon: "🏛️",
     blurb: "Where companies and governments raise money, and where investors trade it afterwards. Most New Zealanders take part through KiwiSaver.",
     claims: [
       { badge: "settled", claim: "In the primary market, issuers sell new securities and receive the money; in the secondary market, investors trade existing securities among themselves, and the issuer receives nothing.", sources: ["pfMarkets", "ibSecurities"] },
@@ -54,7 +53,6 @@ A listed company raises money the same two ways, shares and debt, but sells them
   {
     slug: "bond-prices",
     title: "Bonds: price and yield",
-    icon: "📜",
     blurb: "A bond's price is its future payments discounted at today's rate. When rates rise, prices fall, and long bonds fall furthest.",
     claims: [
       { badge: "settled", claim: "A bond's value is the present value of its coupons and its face value, discounted at the market's required yield; bond prices move inversely to interest rates.", sources: ["pfBondValue", "pfBondTraits"] },
@@ -96,7 +94,6 @@ Bought for ${$0(bought)}, the ${B.years}-year bond's yield to maturity is **${pc
   {
     slug: "yield-curve",
     title: "The yield curve",
-    icon: "📉",
     blurb: "Yields at every maturity, on one chart. Usually it slopes up; when it slopes down, a recession has often followed.",
     claims: [
       { badge: "settled", claim: "The yield curve plots yields on bonds of the same credit quality against their maturities; it normally slopes upward, and an inverted (downward) curve occurs when short-term rates exceed long-term rates.", sources: ["pfYieldCurve"] },
@@ -128,7 +125,6 @@ If the curve inverts (${inv[0]}% for 3 months, ${inv[4]}% for 5 years), the mark
   {
     slug: "credit-risk",
     title: "Default risk and credit ratings",
-    icon: "🛡️",
     blurb: "A company pays more than the government to borrow. The gap, the credit spread, is the price of the risk it won't pay.",
     claims: [
       { badge: "settled", claim: "Bonds carry default risk: the risk the issuer won't make its payments. Rating agencies grade issuers; bonds rated BBB (Baa) or above are investment grade, and those below are high-yield (junk) bonds, which pay higher yields.", sources: ["pfBondRisk"] },
@@ -157,7 +153,6 @@ A large listed company with a strong rating might borrow at 1–2% over governme
   {
     slug: "valuing-shares",
     title: "Valuing shares",
-    icon: "📈",
     blurb: "A share is worth its future dividends in today's dollars. With steady growth that's one line: D₁ ÷ (r − g). Or compare with similar firms' P/E.",
     claims: [
       { badge: "settled", claim: "A share's value is the present value of its expected future dividends; with dividends growing at a constant rate g, value = next dividend ÷ (required return − g), the Gordon growth model.", sources: ["pfDdm"] },
@@ -191,7 +186,6 @@ At ${$2(LISTED.price)} the market seems to want a higher return or expect less g
   {
     slug: "ipos",
     title: "IPOs and raising equity",
-    icon: "🔔",
     blurb: "When a company first sells shares to the public, they tend to jump on day one, and lag the market in the years after.",
     claims: [
       { badge: "settled", claim: "An initial public offering sells a company's shares to the public for the first time in the primary market, usually through investment banks that underwrite the issue.", sources: ["ibSecurities"] },

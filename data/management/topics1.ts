@@ -15,7 +15,6 @@ export const TOPICS_1: Topic[] = [
   {
     slug: "management-accounting",
     title: "Management vs financial accounting",
-    icon: "🔭",
     blurb: "The same books, asked different questions: \"what did we earn?\" against \"what should we do on Saturday?\"",
     claims: [
       { badge: "settled", claim: "Financial accounting reports the past to outsiders (owners, lenders, IRD) under set rules; management accounting gives managers the information they choose for planning, control and decisions, looking forward as much as back.", sources: ["osMgmtVsFin"] },
@@ -48,7 +47,6 @@ Now Aroha asks: *"If we open on Monday evenings for a pizza night, will we make 
   {
     slug: "cost-behaviour",
     title: "How costs behave: fixed, variable, mixed and stepped",
-    icon: "📐",
     blurb: "Sort Kōwhai's costs by what happens to them when the café gets busier.",
     claims: [
       { badge: "settled", claim: "Within a relevant range of activity, costs can be classed as fixed (unchanged in total), variable (changing in proportion to activity), mixed (a fixed part plus a variable part) or stepped (fixed over a band of activity, then jumping).", sources: ["osCostBehaviour"] },
@@ -89,7 +87,6 @@ So power is mixed: about $2.86 a day fixed, plus usage. Mia's wages are fixed (s
   {
     slug: "high-low",
     title: "Splitting a mixed cost: the high-low method",
-    icon: "📉",
     blurb: "Kōwhai's staff costs month by month: how much is fixed, and how much rises with sales?",
     claims: [
       { badge: "settled", claim: "The high-low method estimates a mixed cost's variable rate as the change in cost between the highest- and lowest-activity periods divided by the change in activity, and the fixed part as what's left; regression uses every period and is usually more accurate.", sources: ["osHighLow"] },
@@ -136,7 +133,6 @@ That fits what's behind it: Mia's fixed hours are most of the fixed part, and Le
   {
     slug: "contribution-margin",
     title: "Contribution margin",
-    icon: "➕",
     blurb: "What each dollar of sales leaves after the costs that rise with it, from Kōwhai's books.",
     claims: [
       { badge: "settled", claim: "Contribution margin is sales minus variable costs: the amount available to cover fixed costs and then provide profit. The contribution margin ratio is contribution ÷ sales.", sources: ["osContribution"] },
@@ -182,7 +178,6 @@ If sales had been 10% lower, contribution would fall 10%, to ${$0(CONTRIBUTION.c
   {
     slug: "direct-and-indirect",
     title: "Direct and indirect costs",
-    icon: "🎯",
     blurb: "The cost of a flat white, a catering job or the kitchen: what can be traced to it, and what has to be shared out.",
     claims: [
       { badge: "settled", claim: "A cost is direct if it can be traced to a cost object (a product, job or department) economically, and indirect (overhead) if it's shared and has to be allocated; a product's cost is its direct materials and direct labour plus a share of overhead.", sources: ["osProductCosts", "osTraditional"] },
@@ -223,7 +218,6 @@ The direct costs are easy to count. The indirect ones are real, but any share gi
   {
     slug: "relevant-costs",
     title: "Relevant costs: what changes with the decision",
-    icon: "🧭",
     blurb: "Sunk, committed and opportunity costs: which costs to count when deciding.",
     claims: [
       { badge: "settled", claim: "Only relevant costs and revenues should drive a decision: future amounts that differ between the options. Sunk costs (already spent) and costs that are the same whichever option is chosen are irrelevant; opportunity costs are relevant.", sources: ["osRelevant"] },

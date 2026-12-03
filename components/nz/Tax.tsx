@@ -118,7 +118,7 @@ export function GstTopic() {
             <li><strong>Private use</strong>: if Aroha took coffee beans home, the café would need to pay GST on the private-use adjustment.</li>
           </ul>
           <p>What a GST invoice must show depends on its value: see <Term k="taxable-supply-information">taxable supply information</Term>.</p>
-          <p className="text-[16px]"><Link href="/accounting/explore/gst-mixed-use" className="font-semibold text-kowhai-700 underline">🚗 Try it: used partly for the business?</Link> How much GST can be claimed on a car or laptop used partly privately, and why a company like Kōwhai usually claims it all.</p>
+          <p className="text-[16px]"><Link href="/accounting/explore/gst-mixed-use" className="font-semibold text-kowhai-700 underline">Try it: used partly for the business?</Link> How much GST can be claimed on a car or laptop used partly privately, and why a company like Kōwhai usually claims it all.</p>
         </div>
       </div>
       <MemoryAid k="gst-3-23" link={false} />
@@ -234,7 +234,7 @@ export function IncomeTaxTopic() {
           </ul>
           <h2>When there&apos;s a loss, or the tax isn&apos;t 28% of profit</h2>
           <p>A company whose deductions are more than its income has a <Term k="net-loss">net loss</Term>: no tax, and no refund. The loss is carried forward against future profit, as long as the owners don&apos;t change too much.</p>
-          <p className="text-[16px]"><Link href="/accounting/explore/tax-losses" className="font-semibold text-kowhai-700 underline">📉 Try it: give Kōwhai a bad year</Link> · <Link href="/accounting/explore/deferred-tax" className="font-semibold text-kowhai-700 underline">⚖️ Why its tax isn&apos;t 28% of profit</Link></p>
+          <p className="text-[16px]"><Link href="/accounting/explore/tax-losses" className="font-semibold text-kowhai-700 underline">Try it: give Kōwhai a bad year</Link> · <Link href="/accounting/explore/deferred-tax" className="font-semibold text-kowhai-700 underline">Why its tax isn&apos;t 28% of profit</Link></p>
         </div>
         <Card>
           <h3 className="mb-3 text-lg font-bold">Personal tax calculator</h3>
@@ -316,7 +316,7 @@ export function ProvisionalTaxTopic() {
           </div>
         </Card>
       </div>
-      <p className="text-[16px]"><Link href="/accounting/explore/provisional-tax" className="font-semibold text-kowhai-700 underline">🗓️ Try it: plan Kōwhai&apos;s year 2 provisional tax</Link>: compare the standard, estimation and AIM methods, see when interest starts, and what a late payment costs.</p>
+      <p className="text-[16px]"><Link href="/accounting/explore/provisional-tax" className="font-semibold text-kowhai-700 underline">Try it: plan Kōwhai&apos;s year 2 provisional tax</Link>: compare the standard, estimation and AIM methods, see when interest starts, and what a late payment costs.</p>
       <MemoryAid k="provisional-dates" link={false} />
     </div>
   );
@@ -351,7 +351,7 @@ export function ShareholdersTopic() {
             <li><strong>Directors can&apos;t strip the company</strong> (ss 135 and 136): no running the business in a way likely to cause serious loss to creditors, and no taking on obligations it can&apos;t meet. Taking out cash needed for the next GST, tax or loan payment risks both.</li>
             <li><strong>Not an issue here: the contractor rule</strong> (s GB 27). It taxes a company&apos;s income as the owner&apos;s own when 80% or more comes from one client for their personal work. A café selling to the public isn&apos;t caught.</li>
           </ul>
-          <p><Link href="/accounting/explore/pay-yourself" className="font-semibold text-kowhai-700 underline">💸 Try it: pay Aroha and Ben yourself</Link>: choose salaries and a dividend for year 2 and see the tax, what each owner keeps, and whether the company passes these limits.</p>
+          <p><Link href="/accounting/explore/pay-yourself" className="font-semibold text-kowhai-700 underline">Try it: pay Aroha and Ben yourself</Link>: choose salaries and a dividend for year 2 and see the tax, what each owner keeps, and whether the company passes these limits.</p>
           <h3>The current account</h3>
           <p>During the year Aroha and Ben take <Term k="drawings">drawings</Term>. Those are debited to their <Term k="shareholder-current-account">current accounts</Term>. At year end, the shareholder salary is credited. The account then shows who owes whom.</p>
           <Callout kind="warn" title="Overdrawn current accounts">If drawings exceed what the company owes the shareholder, the shareholder owes the company. The company should charge interest at IRD&apos;s <strong>prescribed rate</strong> on that balance. If it charges less, the shortfall is taxed: as a fringe benefit (FBT, s CX 10) when the shareholder is also an employee, otherwise as a dividend. Accountants watch this closely.</Callout>
@@ -681,7 +681,7 @@ export function ComplianceTopic() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm"><Link href="/accounting/explore/provisional-tax" className="font-semibold text-kowhai-700 underline">🗓️ Plan the provisional tax instalments</Link> · <Link href="/accounting/study/gst-return" className="font-semibold text-kowhai-700 underline">🧾 Do a GST return yourself</Link></p>
+          <p className="mt-3 text-sm"><Link href="/accounting/explore/provisional-tax" className="font-semibold text-kowhai-700 underline">Plan the provisional tax instalments</Link> · <Link href="/accounting/study/gst-return" className="font-semibold text-kowhai-700 underline">Do a GST return yourself</Link></p>
           <p className="mt-3 text-xs text-stone-500">Rates and dates as at {RATES_AS_AT}.</p>
         </Card>
       </div>

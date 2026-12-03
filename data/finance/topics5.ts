@@ -19,7 +19,6 @@ export const TOPICS_5: Topic[] = [
   {
     slug: "profit-isnt-cash",
     title: "Profit isn't cash",
-    icon: "💧",
     blurb: `Year 2: Kōwhai made ${$0(P.profit)} of profit, and its bank balance rose ${$0(P.cashChange)}. Why the two differ.`,
     claims: [
       { badge: "settled", claim: "Profit is measured on the accrual basis, so it differs from the cash a business generates; the statement of cash flows reconciles the two, through non-cash expenses such as depreciation and changes in working capital.", sources: ["ibCashFlows", "pfWorkingCapital"] },
@@ -58,7 +57,6 @@ Kōwhai's bank balance is also much bigger than its spare cash, as later topics 
   {
     slug: "cash-cycle",
     title: "The cash conversion cycle",
-    icon: "🔄",
     blurb: "Stock days + debtor days − creditor days: how long each dollar is tied up. A café's is negative.",
     claims: [
       { badge: "settled", claim: "The cash conversion cycle is days of inventory plus days of receivables minus days of payables: the time between paying for inputs and collecting cash from customers.", sources: ["pfWorkingCapital", "pfEfficiency"] },
@@ -101,7 +99,6 @@ A catering business invoicing on 30 days is different. With ${CATERING_CCC.stock
   {
     slug: "trade-credit",
     title: "Trade credit as finance",
-    icon: "🤝",
     blurb: "Paying suppliers on 30 days is a free loan, until there's a discount for paying early. Then it's an expensive one.",
     claims: [
       { badge: "settled", claim: "Trade credit is short-term finance from suppliers; when a discount is offered for early payment, giving it up is a cost that can be expressed as an annual interest rate, usually a high one.", sources: ["pfTradeCredit"] },
@@ -132,7 +129,6 @@ Kōwhai has cash earning ${pc(TERM_DEPOSIT.rate)} in a term deposit, and its loa
   {
     slug: "growth-eats-cash",
     title: "Growth eats cash",
-    icon: "📈",
     blurb: "A new site loses money before it makes it. The question isn't whether it's profitable, but whether the cash lasts until it is.",
     claims: [
       { badge: "settled", claim: "Growth needs extra working capital and often runs at a loss at first, so a growing business can be profitable and still run short of cash; a cash budget shows the shortfall in advance.", sources: ["pfWorkingCapital", "pfCashMgmt"] },
@@ -174,7 +170,6 @@ So the site needs that much set aside, or an overdraft agreed before it opens. I
   {
     slug: "tax-and-gst",
     title: "Tax and GST timing",
-    icon: "🗓️",
     blurb: "GST every two months, provisional tax three times a year, terminal tax after year end: the cash calls a café must plan for.",
     claims: [
       { badge: "settled", claim: "A two-monthly GST return and payment is due on the 28th of the month after the period ends, except 15 January for a period ending in November and 7 May for one ending in March.", sources: ["gstReturns"] },
@@ -205,7 +200,6 @@ That's ${$0(gstTotal)} of GST and ${$0(taxTotal)} of income tax in the year. The
   {
     slug: "surplus-cash",
     title: "Surplus cash",
-    icon: "🏦",
     blurb: "Keep it, earn interest, repay the loan, or pay a dividend: what spare cash is best used for, after tax.",
     claims: [
       { badge: "settled", claim: "Cash beyond what the business needs can be held in short-term, low-risk investments, used to repay debt or returned to the owners; the comparison is made after tax.", sources: ["pfCashMgmt", "pfCostOfDebt"] },

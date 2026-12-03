@@ -1,7 +1,7 @@
 /**
  * The Business finance course: its Parts, topics and evidence badges. Plan: docs/FINANCE.md.
  * All 11 Parts are built (phases 1–6).
- * The course has three groups: foundations for both halves (Parts 1–3), 🏪 finance for a small business (4–7) and 🏢 companies and markets (8–11).
+ * The course has three groups: foundations for both halves (Parts 1–3), finance for a small business (4–7) and companies and markets (8–11).
  */
 import { SOURCES, type SourceId } from "./sources";
 import { TOPICS_1 } from "./topics1";
@@ -25,10 +25,10 @@ export const BADGES: Record<Badge, { icon: string; label: string; means: string;
 
 /** the three groups of Parts */
 export type Half = "both" | "small" | "markets";
-export const HALVES: Record<Half, { icon: string; title: string; blurb: string }> = {
-  both: { icon: "🧱", title: "Foundations", blurb: "The tools both halves run on: money over time, whether an investment is worth it, and risk and return." },
-  small: { icon: "🏪", title: "Finance for a small business", blurb: "Kōwhai's decisions: borrowing, cash, lease or buy, raising money, and what the café is worth." },
-  markets: { icon: "🏢", title: "Companies and markets", blurb: "The corporate finance and investing half of a degree: bonds, shares, portfolios, capital structure and derivatives." },
+export const HALVES: Record<Half, { title: string; blurb: string }> = {
+  both: { title: "Foundations", blurb: "The tools both halves run on: money over time, whether an investment is worth it, and risk and return." },
+  small: { title: "Finance for a small business", blurb: "Kōwhai's decisions: borrowing, cash, lease or buy, raising money, and what the café is worth." },
+  markets: { title: "Companies and markets", blurb: "The corporate finance and investing half of a degree: bonds, shares, portfolios, capital structure and derivatives." },
 };
 
 /** one claim a topic makes, how well supported it is, and what says so */
@@ -51,7 +51,6 @@ export type Interactive =
 export interface Topic {
   slug: string;
   title: string;
-  icon: string;
   blurb: string;
   claims: Claim[];
   /** the idea in plain words (RichText: paragraphs, **bold**, [[glossary]] links, • lists) */
@@ -69,28 +68,27 @@ export interface Part {
   n: number;
   slug: string;
   title: string;
-  icon: string;
   half: Half;
   blurb: string;
   topics: Topic[];
 }
 
 export const PARTS: Part[] = [
-  { n: 1, slug: "time-value", half: "both", title: "Money over time", icon: "⏳", blurb: "Why a dollar today beats a dollar later: interest and compounding, present and future values, annuities, Kōwhai's loan payment by payment, effective rates and inflation.", topics: TOPICS_1 },
-  { n: 2, slug: "investment", half: "both", title: "Is it worth it? Investment decisions", icon: "🧮", blurb: "Payback, net present value and IRR, choosing between projects, which cash flows count, sensitivity, the value of waiting, and how firms really decide. The second site is the example.", topics: TOPICS_2 },
-  { n: 3, slug: "risk-return", half: "both", title: "Risk and return", icon: "🎲", blurb: "Measuring risk, a century of returns from shares, bonds and cash, diversification, and what return the owners of a small business should want.", topics: TOPICS_3 },
-  { n: 4, slug: "borrowing", half: "small", title: "Borrowing", icon: "🏦", blurb: "How banks decide, security and personal guarantees, kinds of business borrowing and what each really costs, fixed or floating, covenants, and the after-tax cost.", topics: TOPICS_4 },
-  { n: 5, slug: "cash", half: "small", title: "Cash and working capital", icon: "💧", blurb: "Why profit isn't cash, the cash conversion cycle, trade credit, how growth eats cash, tax and GST timing, and what to do with surplus cash.", topics: TOPICS_5 },
-  { n: 6, slug: "raising-money", half: "small", title: "Lease or buy, and raising money", icon: "🤝", blurb: "Lease or buy, the premises lease, owners' money against debt or a new shareholder, angels and crowdfunding, and funding the second site.", topics: TOPICS_6 },
-  { n: 7, slug: "valuing", half: "small", title: "Valuing, buying and selling a small business", icon: "🏷️", blurb: "Three ways to value a business, normalising profit, what Kōwhai is worth, goodwill, due diligence and deal terms, and selling and tax.", topics: TOPICS_7 },
-  { n: 8, slug: "bonds-shares", half: "markets", title: "Bonds and shares", icon: "📜", blurb: "How markets work, bond prices and yields, the yield curve, credit risk, valuing shares, and IPOs.", topics: TOPICS_8 },
-  { n: 9, slug: "portfolios", half: "markets", title: "Portfolios, prices and market efficiency", icon: "📊", blurb: "Portfolio theory, CAPM and its evidence, factor models, efficient markets, active against passive, behavioural finance, and judging a pitch.", topics: TOPICS_9 },
-  { n: 10, slug: "capital-structure", half: "markets", title: "Capital structure and payout", icon: "⚖️", blurb: "The cost of capital, whether borrowing changes value, debt and NZ's imputation, trade-off and pecking order, dividends and buybacks, Kōwhai's dividend, and agency costs.", topics: TOPICS_10 },
-  { n: 11, slug: "risk-management", half: "markets", title: "Risk management and derivatives", icon: "🛡️", blurb: "The risks a business faces, forwards and futures, swaps, options and how they're priced, whether hedging adds value, and insurance.", topics: TOPICS_11 },
+  { n: 1, slug: "time-value", half: "both", title: "Money over time", blurb: "Why a dollar today beats a dollar later: interest and compounding, present and future values, annuities, Kōwhai's loan payment by payment, effective rates and inflation.", topics: TOPICS_1 },
+  { n: 2, slug: "investment", half: "both", title: "Is it worth it? Investment decisions", blurb: "Payback, net present value and IRR, choosing between projects, which cash flows count, sensitivity, the value of waiting, and how firms really decide. The second site is the example.", topics: TOPICS_2 },
+  { n: 3, slug: "risk-return", half: "both", title: "Risk and return", blurb: "Measuring risk, a century of returns from shares, bonds and cash, diversification, and what return the owners of a small business should want.", topics: TOPICS_3 },
+  { n: 4, slug: "borrowing", half: "small", title: "Borrowing", blurb: "How banks decide, security and personal guarantees, kinds of business borrowing and what each really costs, fixed or floating, covenants, and the after-tax cost.", topics: TOPICS_4 },
+  { n: 5, slug: "cash", half: "small", title: "Cash and working capital", blurb: "Why profit isn't cash, the cash conversion cycle, trade credit, how growth eats cash, tax and GST timing, and what to do with surplus cash.", topics: TOPICS_5 },
+  { n: 6, slug: "raising-money", half: "small", title: "Lease or buy, and raising money", blurb: "Lease or buy, the premises lease, owners' money against debt or a new shareholder, angels and crowdfunding, and funding the second site.", topics: TOPICS_6 },
+  { n: 7, slug: "valuing", half: "small", title: "Valuing, buying and selling a small business", blurb: "Three ways to value a business, normalising profit, what Kōwhai is worth, goodwill, due diligence and deal terms, and selling and tax.", topics: TOPICS_7 },
+  { n: 8, slug: "bonds-shares", half: "markets", title: "Bonds and shares", blurb: "How markets work, bond prices and yields, the yield curve, credit risk, valuing shares, and IPOs.", topics: TOPICS_8 },
+  { n: 9, slug: "portfolios", half: "markets", title: "Portfolios, prices and market efficiency", blurb: "Portfolio theory, CAPM and its evidence, factor models, efficient markets, active against passive, behavioural finance, and judging a pitch.", topics: TOPICS_9 },
+  { n: 10, slug: "capital-structure", half: "markets", title: "Capital structure and payout", blurb: "The cost of capital, whether borrowing changes value, debt and NZ's imputation, trade-off and pecking order, dividends and buybacks, Kōwhai's dividend, and agency costs.", topics: TOPICS_10 },
+  { n: 11, slug: "risk-management", half: "markets", title: "Risk management and derivatives", blurb: "The risks a business faces, forwards and futures, swaps, options and how they're priced, whether hedging adds value, and insurance.", topics: TOPICS_11 },
 ];
 
 /** the Parts still to come (docs/FINANCE.md), shown on the course home */
-export const LATER_PARTS: { n: number; title: string; icon: string; half: Half; blurb: string }[] = [
+export const LATER_PARTS: { n: number; title: string; half: Half; blurb: string }[] = [
 ];
 
 export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));

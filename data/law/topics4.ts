@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 4 · Contracts: making them */
 export const TOPICS_4: Topic[] = [
   {
-    slug: "what-is-a-contract", title: "What makes a contract", icon: "✍️",
+    slug: "what-is-a-contract", title: "What makes a contract", 
     blurb: "The elements every binding contract needs, and why most of a business's contracts are never signed.",
     claims: [
       { badge: "facts", claim: "A contract is made by an offer, an acceptance and consideration, with both sides intending to be legally bound and agreeing on what's in it.", sources: ["contractsGuide"] },
@@ -43,7 +43,7 @@ Each has an offer, an acceptance, something given on both sides, and an intentio
     drills: ["law-contract"],
   },
   {
-    slug: "offer-acceptance", title: "Offer and acceptance", icon: "🤝",
+    slug: "offer-acceptance", title: "Offer and acceptance", 
     blurb: "When an offer is really an offer, and exactly when a contract is made.",
     claims: [
       { badge: "facts", claim: "Goods displayed with prices are an invitation to treat: the customer makes the offer, and the shop accepts it.", sources: ["boots"] },
@@ -83,7 +83,7 @@ If instead Ben had emailed "Accepted at $38", the contract would be made when A'
     drills: ["law-offer"],
   },
   {
-    slug: "consideration-deeds", title: "Consideration, intention and deeds", icon: "⚖️",
+    slug: "consideration-deeds", title: "Consideration, intention and deeds", 
     blurb: "Why a free promise usually isn't binding, and how a deed makes it so.",
     claims: [
       { badge: "facts", claim: "Both sides must exchange something of value, called consideration.", sources: ["contractsGuide"] },
@@ -119,7 +119,7 @@ If Kōwhai's landlord promised to waive a month's rent as a goodwill gesture, th
     drills: ["law-contract"],
   },
   {
-    slug: "capacity-formality", title: "Who can contract, and when writing is needed", icon: "🖊️",
+    slug: "capacity-formality", title: "Who can contract, and when writing is needed", 
     blurb: "Minors, companies acting through people, and the contracts that must be in writing and signed.",
     claims: [
       { badge: "plain", claim: "A minor (under 18) is someone whose contracts can't be enforced against them, though they otherwise have effect; the court can look into whether one was fair and reasonable.", sources: ["cclaMinors", "cclaMinorsFair"] },
@@ -152,7 +152,7 @@ If Kōwhai's landlord promised to waive a month's rent as a goodwill gesture, th
     drills: ["law-formality"],
   },
   {
-    slug: "electronic-contracts", title: "Electronic contracts and signatures", icon: "📧",
+    slug: "electronic-contracts", title: "Electronic contracts and signatures", 
     blurb: "Click-to-accept, emails and e-signatures: when they count as writing and signing.",
     claims: [
       { badge: "facts", claim: "Clicking \"I agree\" or \"I accept\" online makes a contract, just as a written or verbal agreement does.", sources: ["contractsGuide"] },

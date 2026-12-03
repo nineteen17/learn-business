@@ -19,7 +19,6 @@ export const TOPICS_6: Topic[] = [
   {
     slug: "lease-or-buy",
     title: "Lease or buy?",
-    icon: "☕",
     blurb: "The next espresso machine: buy it with a loan, or lease it. Compare the after-tax cash flows, discounted at the cost of borrowing.",
     claims: [
       { badge: "settled", claim: "Choices between ways of getting the same asset are compared by discounting each one's relevant after-tax cash flows and choosing the lower present cost.", sources: ["pfNpv", "maRelevant"] },
@@ -62,7 +61,6 @@ Buying is ${$0(Math.abs(lb.pvLease - lb.pvBuy))} cheaper in today's dollars. The
   {
     slug: "premises-lease",
     title: "The premises lease",
-    icon: "🏠",
     blurb: `Kōwhai's lease: ${PREMISES.years} years at ${money(PREMISES.monthly, { dp: 0 })} a month. A commitment worth about ${money(prem.pv, { dp: 0 })} on the day it was signed.`,
     claims: [
       { badge: "settled", claim: "A stream of fixed future payments is a commitment whose present value can be measured like a loan's, by discounting the payments.", sources: ["pfAnnuities"] },
@@ -99,7 +97,6 @@ For the second site, a new lease adds the same kind of promise again. A bank dec
   {
     slug: "debt-or-equity",
     title: "Owners' money, debt or a new shareholder",
-    icon: "🧩",
     blurb: "Three places money comes from. Debt must be repaid; a new shareholder takes a share of everything, forever.",
     claims: [
       { badge: "settled", claim: "Businesses raise long-term money as debt, which must be repaid with interest, or equity, which gives investors ownership and a share of profits but no promise of repayment.", sources: ["ibLongTerm", "ibEquity"] },
@@ -131,7 +128,6 @@ For the second site, an investor offering ${$0(inv.investor)} for ${pc(inv.inves
   {
     slug: "angels-crowdfunding",
     title: "Angels, venture capital and crowdfunding",
-    icon: "👼",
     blurb: "Outside investors for small firms: who they are, what they want, and the NZ rules on offering shares to the public.",
     claims: [
       { badge: "settled", claim: "Early-stage ventures may raise equity from angel investors (wealthy individuals), venture capital funds or crowdfunding; venture capital looks for fast-growing firms with a path to a large exit.", sources: ["entFinance", "entFunding"] },
@@ -171,7 +167,6 @@ If a regular customer offered ${$0(inv.investor)} for ${pc(inv.investorShare, 0)
   {
     slug: "funding-the-second-site",
     title: "Funding the second site",
-    icon: "🧭",
     blurb: `Year 3: ${money(NEED, { dp: 0 })} needed. Four ways to fund it, tested against the cash buffer, the bank's covenants and what Ben and Aroha keep.`,
     claims: [
       { badge: "settled", claim: "A financing decision weighs the cost of each source against the risk it adds: debt keeps ownership but adds fixed payments and covenant risk; equity spreads risk but shares the value.", sources: ["ibLongTerm", "ibEquity", "pfSolvency"] },

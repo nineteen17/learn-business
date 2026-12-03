@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 12 · Insolvency, debt recovery and disputes */
 export const TOPICS_12: Topic[] = [
   {
-    slug: "getting-paid", title: "Getting paid", icon: "🧾",
+    slug: "getting-paid", title: "Getting paid", 
     blurb: "Terms of trade, chasing an overdue invoice, the Disputes Tribunal, and the statutory demand.",
     claims: [
       { badge: "plain", claim: "The Disputes Tribunal hears contract claims of up to $60,000, informally and without lawyers; the District Court hears claims up to $350,000.", sources: ["dtJurisdiction", "dtGuide", "dcCivil"] },
@@ -48,7 +48,7 @@ Before Kōwhai files, Pop-Up Events goes into liquidation (next topic). In Kōwh
     drills: ["law-rank"],
   },
   {
-    slug: "customer-fails", title: "When a customer or supplier fails", icon: "🏚️",
+    slug: "customer-fails", title: "When a customer or supplier fails", 
     blurb: "Liquidation and receivership, and where an unsecured creditor like Kōwhai ranks.",
     claims: [
       { badge: "plain", claim: "A company can be put into liquidation by a special resolution of its shareholders, or by the court on the application of a creditor, among others.", sources: ["coLiquidation"] },
@@ -99,7 +99,7 @@ In the tool, raise what the liquidator gets from the stock and debtors until Kō
     drills: ["law-rank"],
   },
   {
-    slug: "voidable-transactions", title: "Voidable transactions", icon: "↩️",
+    slug: "voidable-transactions", title: "Voidable transactions", 
     blurb: "Why a liquidator can claw back a payment a customer made to you before it failed.",
     claims: [
       { badge: "plain", claim: "A liquidator can set aside a payment made while the company couldn't pay its due debts, that let a creditor get more than it would in the liquidation, if made in the 6 months before liquidation (2 years for a related party).", sources: ["coVoidable"] },
@@ -143,7 +143,7 @@ If the café had always paid on time and the payment was routine, Southern Roast
     drills: ["law-rank"],
   },
   {
-    slug: "cant-pay", title: "When Kōwhai can't pay", icon: "🆘",
+    slug: "cant-pay", title: "When Kōwhai can't pay", 
     blurb: "Compromises, voluntary administration and liquidation, and when directors become personally liable.",
     claims: [
       { badge: "plain", claim: "A board that believes the company is or will be unable to pay its debts can propose a compromise to its creditors, and once the required majority approves it, it binds them all.", sources: ["coCompromise", "coCompromiseBinding"] },
@@ -190,7 +190,7 @@ The liquidator can ask the court to order them to **contribute** (s 301). Acting
     drills: ["law-rank"],
   },
   {
-    slug: "personal-insolvency", title: "Personal insolvency", icon: "🧍",
+    slug: "personal-insolvency", title: "Personal insolvency", 
     blurb: "Bankruptcy and its alternatives: the no asset procedure and debt repayment orders.",
     claims: [
       { badge: "plain", claim: "A creditor owed $1,000 or more can apply to have a person made bankrupt, if they've committed an act of bankruptcy, such as ignoring a bankruptcy notice, in the last 3 months.", sources: ["insCreditor"] },
@@ -230,7 +230,7 @@ This is why the **guarantee** is the most important document a small company's d
     drills: ["law-rank"],
   },
   {
-    slug: "resolving-disputes", title: "Resolving disputes", icon: "🕊️",
+    slug: "resolving-disputes", title: "Resolving disputes", 
     blurb: "Negotiation, mediation, the Disputes Tribunal and the courts: which to choose, and what each costs in time and money.",
     claims: [
       { badge: "plain", claim: "The Disputes Tribunal hears contract and property-damage claims up to $60,000; hearings are informal, and lawyers can't represent the parties.", sources: ["dtJurisdiction", "dtGuide"] },

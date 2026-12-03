@@ -11,7 +11,6 @@ export const TOPICS_6: Topic[] = [
   {
     slug: "labour-markets",
     title: "Labour demand and supply; wages",
-    icon: "👷",
     blurb: "Why a business hires one more person, and what sets the wage.",
     claims: [
       { badge: "settled", claim: "A firm hires workers up to the point where the value of what the next worker adds equals the wage; labour demand is that value, labour supply the wage needed to attract each extra worker, and in a competitive labour market the wage settles where they meet.", sources: ["mankiwFactors", "coreWageSetting"] },
@@ -70,7 +69,6 @@ The core still holds: what a worker adds is what makes hiring worthwhile, and pa
   {
     slug: "monopsony",
     title: "Employers with power over wages (monopsony)",
-    icon: "🏔️",
     blurb: "When one employer, or a few, can pay less by hiring fewer, and why the textbook minimum-wage prediction can fail.",
     claims: [
       { badge: "settled", claim: "An employer with power over wages (monopsony) hires fewer workers and pays a lower wage than competing employers would, because hiring one more means raising the wage for all.", sources: ["coreEmployerPower", "mankiwFactors"] },
@@ -120,7 +118,6 @@ Push the minimum above $28, though, and jobs fall: each barista then costs more 
   {
     slug: "minimum-wage",
     title: "Minimum wage: what happens to jobs?",
-    icon: "⚖️",
     blurb: "A genuinely contested question: each view, and the evidence for it, including New Zealand's.",
     claims: [
       { badge: "settled", claim: "A minimum wage set far enough above what workers' output is worth reduces employment; a minimum below the wage already paid has no effect.", sources: ["coreMinimumWage", "mankiwEarnings"] },
@@ -176,7 +173,6 @@ Most real businesses do a bit of each. Which mix dominates, across the whole eco
   {
     slug: "human-capital",
     title: "Human capital and education",
-    icon: "🎓",
     blurb: "Why skills raise pay, why some jobs pay more for being unpleasant, and what qualifications signal.",
     claims: [
       { badge: "settled", claim: "Education and training build human capital that raises workers' productivity and pay; wages also differ to compensate for job characteristics (compensating differentials), and qualifications can signal ability as well as build it.", sources: ["mankiwEarnings", "coreWageSetting"] },
@@ -212,7 +208,6 @@ And compensating differentials: if a café offered her a role that started at 5a
   {
     slug: "inequality",
     title: "Inequality: measurement and causes",
-    icon: "📊",
     blurb: "How inequality is measured (settled), why it rose in many countries (mostly agreed), and what to do (values).",
     claims: [
       { badge: "settled", claim: "Inequality is measured with tools such as the Lorenz curve, the Gini coefficient and income shares; results depend on whether income or wealth, before or after taxes and transfers, and households or individuals are measured.", sources: ["coreInequality", "mankiwInequality"] },
@@ -258,7 +253,6 @@ Plotted, those points (20% of people with 5% of income, 40% with 15% and so on) 
   {
     slug: "externalities",
     title: "Externalities",
-    icon: "🏭",
     blurb: "Costs and benefits that fall on people outside the deal, and why markets get them wrong.",
     claims: [
       { badge: "settled", claim: "When a production or consumption decision imposes costs (or benefits) on others that the decision-maker doesn't bear, a market produces too much of the harmful thing (or too little of the beneficial one): total surplus is lower than it could be.", sources: ["corePollution", "mankiwExternalities"] },
@@ -301,7 +295,6 @@ Who holds the right (council noise rules) decides who pays whom, but with cheap 
   {
     slug: "fixing-externalities",
     title: "Fixing externalities: taxes, trading, rules",
-    icon: "🧰",
     blurb: "Make polluters pay: a tax, a cap with trading, or rules. New Zealand's emissions trading scheme.",
     claims: [
       { badge: "settled", claim: "A tax per unit equal to the harm (a Pigouvian tax), or a cap with tradeable permits, makes polluters count the harm and gets the efficient output at the lowest total cost, because cuts are made where they're cheapest; rules can work but usually cost more for the same cut.", sources: ["coreFixes", "mankiwExternalities", "clarkCarbon"] },
@@ -345,7 +338,6 @@ The design questions economists argue about are exactly the ones above: how tigh
   {
     slug: "public-goods",
     title: "Public goods and the commons",
-    icon: "🌳",
     blurb: "Why streetlights, defence and research get under-provided, and fish get over-caught.",
     claims: [
       { badge: "settled", claim: "Goods are classified by whether one person's use reduces another's (rivalry) and whether people can be kept from using them (excludability); public goods (non-rival, non-excludable) tend to be under-provided by markets because of free-riding, and common resources (rival, non-excludable) tend to be over-used.", sources: ["corePublicGoods", "coreCommons", "mankiwPublicGoods"] },
@@ -392,7 +384,6 @@ In the game, try both: just a voluntary fund, and one where the others can fine 
   {
     slug: "government-failure",
     title: "Government failure",
-    icon: "🏛️",
     blurb: "Why interventions to fix market failures can misfire too.",
     claims: [
       { badge: "mostly", claim: "Government interventions can fail as well as markets: regulators can lack information, be influenced by the industries they regulate (regulatory capture), or face political incentives that differ from the public interest; how often and how badly is debated, and a market failure alone doesn't prove intervention will do better.", sources: ["dalBoCapture", "diamondRent"] },

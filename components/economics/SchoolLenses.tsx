@@ -11,7 +11,7 @@ const toggle = (on: boolean) => cx("rounded-lg px-3 py-1.5 text-sm font-semibold
 const SCHOOLS = PARTS.find((p) => p.n === 8)!;
 const school = (k: SchoolKey) => {
   const t = SCHOOLS.topics.find((x) => x.slug === k)!;
-  return { name: t.title.split(":")[0], icon: t.icon, href: topicHref(SCHOOLS, t) };
+  return { name: t.title.split(":")[0], href: topicHref(SCHOOLS, t) };
 };
 
 /** a fixed shuffle for guess mode, so the order doesn't give the answers away */
@@ -33,7 +33,7 @@ export function SchoolLenses() {
     <div className="space-y-4 rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-5">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Event">
         {LENS_EVENTS.map((x, i) => (
-          <button key={x.key} type="button" className={toggle(i === ev)} aria-pressed={i === ev} onClick={() => setEv(i)}>{x.icon} {x.title}</button>
+          <button key={x.key} type="button" className={toggle(i === ev)} aria-pressed={i === ev} onClick={() => setEv(i)}>{x.title}</button>
         ))}
       </div>
 
@@ -68,12 +68,12 @@ export function SchoolLenses() {
                   </select>
                   {pick && (
                     <p className={cx("mt-1 text-sm font-semibold", pick === k ? "text-emerald-700" : "text-rose-700")}>
-                      {pick === k ? "✓ Right: " : "✗ No, it's "}<Link href={s.href} className="underline">{s.icon} {s.name}</Link>
+                      {pick === k ? "✓ Right: " : "✗ No, it's "}<Link href={s.href} className="underline">{s.name}</Link>
                     </p>
                   )}
                 </div>
               ) : (
-                <Link href={s.href} className="mb-2 block font-bold text-kowhai-700 underline">{s.icon} {s.name}</Link>
+                <Link href={s.href} className="mb-2 block font-bold text-kowhai-700 underline">{s.name}</Link>
               )}
               <p><span className="font-semibold">Why it happened: </span>{v.cause}</p>
               <p className="mt-2"><span className="font-semibold">What to do: </span>{v.fix}</p>

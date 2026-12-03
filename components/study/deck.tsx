@@ -18,7 +18,7 @@ export interface DeckConfig {
   /** the exported progress file's name, before the date */
   fileName: string;
   glossary: TermEntry[];
-  topics: Record<string, { icon: string; title: string; about: string }>;
+  topics: Record<string, { title: string; about: string }>;
   topicOrder: string[];
   parts: Record<number, string>;
   aids: MemoryAid[];
@@ -28,7 +28,7 @@ export interface DeckConfig {
   drills: Drill[];
   drillGroups: Record<string, { title: string; blurb: string }>;
   mask: (e: TermEntry, text: string) => string;
-  /** the label before a card's example, e.g. "☕ At Kōwhai: " */
+  /** the label before a card's example, e.g. "At Kōwhai: " */
   exampleLabel: string;
   /** "a Kōwhai example" in the Study tile's description */
   exampleWords: string;
@@ -66,10 +66,10 @@ export function makeDeck(c: DeckConfig) {
     /** the order new cards are introduced: by Part, essential first, then as the glossary lists them */
     byCurriculum: (a: TermEntry, b: TermEntry) => a.part - b.part || LEVEL_RANK[a.level] - LEVEL_RANK[b.level] || ORDER.get(a.key)! - ORDER.get(b.key)!,
     /** how a card is named in lists: the term, or the memory aid's topic */
-    cardName: (id: string) => (id.startsWith("a:") ? `🧠 ${AID_MAP[cardKey(id)]?.topic}` : GLOSSARY_MAP[cardKey(id)]?.term) ?? id,
+    cardName: (id: string) => (id.startsWith("a:") ? `${AID_MAP[cardKey(id)]?.topic}` : GLOSSARY_MAP[cardKey(id)]?.term) ?? id,
     GROUP_ORDER: [...c.topicOrder, "aids"],
     cardGroup: (id: string) => (id.startsWith("a:") ? "aids" : GLOSSARY_MAP[cardKey(id)]?.category ?? c.topicOrder[0]),
-    groupLabel: (g: string) => (g === "aids" ? "🧠 Memory aids" : `${c.topics[g].icon} ${c.topics[g].title}`),
+    groupLabel: (g: string) => (g === "aids" ? "Memory aids" : `${c.topics[g].title}`),
   };
 }
 export type StudyDeck = ReturnType<typeof makeDeck>;

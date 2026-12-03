@@ -81,7 +81,7 @@ async function Content({ params }: { params: PageProps<"/finance/[part]/[topic]"
         current={i}
         items={part.topics.map((t, k) => ({ href: topicHref(part, t), n: k + 1, label: t.title.split(":")[0], title: t.title }))}
       />
-      <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.icon} ${topic.title}`}>{topic.blurb}</PageHeader>
+      <PageHeader eyebrow={`Part ${part.n} · ${part.title}`} title={`${topic.title}`}>{topic.blurb}</PageHeader>
 
       <div className="space-y-8">
         <EvidencePanel topic={topic} />
@@ -92,7 +92,7 @@ async function Content({ params }: { params: PageProps<"/finance/[part]/[topic]"
         </section>
 
         <section aria-labelledby="example" className="max-w-3xl rounded-2xl border border-stone-200 bg-white p-5">
-          <h2 id="example" className="text-xs font-semibold uppercase tracking-wider text-sky-700">{topic.example.cafe ? "☕ At Kōwhai Café" : "💡 Worked example"}</h2>
+          <h2 id="example" className="text-xs font-semibold uppercase tracking-wider text-sky-700">{topic.example.cafe ? "At Kōwhai Café" : "Worked example"}</h2>
           <div className="mt-1 text-lg font-bold">{topic.example.title}</div>
           <div className="prose-learn mt-2 text-[16px] leading-relaxed"><RichText text={topic.example.text} /></div>
         </section>
@@ -110,21 +110,21 @@ async function Content({ params }: { params: PageProps<"/finance/[part]/[topic]"
         )}
 
         <section aria-labelledby="breaks" className="max-w-3xl rounded-2xl border-l-4 border-violet-300 bg-violet-50 px-5 py-4">
-          <h2 id="breaks" className="font-bold">🧩 Where this method breaks</h2>
+          <h2 id="breaks" className="font-bold">Where this method breaks</h2>
           <div className="prose-learn mt-1 text-[16px] leading-relaxed"><RichText text={topic.breaks} /></div>
         </section>
 
         <section aria-labelledby="mistakes" className="max-w-3xl rounded-2xl border-l-4 border-rose-300 bg-rose-50 px-5 py-4">
-          <h2 id="mistakes" className="font-bold">⚠️ Common mistakes</h2>
+          <h2 id="mistakes" className="font-bold">Common mistakes</h2>
           <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[16px] leading-relaxed">{topic.mistakes.map((m) => <li key={m}><RichText text={m} inlineOnly /></li>)}</ul>
         </section>
 
         <section aria-labelledby="practise" className="rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200">
-          <h2 id="practise" className="font-bold">🎯 Practise this</h2>
+          <h2 id="practise" className="font-bold">Practise this</h2>
           <div className="mt-2 flex flex-wrap gap-2">
             {topic.drills.map((k) => (
               <Link key={k} href={`/finance/study?drill=${k}`} className="rounded-lg bg-white px-3 py-2 text-sm font-semibold ring-1 ring-kowhai-300 hover:bg-kowhai-100">
-                {FIN_DRILL_MAP[k].icon} {FIN_DRILL_MAP[k].title} →
+                {FIN_DRILL_MAP[k].title} →
               </Link>
             ))}
             <Link href={`/finance/study?part=${part.n}`} className="rounded-lg px-3 py-2 text-sm font-semibold text-kowhai-800 underline">Flashcards for Part {part.n}</Link>

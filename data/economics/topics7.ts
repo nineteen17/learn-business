@@ -15,7 +15,6 @@ export const TOPICS_7: Topic[] = [
   {
     slug: "gdp",
     title: "GDP: what's counted and what isn't",
-    icon: "📊",
     blurb: "The economy's headline number: what it measures, three ways to add it up, and what it leaves out.",
     claims: [
       { badge: "settled", claim: "Gross domestic product (GDP) is the market value of all the final goods and services produced in a country in a period; it can be measured by adding up spending, incomes or the value each producer adds, and in principle all three give the same total.", sources: ["coreGdp", "mankiwGdp"] },
@@ -64,7 +63,6 @@ If Aroha makes coffee for her family at home, none of it is in GDP, though it's 
   {
     slug: "unemployment",
     title: "Unemployment and its kinds",
-    icon: "🧑‍💼",
     blurb: "Who counts as unemployed, and the three reasons people are out of work.",
     claims: [
       { badge: "settled", claim: "The unemployment rate is the share of the labour force (people working or looking for work) who are without work, available and actively looking; people not looking aren't in the labour force at all.", sources: ["coreMacroMeasure", "mankiwUnemployment", "statsNzLabour"] },
@@ -105,7 +103,6 @@ Now 100 of the job-seekers give up looking. The unemployment rate **falls**, to 
   {
     slug: "inflation",
     title: "Inflation: measuring it and why it hurts",
-    icon: "🎈",
     blurb: "How the CPI is built, why inflation matters, and why the target isn't zero.",
     claims: [
       { badge: "settled", claim: "Inflation is a rise in the general level of prices, usually measured by a consumers price index (CPI): the cost of a fixed basket of what households buy, compared with a base period.", sources: ["coreInflationMeasure", "mankiwCpi", "statsNzCpi"] },
@@ -145,7 +142,6 @@ And the loan: Kōwhai owes Harbour Bank in dollars. Higher inflation than expect
   {
     slug: "business-cycle",
     title: "The business cycle",
-    icon: "🔄",
     blurb: "Booms and recessions: why output swings around its trend, and why it hurts.",
     claims: [
       { badge: "settled", claim: "Economies grow over time, but output and employment swing above and below their trend: booms and recessions. Recessions bring higher unemployment, and the losses fall unevenly.", sources: ["coreFluctuations", "mankiwAdAs"] },
@@ -184,7 +180,6 @@ If sales fall 10%, Aroha has choices: cut casual hours (the cheapest and quickes
   {
     slug: "ad-as",
     title: "Aggregate demand and supply",
-    icon: "📈",
     blurb: "One picture of the whole economy: why demand shocks and cost shocks look so different.",
     claims: [
       { badge: "settled", claim: "In the aggregate demand–aggregate supply model, a demand shock moves output and the price level in the same direction, while a supply (cost) shock moves them in opposite directions, so it brings higher prices with lower output (stagflation).", sources: ["mankiwAdAs", "coreCycleModel"] },
@@ -226,7 +221,6 @@ New Zealand got both at once, which is part of why inflation reached 7.3% in the
   {
     slug: "three-equation-model",
     title: "The three-equation model: a central bank at work",
-    icon: "🎛️",
     blurb: "How modern central banks think: set the interest rate against inflation, and accept a downturn to bring it back.",
     claims: [
       { badge: "settled", claim: "Modern monetary policy is taught with a three-equation model: spending depends on the real interest rate (the IS curve), inflation depends on expected inflation and the output gap (the Phillips curve), and the central bank sets its interest rate to steer inflation back to target, accepting a temporary fall in output to do it.", sources: ["carlinSoskice", "coreInflationTargeting", "corePhillips"] },
@@ -270,7 +264,6 @@ The real Reserve Bank did something similar: it raised the OCR from 0.25% in 202
   {
     slug: "money-and-banks",
     title: "Money and banks: where money comes from",
-    icon: "🏦",
     blurb: "Banks create money when they lend. Shown as T-accounts, the way Accounting taught them.",
     claims: [
       { badge: "settled", claim: "Most money in a modern economy is bank deposits, created when commercial banks make loans: the loan is the bank's asset and the new deposit its liability; repaying a loan destroys the money. Base money (notes and reserves) is created by the central bank.", sources: ["coreMoneyCreation", "boeMoney"] },
@@ -316,7 +309,6 @@ The simplified T-accounts also leave out a lot: interest, the bank's own capital
   {
     slug: "ocr",
     title: "The Reserve Bank and the OCR",
-    icon: "🏛️",
     blurb: "What the OCR is, how a change reaches Kōwhai's loan, its customers and its prices, and why it takes so long.",
     claims: [
       { badge: "settled", claim: "Central banks steer inflation mainly through a short-term interest rate (in New Zealand, the official cash rate, the OCR), which passes into lending and deposit rates, asset prices, the exchange rate and expectations, and through them into spending and prices.", sources: ["coreTransmission", "coreInflationTargeting", "rbnzAct"] },
@@ -356,7 +348,6 @@ All of this takes time. On average across many studies, prices take about two ye
   {
     slug: "central-bank-independence",
     title: "Central bank independence and credibility",
-    icon: "🛡️",
     blurb: "Why governments hand interest rates to an independent bank, and why being believed matters so much.",
     claims: [
       { badge: "settled", claim: "If people believe the central bank will hit its target, inflation expectations stay anchored, wages and prices are set with the target in mind, and inflation is cheaper to control; that credibility is built by a clear target and a record of meeting it.", sources: ["coreAnchored", "carlinSoskice"] },
@@ -387,7 +378,6 @@ In 2022–24 inflation in New Zealand and most rich countries came back down wit
   {
     slug: "fiscal-policy",
     title: "Government spending, tax and the multiplier",
-    icon: "🏗️",
     blurb: "Can government spending lift a slump? Yes, most agree. By how much? That's argued.",
     claims: [
       { badge: "settled", claim: "Automatic stabilisers (tax revenue falls and benefit spending rises in a downturn) cushion recessions without any new decision; deliberate (discretionary) changes to spending and taxes are fiscal policy.", sources: ["coreFiscalMultiplier", "mankiwPolicy"] },
@@ -426,7 +416,6 @@ It was a large discretionary policy, aimed partly at keeping people attached to 
   {
     slug: "government-debt",
     title: "Government debt",
-    icon: "🧾",
     blurb: "How much is too much? The positions, the evidence, and Modern Monetary Theory and its critics.",
     claims: [
       { badge: "contested", claim: "Whether high government debt slows growth, and above what level, is disputed: an influential study found growth fell sharply above 90% of GDP, but correcting its errors removed the sharp threshold, and which causes which is unclear.", sources: ["reinhartRogoff", "herndonCritique"] },
@@ -465,7 +454,6 @@ So a growing economy can run small deficits forever without its debt ratio risin
   {
     slug: "inflation-2021-23",
     title: "What caused the 2021–23 inflation?",
-    icon: "🔥",
     blurb: "Demand, supply chains, energy, profits: what the evidence says, and what's still argued.",
     claims: [
       { badge: "mostly", claim: "The 2021–23 inflation came from both strong demand (stimulus, low interest rates, reopening) and supply shocks (energy and food prices, shipping and shortages of goods); studies of the US find price shocks drove most of the early rise, and tight labour markets mattered more later.", sources: ["bernankeBlanchard", "corePandemicInflation"] },
@@ -504,7 +492,6 @@ Each cost rise was a real reason to raise prices; strong demand meant customers 
   {
     slug: "financial-crises",
     title: "Financial crises: Minsky and 2008",
-    icon: "💥",
     blurb: "Why banking systems are fragile, how stability breeds instability, and what changed after 2008.",
     claims: [
       { badge: "settled", claim: "Banks are fragile by design: they fund long-term loans with short-term deposits and borrow heavily against little capital (leverage), so a fall in asset values or a loss of confidence can trigger runs and failures that spread through the system.", sources: ["coreBankRisk", "coreFinancialStability"] },
@@ -541,7 +528,6 @@ Now give it $10 of capital per $100 of loans. It survives losses of up to 10%. T
   {
     slug: "exchange-rates",
     title: "Exchange rates and trade",
-    icon: "💱",
     blurb: "What moves the New Zealand dollar, and why a falling dollar makes imported beans dearer.",
     claims: [
       { badge: "settled", claim: "A floating exchange rate is set by demand and supply for the currency; a fall in the dollar makes imports dearer and exports more competitive, and higher domestic interest rates tend to raise the currency.", sources: ["coreExchangeRate", "mankiwOpen"] },
@@ -588,7 +574,6 @@ About 20 g of green beans go into a coffee, so the beans in each cup rise from a
   {
     slug: "growth",
     title: "Growth: capital, technology, institutions",
-    icon: "🌱",
     blurb: "Why some countries are rich: more capital, better technology, and the institutions behind both.",
     claims: [
       { badge: "settled", claim: "Living standards over the long run depend on productivity (output per hour), which grows with more capital per worker and better technology and skills; because more capital alone runs into diminishing returns, lasting growth comes mainly from new technology and better ways of working.", sources: ["coreGrowthCapital", "mankiwGrowth"] },

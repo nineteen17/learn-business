@@ -18,7 +18,6 @@ export const TOPICS_2: Topic[] = [
   {
     slug: "payback",
     title: "Payback and accounting return",
-    icon: "⏱️",
     blurb: "How long until the money comes back: quick, widely used, and blind to what happens afterwards.",
     claims: [
       { badge: "settled", claim: "The payback period is how long a project takes to return its initial cost from its cash flows; it ignores the time value of money and everything after the cut-off. Discounted payback fixes the first problem, not the second.", sources: ["pfPayback", "maPayback", "pfAlternatives"] },
@@ -60,7 +59,6 @@ If Ben and Aroha insisted on payback within 3 years, they'd reject it. The next 
   {
     slug: "npv",
     title: "Net present value",
-    icon: "✅",
     blurb: "Bring every cash flow back to today's dollars and add them up: if the total is positive, the project is worth more than it costs.",
     claims: [
       { badge: "settled", claim: "Net present value is the sum of a project's cash flows, each discounted to today at the required rate of return, less the initial cost. A positive NPV means the project earns more than that rate and adds that much value; it's the standard test for an investment decision.", sources: ["pfNpv", "maDcf"] },
@@ -108,7 +106,6 @@ The hard parts are the inputs: forecasting the cash flows, and choosing the rate
   {
     slug: "irr",
     title: "Internal rate of return",
-    icon: "🎯",
     blurb: "The return a project earns: the discount rate at which its NPV is zero, and when it misleads.",
     claims: [
       { badge: "settled", claim: "The internal rate of return is the discount rate that makes a project's NPV zero; a project whose IRR exceeds the required return has a positive NPV. A project whose cash flows change sign more than once can have several IRRs, or none.", sources: ["pfIrr", "maDcf"] },
@@ -152,7 +149,6 @@ A summer festival pop-up is different: ${$0(-POPUP.flows[0])} to set up, ${$0(PO
   {
     slug: "choosing-projects",
     title: "Choosing between projects",
-    icon: "⚖️",
     blurb: "Different sizes and lives: when IRR and NPV disagree, the profitability index, and equivalent annual cost.",
     claims: [
       { badge: "settled", claim: "For mutually exclusive projects, choose the one with the higher NPV, not the higher IRR; compare projects with different lives using an equivalent annual amount; when capital is limited, rank projects by NPV per dollar invested (the profitability index).", sources: ["pfChoosing", "pfAlternatives"] },
@@ -186,7 +182,6 @@ A summer festival pop-up is different: ${$0(-POPUP.flows[0])} to set up, ${$0(PO
   {
     slug: "which-cash-flows",
     title: "Which cash flows count",
-    icon: "🧾",
     blurb: "Only the extra cash the decision causes, after tax: depreciation's tax saving, working capital, and sunk costs.",
     claims: [
       { badge: "settled", claim: "An investment is judged on its incremental after-tax cash flows: the cash that changes because of the decision. Sunk costs are left out; opportunity costs, working capital and tax (including the tax saved by depreciation) are included; financing costs are left out because the discount rate already allows for them.", sources: ["maRelevant", "maDcf", "pfNpv"] },
@@ -223,7 +218,6 @@ The ${$0(SITE.depreciation)} of depreciation saves ${$0(SITE.depreciation * COMP
   {
     slug: "sensitivity",
     title: "Sensitivity, scenarios and break-even",
-    icon: "🌪️",
     blurb: "Which forecast matters most? A tornado chart for the second site.",
     claims: [
       { badge: "settled", claim: "Sensitivity analysis changes one input at a time to see how much the NPV moves, showing which forecasts matter most; scenario analysis changes several together; break-even analysis finds the value of an input at which NPV is zero.", sources: ["maCapital", "maDcf"] },
@@ -259,7 +253,6 @@ The break-even: sales can fall to about **${pc(WAIT.breakEvenScale, 0)}** of the
   {
     slug: "real-options",
     title: "Real options: waiting, expanding, walking away",
-    icon: "🚪",
     blurb: "The value of being able to change course, which a standard NPV misses.",
     claims: [
       { badge: "settled", claim: "Real options (to wait, expand, scale down or abandon) give managers flexibility to act on new information; a project's value includes the value of these choices, which a standard NPV calculated from expected cash flows leaves out.", sources: ["bmaRealOptions"] },
@@ -294,7 +287,6 @@ Waiting is worth **${$0(WAIT.wait - WAIT.buildNow)}** more, even though it gives
   {
     slug: "how-firms-decide",
     title: "How firms really decide",
-    icon: "🏢",
     blurb: "What surveys of finance chiefs show: NPV and IRR at the top, payback close behind, and small firms differ.",
     claims: [
       { badge: "mostly", claim: "In a survey of 392 US chief financial officers, about three-quarters always or almost always used NPV and IRR, and a majority also used payback; large firms relied more on NPV, small firms more on payback.", sources: ["grahamHarvey", "grahamHarveyJacf"] },

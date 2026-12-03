@@ -5,7 +5,6 @@ export const TOPICS_5: Topic[] = [
   {
     slug: "perfect-competition",
     title: "Perfect competition (the benchmark)",
-    icon: "🌾",
     blurb: "Many sellers, identical products, no power over price, and why it's a yardstick rather than a description.",
     claims: [
       { badge: "settled", claim: "In a perfectly competitive market each firm is a price-taker, produces where price equals marginal cost, and in the long run entry and exit push economic profit to zero; the outcome maximises total surplus.", sources: ["corePriceTaking", "mankiwCompetitive"] },
@@ -48,7 +47,6 @@ The yardstick is still useful: it tells you what market power costs. But "the ma
   {
     slug: "monopoly",
     title: "Monopoly and market power",
-    icon: "👑",
     blurb: "The only café at a ski field: higher prices, fewer coffees, and a deadweight loss.",
     claims: [
       { badge: "settled", claim: "A firm with market power sets marginal revenue equal to marginal cost, which gives a higher price and lower output than competition; the coffees not made are a deadweight loss.", sources: ["coreSurplus", "mankiwMonopoly"] },
@@ -94,7 +92,6 @@ Note what doesn't happen: she doesn't charge $9.99. Higher prices lose too many 
   {
     slug: "monopolistic-competition",
     title: "Monopolistic competition",
-    icon: "☕",
     blurb: "Cafés themselves: many sellers, each with a slightly different product.",
     claims: [
       { badge: "settled", claim: "In monopolistic competition many firms sell differentiated products, so each has a little market power and sets a price above marginal cost; free entry still pushes long-run economic profit towards zero.", sources: ["coreDifferentiate", "mankiwMonopolistic"] },
@@ -134,7 +131,6 @@ But if Kōwhai started earning big profits, someone would open another café on 
   {
     slug: "oligopoly-and-game-theory",
     title: "Oligopoly and game theory",
-    icon: "♟️",
     blurb: "Two cafés deciding whether to discount: the prisoner's dilemma, and keeping prices high without agreeing to.",
     claims: [
       { badge: "settled", claim: "In an oligopoly each firm's best choice depends on its rivals'; in a one-off pricing game this can be a prisoner's dilemma, where both cut prices though both would gain from not doing so, while repeated interaction can sustain higher prices without any agreement.", sources: ["coreDominant", "coreCompetition", "mankiwOligopoly"] },
@@ -177,7 +173,6 @@ Both led to new rules aimed at making entry and switching easier, rather than at
   {
     slug: "price-discrimination",
     title: "Price discrimination",
-    icon: "🎟️",
     blurb: "Student discounts, happy hours and early-bird prices: charging different buyers different prices.",
     claims: [
       { badge: "settled", claim: "A firm with market power can raise its profit by charging different prices to groups with different willingness to pay, if it can tell them apart and stop resale; this can raise output and help lower-paying groups.", sources: ["coreSurplus", "mankiwMonopoly"] },
@@ -224,7 +219,6 @@ Students are better off: 35 buy instead of 15, at a lower price. Office workers 
   {
     slug: "platforms",
     title: "Platforms and network effects",
-    icon: "📱",
     blurb: "Delivery apps taking a cut from cafés, and why one platform often wins.",
     claims: [
       { badge: "settled", claim: "With network effects a product is worth more to each user the more others use it, so markets can tip towards one or two large firms (winner-takes-all competition).", sources: ["coreDecreasing", "mankiwMonopoly"] },
@@ -262,7 +256,6 @@ What gives Kōwhai some bargaining power: being on two apps at once (multi-homin
   {
     slug: "competition-policy",
     title: "Competition policy",
-    icon: "🏛️",
     blurb: "What regulators look for: cartels, misuse of market power, and mergers.",
     claims: [
       { badge: "settled", claim: "Cartels (agreements between rivals to fix prices, share markets or rig bids) raise prices and harm buyers, which is why they're banned in most countries.", sources: ["coreCompetition", "mankiwOligopoly"] },

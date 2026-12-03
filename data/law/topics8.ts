@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 8 · Health, safety and accidents */
 export const TOPICS_8: Topic[] = [
   {
-    slug: "pcbu-duty", title: "The business's duty: PCBUs", icon: "🦺",
+    slug: "pcbu-duty", title: "The business's duty: PCBUs", 
     blurb: "Who a PCBU is, the primary duty of care, what \"reasonably practicable\" means, and workers' and visitors' own duties.",
     claims: [
       { badge: "plain", claim: "A PCBU is a person conducting a business or undertaking, alone or with others, whether or not for profit. It doesn't include someone who is only a worker or officer in it.", sources: ["hswaPcbu"] },
@@ -48,7 +48,7 @@ Each costs little compared with the harm it prevents, so none is "grossly dispro
     drills: ["law-safety"],
   },
   {
-    slug: "officers", title: "Officers' due diligence", icon: "🧑‍💼",
+    slug: "officers", title: "Officers' due diligence", 
     blurb: "Directors' personal duty to make sure the business is safe, and how the 2026 reform changes it.",
     claims: [
       { badge: "plain", claim: "An officer, such as a company director or a partner, must exercise due diligence to ensure the business complies with its health and safety duties.", sources: ["hswaOfficer", "hswaOfficerMeaning"] },
@@ -88,7 +88,7 @@ Until 1 April 2027, the current s 44 applies.`,
     drills: ["law-safety"],
   },
   {
-    slug: "notifiable-events", title: "Notifiable events", icon: "🚑",
+    slug: "notifiable-events", title: "Notifiable events", 
     blurb: "Which deaths, injuries, illnesses and incidents must be reported to WorkSafe, preserving the site, and keeping records.",
     claims: [
       { badge: "plain", claim: "A notifiable event is a death, a notifiable injury or illness, or a notifiable incident, arising from work.", sources: ["hswaNotifiableEvent"] },
@@ -142,7 +142,7 @@ If the burn had needed only cold water and a dressing from the first aid kit, it
     drills: ["law-safety"],
   },
   {
-    slug: "acc", title: "ACC and the bar on suing", icon: "🩹",
+    slug: "acc", title: "ACC and the bar on suing", 
     blurb: "Why New Zealanders can't sue for personal injury, and the exception for exemplary damages.",
     claims: [
       { badge: "plain", claim: "No one can sue in a New Zealand court for damages arising from a personal injury that ACC covers. Claims for property damage are not barred.", sources: ["accBar"] },
@@ -176,7 +176,7 @@ ACC doesn't replace health and safety law: WorkSafe can still prosecute, and a c
     drills: ["law-safety"],
   },
   {
-    slug: "penalties", title: "Offences, penalties and the 2026 reform", icon: "⚖️",
+    slug: "penalties", title: "Offences, penalties and the 2026 reform", 
     blurb: "The three levels of offence, the maximum fines, and how the 2027 reform refocuses the law on critical risks.",
     claims: [
       { badge: "plain", claim: "Reckless conduct that exposes someone to a risk of death or serious injury: up to 5 years' prison or a $600,000 fine for a PCBU or officer who is an individual, and up to $3 million for a company.", sources: ["hswaReckless"] },

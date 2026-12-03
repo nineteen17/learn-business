@@ -1,9 +1,9 @@
 import type { Topic } from "./course";
 
-/** Part 13 · 🏢 Companies and markets law (optional): for large and listed companies */
+/** Part 13 · Companies and markets law (optional): for large and listed companies */
 export const TOPICS_13: Topic[] = [
   {
-    slug: "raising-money", title: "Raising money from the public", icon: "📣",
+    slug: "raising-money", title: "Raising money from the public", 
     blurb: "The Financial Markets Conduct Act: when an offer of shares needs a product disclosure statement, and the exclusions a small company uses.",
     claims: [
       { badge: "plain", claim: "An offer of shares or other financial products needs disclosure to investors, unless an exclusion in Schedule 1 applies.", sources: ["fmcDisclosure"] },
@@ -44,7 +44,7 @@ That's what an [[finance:ipo|IPO]] involves, and it's expensive: lawyers, accoun
     drills: ["law-markets"],
   },
   {
-    slug: "continuous-disclosure", title: "Continuous disclosure", icon: "📢",
+    slug: "continuous-disclosure", title: "Continuous disclosure", 
     blurb: "What a listed company must announce to the market, and when.",
     claims: [
       { badge: "plain", claim: "A listed company must announce material information that isn't generally available, as the market's continuous disclosure rules require; breaching that breaches the Act.", sources: ["fmcContinuous"] },
@@ -81,7 +81,7 @@ That's what an [[finance:ipo|IPO]] involves, and it's expensive: lawyers, accoun
     drills: ["law-markets"],
   },
   {
-    slug: "insider-trading", title: "Insider trading and market manipulation", icon: "🕵️",
+    slug: "insider-trading", title: "Insider trading and market manipulation", 
     blurb: "Trading on, or tipping, inside information, and creating a false market: civil penalties and crimes.",
     claims: [
       { badge: "plain", claim: "Someone with material information about a listed company that isn't generally available must not buy or sell its shares, or tip off or encourage others.", sources: ["fmcInsiderTrade", "fmcMaterial"] },
@@ -121,7 +121,7 @@ After the announcement, the information is **generally available**, and anyone c
     drills: ["law-markets"],
   },
   {
-    slug: "takeovers", title: "Takeovers", icon: "🎯",
+    slug: "takeovers", title: "Takeovers", 
     blurb: "The Takeovers Code's 20% rule, and the ways past it.",
     claims: [
       { badge: "plain", claim: "No one may go from under 20% to over 20% of the votes in a code company, or increase a holding of 20% or more, except in a way the Takeovers Code allows.", sources: ["takeoverRule"] },
@@ -164,7 +164,7 @@ Every shareholder gets the same price for control: that's the point of the Code.
     drills: ["law-markets"],
   },
   {
-    slug: "mergers", title: "Mergers and the Commerce Commission", icon: "🔗",
+    slug: "mergers", title: "Mergers and the Commerce Commission", 
     blurb: "When buying a competitor is banned, and the Commerce Commission's clearance.",
     claims: [
       { badge: "plain", claim: "No one may buy a business's assets or shares if that would be likely to substantially lessen competition in a market.", sources: ["comMergers"] },
@@ -189,7 +189,7 @@ Most acquisitions are fine: they don't change a market much. The ones that matte
     drills: ["law-markets"],
   },
   {
-    slug: "overseas-investment", title: "Overseas investment", icon: "🌏",
+    slug: "overseas-investment", title: "Overseas investment", 
     blurb: "When an overseas buyer needs consent: sensitive land, and businesses worth over $100 million.",
     claims: [
       { badge: "plain", claim: "An overseas investment in sensitive land or in significant business assets needs consent under the Overseas Investment Act 2005.", sources: ["oiaConsent"] },
@@ -220,7 +220,7 @@ Most acquisitions are fine: they don't change a market much. The ones that matte
     drills: ["law-markets"],
   },
   {
-    slug: "large-companies", title: "Large companies: reporting and audit", icon: "🏛️",
+    slug: "large-companies", title: "Large companies: reporting and audit", 
     blurb: "Which companies must prepare audited financial statements under accounting standards, and file them publicly.",
     claims: [
       { badge: "plain", claim: "A company is large if, in each of its 2 previous years, its total assets exceeded $66 million or its revenue exceeded $33 million.", sources: ["frLarge"] },

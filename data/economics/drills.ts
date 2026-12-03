@@ -33,7 +33,7 @@ const OPTIONS_SAT = [
 ] as const;
 
 const opportunityCost: Drill = {
-  key: "econ-opportunity-cost", title: "Opportunity cost", icon: "⚖️", part: 1, group: "calculate", learn: learn("thinking", "opportunity-cost"),
+  key: "econ-opportunity-cost", title: "Opportunity cost", part: 1, group: "calculate", learn: learn("thinking", "opportunity-cost"),
   blurb: "Find what a choice really costs: the best alternative given up.",
   make: (rng) => {
     const picks = shuffle(rng, OPTIONS_SAT.filter((o) => o[2] > 0)).slice(0, 3).map(([name, lo, hi]) => ({ name, value: int(rng, lo / 50, hi / 50) * 50 }));
@@ -49,7 +49,7 @@ const opportunityCost: Drill = {
 };
 
 const margin: Drill = {
-  key: "econ-margin", title: "One more hour?", icon: "➕", part: 1, group: "calculate", learn: learn("thinking", "the-margin"),
+  key: "econ-margin", title: "One more hour?", part: 1, group: "calculate", learn: learn("thinking", "the-margin"),
   blurb: "What does one more hour of opening add to profit?",
   make: (rng) => {
     const sales = int(rng, 4, 30) * 5;
@@ -74,7 +74,7 @@ const INCENTIVES = [
 ] as const;
 
 const incentives: Drill = {
-  key: "econ-incentives", title: "Incentives that backfire", icon: "🥕", part: 1, group: "classify", length: 6, learn: learn("thinking", "incentives"),
+  key: "econ-incentives", title: "Incentives that backfire", part: 1, group: "classify", length: 6, learn: learn("thinking", "incentives"),
   blurb: "Spot what people will actually do.",
   make: (rng) => {
     const [s, right, why] = pick(rng, INCENTIVES);
@@ -93,7 +93,7 @@ const CAUSES = [
 ] as const;
 
 const cause: Drill = {
-  key: "econ-cause", title: "Correlation or cause?", icon: "🗺️", part: 1, group: "classify", length: 6, learn: learn("thinking", "models-and-evidence"),
+  key: "econ-cause", title: "Correlation or cause?", part: 1, group: "classify", length: 6, learn: learn("thinking", "models-and-evidence"),
   blurb: "Find the third thing that could explain it.",
   make: (rng) => {
     const [s, right, why] = pick(rng, CAUSES);
@@ -120,7 +120,7 @@ const STATEMENTS = [
 ] as const;
 
 const positiveNormative: Drill = {
-  key: "econ-positive-normative", title: "Positive or normative?", icon: "🔍", part: 1, group: "classify", learn: learn("thinking", "positive-and-normative"),
+  key: "econ-positive-normative", title: "Positive or normative?", part: 1, group: "classify", learn: learn("thinking", "positive-and-normative"),
   blurb: "\"What is\" or \"what should be\"?",
   make: (rng) => fromBank(rng, STATEMENTS, ["Positive", "Normative"], (s) => `"${s}"\n\nIs this statement positive or normative?`),
 };
@@ -129,7 +129,7 @@ const CLAIMS = ALL_TOPICS.flatMap(({ part, topic }) => topic.claims.map((c) => (
 const badgeName = (b: Badge) => `${BADGES[b].icon} ${BADGES[b].label}`;
 
 const badge: Drill = {
-  key: "econ-badge", title: "Settled or contested?", icon: "🟢", part: 1, group: "classify", learn: learn("thinking", "consensus-badges"),
+  key: "econ-badge", title: "Settled or contested?", part: 1, group: "classify", learn: learn("thinking", "consensus-badges"),
   blurb: "How settled is each claim, according to the sources?",
   make: (rng) => {
     const { c, topic } = pick(rng, CLAIMS);
@@ -155,7 +155,7 @@ const EVENTS = [
 ] as const;
 
 const shiftOrMove: Drill = {
-  key: "econ-shift-or-move", title: "Shift or movement along?", icon: "↔️", part: 2, group: "classify", learn: learn("markets", "demand"),
+  key: "econ-shift-or-move", title: "Shift or movement along?", part: 2, group: "classify", learn: learn("markets", "demand"),
   blurb: "The most common mix-up in economics.",
   make: (rng) => fromBank(rng, EVENTS, ["A movement along demand", "A shift of demand", "A movement along supply", "A shift of supply"], (s) => `In the market for flat whites: ${s} What is this?`),
 };
@@ -172,13 +172,13 @@ const DIRECTIONS = [
 ] as const;
 
 const shiftDirection: Drill = {
-  key: "econ-shift-direction", title: "What happens to the price?", icon: "🧭", part: 2, group: "classify", length: 8, learn: learn("markets", "equilibrium"),
+  key: "econ-shift-direction", title: "What happens to the price?", part: 2, group: "classify", length: 8, learn: learn("markets", "equilibrium"),
   blurb: "Shift a curve and predict the new price and quantity.",
   make: (rng) => fromBank(rng, DIRECTIONS, ["Price up, quantity up", "Price up, quantity down", "Price down, quantity down", "Price down, quantity up"], (s) => `${s} What happens to the equilibrium price and quantity of flat whites?`),
 };
 
 const equilibriumDrill: Drill = {
-  key: "econ-equilibrium", title: "Find the equilibrium", icon: "🎯", part: 2, group: "calculate", learn: learn("markets", "equilibrium"),
+  key: "econ-equilibrium", title: "Find the equilibrium", part: 2, group: "calculate", learn: learn("markets", "equilibrium"),
   blurb: "Solve demand and supply for the price and quantity.",
   make: (rng) => {
     // nice numbers: pick the answer, then build the curves around it
@@ -196,7 +196,7 @@ const equilibriumDrill: Drill = {
 };
 
 const elasticityDrill: Drill = {
-  key: "econ-elasticity", title: "Price elasticity", icon: "📏", part: 2, group: "calculate", learn: learn("markets", "elasticity"),
+  key: "econ-elasticity", title: "Price elasticity", part: 2, group: "calculate", learn: learn("markets", "elasticity"),
   blurb: "Work out the elasticity between two prices (the midpoint method).",
   make: (rng) => {
     const p1 = pick(rng, [4, 5, 6, 8]);
@@ -216,7 +216,7 @@ const elasticityDrill: Drill = {
 };
 
 const revenueDrill: Drill = {
-  key: "econ-revenue", title: "Will a price rise bring in more?", icon: "💵", part: 2, group: "classify", learn: learn("markets", "elasticity"),
+  key: "econ-revenue", title: "Will a price rise bring in more?", part: 2, group: "classify", learn: learn("markets", "elasticity"),
   blurb: "Elastic or inelastic: what happens to revenue?",
   make: (rng) => {
     const e = pick(rng, [0.3, 0.5, 0.8, 1.4, 2, 3]);
@@ -230,7 +230,7 @@ const revenueDrill: Drill = {
 };
 
 const surplusDrill: Drill = {
-  key: "econ-surplus", title: "Consumer and producer surplus", icon: "🎁", part: 2, group: "calculate", learn: learn("markets", "surplus"),
+  key: "econ-surplus", title: "Consumer and producer surplus", part: 2, group: "calculate", learn: learn("markets", "surplus"),
   blurb: "Work out the triangles, in dollars.",
   make: (rng) => {
     const a = int(rng, 7, 12);
@@ -250,7 +250,7 @@ const surplusDrill: Drill = {
 };
 
 const incidenceDrill: Drill = {
-  key: "econ-incidence", title: "Who pays the tax?", icon: "🧾", part: 2, group: "calculate", learn: learn("markets", "tax-incidence"),
+  key: "econ-incidence", title: "Who pays the tax?", part: 2, group: "calculate", learn: learn("markets", "tax-incidence"),
   blurb: "Split a tax between buyers and sellers.",
   make: (rng) => {
     const b = pick(rng, [1, 2, 3, 4]);
@@ -267,7 +267,7 @@ const incidenceDrill: Drill = {
 };
 
 const priceControls: Drill = {
-  key: "econ-price-controls", title: "Ceilings and floors", icon: "🚧", part: 2, group: "classify", learn: learn("markets", "price-controls"),
+  key: "econ-price-controls", title: "Ceilings and floors", part: 2, group: "classify", learn: learn("markets", "price-controls"),
   blurb: "Does it bite, and what happens if it does?",
   make: (rng) => {
     const eq = pick(rng, [4, 4.5, 5, 5.5]);
@@ -283,7 +283,7 @@ const priceControls: Drill = {
 };
 
 const tariffDrill: Drill = {
-  key: "econ-tariff", title: "A tariff", icon: "🚢", part: 2, group: "calculate", learn: learn("markets", "trade-and-tariffs"),
+  key: "econ-tariff", title: "A tariff", part: 2, group: "calculate", learn: learn("markets", "trade-and-tariffs"),
   blurb: "Imports, local output and the revenue a tariff raises.",
   make: (rng) => {
     const world = pick(rng, [20, 25, 30]);
@@ -306,7 +306,7 @@ const tariffDrill: Drill = {
 /* ───────────── Part 3 ───────────── */
 
 const diminishing: Drill = {
-  key: "econ-diminishing", title: "Marginal product", icon: "☕", part: 3, group: "calculate", learn: learn("firms", "production"),
+  key: "econ-diminishing", title: "Marginal product", part: 3, group: "calculate", learn: learn("firms", "production"),
   blurb: "What does one more barista add?",
   make: (rng) => {
     const first = int(rng, 30, 45);
@@ -324,7 +324,7 @@ const diminishing: Drill = {
 };
 
 const costsDrill: Drill = {
-  key: "econ-costs", title: "Cost per coffee", icon: "📊", part: 3, group: "calculate", learn: learn("firms", "costs"),
+  key: "econ-costs", title: "Cost per coffee", part: 3, group: "calculate", learn: learn("firms", "costs"),
   blurb: "Average fixed, average total and marginal cost.",
   make: (rng) => {
     const fixed = int(rng, 10, 20) * 10;
@@ -345,7 +345,7 @@ const costsDrill: Drill = {
 };
 
 const profitMax: Drill = {
-  key: "econ-profit-max", title: "MR = MC", icon: "🎯", part: 3, group: "calculate", learn: learn("firms", "mr-equals-mc"),
+  key: "econ-profit-max", title: "MR = MC", part: 3, group: "calculate", learn: learn("firms", "mr-equals-mc"),
   blurb: "Find the most profitable output from a table.",
   make: (rng) => {
     const a = pick(rng, [7, 8, 9]);
@@ -369,7 +369,7 @@ const profitMax: Drill = {
 };
 
 const economicProfit: Drill = {
-  key: "econ-economic-profit", title: "Economic profit", icon: "💰", part: 3, group: "calculate", learn: learn("firms", "economic-profit"),
+  key: "econ-economic-profit", title: "Economic profit", part: 3, group: "calculate", learn: learn("firms", "economic-profit"),
   blurb: "Take the hidden opportunity costs off the accounting profit.",
   make: (rng) => {
     const profit = int(rng, 30, 90) * 1000;
@@ -395,13 +395,13 @@ const SUNK = [
 ] as const;
 
 const sunk: Drill = {
-  key: "econ-sunk", title: "Sunk or not?", icon: "🕳️", part: 3, group: "classify", length: 6, learn: learn("firms", "sunk-costs"),
+  key: "econ-sunk", title: "Sunk or not?", part: 3, group: "classify", length: 6, learn: learn("firms", "sunk-costs"),
   blurb: "Which costs belong in the decision?",
   make: (rng) => fromBank(rng, SUNK, ["No: it's sunk", "Yes: it differs between the options"], (s) => s),
 };
 
 const makeOrBuy: Drill = {
-  key: "econ-make-or-buy", title: "Make or buy?", icon: "🥐", part: 3, group: "calculate", learn: learn("firms", "make-or-buy"),
+  key: "econ-make-or-buy", title: "Make or buy?", part: 3, group: "calculate", learn: learn("firms", "make-or-buy"),
   blurb: "Compare the full cost of making it with buying it in.",
   make: (rng) => {
     const n = int(rng, 4, 10) * 10;
@@ -431,7 +431,7 @@ const SCALE = [
 ] as const;
 
 const scale: Drill = {
-  key: "econ-scale", title: "Economy or diseconomy of scale?", icon: "🏬", part: 3, group: "classify", length: 6, learn: learn("firms", "economies-of-scale"),
+  key: "econ-scale", title: "Economy or diseconomy of scale?", part: 3, group: "classify", length: 6, learn: learn("firms", "economies-of-scale"),
   blurb: "Does growing bigger lower or raise cost per unit?",
   make: (rng) => fromBank(rng, SCALE, ["Economy of scale", "Diseconomy of scale"], (s) => s),
 };
@@ -444,7 +444,7 @@ const ENTRY = [
 ] as const;
 
 const entry: Drill = {
-  key: "econ-entry", title: "Entry and exit", icon: "🚪", part: 3, group: "classify", length: 4, learn: learn("firms", "entry-and-exit"),
+  key: "econ-entry", title: "Entry and exit", part: 3, group: "classify", length: 4, learn: learn("firms", "entry-and-exit"),
   blurb: "What happens to profits over time?",
   make: (rng) => {
     const [s, right, why] = pick(rng, ENTRY);
@@ -466,7 +466,7 @@ const BIASES = [
 ] as const;
 
 const bias: Drill = {
-  key: "econ-bias", title: "Name the bias", icon: "🧩", part: 4, group: "classify", length: 6, learn: learn("behaviour", "how-people-decide"),
+  key: "econ-bias", title: "Name the bias", part: 4, group: "classify", length: 6, learn: learn("behaviour", "how-people-decide"),
   blurb: "Which pattern of real decision-making is this?",
   make: (rng) => fromBank(rng, BIASES, ["Anchoring", "Loss aversion", "Default effect", "Present bias", "Mental accounting", "Decoy effect"], (s) => `${s} Which pattern is this?`),
 };
@@ -485,13 +485,13 @@ const INFO = [
 ] as const;
 
 const infoProblem: Drill = {
-  key: "econ-info-problem", title: "Which information problem?", icon: "🔍", part: 4, group: "classify", length: 6, learn: learn("behaviour", "adverse-selection"),
+  key: "econ-info-problem", title: "Which information problem?", part: 4, group: "classify", length: 6, learn: learn("behaviour", "adverse-selection"),
   blurb: "Adverse selection, moral hazard, signalling, screening, or principal and agent?",
   make: (rng) => fromBank(rng, INFO, ["Adverse selection", "Moral hazard", "Signalling", "Screening", "Principal–agent problem"], (s) => `${s} Which is this?`),
 };
 
 const lemons: Drill = {
-  key: "econ-lemons", title: "The market for lemons", icon: "🍋", part: 4, group: "calculate", learn: learn("behaviour", "adverse-selection"),
+  key: "econ-lemons", title: "The market for lemons", part: 4, group: "calculate", learn: learn("behaviour", "adverse-selection"),
   blurb: "Work out what buyers offer once the best machines leave.",
   make: (rng) => {
     const lo = pick(rng, [500, 1000, 2000]);
@@ -520,13 +520,13 @@ const STRUCTURES = [
 ] as const;
 
 const structure: Drill = {
-  key: "econ-structure", title: "Which market structure?", icon: "🏪", part: 5, group: "classify", length: 6, learn: learn("competition", "perfect-competition"),
+  key: "econ-structure", title: "Which market structure?", part: 5, group: "classify", length: 6, learn: learn("competition", "perfect-competition"),
   blurb: "Perfect competition, monopolistic competition, oligopoly or monopoly?",
   make: (rng) => fromBank(rng, STRUCTURES, ["Perfect competition", "Monopolistic competition", "Oligopoly", "Monopoly"], (s) => `${s} Which market structure is this closest to?`),
 };
 
 const monopolyDrill: Drill = {
-  key: "econ-monopoly", title: "Monopoly price and deadweight loss", icon: "👑", part: 5, group: "calculate", learn: learn("competition", "monopoly"),
+  key: "econ-monopoly", title: "Monopoly price and deadweight loss", part: 5, group: "calculate", learn: learn("competition", "monopoly"),
   blurb: "Find a monopoly's price, output or deadweight loss with straight-line demand.",
   make: (rng) => {
     const a = pick(rng, [8, 9, 10, 12]);
@@ -548,7 +548,7 @@ const monopolyDrill: Drill = {
 };
 
 const dominantDrill: Drill = {
-  key: "econ-dominant", title: "Dominant strategy?", icon: "♟️", part: 5, group: "classify", length: 6, learn: learn("competition", "oligopoly-and-game-theory"),
+  key: "econ-dominant", title: "Dominant strategy?", part: 5, group: "classify", length: 6, learn: learn("competition", "oligopoly-and-game-theory"),
   blurb: "Read a payoff matrix: is there a move that's best whatever the rival does?",
   make: (rng) => {
     // profit a day (you, rival) for each pair; symmetric game
@@ -578,7 +578,7 @@ const REPEATED = [
 ] as const;
 
 const repeated: Drill = {
-  key: "econ-repeated", title: "Repeated games", icon: "🔁", part: 5, group: "classify", length: 5, learn: learn("competition", "oligopoly-and-game-theory"),
+  key: "econ-repeated", title: "Repeated games", part: 5, group: "classify", length: 5, learn: learn("competition", "oligopoly-and-game-theory"),
   blurb: "What happens when rivals meet again and again?",
   make: (rng) => {
     const [s, right, why] = pick(rng, REPEATED);
@@ -587,7 +587,7 @@ const repeated: Drill = {
 };
 
 const priceDiscrimination: Drill = {
-  key: "econ-price-discrimination", title: "Price discrimination", icon: "🎟️", part: 5, group: "calculate", learn: learn("competition", "price-discrimination"),
+  key: "econ-price-discrimination", title: "Price discrimination", part: 5, group: "calculate", learn: learn("competition", "price-discrimination"),
   blurb: "Set the best price for each group of customers.",
   make: (rng) => {
     const c = pick(rng, [1, 1.5, 2]);
@@ -605,7 +605,7 @@ const priceDiscrimination: Drill = {
 };
 
 const platform: Drill = {
-  key: "econ-platform", title: "A delivery app's cut", icon: "📱", part: 5, group: "calculate", learn: learn("competition", "platforms"),
+  key: "econ-platform", title: "A delivery app's cut", part: 5, group: "calculate", learn: learn("competition", "platforms"),
   blurb: "What's left of an order after the app's commission and the ingredients?",
   make: (rng) => {
     const order = int(rng, 5, 12) * 5;
@@ -631,7 +631,7 @@ const LAW = [
 ] as const;
 
 const competitionLaw: Drill = {
-  key: "econ-competition-law", title: "Legal or not?", icon: "🏛️", part: 5, group: "classify", length: 6, learn: learn("competition", "competition-policy"),
+  key: "econ-competition-law", title: "Legal or not?", part: 5, group: "classify", length: 6, learn: learn("competition", "competition-policy"),
   blurb: "Spot cartels, mergers and legal competition.",
   make: (rng) => {
     const [s, right, why] = pick(rng, LAW);
@@ -643,7 +643,7 @@ const competitionLaw: Drill = {
 /* ───────────── Part 6 ───────────── */
 
 const vmp: Drill = {
-  key: "econ-vmp", title: "How many to hire?", icon: "👷", part: 6, group: "calculate", learn: learn("labour", "labour-markets"),
+  key: "econ-vmp", title: "How many to hire?", part: 6, group: "calculate", learn: learn("labour", "labour-markets"),
   blurb: "Hire while the next worker adds more than they cost.",
   make: (rng) => {
     const mps = [int(rng, 35, 45), int(rng, 46, 55), int(rng, 25, 34), int(rng, 12, 20), int(rng, 3, 8)];
@@ -670,14 +670,14 @@ const LABOUR_SHIFTS = [
 ] as const;
 
 const labourShift: Drill = {
-  key: "econ-labour-shift", title: "What happens to wages?", icon: "📈", part: 6, group: "classify", length: 6, learn: learn("labour", "labour-markets"),
+  key: "econ-labour-shift", title: "What happens to wages?", part: 6, group: "classify", length: 6, learn: learn("labour", "labour-markets"),
   blurb: "A change in labour demand or supply: which way do the wage and jobs move?",
   make: (rng) => fromBank(rng, LABOUR_SHIFTS, ["Wage up, employment up", "Wage down, employment down", "Wage down, employment up", "Wage up, employment down"], (s) => `${s} In a competitive market for baristas, what happens?`),
 };
 
 const TOWN = { a: 40, b: 0.4, c: 16, d: 0.4 };
 const labourModel: Drill = {
-  key: "econ-labour-model", title: "A minimum wage: two models", icon: "⚖️", part: 6, group: "classify", length: 6, learn: learn("labour", "monopsony"),
+  key: "econ-labour-model", title: "A minimum wage: two models", part: 6, group: "classify", length: 6, learn: learn("labour", "monopsony"),
   blurb: "Does a minimum wage raise, lower or leave employment unchanged? It depends on the model.",
   make: (rng) => {
     const mono = rng() < 0.5;
@@ -700,7 +700,7 @@ const labourModel: Drill = {
 };
 
 const monopsonyDrill: Drill = {
-  key: "econ-monopsony", title: "Monopsony wage and jobs", icon: "🏔️", part: 6, group: "calculate", learn: learn("labour", "monopsony"),
+  key: "econ-monopsony", title: "Monopsony wage and jobs", part: 6, group: "calculate", learn: learn("labour", "monopsony"),
   blurb: "Find a wage-setting employer's employment or wage.",
   make: (rng) => {
     const k = pick(rng, [0.2, 0.4]);
@@ -719,7 +719,7 @@ const monopsonyDrill: Drill = {
 };
 
 const minimumWageDrill: Drill = {
-  key: "econ-minimum-wage", title: "A minimum wage above the market", icon: "🧮", part: 6, group: "calculate", learn: learn("labour", "minimum-wage"),
+  key: "econ-minimum-wage", title: "A minimum wage above the market", part: 6, group: "calculate", learn: learn("labour", "minimum-wage"),
   blurb: "In the competitive model: how many people want work at the minimum but can't find it?",
   make: (rng) => {
     const a = pick(rng, [40, 44]), c = pick(rng, [16, 20]);
@@ -748,13 +748,13 @@ const PAY_GAPS = [
 ] as const;
 
 const payGaps: Drill = {
-  key: "econ-pay-gaps", title: "Why the pay gap?", icon: "🎓", part: 6, group: "classify", length: 6, learn: learn("labour", "human-capital"),
+  key: "econ-pay-gaps", title: "Why the pay gap?", part: 6, group: "classify", length: 6, learn: learn("labour", "human-capital"),
   blurb: "Human capital, a compensating differential, signalling or discrimination?",
   make: (rng) => fromBank(rng, PAY_GAPS, ["Human capital", "Compensating differential", "Signalling", "Discrimination"], (s) => `${s} Which explanation fits best?`),
 };
 
 const incomeShare: Drill = {
-  key: "econ-income-share", title: "Income shares", icon: "📊", part: 6, group: "calculate", learn: learn("labour", "inequality"),
+  key: "econ-income-share", title: "Income shares", part: 6, group: "calculate", learn: learn("labour", "inequality"),
   blurb: "Work out what share of income goes to the top or bottom of a town.",
   make: (rng) => {
     const inc = [int(rng, 2, 4), int(rng, 4, 6), int(rng, 6, 8), int(rng, 8, 11), int(rng, 14, 30)].map((x) => x * 10_000);
@@ -783,13 +783,13 @@ const EXTERNALITIES = [
 ] as const;
 
 const externalityKind: Drill = {
-  key: "econ-externality-kind", title: "Spot the externality", icon: "🏭", part: 6, group: "classify", length: 6, learn: learn("labour", "externalities"),
+  key: "econ-externality-kind", title: "Spot the externality", part: 6, group: "classify", length: 6, learn: learn("labour", "externalities"),
   blurb: "Negative, positive, or no externality at all?",
   make: (rng) => fromBank(rng, EXTERNALITIES, ["Negative externality", "Positive externality", "No externality"], (s) => `${s} Which is it?`),
 };
 
 const externalityLoss: Drill = {
-  key: "econ-externality-loss", title: "The cost of an externality", icon: "🌊", part: 6, group: "calculate", learn: learn("labour", "externalities"),
+  key: "econ-externality-loss", title: "The cost of an externality", part: 6, group: "calculate", learn: learn("labour", "externalities"),
   blurb: "Find the best output, and the deadweight loss when the harm is ignored.",
   make: (rng) => {
     const a = pick(rng, [800, 1000, 1200]), c = pick(rng, [100, 200]), harm = pick(rng, [100, 200, 300]);
@@ -804,7 +804,7 @@ const externalityLoss: Drill = {
 };
 
 const pigou: Drill = {
-  key: "econ-pigou", title: "A tax or a cap", icon: "🧰", part: 6, group: "calculate", learn: learn("labour", "fixing-externalities"),
+  key: "econ-pigou", title: "A tax or a cap", part: 6, group: "calculate", learn: learn("labour", "fixing-externalities"),
   blurb: "Set the right pollution tax, or find the permit price under a cap.",
   make: (rng) => {
     const a = pick(rng, [800, 1000, 1200]), c = pick(rng, [100, 200]), harm = pick(rng, [100, 200, 300]);
@@ -837,7 +837,7 @@ const GOODS = [
 ] as const;
 
 const goodsType: Drill = {
-  key: "econ-goods-type", title: "What kind of good?", icon: "🌳", part: 6, group: "classify", length: 6, learn: learn("labour", "public-goods"),
+  key: "econ-goods-type", title: "What kind of good?", part: 6, group: "classify", length: 6, learn: learn("labour", "public-goods"),
   blurb: "Private good, public good, common resource or club good?",
   make: (rng) => fromBank(rng, GOODS, ["Private good", "Public good", "Common resource", "Club good"], (s) => `${s} What kind of good is this?`),
 };
@@ -852,7 +852,7 @@ const FAILURES = [
 ] as const;
 
 const failure: Drill = {
-  key: "econ-failure", title: "Market or government failure?", icon: "🏛️", part: 6, group: "classify", length: 6, learn: learn("labour", "government-failure"),
+  key: "econ-failure", title: "Market or government failure?", part: 6, group: "classify", length: 6, learn: learn("labour", "government-failure"),
   blurb: "Name the kind of failure.",
   make: (rng) => {
     const [s, right, why] = pick(rng, FAILURES);
@@ -877,13 +877,13 @@ const IN_GDP = [
 ] as const;
 
 const gdpCounted: Drill = {
-  key: "econ-gdp-counted", title: "Is it in GDP?", icon: "📊", part: 7, group: "classify", length: 6, learn: learn("economy", "gdp"),
+  key: "econ-gdp-counted", title: "Is it in GDP?", part: 7, group: "classify", length: 6, learn: learn("economy", "gdp"),
   blurb: "Decide whether each item adds to New Zealand's GDP.",
   make: (rng) => fromBank(rng, IN_GDP, ["Counted in GDP", "Not counted", "Not counted separately"], (s) => `${s} Does it add to New Zealand's GDP?`),
 };
 
 const realGrowth: Drill = {
-  key: "econ-real-growth", title: "Real growth", icon: "📈", part: 7, group: "calculate", learn: learn("economy", "gdp"),
+  key: "econ-real-growth", title: "Real growth", part: 7, group: "calculate", learn: learn("economy", "gdp"),
   blurb: "Take inflation out of nominal GDP growth.",
   make: (rng) => {
     const base = int(rng, 30, 45) * 10;
@@ -901,7 +901,7 @@ const realGrowth: Drill = {
 };
 
 const unemploymentRate: Drill = {
-  key: "econ-unemployment-rate", title: "The unemployment rate", icon: "🧑‍💼", part: 7, group: "calculate", learn: learn("economy", "unemployment"),
+  key: "econ-unemployment-rate", title: "The unemployment rate", part: 7, group: "calculate", learn: learn("economy", "unemployment"),
   blurb: "Work out the unemployment rate from a town's numbers.",
   make: (rng) => {
     const employed = int(rng, 50, 80) * 100;
@@ -927,13 +927,13 @@ const KINDS = [
 ] as const;
 
 const unemploymentKind: Drill = {
-  key: "econ-unemployment-kind", title: "Which kind of unemployment?", icon: "🔎", part: 7, group: "classify", length: 6, learn: learn("economy", "unemployment"),
+  key: "econ-unemployment-kind", title: "Which kind of unemployment?", part: 7, group: "classify", length: 6, learn: learn("economy", "unemployment"),
   blurb: "Frictional, structural or cyclical?",
   make: (rng) => fromBank(rng, KINDS, ["Frictional", "Structural", "Cyclical"], (s) => `${s} Which kind of unemployment is this?`),
 };
 
 const cpiDrill: Drill = {
-  key: "econ-cpi", title: "Inflation from the CPI", icon: "🎈", part: 7, group: "calculate", learn: learn("economy", "inflation"),
+  key: "econ-cpi", title: "Inflation from the CPI", part: 7, group: "calculate", learn: learn("economy", "inflation"),
   blurb: "Work out annual inflation from two CPI readings.",
   make: (rng) => {
     const start = int(rng, 1100, 1300);
@@ -961,13 +961,13 @@ const SHOCKS = [
 ] as const;
 
 const shockDrill: Drill = {
-  key: "econ-shock", title: "Demand or supply shock?", icon: "⚡", part: 7, group: "classify", length: 8, learn: learn("economy", "ad-as"),
+  key: "econ-shock", title: "Demand or supply shock?", part: 7, group: "classify", length: 8, learn: learn("economy", "ad-as"),
   blurb: "Predict what a shock does to output and prices in the short run.",
   make: (rng) => fromBank(rng, SHOCKS, ["Prices up, output up", "Prices up, output down", "Prices down, output down", "Prices down, output up"], (s) => `${s} In the short run, what happens to the price level and output?`),
 };
 
 const realRate: Drill = {
-  key: "econ-real-rate", title: "The real interest rate", icon: "🎛️", part: 7, group: "calculate", learn: learn("economy", "three-equation-model"),
+  key: "econ-real-rate", title: "The real interest rate", part: 7, group: "calculate", learn: learn("economy", "three-equation-model"),
   blurb: "Interest rate minus inflation: is policy tight or loose?",
   make: (rng) => {
     const rate = pick(rng, [1, 2, 3, 3.5, 4.5, 5.5, 6, 7]);
@@ -984,7 +984,7 @@ const realRate: Drill = {
 };
 
 const policyRule: Drill = {
-  key: "econ-policy-rule", title: "What would the rule say?", icon: "📐", part: 7, group: "calculate", learn: learn("economy", "three-equation-model"),
+  key: "econ-policy-rule", title: "What would the rule say?", part: 7, group: "calculate", learn: learn("economy", "three-equation-model"),
   blurb: "Set the policy rate with the simulator's rule.",
   make: (rng) => {
     const infl = pick(rng, [1, 1.5, 2.5, 3, 4, 5, 6, 7]);
@@ -1008,7 +1008,7 @@ const MONEY_Q = [
 ] as const;
 
 const moneyCreation: Drill = {
-  key: "econ-money-creation", title: "Created, moved or destroyed?", icon: "🏦", part: 7, group: "classify", length: 6, learn: learn("economy", "money-and-banks"),
+  key: "econ-money-creation", title: "Created, moved or destroyed?", part: 7, group: "classify", length: 6, learn: learn("economy", "money-and-banks"),
   blurb: "What happens to the amount of money?",
   make: (rng) => fromBank(rng, MONEY_Q, ["Money created", "Money destroyed", "Money moves, total unchanged"], (s) => `${s} What happens to the total amount of money in the economy?`),
 };
@@ -1023,7 +1023,7 @@ const OCR_Q = [
 ] as const;
 
 const ocrEffect: Drill = {
-  key: "econ-ocr-effect", title: "An OCR change", icon: "🏛️", part: 7, group: "classify", length: 6, learn: learn("economy", "ocr"),
+  key: "econ-ocr-effect", title: "An OCR change", part: 7, group: "classify", length: 6, learn: learn("economy", "ocr"),
   blurb: "Follow an OCR change through the economy.",
   make: (rng) => {
     const [s, right, why] = pick(rng, OCR_Q);
@@ -1033,7 +1033,7 @@ const ocrEffect: Drill = {
 };
 
 const multiplierDrill: Drill = {
-  key: "econ-multiplier", title: "The multiplier", icon: "🏗️", part: 7, group: "calculate", learn: learn("economy", "fiscal-policy"),
+  key: "econ-multiplier", title: "The multiplier", part: 7, group: "calculate", learn: learn("economy", "fiscal-policy"),
   blurb: "How much does GDP rise, for a given multiplier?",
   make: (rng) => {
     const spend = pick(rng, [1, 2, 4, 5, 10]);
@@ -1061,7 +1061,7 @@ const multiplierDrill: Drill = {
 };
 
 const debtRatio: Drill = {
-  key: "econ-debt-ratio", title: "Debt as a share of GDP", icon: "🧾", part: 7, group: "calculate", learn: learn("economy", "government-debt"),
+  key: "econ-debt-ratio", title: "Debt as a share of GDP", part: 7, group: "calculate", learn: learn("economy", "government-debt"),
   blurb: "Work out the debt ratio after a year of growth and a deficit.",
   make: (rng) => {
     const gdp = int(rng, 30, 50) * 10;
@@ -1081,7 +1081,7 @@ const debtRatio: Drill = {
 };
 
 const leverageDrill: Drill = {
-  key: "econ-leverage", title: "How big a loss can a bank take?", icon: "💥", part: 7, group: "calculate", learn: learn("economy", "financial-crises"),
+  key: "econ-leverage", title: "How big a loss can a bank take?", part: 7, group: "calculate", learn: learn("economy", "financial-crises"),
   blurb: "Find the loss that wipes out a bank's capital.",
   make: (rng) => {
     const loans = pick(rng, [100, 200, 500, 1000]);
@@ -1100,7 +1100,7 @@ const leverageDrill: Drill = {
 };
 
 const exchangeDrill: Drill = {
-  key: "econ-exchange-rate", title: "Imports and the dollar", icon: "💱", part: 7, group: "calculate", learn: learn("economy", "exchange-rates"),
+  key: "econ-exchange-rate", title: "Imports and the dollar", part: 7, group: "calculate", learn: learn("economy", "exchange-rates"),
   blurb: "Convert a US-dollar price into New Zealand dollars.",
   make: (rng) => {
     const usd = pick(rng, [6, 7, 8, 9, 12, 450, 2400]);
@@ -1116,7 +1116,7 @@ const exchangeDrill: Drill = {
 };
 
 const doubling: Drill = {
-  key: "econ-doubling", title: "The rule of 70", icon: "🌱", part: 7, group: "calculate", learn: learn("economy", "growth"),
+  key: "econ-doubling", title: "The rule of 70", part: 7, group: "calculate", learn: learn("economy", "growth"),
   blurb: "How long does it take to double at a growth rate?",
   make: (rng) => {
     const g = pick(rng, [0.5, 1, 1.4, 2, 2.5, 3.5, 5, 7]);
@@ -1146,7 +1146,7 @@ const SCHOOL_VIEWS = [
 ] as const;
 
 const whichSchool: Drill = {
-  key: "econ-which-school", title: "Which school said it?", icon: "📚", part: 8, group: "classify", length: 8, learn: learn("schools", "mainstream"),
+  key: "econ-which-school", title: "Which school said it?", part: 8, group: "classify", length: 8, learn: learn("schools", "mainstream"),
   blurb: "Match the view to the school of thought.",
   make: (rng) => {
     const [s, right, why] = pick(rng, SCHOOL_VIEWS);
@@ -1166,7 +1166,7 @@ const ABSORBED = [
 ] as const;
 
 const schoolConsensus: Drill = {
-  key: "econ-school-consensus", title: "What made it into the mainstream?", icon: "✅", part: 8, group: "classify", length: 6, learn: learn("schools", "mainstream"),
+  key: "econ-school-consensus", title: "What made it into the mainstream?", part: 8, group: "classify", length: 6, learn: learn("schools", "mainstream"),
   blurb: "Pick the idea from each school that's now part of the consensus.",
   make: (rng) => {
     const [school, right, wrong] = pick(rng, ABSORBED);
@@ -1184,7 +1184,7 @@ const ARGUMENTS = [
 ] as const;
 
 const readArgument: Drill = {
-  key: "econ-read-argument", title: "Spot the problem", icon: "🔎", part: 8, group: "classify", length: 6, learn: learn("schools", "reading-arguments"),
+  key: "econ-read-argument", title: "Spot the problem", part: 8, group: "classify", length: 6, learn: learn("schools", "reading-arguments"),
   blurb: "What's wrong with this economics argument?",
   make: (rng) => {
     const [s, right, why] = pick(rng, ARGUMENTS);

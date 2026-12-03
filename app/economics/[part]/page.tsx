@@ -34,14 +34,14 @@ async function Content({ params }: { params: PageProps<"/economics/[part]">["par
   const next = PARTS[PARTS.indexOf(part) + 1];
   return (
     <div className={PAGE}>
-      <PageHeader eyebrow={`Part ${part.n}`} title={`${part.icon} ${part.title}`}>{part.blurb}</PageHeader>
+      <PageHeader eyebrow={`Part ${part.n}`} title={`${part.title}`}>{part.blurb}</PageHeader>
       <ol className="grid gap-3 sm:grid-cols-2">
         {part.topics.map((t, i) => (
           <li key={t.slug}>
             <Link href={topicHref(part, t)} className="group flex h-full gap-4 rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-kowhai-100 font-black text-kowhai-700">{i + 1}</span>
               <span className="min-w-0">
-                <span className="block text-lg font-semibold group-hover:underline">{t.icon} {t.title}</span>
+                <span className="block text-lg font-semibold group-hover:underline">{t.title}</span>
                 <span className="block text-sm text-stone-600">{t.blurb}</span>
                 <BadgeChips topic={t} className="mt-2" />
               </span>

@@ -69,5 +69,5 @@ function question(rng: Rng): Question {
 }
 
 export const GST_MIXED_USE_DRILLS: Drill[] = [
-  { key: "gst-mixed-use", group: "nz", part: 3, title: "GST on mixed use: claim how much?", icon: "🚗", blurb: "The claim on purchase, the all-or-nothing rule under $10,000, yearly adjustments, the sale, and which rule applies.", learn: { href: "/accounting/explore/gst-mixed-use", label: "GST on mixed use" }, make: question },
+  { key: "gst-mixed-use", group: "nz", part: 3, title: "GST on mixed use: claim how much?", blurb: "The claim on purchase, the all-or-nothing rule under $10,000, yearly adjustments, the sale, and which rule applies.", learn: { href: "/accounting/explore/gst-mixed-use", label: "GST on mixed use" }, make: question },
 ];

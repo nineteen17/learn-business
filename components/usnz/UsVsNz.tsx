@@ -297,7 +297,7 @@ function RowsTable({ rows }: { rows: Row[] }) {
             <div className="rounded-lg bg-stone-50 p-3"><div className="mb-1 text-xs font-semibold uppercase tracking-wider text-stone-500">🇺🇸 United States</div>{r.us}</div>
             <div className="rounded-lg bg-kowhai-50 p-3"><div className="mb-1 text-xs font-semibold uppercase tracking-wider text-kowhai-700">🇳🇿 New Zealand</div>{r.nz}</div>
           </div>
-          {r.cafe && <div className="mt-2 text-xs text-stone-600">☕ {r.cafe}</div>}
+          {r.cafe && <div className="mt-2 text-xs text-stone-600">{r.cafe}</div>}
         </div>
       ))}
     </div>

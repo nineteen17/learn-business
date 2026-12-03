@@ -15,7 +15,6 @@ export const TOPICS_9: Topic[] = [
   {
     slug: "portfolio-theory",
     title: "Portfolio theory",
-    icon: "🧺",
     blurb: "Mix two investments that don't move together and you can get less risk than either alone. The best mixes form the efficient frontier.",
     claims: [
       { badge: "settled", claim: "A portfolio's expected return is the weighted average of its assets' returns, but its risk is less than the weighted average whenever the assets aren't perfectly correlated; the lower the correlation, the bigger the reduction.", sources: ["pfManyAssets", "markowitz1952"] },
@@ -55,7 +54,6 @@ So adding a little of the riskier asset actually **reduces** risk: the minimum-r
   {
     slug: "capm",
     title: "CAPM and beta",
-    icon: "β",
     blurb: "The model every course teaches: required return = safe rate + beta × market premium. And the evidence that it predicts returns poorly.",
     claims: [
       { badge: "settled", claim: "The capital asset pricing model says a security's required return is the risk-free rate plus its beta times the market risk premium; beta measures its exposure to market-wide (systematic) risk.", sources: ["pfCapm"] },
@@ -92,7 +90,6 @@ For Kōwhai itself CAPM doesn't help much: it has no share price, so no beta, an
   {
     slug: "factor-models",
     title: "Factor models",
-    icon: "🧮",
     blurb: "Small companies, cheap shares and recent winners have earned more than CAPM predicts. Whether that's risk or mistakes is still argued.",
     claims: [
       { badge: "mostly", claim: "In US data, company size and book-to-market (value) explained differences in average share returns better than beta did.", sources: ["famaFrench1992"] },
@@ -124,7 +121,6 @@ So the fund's extra return came from its tilt, which anyone could copy cheaply w
   {
     slug: "efficient-markets",
     title: "Efficient markets",
-    icon: "⚖️",
     blurb: "If prices already reflect what's known, nobody can reliably beat the market. How true that is has been argued for fifty years.",
     claims: [
       { badge: "settled", claim: "Market efficiency describes how fully prices reflect information: weak form (past prices), semi-strong (all public information) and strong (all information, including private).", sources: ["pfEfficient"] },
@@ -155,7 +151,6 @@ If the market is even semi-strong efficient, the price moved within minutes of t
   {
     slug: "active-passive",
     title: "Active or passive investing",
-    icon: "🧭",
     blurb: "Most active funds trail the index after fees, and last year's winners rarely stay on top. Fees compound against you.",
     claims: [
       { badge: "settled", claim: "Fund performance is judged on risk-adjusted measures: the Sharpe ratio (extra return per unit of total risk) and alpha (return above what the fund's risk predicts).", sources: ["pfPerformance"] },
@@ -190,7 +185,6 @@ The ${pc(F.active - F.passive, 0)} difference in fees costs **${$0(passive - act
   {
     slug: "behavioural-finance",
     title: "Behavioural finance",
-    icon: "🧠",
     blurb: "Overconfidence, selling winners too soon and holding losers too long, following the crowd: what the evidence on investors' mistakes shows.",
     claims: [
       { badge: "mostly", claim: "Individual investors who trade most earn the least, consistent with overconfidence.", sources: ["barberOdean2000"] },
@@ -222,7 +216,6 @@ Most people sell the $13 share (it feels good to lock in a gain) and keep the $7
   {
     slug: "judging-a-pitch",
     title: "How to judge an investment pitch",
-    icon: "🚩",
     blurb: "The checks to run before handing over money, from the course so far and the FMA's scam warnings.",
     claims: [
       { badge: "settled", claim: "In NZ, an offer of financial products to retail investors generally needs a disclosure document unless an exclusion applies, and the FMA warns that a legitimate offer comes with written information and from a licensed provider.", sources: ["fmca", "fmaScams"] },

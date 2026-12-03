@@ -12,7 +12,6 @@ export const TOPICS_8: Topic[] = [
   {
     slug: "mainstream",
     title: "The mainstream: how it came together",
-    icon: "🏛️",
     blurb: "Neoclassical micro and New Keynesian macro: what \"mainstream economics\" actually means today, and how it absorbed its rivals.",
     claims: [
       { badge: "settled", claim: "Mainstream economics today combines neoclassical microeconomics (people and firms respond to incentives at the margin; markets, their failures and the fixes) with New Keynesian macroeconomics (sticky prices, expectations, and a central bank steering inflation); it's what the standard textbooks and central banks use.", sources: ["carlinSoskice", "mankiwThinking", "coreModels"] },
@@ -74,7 +73,6 @@ Inflation came down as the shocks faded and rates rose. The debate inside the ma
   {
     slug: "keynesian",
     title: "Keynesian economics",
-    icon: "🎩",
     blurb: "From Keynes in the 1930s Depression to the New Keynesians: demand matters, and governments can help.",
     claims: [
       { badge: "settled", claim: "A fall in total spending can cause recessions and lasting unemployment, because wages and prices adjust slowly; governments and central banks can support demand in a slump. These Keynesian ideas are now part of the mainstream.", sources: ["coreDemandShocks", "mankiwAdAs", "keynes1936"] },
@@ -126,7 +124,6 @@ The Keynesian prescription: government spending and tax cuts to replace the miss
   {
     slug: "monetarist",
     title: "Monetarism",
-    icon: "💵",
     blurb: "Milton Friedman's school: inflation is a monetary problem, there's no lasting trade-off, and rules beat discretion.",
     claims: [
       { badge: "settled", claim: "There's no lasting trade-off between inflation and unemployment, high inflation goes with fast money growth over long periods, and controlling inflation is the central bank's job. These monetarist ideas are now part of the mainstream.", sources: ["corePhillips", "mankiwInflation", "friedman1968"] },
@@ -178,7 +175,6 @@ The Keynesian prescription: government spending and tax cuts to replace the miss
   {
     slug: "post-keynesian",
     title: "Post-Keynesian economics",
-    icon: "🌀",
     blurb: "Keynes's radical side: fundamental uncertainty, money created by banks, and an economy prone to instability.",
     claims: [
       { badge: "settled", claim: "Banks create money when they lend, rather than lending out existing deposits; post-Keynesians argued this for decades, and central banks now describe money creation this way.", sources: ["coreMoneyCreation", "boeMoney"] },
@@ -230,7 +226,6 @@ The mainstream models of the time, with no banks in them, didn't see it coming. 
   {
     slug: "austrian",
     title: "Austrian economics",
-    icon: "🏔️",
     blurb: "Hayek, Mises and the Austrians: knowledge, entrepreneurship, and a warning about cheap credit.",
     claims: [
       { badge: "settled", claim: "Prices carry information about scarcity that no planner has, and competition is a process of discovery; these ideas of Hayek's are now part of the mainstream.", sources: ["coreGoodModel", "hayek1945"] },
@@ -281,7 +276,6 @@ The Austrian prescription was to let it happen: let banks fail and prices fall, 
   {
     slug: "mmt",
     title: "Modern Monetary Theory (MMT)",
-    icon: "🖨️",
     blurb: "A government that issues its own currency can't run out of it: the real limit is inflation. What's accepted, and what isn't.",
     claims: [
       { badge: "settled", claim: "A government whose central bank issues its own currency can't be forced to default on debt in that currency, because the currency can always be created; this point, stressed by MMT, is widely accepted.", sources: ["coreCentralBankGov"] },
@@ -330,7 +324,6 @@ Then inflation rose in 2021–22. MMT economists said this came mostly from supp
   {
     slug: "marxian",
     title: "Marxian economics",
-    icon: "⚒️",
     blurb: "Marx on class, profit and crisis: his questions about power and distribution, and why his predictions didn't come true.",
     claims: [
       { badge: "settled", claim: "Employers and workers have conflicting interests over pay and effort; employers pay more than the lowest wage people would accept so that losing the job is costly, and unemployment persists as a result. Mainstream textbooks now teach this model of power at work.", sources: ["coreWageSetting"] },
@@ -380,7 +373,6 @@ Mainstream economics reaches part of this by a different route: the monopsony mo
   {
     slug: "behavioural",
     title: "Behavioural economics",
-    icon: "🧠",
     blurb: "From outsiders to Nobel prizes: what psychology added to economics, and which findings held up.",
     claims: [
       { badge: "settled", claim: "People depart from the fully rational model in systematic, predictable ways (loss aversion, defaults, anchoring, present bias); behavioural economics is now part of the mainstream.", sources: ["mankiwFrontiers", "kahnemanTversky1979"] },
@@ -436,7 +428,6 @@ These are the ideas of Part 4, now standard in marketing and public policy.`,
   {
     slug: "institutional",
     title: "Institutional economics",
-    icon: "⚖️",
     blurb: "The rules of the game: why laws, norms, property rights and organisations shape what economies do.",
     claims: [
       { badge: "settled", claim: "Institutions (laws, property rights, norms and organisations) shape economic behaviour and outcomes; communities can manage shared resources with their own rules, and firms exist where organising inside one costs less than using the market.", sources: ["coreInstitutions", "coreCommons", "coase1937"] },
@@ -490,7 +481,6 @@ Same geography, same people: different institutions. Institutional economists us
   {
     slug: "classical",
     title: "Where economics came from: the classical economists",
-    icon: "📜",
     blurb: "Smith, Ricardo and Mill: the ideas every school still argues from, as history.",
     claims: [
       { badge: "settled", claim: "Specialisation and trade make both sides better off, even when one is better at everything, because of comparative advantage (Ricardo, 1817); this is one of the most widely agreed results in economics.", sources: ["coreComparative", "mankiwTrade", "ricardo1817"] },
@@ -540,7 +530,6 @@ His limits are visible too. Kōwhai and the café next door competing keeps pric
   {
     slug: "reading-arguments",
     title: "How to read an economics argument online",
-    icon: "🔎",
     blurb: "What to check before you believe (or share) a claim about the economy, and the common strawmen of \"neoclassical\" economics.",
     claims: [
       { badge: "mostly", claim: "On questions with a large research literature, economists on the Clark Center's panel mostly agree, and their differences don't follow liberal and conservative lines; disagreement is concentrated where the evidence is thin.", sources: ["gordonDahl"] },

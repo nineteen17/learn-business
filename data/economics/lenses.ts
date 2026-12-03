@@ -15,7 +15,6 @@ export const LENS_SCHOOLS: SchoolKey[] = [
 export interface LensEvent {
   key: string;
   title: string;
-  icon: string;
   /** what happened, in plain words */
   what: string;
   /** what most of the schools (and the evidence) agree on */
@@ -30,7 +29,6 @@ export const LENS_EVENTS: LensEvent[] = [
   {
     key: "2008",
     title: "The 2008 financial crisis",
-    icon: "🏦",
     what: "US house prices began falling in 2006. Losses on mortgages spread through banks around the world, the investment bank Lehman Brothers failed in September 2008, lending froze, and rich countries fell into their deepest recession since the 1930s.",
     agreed: "Almost everyone now agrees a boom in credit and household debt set it up, and that banks' fragility turned a housing bust into a world recession. Mainstream models now include banks and finance, which most left out before 2008.",
     at: "economy/financial-crises",
@@ -76,7 +74,6 @@ export const LENS_EVENTS: LensEvent[] = [
   {
     key: "inflation",
     title: "The 2021–23 inflation",
-    icon: "🔥",
     what: "After the 2020 pandemic, inflation rose across rich countries to its highest in 30 to 40 years, peaking in 2022, as energy prices jumped, supply chains jammed and spending bounced back. Central banks raised interest rates fast, and by 2024 inflation was back near their targets.",
     agreed: "Both supply shocks and strong demand played a part, and keeping people's expectations of inflation anchored mattered. The disputes are over the weights, whether central banks were too slow, and the right fix.",
     at: "economy/inflation-2021-23",
@@ -122,7 +119,6 @@ export const LENS_EVENTS: LensEvent[] = [
   {
     key: "minimum-wage",
     title: "A 10% rise in the minimum wage",
-    icon: "💵",
     what: "Suppose a government raises the minimum wage by 10%, well above inflation. Many workers in hospitality and retail earn at or near the minimum, like Kōwhai's baristas.",
     agreed: "A high enough minimum wage costs jobs, and one below the market wage does nothing. How many jobs moderate rises cost is contested: some studies find little or no loss, others clear losses.",
     at: "labour/minimum-wage",

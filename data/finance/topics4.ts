@@ -21,7 +21,6 @@ export const TOPICS_4: Topic[] = [
   {
     slug: "how-banks-lend",
     title: "How banks decide to lend",
-    icon: "🏦",
     blurb: "Character, capacity, capital, collateral and conditions: the five Cs, and what Harbour Bank saw in Kōwhai.",
     claims: [
       { badge: "settled", claim: "Lenders judge creditworthiness on five main factors, the \"five Cs\": character, capacity, capital, collateral and conditions.", sources: ["pfReceivables"] },
@@ -59,7 +58,6 @@ The bank's view is lopsided: it gets back its money plus ${pc(LOAN.rate)} at bes
   {
     slug: "security",
     title: "Security, guarantees and the PPSR",
-    icon: "🔐",
     blurb: "What a general security agreement and a personal guarantee mean, and why the bank registers on the PPSR.",
     claims: [
       { badge: "settled", claim: "In NZ a security interest over personal property (goods, equipment, money owed to the business) is perfected by registering a financing statement on the Personal Property Securities Register; a perfected interest has priority over an unperfected one, and between perfected interests the first registered generally wins.", sources: ["ppsa"] },
@@ -97,7 +95,6 @@ At the end of year 1, ${$0(Y1.debt)} is still owing, so that's the most the guar
   {
     slug: "kinds-of-borrowing",
     title: "Kinds of business borrowing",
-    icon: "🧾",
     blurb: "Term loans, overdrafts, equipment finance, invoice finance, cards and cash advances: what each costs once fees and timing are counted.",
     claims: [
       { badge: "settled", claim: "Businesses borrow short term through lines of credit (overdrafts), trade credit and factoring (selling or borrowing against invoices), and long term through term loans and mortgages.", sources: ["ibShortTerm", "ibLongTerm"] },
@@ -136,7 +133,6 @@ The term loan's 9% becomes ${pc(cost.term.effective)} once its fee is counted, b
   {
     slug: "fixed-or-floating",
     title: "Fixed or floating",
-    icon: "📌",
     blurb: "Certainty for a price, or today's rate and the risk it moves: how the OCR feeds through, and whether fixing saves money.",
     claims: [
       { badge: "settled", claim: "A floating (variable) rate moves with market interest rates, so payments can change; a fixed rate stays the same for its term, so the borrower is protected if rates rise but doesn't gain if they fall.", sources: ["pfRateRisk", "pfInterest"] },
@@ -169,7 +165,6 @@ Had the loan been floating and rates risen 2 points from the start, the payment 
   {
     slug: "covenants",
     title: "Covenants, gearing and interest cover",
-    icon: "📐",
     blurb: "The tests a bank writes into a loan, and how Kōwhai's would look after borrowing for a second site.",
     claims: [
       { badge: "settled", claim: "Solvency ratios such as debt-to-equity and times interest earned (interest cover) measure a firm's ability to meet its long-term obligations, and lenders write minimums for them into loan agreements as covenants.", sources: ["pfSolvency"] },
@@ -208,7 +203,6 @@ Now say Kōwhai borrowed ${$0(SECOND.amount)} more for the second site at ${pc(S
   {
     slug: "after-tax-cost",
     title: "Interest, tax and the true cost",
-    icon: "🧮",
     blurb: "Interest is a tax-deductible expense, so for a company the cost of borrowing after tax is the rate × (1 − 28%).",
     claims: [
       { badge: "settled", claim: "Because interest is tax-deductible, the after-tax cost of debt is the interest rate × (1 − the tax rate).", sources: ["pfCostOfDebt"] },

@@ -17,7 +17,6 @@ export const TOPICS_4: Topic[] = [
   {
     slug: "master-budget",
     title: "Why budget, and the master budget",
-    icon: "🗂️",
     blurb: "How the sales, cost, wage and cash plans fit together, from Kōwhai's real year 2 budget.",
     claims: [
       { badge: "settled", claim: "A budget is a plan expressed in money. The master budget links operating budgets (sales, purchases, labour, overheads) to financial budgets (the cash budget and budgeted balance sheet); it serves planning, coordination, communication and control.", sources: ["osBudgets", "osOperatingBudgets", "osFinancialBudgets"] },
@@ -68,7 +67,6 @@ The sales assumption carries the whole budget. With no growth, budgeted profit w
   {
     slug: "budgeting-approaches",
     title: "Budgeting in practice: incremental, zero-based and rolling",
-    icon: "🔄",
     blurb: "Last year plus a bit, every cost justified from zero, or a forecast that's always twelve months ahead.",
     claims: [
       { badge: "settled", claim: "Incremental budgeting starts from last year's figures and adjusts them; zero-based budgeting requires every cost to be justified from nothing each period; a rolling budget is updated regularly so it always covers the next twelve months or so.", sources: ["druryBudgeting"] },
@@ -103,7 +101,6 @@ Neither needed a full zero-based budget. Asking "why is this number what it is?"
   {
     slug: "flexible-budgets",
     title: "Flexible budgets",
-    icon: "🪗",
     blurb: "Year 2 flexed to the sales Kōwhai actually made: which variances are left?",
     claims: [
       { badge: "settled", claim: "A flexible budget restates the budget at the actual level of activity: variable costs at their budgeted rate times actual activity, fixed costs unchanged. Comparing actual results with it separates the effect of volume from spending and efficiency.", sources: ["osFlexible"] },
@@ -143,7 +140,6 @@ The fixed lines don't flex: rent was budgeted at $36,000 and stays $36,000 whate
   {
     slug: "variance-analysis",
     title: "Variance analysis: from budget profit to actual profit",
-    icon: "🌊",
     blurb: "A waterfall from the profit Kōwhai planned to the profit it made, one cause at a time.",
     claims: [
       { badge: "settled", claim: "The difference between budgeted and actual profit can be broken into a sales volume variance (from a flexible budget) and price, spending and efficiency variances by line; managers investigate the significant ones rather than all of them (management by exception).", sources: ["osFlexible", "osVarianceUse"] },
@@ -183,7 +179,6 @@ Three explain almost all of it. **Volume** helped (${signed(volume)}): sales bea
   {
     slug: "standard-costing",
     title: "Standard costing",
-    icon: "📏",
     blurb: "Southern Roasters: the standard cost of a kilo, and the price and usage variances on green beans.",
     claims: [
       { badge: "settled", claim: "A standard cost is the planned cost of one unit (standard quantity × standard price for each input). A materials variance splits into a price variance, (actual price − standard price) × actual quantity, and a usage (quantity) variance, (actual quantity − standard quantity) × standard price.", sources: ["osStandard", "osMaterials"] },
@@ -227,7 +222,6 @@ ${$0(rv.price)} + ${$0(rv.usage)} = ${$0(rv.total)}. Two problems, two different
   {
     slug: "human-side",
     title: "The human side of budgets",
-    icon: "🧑‍🤝‍🧑",
     blurb: "Budget slack, gaming targets, and whether letting staff help set the budget works (with the evidence).",
     claims: [
       { badge: "settled", claim: "Budgets affect behaviour: when people are judged against budgets they help set, they may build in slack; budgets used to evaluate people can be gamed.", sources: ["osBudgetGoals", "jensenBudgets"] },
@@ -266,7 +260,6 @@ A better design: agree the target together (participation), look at it alongside
   {
     slug: "beyond-budgeting",
     title: "Beyond budgeting?",
-    icon: "🚪",
     blurb: "The case for dropping the fixed annual budget, and why the evidence for it is thin.",
     claims: [
       { badge: "contested", claim: "Beyond Budgeting argues fixed annual budgets should be replaced with rolling forecasts, relative targets and decentralised decisions. Surveys find few organisations abandon budgets; most keep them and add forecasting, and evidence that abandoning budgets improves performance is limited.", sources: ["libbyLindsay", "hopeFraser"] },

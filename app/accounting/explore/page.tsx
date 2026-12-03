@@ -15,8 +15,7 @@ export default function ExplorePage() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {EXPLORE_TOOLS.map((t) => (
           <Link key={t.slug} href={`/accounting/explore/${t.slug}`} className="group rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-kowhai-500 hover:shadow">
-            <div className="text-3xl">{t.icon}</div>
-            <div className="mt-2 text-lg font-semibold group-hover:underline">{t.title}</div>
+                        <div className="mt-2 text-lg font-semibold group-hover:underline">{t.title}</div>
             <div className="text-sm text-stone-600">{t.blurb}</div>
           </Link>
         ))}

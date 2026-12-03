@@ -38,7 +38,6 @@ export type Interactive =
 export interface Topic {
   slug: string;
   title: string;
-  icon: string;
   blurb: string;
   claims: Claim[];
   /** the idea in plain words (RichText: paragraphs, **bold**, [[glossary]] links, • lists) */
@@ -56,24 +55,23 @@ export interface Part {
   n: number;
   slug: string;
   title: string;
-  icon: string;
   blurb: string;
   topics: Topic[];
 }
 
 export const PARTS: Part[] = [
-  { n: 1, slug: "numbers", title: "The manager's numbers", icon: "🔢", blurb: "The same books, asked different questions: how costs behave, contribution, and which costs matter for a decision.", topics: TOPICS_1 },
-  { n: 2, slug: "costing", title: "Costing and pricing", icon: "🏷️", blurb: "What each item really costs, spreading the costs that aren't in a recipe, quoting a job, setting prices, the menu matrix, discounts and delivery apps.", topics: TOPICS_2 },
-  { n: 3, slug: "decisions", title: "Break-even and short-term decisions", icon: "⚖️", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, keep or drop, and the bottleneck.", topics: TOPICS_3 },
-  { n: 4, slug: "budgets", title: "Budgets and control", icon: "🎯", blurb: "The master budget, ways to budget, flexible budgets, variances from budget to actual, standard costing, and the human side of budgets.", topics: TOPICS_4 },
-  { n: 5, slug: "operations", title: "Operations: rosters, queues and stock", icon: "📦", blurb: "Forecasting demand by the hour, rosters and labour cost, stable schedules, queues, par levels and reorder points, waste and suppliers, and lean.", topics: TOPICS_5 },
-  { n: 6, slug: "performance", title: "Measuring performance", icon: "📈", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, the balanced scorecard, and customer measures.", topics: TOPICS_6 },
-  { n: 7, slug: "people", title: "People", icon: "🧑‍🍳", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback, management practices, and popular theories with weak evidence.", topics: TOPICS_7 },
-  { n: 8, slug: "strategy", title: "Planning and strategy", icon: "🧭", blurb: "Mission and plans, the business model, competitive strategy, the five forces, SWOT, growth, risk and scenarios, why small businesses fail, and spotting a management fad.", topics: TOPICS_8 },
+  { n: 1, slug: "numbers", title: "The manager's numbers", blurb: "The same books, asked different questions: how costs behave, contribution, and which costs matter for a decision.", topics: TOPICS_1 },
+  { n: 2, slug: "costing", title: "Costing and pricing", blurb: "What each item really costs, spreading the costs that aren't in a recipe, quoting a job, setting prices, the menu matrix, discounts and delivery apps.", topics: TOPICS_2 },
+  { n: 3, slug: "decisions", title: "Break-even and short-term decisions", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, keep or drop, and the bottleneck.", topics: TOPICS_3 },
+  { n: 4, slug: "budgets", title: "Budgets and control", blurb: "The master budget, ways to budget, flexible budgets, variances from budget to actual, standard costing, and the human side of budgets.", topics: TOPICS_4 },
+  { n: 5, slug: "operations", title: "Operations: rosters, queues and stock", blurb: "Forecasting demand by the hour, rosters and labour cost, stable schedules, queues, par levels and reorder points, waste and suppliers, and lean.", topics: TOPICS_5 },
+  { n: 6, slug: "performance", title: "Measuring performance", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, the balanced scorecard, and customer measures.", topics: TOPICS_6 },
+  { n: 7, slug: "people", title: "People", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback, management practices, and popular theories with weak evidence.", topics: TOPICS_7 },
+  { n: 8, slug: "strategy", title: "Planning and strategy", blurb: "Mission and plans, the business model, competitive strategy, the five forces, SWOT, growth, risk and scenarios, why small businesses fail, and spotting a management fad.", topics: TOPICS_8 },
 ];
 
 /** the Parts still to come (docs/MANAGEMENT.md), shown on the course home */
-export const LATER_PARTS: { n: number; title: string; icon: string; blurb: string }[] = [];
+export const LATER_PARTS: { n: number; title: string; blurb: string }[] = [];
 
 export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));
 export const topicHref = (part: Part, t: Topic) => `/management/${part.slug}/${t.slug}`;

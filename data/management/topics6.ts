@@ -16,7 +16,6 @@ export const TOPICS_6: Topic[] = [
   {
     slug: "choosing-kpis",
     title: "Choosing KPIs: leading and lagging",
-    icon: "📊",
     blurb: "A handful of numbers to run the café by each week, and why some warn you early while others only report the damage.",
     claims: [
       { badge: "settled", claim: "Good performance measures are few, tied to the goals, understood by the people measured, timely, and partly within their control; a mix of leading measures (which move first) and lagging ones (results) gives early warning and confirms outcomes.", sources: ["osPerformance", "osEffectiveMeasures"] },
@@ -61,7 +60,6 @@ Purchases are **${pc(PURCHASE_SHARE, 0)}** of sales every month, because the boo
   {
     slug: "cafe-kpis",
     title: "The café KPIs",
-    icon: "☕",
     blurb: "Average spend, customers a day, food cost %, wage %, prime cost and sales per labour hour, from Kōwhai's books.",
     claims: [
       { badge: "settled", claim: "Measures work best when they track what a manager can control; a café's largest controllable costs are its direct materials (cost of sales) and labour, so they are tracked as shares of sales, separately and together (prime cost), alongside the drivers of sales: customers and average spend.", sources: ["osEffectiveMeasures", "osProductCosts"] },
@@ -103,7 +101,6 @@ After prime cost, ${$0(YEAR.overheads)} of other costs (rent, power, card fees, 
   {
     slug: "benchmarking",
     title: "Benchmarking",
-    icon: "📏",
     blurb: "Against last year, the budget, and other businesses, and the limits of industry figures.",
     claims: [
       { badge: "settled", claim: "Performance is judged by comparison: against the past, a plan or budget, and other businesses or industry figures (benchmarking); external comparisons are only valid when the measures are defined the same way.", sources: ["osPerformance", "slackOps"] },
@@ -142,7 +139,6 @@ Like for like, Kōwhai's labour is higher. The useful question is whether the la
   {
     slug: "goodharts-law",
     title: "When measures go wrong (Goodhart's law)",
-    icon: "🎯",
     blurb: "Targets that get gamed: a wage % target that ruins service, and how to pair measures so gaming shows up.",
     claims: [
       { badge: "settled", claim: "When a measure becomes a target, people find ways to hit the number without improving what it was meant to show (Goodhart's law; \"rewarding A while hoping for B\"); pairing measures and keeping judgement in the review reduces this.", sources: ["osEffectiveMeasures", "goodhart"] },
@@ -186,7 +182,6 @@ But Part 5 showed what one barista means in the burst: a queue of nearly half an
   {
     slug: "balanced-scorecard",
     title: "Balanced scorecard",
-    icon: "🧮",
     blurb: "Financial, customer, process and people measures together; the evidence that it helps is mixed.",
     claims: [
       { badge: "settled", claim: "The balanced scorecard groups measures into four perspectives (financial, customer, internal process, and learning and growth), linked to the strategy, so financial results are read alongside the measures that drive them.", sources: ["osScorecard", "kaplanNorton"] },
@@ -226,7 +221,6 @@ Eight numbers, read every Monday. Aroha and Ben agree what each should be, and t
   {
     slug: "customer-measures",
     title: "Customer measures: reviews, repeat visits, NPS",
-    icon: "⭐",
     blurb: "What reviews and repeat rates tell you, and the contested claim that one NPS number predicts growth.",
     claims: [
       { badge: "mostly", claim: "Online ratings affect restaurant revenue: in Seattle, a one-star higher Yelp rating was linked to 5–9% more revenue for independent restaurants (not chains). One city, one period, so the size will vary.", sources: ["lucaYelp"] },

@@ -16,7 +16,6 @@ export const TOPICS_1: Topic[] = [
   {
     slug: "why-now",
     title: "Why a dollar today beats a dollar later",
-    icon: "⏳",
     blurb: "Waiting has a cost: the interest you could earn, the prices that rise, and the risk the money never comes.",
     claims: [
       { badge: "settled", claim: "Money now is worth more than the same amount later, because it can earn interest in the meantime, because inflation may cut what it buys, and because a promised payment may not arrive.", sources: ["pfNowLater", "pfInterest"] },
@@ -49,7 +48,6 @@ That ${$2(TERM_DEPOSIT_INTEREST)} is what the money earned by being available no
   {
     slug: "compound-interest",
     title: "Simple and compound interest",
-    icon: "📈",
     blurb: "Interest on interest: why money grows faster the longer it's left, and the rule of 72.",
     claims: [
       { badge: "settled", claim: "With compound interest, each period's interest is added to the balance and earns interest itself, so growth speeds up over time; with simple interest, interest is paid only on the original amount.", sources: ["pfTvm", "pfInterest"] },
@@ -95,7 +93,6 @@ The rule of 72 says it would double in about ${ruleOf72(TERM_DEPOSIT.rate).toFix
   {
     slug: "present-value",
     title: "Present and future value",
-    icon: "🔁",
     blurb: "Turning a later payment into today's dollars (discounting), and today's into later ones.",
     claims: [
       { badge: "settled", claim: "The present value of a future amount is that amount divided by (1 + r)ⁿ, where r is the discount rate per period and n the number of periods; discounting is compounding run backwards.", sources: ["pfTvm", "pfTiming"] },
@@ -141,7 +138,6 @@ That's less than $10,000 today, so Kōwhai should take the money now. The extra 
   {
     slug: "annuities",
     title: "Annuities and perpetuities",
-    icon: "🔂",
     blurb: "The value of a series of equal payments, for a fixed time or forever.",
     claims: [
       { badge: "settled", claim: "An annuity is a series of equal payments at regular intervals; its present value is payment × (1 − (1 + r)⁻ⁿ) ÷ r. A perpetuity pays forever, and is worth payment ÷ r (or ÷ (r − g) if it grows at g).", sources: ["pfAnnuities", "pfPerpetuities"] },
@@ -182,7 +178,6 @@ And a perpetuity: a business that will make $50,000 a year forever, at a 12% rat
   {
     slug: "loans",
     title: "Loans: the payment schedule",
-    icon: "🏦",
     blurb: "Kōwhai's $50,000 loan, month by month: how each payment splits between interest and paying off the loan.",
     claims: [
       { badge: "settled", claim: "A standard (amortising) loan has equal payments that make it an annuity: each payment covers that period's interest on the balance, and the rest reduces the balance, so the interest share falls and the principal share rises over time.", sources: ["pfAmortization", "pfAnnuities"] },
@@ -225,7 +220,6 @@ Year by year: ${LOAN_YEARS.map((y) => `year ${y.year} ${$0(y.interest)} interest
   {
     slug: "effective-rates",
     title: "Stated and effective rates",
-    icon: "🔍",
     blurb: "Why 12% charged monthly costs more than 12%, and how a \"6% flat\" rate really costs about 11%.",
     claims: [
       { badge: "settled", claim: "The effective annual rate is (1 + stated rate ÷ m)ᵐ − 1, where m is the number of times a year interest is charged; the more often it's compounded, the more the effective rate exceeds the stated one. Comparing loans needs the effective rate, including fees.", sources: ["pfEffective"] },
@@ -263,7 +257,6 @@ The tool works out the effective cost of each. The "6% flat" deal sounds cheapes
   {
     slug: "inflation",
     title: "Inflation and real rates",
-    icon: "🎈",
     blurb: "Nominal against real: what money grows by once rising prices are taken out.",
     claims: [
       { badge: "settled", claim: "The real interest rate is what money grows by after inflation: (1 + nominal rate) ÷ (1 + inflation) − 1, roughly the nominal rate minus inflation. Cash flows and discount rates must both be nominal, or both real.", sources: ["pfInterest", "pfTvm"] },

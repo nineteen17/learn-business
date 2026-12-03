@@ -44,7 +44,6 @@ const cardKey = (id: string) => id.slice(2);
 /** a run of drill questions: one drill, or a mixed review */
 interface Run {
   title: string;
-  icon: string;
   items: RunItem[];
   mixed?: boolean;
   drill?: string;
@@ -137,12 +136,12 @@ function StudyTool() {
       .flatMap((x) => makeSet(DRILL_MAP, x.k, 1));
     const dueCards = shuffled(due);
     return {
-      title: "Today's review", icon: "☀️", mixed: true, items: [...retry, ...shuffled(picks)],
+      title: "Today's review", mixed: true, items: [...retry, ...shuffled(picks)],
       again: dueCards.length ? { label: `Now your ${dueCards.length} due flashcard${dueCards.length === 1 ? "" : "s"} →`, run: () => { setRun(null); setSession(dueCards); } } : undefined,
     };
   };
   const retryRun = (): Run => ({
-    title: "Missed questions", icon: "🔁", mixed: true,
+    title: "Missed questions", mixed: true,
     items: shuffled(Object.values(data.missed).filter((m) => DRILL_MAP[m.drill])).slice(0, 20).map((m) => ({ drill: m.drill, seed: m.seed })),
   });
 
@@ -194,7 +193,7 @@ function StudyTool() {
 
       <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-kowhai-50 p-5 ring-1 ring-kowhai-200 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
-          <div className="text-lg font-bold">☀️ Today&apos;s review</div>
+          <div className="text-lg font-bold">Today&apos;s review</div>
           <p className="text-sm text-stone-600">
             {missedDue.length > 0 ? <><strong>{Math.min(missedDue.length, MAX_TODAY_MISSED)}</strong> question{missedDue.length === 1 ? "" : "s"} you missed before, then </> : null}
             <strong>{TODAY_NEW}</strong> new questions from across {settings.parts.length === allParts ? "the course" : settings.parts.length === 1 ? `Part ${settings.parts[0]}` : `Parts ${settings.parts.join(", ")}`}, weakest topics first
@@ -205,7 +204,7 @@ function StudyTool() {
       </div>
 
       <div className="mb-6 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
-        {([["cards", "🃏 Flashcards"], ["drills", "🎯 Drills"], ["progress", "📈 Progress"]] as const).map(([k, l]) => (
+        {([["cards", "Flashcards"], ["drills", "Drills"], ["progress", "Progress"]] as const).map(([k, l]) => (
           <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k} className={cx("rounded-lg px-4 py-2 text-sm font-semibold", tab === k ? "bg-ink text-white" : "bg-white ring-1 ring-stone-200 hover:bg-stone-100")}>{l}</button>
         ))}
       </div>
@@ -234,11 +233,11 @@ function StudyTool() {
                   const n = GLOSSARY.filter((e) => e.category === t && settings.parts.includes(e.part) && settings.levels.includes(e.level)).length;
                   const on = settings.topics.includes(t);
                   return (
-                    <TopicTile key={t} on={on} icon={TOPICS[t].icon} title={TOPICS[t].title} about={TOPICS[t].about} count={n ? `${n} card${n === 1 ? "" : "s"}` : "none at these levels"}
+                    <TopicTile key={t} on={on} title={TOPICS[t].title} about={TOPICS[t].about} count={n ? `${n} card${n === 1 ? "" : "s"}` : "none at these levels"}
                       onClick={() => changeSettings({ ...settings, topics: on ? settings.topics.filter((x) => x !== t) : TOPIC_ORDER.filter((x) => x === t || settings.topics.includes(x)) })} />
                   );
                 })}
-                {MEMORY_AIDS.length > 0 && <TopicTile on={settings.aids} icon="🧠" title="Memory aids" about="The short memory hooks (like DEAD CLIC), each as a card of its own."
+                {MEMORY_AIDS.length > 0 && <TopicTile on={settings.aids} title="Memory aids" about="The short memory hooks (like DEAD CLIC), each as a card of its own."
                   count={`${MEMORY_AIDS.filter((a) => settings.parts.includes(aidPart(a))).length} cards`} onClick={() => changeSettings({ ...settings, aids: !settings.aids })} />}
               </div>
             </div>
@@ -252,14 +251,14 @@ function StudyTool() {
           <div className="space-y-4">
             <div className="text-sm font-semibold uppercase tracking-wider text-stone-500">Then choose: study or test?</div>
             <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <div className="text-lg font-bold">📖 Study</div>
+              <div className="text-lg font-bold">Study</div>
               <p className="mt-1 text-sm text-stone-600">Read through the cards you picked, one at a time, topic by topic: the term, then flip for its meaning, {deck.exampleWords} and the common mistake. Nothing is marked. Good for a first look, or a refresher before a test.</p>
               <button onClick={() => setBrowse(ids)} disabled={!ids.length} className="mt-3 w-full rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85 disabled:opacity-50">
                 {ids.length ? `Study ${ids.length} card${ids.length === 1 ? "" : "s"} →` : "Pick a topic first"}
               </button>
             </div>
             <div className="rounded-2xl border border-kowhai-300 bg-kowhai-50 p-5">
-              <div className="text-lg font-bold">📝 Test yourself</div>
+              <div className="text-lg font-bold">Test yourself</div>
               <p className="mt-1 text-sm text-stone-600">Try to remember each answer before you look, then mark how well you did. Cards you know come back less often; ones you forget come back soon. This is what makes it stick.</p>
               <div className="mt-3 space-y-4">
                 <Field label="Meaning → term: think it or type it?" hint={settings.dir === "forward" ? "Only for Meaning → term cards (choose that under \"Which way round?\")." : "Typing the term makes you produce it, not just recognise it. It's checked for you; small typos are fine."}>
@@ -297,8 +296,7 @@ function StudyTool() {
                   const st = data.drills[d.key];
                   return (
                     <button key={d.key} onClick={() => setRun(drillRun(d.key))} className="group flex flex-col rounded-2xl border border-stone-200 bg-white p-5 text-left transition hover:border-kowhai-500 hover:shadow-lg">
-                      <span className="text-2xl">{d.icon}</span>
-                      <span className="mt-2 text-lg font-bold group-hover:underline">{d.title}</span>
+                                            <span className="mt-2 text-lg font-bold group-hover:underline">{d.title}</span>
                       <span className="mt-1 flex-1 text-sm text-stone-600">{d.blurb}</span>
                       <span className="mt-3 flex items-center justify-between gap-2 text-xs">
                         <span className="rounded-full bg-stone-100 px-2 py-0.5 font-semibold text-stone-500">{PARTS[d.part]}</span>
@@ -333,7 +331,7 @@ function StudyTool() {
 
 function makeDrillRun(DRILL_MAP: StudyDeck["DRILL_MAP"], k: string): Run {
   const d = DRILL_MAP[k];
-  return { title: d.title, icon: d.icon, drill: k, learn: d.learn, items: makeSet(DRILL_MAP, k), again: { label: `New set of ${d.length ?? 10} →`, run: () => makeSet(DRILL_MAP, k) } };
+  return { title: d.title, drill: k, learn: d.learn, items: makeSet(DRILL_MAP, k), again: { label: `New set of ${d.length ?? 10} →`, run: () => makeSet(DRILL_MAP, k) } };
 }
 
 function shuffled<T>(xs: T[]) {
@@ -352,11 +350,11 @@ function Stat({ label, value, note }: { label: string; value: string | number; n
   );
 }
 
-function TopicTile({ on, icon, title, about, count, onClick }: { on: boolean; icon: string; title: string; about: string; count: string; onClick: () => void }) {
+function TopicTile({ on, title, about, count, onClick }: { on: boolean; title: string; about: string; count: string; onClick: () => void }) {
   return (
     <button onClick={onClick} aria-pressed={on}
       className={cx("flex flex-col rounded-xl border p-3 text-left transition", on ? "border-kowhai-500 bg-kowhai-50 ring-1 ring-kowhai-500" : "border-stone-200 bg-stone-50 text-stone-500 hover:border-kowhai-500")}>
-      <span className="font-bold">{icon} {title}</span>
+      <span className="font-bold">{title}</span>
       <span className={cx("mt-1 text-xs leading-snug", on ? "text-stone-700" : "text-stone-500")}>{about}</span>
       <span className={cx("mt-auto pt-1.5 text-xs font-semibold", on ? "text-kowhai-700" : "text-stone-400")}>{on ? "✓ " : ""}{count}</span>
     </button>
@@ -449,7 +447,6 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
     const total = Object.values(tally).reduce((a, b) => a + b, 0);
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-8 text-center">
-        <div className="text-4xl">🎉</div>
         <h2 className="mt-2 text-2xl font-bold">Session done</h2>
         <p className="mt-2 text-stone-600">{total} answers: {tally.easy} easy, {tally.good} good, {tally.hard} hard, {tally.again} again.</p>
         <p className="mt-1 text-sm text-stone-500">The cards you found hard will come back sooner. Come back tomorrow for your next reviews.</p>
@@ -469,8 +466,8 @@ function CardSession({ queue: start, data, today, typed, onGrade, onExit }: { qu
 
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap justify-end gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
-          <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].title}`}</span>
+          <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "Memory aid" : LEVELS[e!.level]}</span>
         </div>
         <div ref={front} tabIndex={-1}>
         {aid ? (
@@ -624,8 +621,8 @@ function CardBrowser({ ids: given, data, today, onExit }: { ids: string[]; data:
       <div className="w-full">
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap justify-end gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].icon} ${TOPICS[e!.category].title}`}</span>
-          <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "🧠 Memory aid" : LEVELS[e!.level]}</span>
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{aid ? AID_GROUPS[aid.group].title : `${TOPICS[e!.category].title}`}</span>
+          <span className={cx("rounded-full px-2 py-0.5", aid ? "bg-teal-100 text-teal-700" : "bg-kowhai-100 text-kowhai-700")}>{aid ? "Memory aid" : LEVELS[e!.level]}</span>
           <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500">{status}</span>
         </div>
         {aid ? (
@@ -681,7 +678,7 @@ function CardBack({ e, reverse }: { e: TermEntry; reverse?: boolean }) {
       {reverse && <div className="text-3xl font-bold tracking-tight">{e.term}</div>}
       <div className={cx("rounded-lg bg-kowhai-50 px-4 py-3 text-lg leading-snug", reverse && "mt-3")}><RichText text={e.short} inlineOnly /></div>
       {e.example && <div className="mt-3 text-[15px] text-stone-700"><span className="font-semibold text-stone-500">{exampleLabel}</span><RichText text={e.example} inlineOnly /></div>}
-      {e.mistake && <div className="mt-2 text-[15px] text-stone-700"><span className="font-semibold text-rose-700">⚠ Common mistake: </span><RichText text={e.mistake} inlineOnly /></div>}
+      {e.mistake && <div className="mt-2 text-[15px] text-stone-700"><span className="font-semibold text-rose-700">Common mistake: </span><RichText text={e.mistake} inlineOnly /></div>}
       {aidsForTerm(e.key).slice(0, 1).map((a) => <MemoryAid key={a.key} k={a.key} compact link={false} />)}
       <details className="mt-3 text-[15px]">
         <summary className="cursor-pointer text-sm font-semibold text-stone-600 hover:underline">Full explanation</summary>
@@ -736,7 +733,7 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
                 <ul className="mt-2 space-y-2">
                   {weakDrills.map(({ d, pct, open }) => (
                     <li key={d.key} className="flex items-center gap-3 text-sm">
-                      <span className="min-w-0 flex-1">{d.icon} {d.title}<span className="block text-xs text-stone-500">{data.drills[d.key] ? `Last score ${Math.round(pct * 100)}%` : "Not finished yet"}{open ? ` · ${open} missed question${open === 1 ? "" : "s"} to fix` : ""}</span></span>
+                      <span className="min-w-0 flex-1">{d.title}<span className="block text-xs text-stone-500">{data.drills[d.key] ? `Last score ${Math.round(pct * 100)}%` : "Not finished yet"}{open ? ` · ${open} missed question${open === 1 ? "" : "s"} to fix` : ""}</span></span>
                       <button onClick={() => onDrill(d.key)} className="shrink-0 rounded-lg bg-white px-3 py-1.5 font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Practise</button>
                     </li>
                   ))}
@@ -768,7 +765,7 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
         <div className="mt-4 space-y-4">
           {TOPIC_ORDER.map((t) => (
             <div key={t}>
-              <div className="mb-1 text-sm font-semibold">{TOPICS[t].icon} {TOPICS[t].title}</div>
+              <div className="mb-1 text-sm font-semibold">{TOPICS[t].title}</div>
               {(["essential", "working", "reference"] as Level[]).map((l) => {
                 const terms = GLOSSARY.filter((e) => e.category === t && e.level === l);
                 if (!terms.length) return null;
@@ -790,7 +787,7 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
             </div>
           ))}
           {MEMORY_AIDS.length > 0 && <div className="grid grid-cols-[8.5rem_minmax(0,1fr)_4.5rem] items-center gap-3 border-t border-stone-100 pt-3 text-sm">
-            <span className="text-stone-600">🧠 Memory aids</span>
+            <span className="text-stone-600">Memory aids</span>
             <span className="flex h-3 overflow-hidden rounded-full bg-stone-200"><span className="bg-emerald-500" style={{ width: `${(aidsKnown / MEMORY_AIDS.length) * 100}%` }} /></span>
             <span className="num text-right text-stone-600">{aidsKnown}/{MEMORY_AIDS.length}</span>
           </div>}
@@ -807,7 +804,7 @@ function Progress({ data, today, settings, onImport, onDrill, onRetry, onTopic, 
                 const st = data.drills[d.key];
                 return (
                   <tr key={d.key} className="border-b border-stone-100">
-                    <td className="py-1.5">{d.icon} {d.title}{isMastered(data, d.key) && <span className="ml-1.5 text-xs font-semibold text-emerald-700">✓ Mastered</span>}</td>
+                    <td className="py-1.5">{d.title}{isMastered(data, d.key) && <span className="ml-1.5 text-xs font-semibold text-emerald-700">✓ Mastered</span>}</td>
                     <td className="num py-1.5 text-right">{st?.attempts ?? 0}</td>
                     <td className="num py-1.5 text-right">{st ? `${st.best}/${st.total}` : "–"}</td>
                     <td className="num py-1.5 text-right">{st ? `${st.last}/${st.total}` : "–"}</td>

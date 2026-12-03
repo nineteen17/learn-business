@@ -19,8 +19,7 @@ export function CourseChooser() {
       <div className="grid gap-4 md:grid-cols-2">
         {built.map((c) => (
           <Link key={c.id} href={c.href} className={cx("group flex flex-col rounded-2xl border bg-white p-6 transition hover:border-kowhai-500 hover:shadow-lg", last === c.id ? "border-kowhai-500 ring-1 ring-kowhai-500" : "border-stone-200")}>
-            <span className="text-3xl">{c.icon}</span>
-            <span className="mt-2 text-2xl font-bold tracking-tight">{c.title}</span>
+                        <span className="mt-2 text-2xl font-bold tracking-tight">{c.title}</span>
             <span className="mt-1 font-semibold text-kowhai-700">{c.question}</span>
             <span className="mt-2 text-stone-600">{c.blurb}</span>
             <span className="mt-4 font-bold text-ink group-hover:underline">{last === c.id ? `Continue ${c.title} →` : `Start ${c.title} →`}</span>
@@ -34,7 +33,7 @@ export function CourseChooser() {
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {planned.map((c) => (
               <li key={c.id} className="rounded-xl border border-dashed border-stone-300 px-4 py-3 text-stone-500">
-                <span className="font-semibold text-stone-600">{c.icon} {c.title}</span>
+                <span className="font-semibold text-stone-600">{c.title}</span>
                 <span className="mt-0.5 block text-sm italic">{c.question}</span>
               </li>
             ))}

@@ -6,21 +6,21 @@ import { maskTerm } from "@/data/study/drills";
 import { makeDeck } from "@/components/study/deck";
 import { Study } from "@/components/study/Study";
 
-export const MGMT_TOPICS: Record<MgmtCategory, { icon: string; title: string; about: string }> = {
-  basics: { icon: "🔭", title: "Management accounting basics", about: "Management vs financial accounting, cost objects, direct and indirect costs, overheads." },
-  behaviour: { icon: "📐", title: "How costs behave", about: "Fixed, variable, mixed and stepped costs, the relevant range, the high-low method and regression." },
-  contribution: { icon: "➕", title: "Contribution", about: "Contribution, the contribution margin ratio and the contribution format." },
-  decisions: { icon: "🧭", title: "Costs for decisions", about: "Relevant, committed and avoidable costs; full cost; special orders, make or buy, keep or drop, and the limiting factor." },
-  costing: { icon: "🧾", title: "Costing", about: "Recipe cards, food cost %, waste, overhead rates, activity-based costing, job and process costing." },
-  pricing: { icon: "🏷️", title: "Pricing and the menu", about: "Markup and margin, cost-plus, competitor and value-based pricing, price endings, menu engineering, promotions, commissions." },
-  breakeven: { icon: "⚖️", title: "Break-even", about: "Cost–volume–profit, the sales mix and weighted margin, margin of safety, operating leverage." },
-  budgets: { icon: "🗂️", title: "Budgets", about: "The master budget, incremental and zero-based budgeting, rolling forecasts, budget slack, participation, Beyond Budgeting." },
-  variances: { icon: "🌊", title: "Variances", about: "Static and flexed budgets, the sales volume variance, standard costs, price and usage variances." },
-  operations: { icon: "📅", title: "Operations", about: "Demand forecasts, seasonality, rosters, wage cost %, stable schedules, utilisation, queues, Little's law, lean." },
-  stock: { icon: "📦", title: "Stock and suppliers", about: "Par levels, safety stock, reorder points, EOQ, theoretical usage, stocktake variance, early-payment discounts, stock-outs." },
-  kpis: { icon: "📈", title: "Measuring performance", about: "KPIs, leading and lagging indicators, average spend, prime cost, benchmarking, Goodhart's law, the balanced scorecard, NPS, customer lifetime value." },
-  people: { icon: "🧑‍🍳", title: "People", about: "Staff turnover and its cost, predictive validity, structured interviews, work samples, onboarding, performance pay, crowding out, Maslow." },
-  strategy: { icon: "🧭", title: "Planning and strategy", about: "Mission, business plans and models, generic strategies, the five forces, SWOT, risk registers, scenarios, survival rates and management fads." },
+export const MGMT_TOPICS: Record<MgmtCategory, { title: string; about: string }> = {
+  basics: { title: "Management accounting basics", about: "Management vs financial accounting, cost objects, direct and indirect costs, overheads." },
+  behaviour: { title: "How costs behave", about: "Fixed, variable, mixed and stepped costs, the relevant range, the high-low method and regression." },
+  contribution: { title: "Contribution", about: "Contribution, the contribution margin ratio and the contribution format." },
+  decisions: { title: "Costs for decisions", about: "Relevant, committed and avoidable costs; full cost; special orders, make or buy, keep or drop, and the limiting factor." },
+  costing: { title: "Costing", about: "Recipe cards, food cost %, waste, overhead rates, activity-based costing, job and process costing." },
+  pricing: { title: "Pricing and the menu", about: "Markup and margin, cost-plus, competitor and value-based pricing, price endings, menu engineering, promotions, commissions." },
+  breakeven: { title: "Break-even", about: "Cost–volume–profit, the sales mix and weighted margin, margin of safety, operating leverage." },
+  budgets: { title: "Budgets", about: "The master budget, incremental and zero-based budgeting, rolling forecasts, budget slack, participation, Beyond Budgeting." },
+  variances: { title: "Variances", about: "Static and flexed budgets, the sales volume variance, standard costs, price and usage variances." },
+  operations: { title: "Operations", about: "Demand forecasts, seasonality, rosters, wage cost %, stable schedules, utilisation, queues, Little's law, lean." },
+  stock: { title: "Stock and suppliers", about: "Par levels, safety stock, reorder points, EOQ, theoretical usage, stocktake variance, early-payment discounts, stock-outs." },
+  kpis: { title: "Measuring performance", about: "KPIs, leading and lagging indicators, average spend, prime cost, benchmarking, Goodhart's law, the balanced scorecard, NPS, customer lifetime value." },
+  people: { title: "People", about: "Staff turnover and its cost, predictive validity, structured interviews, work samples, onboarding, performance pay, crowding out, Maslow." },
+  strategy: { title: "Planning and strategy", about: "Mission, business plans and models, generic strategies, the five forces, SWOT, risk registers, scenarios, survival rates and management fads." },
 };
 
 /** Management's deck: its own save keys, so its progress is separate from the other courses' */
@@ -40,7 +40,7 @@ export const MGMT_DECK = makeDeck({
   drills: MGMT_DRILLS,
   drillGroups: MGMT_DRILL_GROUPS,
   mask: maskTerm,
-  exampleLabel: "💡 Example: ",
+  exampleLabel: "Example: ",
   exampleWords: "an example",
   drillsIntro: "Questions marked straight away, with the working for every answer. Numbers are made fresh each time, so there's always a new set.",
   exercises: [],

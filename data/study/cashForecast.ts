@@ -83,5 +83,5 @@ function cashQuestion(rng: Rng): Question {
 }
 
 export const CASH_FORECAST_DRILLS: Drill[] = [
-  { key: "cash-forecast", group: "calculate", part: 4, title: "Cash flow forecast", icon: "🏦", blurb: "Profit or cash, the bank at month end, when GST falls due, paydays, and why the cash differed.", learn: { href: "/accounting/explore/cash-forecast", label: "Cash flow forecast" }, make: cashQuestion },
+  { key: "cash-forecast", group: "calculate", part: 4, title: "Cash flow forecast", blurb: "Profit or cash, the bank at month end, when GST falls due, paydays, and why the cash differed.", learn: { href: "/accounting/explore/cash-forecast", label: "Cash flow forecast" }, make: cashQuestion },
 ];

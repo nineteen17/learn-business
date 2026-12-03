@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 1 · The NZ legal system */
 export const TOPICS_1: Topic[] = [
   {
-    slug: "where-law-comes-from", title: "Where law comes from, and how to read a section", icon: "📜",
+    slug: "where-law-comes-from", title: "Where law comes from, and how to read a section", 
     blurb: "Acts, regulations and case law; and how to read a section the way a court does.",
     claims: [
       { badge: "plain", claim: "The meaning of an Act is worked out from its text, in the light of its purpose and its context.", sources: ["legislationMeaning"] },
@@ -31,7 +31,7 @@ Read it piece by piece: **supply** (selling a coffee), **in New Zealand** (yes),
     drills: ["law-which-source"],
   },
   {
-    slug: "courts-tribunals", title: "Courts and tribunals: who hears what", icon: "🏛️",
+    slug: "courts-tribunals", title: "Courts and tribunals: who hears what", 
     blurb: "The Disputes Tribunal, the District and High Courts, the Employment Relations Authority, and why injuries go to ACC.",
     claims: [
       { badge: "plain", claim: "The Disputes Tribunal hears contract claims, and claims for damage to property, of up to $60,000.", sources: ["dtJurisdiction", "dtGuide"] },
@@ -67,7 +67,7 @@ One big NZ difference: **personal injury doesn't go to court at all**. ACC cover
     drills: ["law-forum"],
   },
   {
-    slug: "precedent", title: "Precedent: how courts decide", icon: "🧭",
+    slug: "precedent", title: "Precedent: how courts decide", 
     blurb: "Why a higher court's decision binds lower ones, what's only persuasive, and how to read a judgment.",
     claims: [
       { badge: "plain", claim: "The Supreme Court is New Zealand's final court; it hears appeals only with leave, when that's in the interests of justice.", sources: ["scContinued", "scLeave"] },
@@ -94,7 +94,7 @@ Reading a judgment: find the **facts**, the **question** the court had to answer
     drills: ["law-precedent"],
   },
   {
-    slug: "te-tiriti", title: "Te Tiriti o Waitangi and business law", icon: "🌿",
+    slug: "te-tiriti", title: "Te Tiriti o Waitangi and business law", 
     blurb: "What the Waitangi Tribunal does, and where Te Tiriti appears in the law a business meets.",
     claims: [
       { badge: "plain", claim: "The Waitangi Tribunal inquires into Māori claims that the Crown has acted inconsistently with the principles of the Treaty, and makes recommendations.", sources: ["treatyFunctions", "treatyClaims", "waitangiTribunal"] },
@@ -118,7 +118,7 @@ The Treaty's place in law is debated in politics, and Acts that refer to it can 
     drills: ["law-treaty"],
   },
   {
-    slug: "limitation", title: "How long you have: limitation periods", icon: "⏱️",
+    slug: "limitation", title: "How long you have: limitation periods", 
     blurb: "Six years for most money claims, 90 days for a personal grievance, and what happens if you learn of it late.",
     claims: [
       { badge: "plain", claim: "A money claim (such as a contract debt or a negligence claim for money) can be defended as too late if it's filed 6 years or more after the act or omission.", sources: ["limMoney"] },

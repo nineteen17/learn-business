@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 2 · Business structures and companies */
 export const TOPICS_2: Topic[] = [
   {
-    slug: "sole-trader-partnership-company", title: "Sole trader, partnership or company", icon: "🧱",
+    slug: "sole-trader-partnership-company", title: "Sole trader, partnership or company", 
     blurb: "The three common structures, who is liable for the debts, and why Kōwhai is a company.",
     claims: [
       { badge: "plain", claim: "A partnership is the relationship between people carrying on a business in common with a view to profit; each partner is liable for all the firm's debts.", sources: ["plaDefinition", "plaLiability"] },
@@ -32,7 +32,7 @@ As **Kōwhai Café Ltd**, the debts are the company's. Aroha holds 60% of the sh
     drills: ["law-structure"],
   },
   {
-    slug: "separate-legal-personality", title: "Separate legal personality, and its limits", icon: "🪪",
+    slug: "separate-legal-personality", title: "Separate legal personality, and its limits", 
     blurb: "A company is a person in law, separate from its owners. When does that protection stop?",
     claims: [
       { badge: "plain", claim: "A company is a legal entity in its own right, separate from its shareholders; shareholders aren't liable for its obligations just because they're shareholders.", sources: ["coSeparate", "coShareholderLiability", "coCapacity"] },
@@ -69,7 +69,7 @@ Harbour Bank is different. Its $50,000 loan is to the company, but Aroha and Ben
     drills: ["law-veil"],
   },
   {
-    slug: "constitution-shareholders", title: "The constitution and shareholders' votes", icon: "🗳️",
+    slug: "constitution-shareholders", title: "The constitution and shareholders' votes", 
     blurb: "What a share gives you, ordinary and special resolutions, and the protections for a minority shareholder.",
     claims: [
       { badge: "plain", claim: "A company doesn't need a constitution; without one, the Act's default rules apply.", sources: ["coNoConstitution", "coConstitutionEffect"] },
@@ -104,7 +104,7 @@ The Act protects minority shareholders:
     drills: ["law-votes"],
   },
   {
-    slug: "shareholder-agreements", title: "Shareholder agreements", icon: "🤝",
+    slug: "shareholder-agreements", title: "Shareholder agreements", 
     blurb: "What owners should agree before things go wrong: decisions, deadlock, leaving, death and selling.",
     claims: [
       { badge: "facts", claim: "Shareholders should set out how the company will be owned and run in a shareholder agreement, drawn up with an advisor.", sources: ["bizCompany"] },
@@ -136,7 +136,7 @@ The cheapest time to agree these things is at the start, while everyone is getti
     drills: ["law-agreement"],
   },
   {
-    slug: "companies-office", title: "Keeping a company in good standing", icon: "🗂️",
+    slug: "companies-office", title: "Keeping a company in good standing", 
     blurb: "The share register, the company's records, the annual return, and what happens if they're missed.",
     claims: [
       { badge: "plain", claim: "A company must keep a share register and its records (constitution, 7 years of minutes and resolutions, an interests register) at its registered office.", sources: ["coRegister", "coRecords", "coInspection"] },

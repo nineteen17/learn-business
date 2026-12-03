@@ -11,7 +11,7 @@ export function LawBox({ topic, tool }: { topic?: string; tool?: string }) {
       <summary className="cursor-pointer list-none">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">⚖️ The law</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">The law</div>
             <p className="mt-1 text-[15px] text-stone-700">
               The {refs.length} sections of NZ law behind this page, in plain English, with links to the Acts.
             </p>

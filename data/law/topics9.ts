@@ -3,7 +3,7 @@ import type { Topic } from "./course";
 /** Part 9 · Torts: civil wrongs */
 export const TOPICS_9: Topic[] = [
   {
-    slug: "negligence", title: "Negligence", icon: "⚠️",
+    slug: "negligence", title: "Negligence", 
     blurb: "Duty, breach, causation and damage, and what ACC leaves for the courts.",
     claims: [
       { badge: "facts", claim: "You must take reasonable care to avoid acts you can reasonably foresee would injure those closely and directly affected by them, even without a contract.", sources: ["donoghue"] },
@@ -46,7 +46,7 @@ If the bracket had failed without warning, after regular checks, there might be 
     drills: ["law-tort"],
   },
   {
-    slug: "negligent-advice", title: "Negligent advice", icon: "🗣️",
+    slug: "negligent-advice", title: "Negligent advice", 
     blurb: "When an adviser (or a business giving advice) is liable for careless words that cause financial loss.",
     claims: [
       { badge: "facts", claim: "A duty of care for advice or information arises where the adviser assumes responsibility to use reasonable care, and the person relies on it; without that, there's no duty for a careless statement.", sources: ["grange"] },
@@ -88,7 +88,7 @@ The **seller's** broker, who gave Kōwhai a glossy summary marked "for informati
     drills: ["law-tort"],
   },
   {
-    slug: "occupiers", title: "Occupiers' liability", icon: "🚪",
+    slug: "occupiers", title: "Occupiers' liability", 
     blurb: "The duty a business owes visitors to its premises, and how warnings work.",
     claims: [
       { badge: "plain", claim: "An occupier owes all visitors the common duty of care: to take reasonable care that they will be reasonably safe using the premises for the purposes they're there for.", sources: ["olaRules", "olaDuty"] },
@@ -123,7 +123,7 @@ If the spill had been left for 30 minutes during the morning rush, unmarked, Kō
     drills: ["law-tort"],
   },
   {
-    slug: "nuisance", title: "Nuisance and neighbours", icon: "🔊",
+    slug: "nuisance", title: "Nuisance and neighbours", 
     blurb: "Noise, smells and overlooking: private and public nuisance, the noise duty, and Parliament's 2026 climate bar.",
     claims: [
       { badge: "facts", claim: "A private nuisance is a use of land that wrongfully interferes with the ordinary use and enjoyment of neighbouring land. The interference must be substantial, judged by the standards of an ordinary person.", sources: ["fearn"] },
@@ -158,7 +158,7 @@ The interference must be **substantial**, judged by an **ordinary person**, not 
     drills: ["law-tort"],
   },
   {
-    slug: "defamation", title: "Defamation and online reviews", icon: "💬",
+    slug: "defamation", title: "Defamation and online reviews", 
     blurb: "When a statement harms reputation, the defences of truth and honest opinion, and what a business can do about a bad review.",
     claims: [
       { badge: "plain", claim: "A company's defamation claim fails unless it proves the publication has caused, or is likely to cause, it financial loss.", sources: ["defCompany"] },
@@ -198,7 +198,7 @@ For a business, suing over a review is usually a last resort: it's expensive, an
     drills: ["law-review"],
   },
   {
-    slug: "vicarious-liability", title: "Vicarious liability", icon: "🧑‍🍳",
+    slug: "vicarious-liability", title: "Vicarious liability", 
     blurb: "When a business is liable for wrongs its staff commit at work.",
     claims: [
       { badge: "facts", claim: "An employer is vicariously liable for a wrong its employee commits if it's sufficiently connected to the employee's job, the \"field of activities\" the employer gave them, even if the employer did nothing wrong.", sources: ["mohamud"] },

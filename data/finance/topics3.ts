@@ -20,7 +20,6 @@ export const TOPICS_3: Topic[] = [
   {
     slug: "measuring-risk",
     title: "Measuring return and risk",
-    icon: "📏",
     blurb: "The average return says how much you'd expect; the standard deviation says how far a year can stray from it.",
     claims: [
       { badge: "settled", claim: "Return is measured as the change in value plus any income, as a share of the starting value; risk is usually measured by the spread of returns, their standard deviation.", sources: ["pfOneAsset", "pfSpread"] },
@@ -57,7 +56,6 @@ Kōwhai's term deposit earned ${pc(TERM_DEPOSIT.rate)} with a standard deviation
   {
     slug: "history",
     title: "A century of returns",
-    icon: "📜",
     blurb: `What shares, government bonds and cash earned from ${FIRST_YEAR} to ${LAST_YEAR}: more return came with more risk.`,
     claims: [
       { badge: "settled", claim: "Over long periods shares have earned more than government bonds, and bonds more than short-term cash, with correspondingly larger swings from year to year.", sources: ["pfStocks", "pfBonds", "damodaran"] },
@@ -101,7 +99,6 @@ The rule of thumb: money you'll need soon (next month's wages, the tax bill) bel
   {
     slug: "diversification",
     title: "Diversification",
-    icon: "🧺",
     blurb: "Spreading money across many investments cuts risk a lot, but never to zero, and less in a crash.",
     claims: [
       { badge: "settled", claim: "Combining investments whose returns don't move exactly together reduces risk; the risk that is specific to one company can be diversified away, but the risk common to the whole market cannot.", sources: ["pfManyAssets"] },
@@ -144,7 +141,6 @@ In a crash, if the correlation jumps to ${ONE_SHARE.crashRho}, even 30 companies
   {
     slug: "owners-return",
     title: "What return should the owners want?",
-    icon: "🎯",
     blurb: "Ben and Aroha's money could sit in a term deposit or an index fund. What should Kōwhai have to earn to be worth the risk?",
     claims: [
       { badge: "settled", claim: "Investors require a higher expected return for bearing more risk: the required return is a safe rate plus a premium for risk.", sources: ["pfOneAsset", "pfManyAssets"] },

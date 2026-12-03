@@ -10,7 +10,7 @@ export default function ManagementHome() {
   return (
     <div className={PAGE}>
       <section className="max-w-3xl">
-        <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">🧭 Management</div>
+        <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">Management</div>
         <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">How do we run it well, day to day?</h1>
         <p className="mt-4 text-lg leading-relaxed text-stone-700">
           Accounting tells you what happened. Management is what you do with it: what each item really costs and what to charge, whether a job is worth taking, whether you beat the budget, how many staff to roster, how much milk to order, and which numbers to watch every week.
@@ -24,7 +24,7 @@ export default function ManagementHome() {
       <section aria-labelledby="how" className="mt-12 grid gap-4 md:grid-cols-3">
         <h2 id="how" className="sr-only">How this course works</h2>
         <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <div className="font-bold">☕ Kōwhai&apos;s real numbers</div>
+          <div className="font-bold">Kōwhai&apos;s real numbers</div>
           <p className="mt-1 text-[15px] text-stone-600">Kōwhai Café is the running case. Its costs, wages, prices and sales come from the books you built in the Accounting course, and every figure is checked against them. Where a manufacturer teaches a technique better, Kōwhai&apos;s coffee roaster steps in.</p>
         </div>
         <div className="rounded-2xl border border-stone-200 bg-white p-5">
@@ -34,7 +34,7 @@ export default function ManagementHome() {
           </ul>
         </div>
         <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <div className="font-bold">🧮 Do it yourself</div>
+          <div className="font-bold">Do it yourself</div>
           <p className="mt-1 text-[15px] text-stone-600">Every technique has a tool to try it on Kōwhai&apos;s figures, a &ldquo;Where this technique breaks&rdquo; box, and drills with the working shown. Management advice is full of fads; the badges say which ideas have good evidence behind them.</p>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default function ManagementHome() {
             <div key={p.slug} className="rounded-2xl border border-stone-200 bg-white p-5">
               <Link href={`/management/${p.slug}`} className="group">
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">Part {p.n}</div>
-                <div className="text-xl font-bold group-hover:underline">{p.icon} {p.title}</div>
+                <div className="text-xl font-bold group-hover:underline">{p.title}</div>
               </Link>
               <p className="text-[15px] text-stone-600">{p.blurb}</p>
               <ol className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
@@ -67,7 +67,7 @@ export default function ManagementHome() {
           <h2 id="later" className="text-lg font-bold">On the way</h2>
           <ul className="mt-2 grid gap-3 sm:grid-cols-2">
             {LATER_PARTS.map((p) => (
-              <li key={p.n} className="text-[15px]"><span className="font-semibold">Part {p.n} · {p.icon} {p.title}</span><span className="block text-stone-600">{p.blurb}</span></li>
+              <li key={p.n} className="text-[15px]"><span className="font-semibold">Part {p.n} · {p.title}</span><span className="block text-stone-600">{p.blurb}</span></li>
             ))}
           </ul>
         </section>

@@ -37,7 +37,6 @@ export type Interactive =
 export interface Topic {
   slug: string;
   title: string;
-  icon: string;
   /** one line, for lists */
   blurb: string;
   /** the consensus claims; empty only for the page that explains the badges */
@@ -63,20 +62,19 @@ export interface Part {
   n: number;
   slug: string;
   title: string;
-  icon: string;
   blurb: string;
   topics: Topic[];
 }
 
 export const PARTS: Part[] = [
-  { n: 1, slug: "thinking", title: "Thinking like an economist", icon: "🧠", blurb: "Scarcity, trade-offs, the margin, incentives, and how economists use models and evidence.", topics: TOPICS_1 },
-  { n: 2, slug: "markets", title: "Markets: supply and demand", icon: "⚖️", blurb: "How prices are set, why they move, who gains from trade, and what taxes and price rules do.", topics: TOPICS_2 },
-  { n: 3, slug: "firms", title: "Firms, costs and production", icon: "🏭", blurb: "Why costs per unit fall then rise, what profit really is, and how a firm picks its output.", topics: TOPICS_3 },
-  { n: 4, slug: "behaviour", title: "Behaviour and information", icon: "🧩", blurb: "How real people decide, nudges, and what happens when one side knows more: lemons, moral hazard, signalling, principals and agents.", topics: TOPICS_4 },
-  { n: 5, slug: "competition", title: "Market structures and strategy", icon: "♟️", blurb: "From perfect competition to monopoly, cafés as monopolistic competitors, oligopoly and game theory, price discrimination, platforms and competition law.", topics: TOPICS_5 },
-  { n: 6, slug: "labour", title: "Labour, inequality and market failure", icon: "👷", blurb: "What sets wages, employers' power over pay, the minimum wage debate, human capital, inequality, externalities, public goods and government failure.", topics: TOPICS_6 },
-  { n: 7, slug: "economy", title: "The whole economy", icon: "🌏", blurb: "GDP, unemployment, inflation, the business cycle, central banks and the OCR, money creation, government spending and debt, financial crises, exchange rates and growth.", topics: TOPICS_7 },
-  { n: 8, slug: "schools", title: "Schools of thought", icon: "📚", blurb: "A short, fair page for each school: mainstream, Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural and institutional; the classical economists; and how to read an economics argument.", topics: TOPICS_8 },
+  { n: 1, slug: "thinking", title: "Thinking like an economist", blurb: "Scarcity, trade-offs, the margin, incentives, and how economists use models and evidence.", topics: TOPICS_1 },
+  { n: 2, slug: "markets", title: "Markets: supply and demand", blurb: "How prices are set, why they move, who gains from trade, and what taxes and price rules do.", topics: TOPICS_2 },
+  { n: 3, slug: "firms", title: "Firms, costs and production", blurb: "Why costs per unit fall then rise, what profit really is, and how a firm picks its output.", topics: TOPICS_3 },
+  { n: 4, slug: "behaviour", title: "Behaviour and information", blurb: "How real people decide, nudges, and what happens when one side knows more: lemons, moral hazard, signalling, principals and agents.", topics: TOPICS_4 },
+  { n: 5, slug: "competition", title: "Market structures and strategy", blurb: "From perfect competition to monopoly, cafés as monopolistic competitors, oligopoly and game theory, price discrimination, platforms and competition law.", topics: TOPICS_5 },
+  { n: 6, slug: "labour", title: "Labour, inequality and market failure", blurb: "What sets wages, employers' power over pay, the minimum wage debate, human capital, inequality, externalities, public goods and government failure.", topics: TOPICS_6 },
+  { n: 7, slug: "economy", title: "The whole economy", blurb: "GDP, unemployment, inflation, the business cycle, central banks and the OCR, money creation, government spending and debt, financial crises, exchange rates and growth.", topics: TOPICS_7 },
+  { n: 8, slug: "schools", title: "Schools of thought", blurb: "A short, fair page for each school: mainstream, Keynesian, monetarist, post-Keynesian, Austrian, MMT, Marxian, behavioural and institutional; the classical economists; and how to read an economics argument.", topics: TOPICS_8 },
 ];
 
 export const ALL_TOPICS = PARTS.flatMap((p) => p.topics.map((t) => ({ part: p, topic: t })));

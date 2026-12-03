@@ -16,7 +16,7 @@ const RATE = pct(COMPANY_TAX_RATE, 0);
 const P49 = pct(LOSS_CONTINUITY.losses, 0), P66 = pct(LOSS_CONTINUITY.imputation, 0);
 
 function Mistake({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-sm text-rose-800">⚠️ <strong>Common mistake:</strong> {children}</p>;
+  return <p className="mt-3 text-sm text-rose-800"><strong>Common mistake:</strong> {children}</p>;
 }
 
 function Verdict({ ok, title, children }: { ok: boolean; title: string; children: React.ReactNode }) {

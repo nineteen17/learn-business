@@ -5,7 +5,6 @@ export const TOPICS_1: Topic[] = [
   {
     slug: "opportunity-cost",
     title: "Scarcity, choice and opportunity cost",
-    icon: "⚖️",
     blurb: "Everything has a cost: what you give up to get it.",
     claims: [{ badge: "settled", claim: "The real cost of a choice is the value of the best alternative you give up (its opportunity cost), not just the money spent.", sources: ["coreOpportunity"] }],
     idea: `Economics starts from one fact: [[scarcity]]. Time, money, staff and space are limited, and there's always more you'd like to do with them than you can. So every choice is a trade-off.
@@ -36,7 +35,6 @@ The opportunity cost of catering is the $900 the café would have made. Catering
   {
     slug: "the-margin",
     title: "Thinking at the margin",
-    icon: "➕",
     blurb: "Most decisions are about one more, not all or nothing.",
     claims: [{ badge: "settled", claim: "Good decisions compare the extra benefit of one more step with its extra cost (marginal thinking), not the averages or totals.", sources: ["coreDecisions", "coreProfitMax"] }],
     interactive: "marginal-hour",
@@ -65,7 +63,6 @@ The tool below lets you try each closing time.`,
   {
     slug: "incentives",
     title: "Incentives",
-    icon: "🥕",
     blurb: "People respond to costs and rewards, sometimes in ways you didn't intend.",
     claims: [
       { badge: "settled", claim: "People respond to incentives: change the costs or rewards of an action and behaviour changes.", sources: ["coreOpportunity"] },
@@ -92,7 +89,6 @@ But people respond to the incentive **you actually created**, which isn't always
   {
     slug: "models-and-evidence",
     title: "Models, assumptions and evidence",
-    icon: "🗺️",
     blurb: "A model is a simplified map: useful because it leaves things out.",
     claims: [
       { badge: "settled", claim: "Economic models are deliberate simplifications, judged by whether they explain and predict well, not by whether their assumptions are perfectly realistic.", sources: ["coreModels"] },
@@ -123,7 +119,6 @@ Economists find causes with experiments (randomly choosing who gets the special)
   {
     slug: "positive-and-normative",
     title: "Positive vs normative",
-    icon: "🔍",
     blurb: "\"What is\" can be tested; \"what should be\" also needs values.",
     claims: [{ badge: "settled", claim: "Positive statements describe how the world is and can be tested with evidence; normative statements say how it should be and rest partly on values.", sources: ["mankiwThinking"] }],
     idea: `Economists separate two kinds of statement:
@@ -153,7 +148,6 @@ Economists mostly agree on the positive statements in this course. They disagree
   {
     slug: "consensus-badges",
     title: "How the consensus badges work",
-    icon: "🟢",
     blurb: "What 🟢 🟡 🔴 mean, and where they come from.",
     claims: [],
     interactive: "badges",

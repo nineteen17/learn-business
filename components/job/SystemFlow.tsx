@@ -11,20 +11,20 @@ import { cx } from "@/lib/ui";
  */
 export type FlowNode = "doc" | "journal" | "ledger" | "tb" | "adjust" | "statements" | "close" | "bankrec" | "gst" | "payday" | "tax";
 
-const MAIN: { id: FlowNode; icon: string; label: string; sub: string; href: string; tag: string }[] = [
-  { id: "doc", icon: "📄", label: "Source documents", sub: "invoices, Z-reports, payslips", href: "/accounting/cycle/identify", tag: "Steps 1–2" },
-  { id: "journal", icon: "✍️", label: "Journal", sub: "debits = credits", href: "/accounting/cycle/journalise", tag: "Step 3" },
-  { id: "ledger", icon: "📒", label: "Ledger", sub: "one account each", href: "/accounting/cycle/post", tag: "Step 4" },
-  { id: "tb", icon: "⚖️", label: "Trial balance", sub: "does it balance?", href: "/accounting/cycle/unadjusted-tb", tag: "Steps 5 & 8" },
-  { id: "adjust", icon: "🔧", label: "Adjustments", sub: "accrual basis at 31 Mar", href: "/accounting/cycle/adjustments", tag: "Step 7" },
-  { id: "statements", icon: "📊", label: "Statements", sub: "P&L, balance sheet", href: "/accounting/cycle/statements", tag: "Step 9" },
-  { id: "close", icon: "🔒", label: "Close the year", sub: "profit → retained earnings", href: "/accounting/cycle/closing", tag: "Steps 10–11" },
+const MAIN: { id: FlowNode; label: string; sub: string; href: string; tag: string }[] = [
+  { id: "doc", label: "Source documents", sub: "invoices, Z-reports, payslips", href: "/accounting/cycle/identify", tag: "Steps 1–2" },
+  { id: "journal", label: "Journal", sub: "debits = credits", href: "/accounting/cycle/journalise", tag: "Step 3" },
+  { id: "ledger", label: "Ledger", sub: "one account each", href: "/accounting/cycle/post", tag: "Step 4" },
+  { id: "tb", label: "Trial balance", sub: "does it balance?", href: "/accounting/cycle/unadjusted-tb", tag: "Steps 5 & 8" },
+  { id: "adjust", label: "Adjustments", sub: "accrual basis at 31 Mar", href: "/accounting/cycle/adjustments", tag: "Step 7" },
+  { id: "statements", label: "Statements", sub: "P&L, balance sheet", href: "/accounting/cycle/statements", tag: "Step 9" },
+  { id: "close", label: "Close the year", sub: "profit → retained earnings", href: "/accounting/cycle/closing", tag: "Steps 10–11" },
 ];
-const SIDE: { id: FlowNode; icon: string; label: string; from: string; when: string; href: string; tag: string }[] = [
-  { id: "bankrec", icon: "🏦", label: "Bank reconciliation", from: "checks the ledger's bank account against the statement", when: "every month end", href: "/accounting/cycle/bank-reconciliation", tag: "Step 6" },
-  { id: "payday", icon: "🧾", label: "Payday filing & PAYE", from: "from each pay run; deductions paid to IRD on the 20th", when: "each payday", href: "/accounting/nz/paye", tag: "NZ topic" },
-  { id: "gst", icon: "🇳🇿", label: "GST return", from: "from the GST account in the ledger", when: "every 2 months", href: "/accounting/nz/gst-return", tag: "NZ topic" },
-  { id: "tax", icon: "🏛️", label: "Income tax (IR4)", from: "from the profit in the statements", when: "after year end", href: "/accounting/nz/income-tax", tag: "NZ topic" },
+const SIDE: { id: FlowNode; label: string; from: string; when: string; href: string; tag: string }[] = [
+  { id: "bankrec", label: "Bank reconciliation", from: "checks the ledger's bank account against the statement", when: "every month end", href: "/accounting/cycle/bank-reconciliation", tag: "Step 6" },
+  { id: "payday", label: "Payday filing & PAYE", from: "from each pay run; deductions paid to IRD on the 20th", when: "each payday", href: "/accounting/nz/paye", tag: "NZ topic" },
+  { id: "gst", label: "GST return", from: "from the GST account in the ledger", when: "every 2 months", href: "/accounting/nz/gst-return", tag: "NZ topic" },
+  { id: "tax", label: "Income tax (IR4)", from: "from the profit in the statements", when: "after year end", href: "/accounting/nz/income-tax", tag: "NZ topic" },
 ];
 
 function Shell({ href, className, children }: { href?: string; className: string; children: ReactNode }) {
@@ -51,7 +51,7 @@ export function SystemFlow({ on, linked = false, note }: { on?: Set<FlowNode>; l
               className={cx("block rounded-xl border px-3 py-2 transition-colors duration-300", lit(m.id) ? "border-kowhai-500 bg-kowhai-100 shadow-sm" : "border-stone-200 bg-white")}
             >
               {linked && <Tag>{m.tag}</Tag>}
-              <span className={cx("block text-sm font-semibold", lit(m.id) ? "text-ink" : "text-stone-600", linked && "text-ink group-hover:underline")}><span className="mr-1">{m.icon}</span>{m.label}</span>
+              <span className={cx("block text-sm font-semibold", lit(m.id) ? "text-ink" : "text-stone-600", linked && "text-ink group-hover:underline")}>{m.label}</span>
               <span className="block text-[11px] leading-tight text-stone-500">{m.sub}</span>
             </Shell>
             {i < MAIN.length - 1 && <span className="px-0.5 text-stone-400" aria-hidden>→</span>}
@@ -69,7 +69,7 @@ export function SystemFlow({ on, linked = false, note }: { on?: Set<FlowNode>; l
             <span className="flex items-baseline justify-between gap-2">
               <span className={cx("text-sm font-semibold", lit(s.id) ? "text-ink" : "text-stone-600", linked && "text-ink group-hover:underline")}>
                 {linked && <Tag>{s.tag}</Tag>}
-                <span className="mr-1">{s.icon}</span>{s.label}
+                {s.label}
               </span>
               <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-stone-400">{s.when}</span>
             </span>

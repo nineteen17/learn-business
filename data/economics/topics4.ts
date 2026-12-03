@@ -5,7 +5,6 @@ export const TOPICS_4: Topic[] = [
   {
     slug: "how-people-decide",
     title: "How real people decide",
-    icon: "🧩",
     blurb: "Anchoring, loss aversion, defaults, present bias and mental accounting, and which effects hold up.",
     claims: [
       { badge: "settled", claim: "People depart from the simple model of a fully rational chooser in systematic, predictable ways: losses loom larger than equal gains, defaults stick, the first number seen anchors judgements, and the near future is overweighted.", sources: ["mankiwFrontiers", "kahnemanTversky1979"] },
@@ -46,7 +45,6 @@ The honest advice: try a change for a few weeks and count what actually sells, r
   {
     slug: "nudges",
     title: "Choice architecture and nudges",
-    icon: "👉",
     blurb: "KiwiSaver's automatic enrolment, and how big nudges really are.",
     claims: [
       { badge: "settled", claim: "Defaults have large and lasting effects on choices: automatic enrolment greatly raises membership of retirement savings schemes, and most people keep the default rate.", sources: ["mankiwFrontiers", "madrianShea"] },
@@ -81,7 +79,6 @@ A business can use the same idea honestly: a "round up for the local school" opt
   {
     slug: "adverse-selection",
     title: "Hidden information: adverse selection",
-    icon: "🍋",
     blurb: "Second-hand espresso machines, and why good ones stop being sold.",
     claims: [
       { badge: "settled", claim: "When sellers know more about quality than buyers (or buyers know more about their risk than insurers), the average quality on offer falls and some mutually beneficial trades don't happen: adverse selection.", sources: ["coreHidden", "mankiwFrontiers", "akerlof1970"] },
@@ -125,7 +122,6 @@ What fixes it: a technician's inspection before she pays, a dealer who gives a w
   {
     slug: "moral-hazard",
     title: "Moral hazard",
-    icon: "🛡️",
     blurb: "Insured people take more risks; the fix is to share the risk.",
     claims: [
       { badge: "settled", claim: "When one party is protected from the consequences of its actions, and the other can't fully observe those actions, the protected party takes more risk or less care (moral hazard); excesses, co-payments and monitoring reduce it.", sources: ["corePrincipalAgent", "mankiwFrontiers"] },
@@ -163,7 +159,6 @@ In the books, the premium is an expense spread over the months it covers: at 31 
   {
     slug: "signalling",
     title: "Signalling and screening",
-    icon: "📜",
     blurb: "Warranties, qualifications and reviews: how hidden quality gets shown.",
     claims: [
       { badge: "settled", claim: "The informed side can reveal hidden quality with a costly signal that a low-quality type would find too expensive to copy (signalling); the uninformed side can design choices that make types reveal themselves (screening).", sources: ["mankiwFrontiers", "spence1973"] },
@@ -203,7 +198,6 @@ The same works the other way: Kōwhai's reviews online are a signal to customers
   {
     slug: "principal-and-agent",
     title: "Principal and agent",
-    icon: "🤝",
     blurb: "Owners and managers; paying staff for effort you can't see.",
     claims: [
       { badge: "settled", claim: "When one party (the principal) relies on another (the agent) whose effort it can't fully observe, contracts can't cover everything; pay linked to results, monitoring and the threat of losing a good job are used to align their interests, each with side-effects.", sources: ["coreContracts", "corePrincipalAgent"] },

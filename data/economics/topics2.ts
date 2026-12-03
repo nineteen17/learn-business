@@ -5,7 +5,6 @@ export const TOPICS_2: Topic[] = [
   {
     slug: "demand",
     title: "Demand: movements along vs shifts",
-    icon: "📉",
     blurb: "Why a price change and a new office block do different things to the graph.",
     claims: [{ badge: "settled", claim: "Other things equal, people buy less of most things when the price rises (the law of demand).", sources: ["coreMarket"] }],
     interactive: "sandbox-demand",
@@ -42,7 +41,6 @@ On the graph the first is the point sliding along the line; the second is the wh
   {
     slug: "supply",
     title: "Supply",
-    icon: "📈",
     blurb: "A frost in Brazil, a new machine: what moves supply.",
     claims: [{ badge: "settled", claim: "Other things equal, sellers offer more when the price rises; changes in costs shift supply.", sources: ["coreMarket", "coreEquilibrium"] }],
     interactive: "sandbox-supply",
@@ -73,7 +71,6 @@ Nobody had to order the town's cafés to raise prices. The higher cost does it.`
   {
     slug: "equilibrium",
     title: "Equilibrium, shortages and surpluses",
-    icon: "🎯",
     blurb: "Where the curves cross, and how a market gets there.",
     claims: [{ badge: "settled", claim: "In a competitive market the price tends towards the level where the quantity demanded equals the quantity supplied; shifts in demand or supply move that price in predictable directions.", sources: ["coreEquilibrium", "coreChanges"] }],
     interactive: "sandbox-equilibrium",
@@ -104,7 +101,6 @@ When a curve shifts, there's a new crossing:
   {
     slug: "prices-as-signals",
     title: "Prices as signals",
-    icon: "📡",
     blurb: "How a price tells millions of people what to do, with nobody in charge.",
     claims: [{ badge: "settled", claim: "Market prices pass on information about scarcity that no single person or planner has, and give people a reason to act on it (Hayek).", sources: ["coreGoodModel", "hayek1945"] }],
     interactive: "sandbox-equilibrium",
@@ -130,7 +126,6 @@ The coffee version: after the Brazil frost, a café in Wellington pays more for 
   {
     slug: "elasticity",
     title: "Elasticity of demand",
-    icon: "📏",
     blurb: "Kōwhai's price-rise test: when does a price rise bring in more?",
     claims: [{ badge: "settled", claim: "Price elasticity of demand measures how strongly buyers respond to a price change; when demand is inelastic a price rise increases revenue, and when it's elastic revenue falls.", sources: ["coreElasticity"] }],
     interactive: "elasticity",
@@ -176,7 +171,6 @@ The numbers are a model, but the lesson is real: raise prices where you're harde
   {
     slug: "elasticity-of-supply",
     title: "Elasticity of supply",
-    icon: "🏗️",
     blurb: "Why rents jump when a city grows.",
     claims: [
       { badge: "settled", claim: "Supply is less elastic in the short run than the long run; when supply is inelastic, a rise in demand mostly raises the price rather than the quantity.", sources: ["mankiwElasticity", "coreLongRun"] },
@@ -208,7 +202,6 @@ Over a decade, housing supply becomes more elastic as new homes get built, if th
   {
     slug: "surplus",
     title: "Consumer and producer surplus",
-    icon: "🎁",
     blurb: "The gains from trade, as shaded areas in dollars.",
     claims: [{ badge: "settled", claim: "Consumer and producer surplus measure the gains from trade; in a competitive market without external effects, their total is as large as it can be at the equilibrium.", sources: ["coreSurplus", "coreGains"] }],
     interactive: "sandbox-surplus",
@@ -236,7 +229,6 @@ Buyers paid $2,250 for those 500 cups. The $2,000 is on top of that: value creat
   {
     slug: "tax-incidence",
     title: "Who really pays a tax",
-    icon: "🧾",
     blurb: "It depends on elasticities, not on who hands over the money.",
     claims: [{ badge: "settled", claim: "Who bears a tax depends on the elasticities of demand and supply, not on who legally pays it; the less elastic side bears more. A tax also causes a deadweight loss.", sources: ["coreTax"] }],
     interactive: "sandbox-tax",
@@ -271,7 +263,6 @@ A **sugary-drinks tax** is collected from manufacturers or sellers. Studies of t
   {
     slug: "price-controls",
     title: "Price ceilings and floors",
-    icon: "🚧",
     blurb: "Rent control, price-gouging laws and minimum prices.",
     claims: [
       { badge: "settled", claim: "A price ceiling set below the equilibrium price causes a shortage; a floor set above it causes excess supply. Both cut the quantity traded and cause a deadweight loss.", sources: ["corePriceControls"] },
@@ -310,7 +301,6 @@ That's why the badge is 🟡 rather than 🟢: the benefit to sitting tenants is
   {
     slug: "trade-and-tariffs",
     title: "Trade and tariffs",
-    icon: "🚢",
     blurb: "Gains from trade are settled; who loses, and how to help them, is not.",
     claims: [
       { badge: "settled", claim: "Countries gain from trade by specialising in what they do at a lower opportunity cost (comparative advantage); freer trade's long-run gains are much larger than its effects on jobs.", sources: ["coreComparative", "clarkFreeTrade"] },

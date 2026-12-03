@@ -5,7 +5,6 @@ export const TOPICS_3: Topic[] = [
   {
     slug: "production",
     title: "Production and diminishing returns",
-    icon: "☕",
     blurb: "A third barista on the same machine adds less than the second.",
     claims: [{ badge: "settled", claim: "In the short run, with some inputs fixed, adding more of a variable input eventually adds less and less output (diminishing marginal returns).", sources: ["coreProduction", "mankiwCosts"] }],
     interactive: "baristas",
@@ -35,7 +34,6 @@ From the third barista on, each adds less: diminishing returns. That's why, in P
   {
     slug: "costs",
     title: "Costs: fixed, variable, average and marginal",
-    icon: "📊",
     blurb: "Kōwhai's cost curves, with the fixed costs from its own books.",
     claims: [{ badge: "settled", claim: "Average total cost usually falls and then rises as output grows, and marginal cost crosses it at its lowest point.", sources: ["coreCosts", "mankiwCosts"] }],
     interactive: "costs",
@@ -74,7 +72,6 @@ The variable side is a model: about $1.50 of beans, milk and cup per coffee, plu
   {
     slug: "economies-of-scale",
     title: "Economies and diseconomies of scale",
-    icon: "🏬",
     blurb: "Why a chain buys beans cheaper, and why giant firms slow down.",
     claims: [{ badge: "settled", claim: "In many industries average cost falls as a firm grows (economies of scale), up to a point; very large firms can face rising average costs from coordination problems (diseconomies of scale).", sources: ["coreScale", "mankiwCosts"] }],
     idea: `In the **long run** a firm can change everything, including its size. [[economies-of-scale|Economies of scale]] are cost advantages from being bigger: average cost falls as the firm grows.
@@ -107,7 +104,6 @@ Compare a supermarket, where buying power and distribution are huge advantages: 
   {
     slug: "economic-profit",
     title: "Profit: accounting vs economic",
-    icon: "💰",
     blurb: "Kōwhai's books show a profit. Is it worth Aroha's and Ben's while?",
     claims: [{ badge: "settled", claim: "Economic profit is accounting profit less the opportunity costs the books don't record, such as the owners' time and capital; zero economic profit (normal profit) means the owners earn what they could elsewhere.", sources: ["coreOpportunity", "mankiwCosts"] }],
     idea: `[[accounting-profit|Accounting profit]] is what the books show: revenue less the costs actually paid or recorded. It's what Kōwhai reports, and it's what's taxed.
@@ -142,7 +138,6 @@ If Aroha could earn $120,000 elsewhere, the answer would flip, even though the b
   {
     slug: "mr-equals-mc",
     title: "Maximising profit: MR = MC",
-    icon: "🎯",
     blurb: "Keep going while the next one adds more to revenue than to cost.",
     claims: [{ badge: "settled", claim: "A firm makes the most profit at the output where marginal revenue equals marginal cost: it should expand while the next unit adds more to revenue than to cost.", sources: ["coreProfitMax"] }],
     interactive: "profit",
@@ -176,7 +171,6 @@ No calculus needed: just compare the next step's extra revenue with its extra co
   {
     slug: "sunk-costs",
     title: "Sunk costs",
-    icon: "🕳️",
     blurb: "The fit-out is spent either way; it shouldn't drive tomorrow's decision.",
     claims: [{ badge: "settled", claim: "Sunk costs, already spent and not recoverable whatever you do next, shouldn't affect future decisions; only costs that differ between the options should.", sources: ["mankiwSunk"] }],
     idea: `A [[sunk-cost|sunk cost]] is money already spent that you can't get back, whatever you decide next.
@@ -205,7 +199,6 @@ Those may well say stay. But the old fit-out isn't one of the reasons.`,
   {
     slug: "make-or-buy",
     title: "Why firms exist: make or buy",
-    icon: "🥐",
     blurb: "Bake in-house or buy from a bakery? The costs of using the market.",
     claims: [{ badge: "settled", claim: "Firms exist because using the market has costs (finding suppliers, agreeing and enforcing contracts); a firm does in-house what's cheaper to organise by direction than by contract (Coase).", sources: ["coreFirm", "coase1937"] }],
     idea: `If markets are so good at coordinating (Part 2), why do firms exist at all? Why doesn't everyone just buy and sell from each other?
@@ -234,7 +227,6 @@ Close call. Kōwhai might buy croissants (a standard product, easy to buy reliab
   {
     slug: "entry-and-exit",
     title: "Entry, exit and competition",
-    icon: "🚪",
     blurb: "Why café profits attract new cafés.",
     claims: [
       { badge: "settled", claim: "Where entry is free, economic profits attract new firms and losses drive firms out, pushing economic profit towards zero in the long run.", sources: ["coreLongRun"] },

@@ -156,7 +156,7 @@ export function YearMap({ D, idx, onJump }: { D: JobYearData; idx: number; onJum
   return (
     <details open className="group mb-6 rounded-2xl border border-stone-200 bg-white">
       <summary className="flex cursor-pointer items-center justify-between px-5 py-3">
-        <span className="font-bold">🗺️ How it all fits together</span>
+        <span className="font-bold">How it all fits together</span>
         <span className="text-xs text-stone-500 group-open:hidden">show map ▸</span>
         <span className="hidden text-xs text-stone-500 group-open:inline">hide ▾</span>
       </summary>

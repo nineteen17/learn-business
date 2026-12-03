@@ -35,7 +35,7 @@ const FIN_OR_MGMT = [
 ] as const;
 
 const finOrMgmt: Drill = {
-  key: "mgmt-fin-or-mgmt", title: "Financial or management?", icon: "🔭", part: 1, group: "classify", length: 6, learn: learn("numbers", "management-accounting"),
+  key: "mgmt-fin-or-mgmt", title: "Financial or management?", part: 1, group: "classify", length: 6, learn: learn("numbers", "management-accounting"),
   blurb: "Which kind of accounting is each report?",
   make: (rng) => fromBank(rng, FIN_OR_MGMT, ["Financial accounting", "Management accounting"], (s) => `**${s}**: financial or management accounting?`),
 };
@@ -55,13 +55,13 @@ const COST_TYPES = [
 ] as const;
 
 const costType: Drill = {
-  key: "mgmt-cost-type", title: "Fixed, variable, mixed or stepped?", icon: "📐", part: 1, group: "classify", length: 8, learn: learn("numbers", "cost-behaviour"),
+  key: "mgmt-cost-type", title: "Fixed, variable, mixed or stepped?", part: 1, group: "classify", length: 8, learn: learn("numbers", "cost-behaviour"),
   blurb: "Sort a cost by how it behaves as the café gets busier.",
   make: (rng) => fromBank(rng, COST_TYPES, ["Fixed", "Variable", "Mixed", "Stepped"], (s) => `How does this cost behave as sales rise? **${s}**`),
 };
 
 const highLowDrill: Drill = {
-  key: "mgmt-high-low", title: "High-low method", icon: "📉", part: 1, group: "calculate", learn: learn("numbers", "high-low"),
+  key: "mgmt-high-low", title: "High-low method", part: 1, group: "calculate", learn: learn("numbers", "high-low"),
   blurb: "Split a mixed cost into its fixed and variable parts.",
   make: (rng) => {
     const fixed = int(rng, 20, 60) * 100;
@@ -84,7 +84,7 @@ const highLowDrill: Drill = {
 };
 
 const contributionDrill: Drill = {
-  key: "mgmt-contribution", title: "Contribution", icon: "➕", part: 1, group: "calculate", learn: learn("numbers", "contribution-margin"),
+  key: "mgmt-contribution", title: "Contribution", part: 1, group: "calculate", learn: learn("numbers", "contribution-margin"),
   blurb: "Work out contribution, the margin ratio, and what a change in sales does to profit.",
   make: (rng) => {
     const sales = int(rng, 30, 60) * 10_000;
@@ -116,7 +116,7 @@ const DIRECT = [
 ] as const;
 
 const directIndirect: Drill = {
-  key: "mgmt-direct-indirect", title: "Direct or indirect?", icon: "🎯", part: 1, group: "classify", length: 6, learn: learn("numbers", "direct-and-indirect"),
+  key: "mgmt-direct-indirect", title: "Direct or indirect?", part: 1, group: "classify", length: 6, learn: learn("numbers", "direct-and-indirect"),
   blurb: "Can the cost be traced to the cost object?",
   make: (rng) => fromBank(rng, DIRECT, ["Direct", "Indirect"], (s) => `Direct or indirect? **${s}**`),
 };
@@ -133,7 +133,7 @@ const RELEVANT = [
 ] as const;
 
 const relevant: Drill = {
-  key: "mgmt-relevant", title: "Relevant or not?", icon: "🧭", part: 1, group: "classify", length: 8, learn: learn("numbers", "relevant-costs"),
+  key: "mgmt-relevant", title: "Relevant or not?", part: 1, group: "classify", length: 8, learn: learn("numbers", "relevant-costs"),
   blurb: "Which costs should drive the decision to take a catering job?",
   make: (rng) => fromBank(rng, RELEVANT, ["Relevant", "Not relevant"], (s) => `Kōwhai is deciding whether to take a Saturday catering job. Is this relevant to the decision? **${s}**`),
 };
@@ -141,7 +141,7 @@ const relevant: Drill = {
 /* ───────────── Part 2 ───────────── */
 
 const foodCost: Drill = {
-  key: "mgmt-food-cost", title: "Food cost %", icon: "🧾", part: 2, group: "calculate", learn: learn("costing", "recipe-costing"),
+  key: "mgmt-food-cost", title: "Food cost %", part: 2, group: "calculate", learn: learn("costing", "recipe-costing"),
   blurb: "Work out an item's food cost % from its recipe and its GST-inclusive price.",
   make: (rng) => {
     const price = int(rng, 10, 32) * 0.5;
@@ -154,7 +154,7 @@ const foodCost: Drill = {
 };
 
 const abc: Drill = {
-  key: "mgmt-abc", title: "Activity-based costing", icon: "🏭", part: 2, group: "calculate", learn: learn("costing", "overheads-and-abc"),
+  key: "mgmt-abc", title: "Activity-based costing", part: 2, group: "calculate", learn: learn("costing", "overheads-and-abc"),
   blurb: "Charge an activity's cost by its driver.",
   make: (rng) => {
     const pool = int(rng, 6, 20) * 10_000;
@@ -168,7 +168,7 @@ const abc: Drill = {
 };
 
 const jobQuoteDrill: Drill = {
-  key: "mgmt-job-quote", title: "Quote a job", icon: "📋", part: 2, group: "calculate", learn: learn("costing", "job-and-process-costing"),
+  key: "mgmt-job-quote", title: "Quote a job", part: 2, group: "calculate", learn: learn("costing", "job-and-process-costing"),
   blurb: "Build a catering quote from its costs and a markup.",
   make: (rng) => {
     const food = int(rng, 15, 60) * 10, hours = int(rng, 3, 10), hourly = 27.32, delivery = int(rng, 2, 6) * 10, oh = int(rng, 8, 15);
@@ -182,7 +182,7 @@ const jobQuoteDrill: Drill = {
 };
 
 const markupMargin: Drill = {
-  key: "mgmt-markup-margin", title: "Markup and margin", icon: "🔁", part: 2, group: "calculate", learn: learn("costing", "job-and-process-costing"),
+  key: "mgmt-markup-margin", title: "Markup and margin", part: 2, group: "calculate", learn: learn("costing", "job-and-process-costing"),
   blurb: "Turn a markup into a margin, and back.",
   make: (rng) => {
     if (rng() < 0.5) {
@@ -199,7 +199,7 @@ const markupMargin: Drill = {
 };
 
 const priceTarget: Drill = {
-  key: "mgmt-price-target", title: "Price for a target food cost", icon: "🏷️", part: 2, group: "calculate", learn: learn("costing", "pricing-methods"),
+  key: "mgmt-price-target", title: "Price for a target food cost", part: 2, group: "calculate", learn: learn("costing", "pricing-methods"),
   blurb: "What menu price (including GST) gives a target food cost %?",
   make: (rng) => {
     const cost = r2(int(rng, 80, 500) / 100);
@@ -215,7 +215,7 @@ const MENU_NAMES = ["Flat white", "Pie", "Wrap", "Scone", "Toastie", "Muffin", "
 const CLASS_LABEL: Record<MenuClass, string> = { star: "Star", plowhorse: "Plowhorse", puzzle: "Puzzle", dog: "Dog" };
 
 const menuClass: Drill = {
-  key: "mgmt-menu-class", title: "Star, plowhorse, puzzle or dog?", icon: "⭐", part: 2, group: "classify", learn: learn("costing", "menu-engineering"),
+  key: "mgmt-menu-class", title: "Star, plowhorse, puzzle or dog?", part: 2, group: "classify", learn: learn("costing", "menu-engineering"),
   blurb: "Place a menu item in the menu matrix.",
   make: (rng) => {
     const names = shuffle(rng, MENU_NAMES).slice(0, 4);
@@ -232,7 +232,7 @@ const menuClass: Drill = {
 };
 
 const discount: Drill = {
-  key: "mgmt-discount", title: "Extra sales a discount needs", icon: "🎟️", part: 2, group: "calculate", learn: learn("costing", "discounts"),
+  key: "mgmt-discount", title: "Extra sales a discount needs", part: 2, group: "calculate", learn: learn("costing", "discounts"),
   blurb: "How much must sales rise for a discount to break even?",
   make: (rng) => {
     const margin = int(rng, 40, 75) / 100;
@@ -244,7 +244,7 @@ const discount: Drill = {
 };
 
 const appOrderDrill: Drill = {
-  key: "mgmt-app-order", title: "What an app order leaves", icon: "🛵", part: 2, group: "calculate", learn: learn("costing", "commissions"),
+  key: "mgmt-app-order", title: "What an app order leaves", part: 2, group: "calculate", learn: learn("costing", "commissions"),
   blurb: "An item's contribution after a delivery app's commission.",
   make: (rng) => {
     const price = int(rng, 10, 30);
@@ -261,7 +261,7 @@ const appOrderDrill: Drill = {
 /* ───────────── Part 3 ───────────── */
 
 const breakEvenDrill: Drill = {
-  key: "mgmt-break-even", title: "Break-even sales", icon: "⚖️", part: 3, group: "calculate", learn: learn("decisions", "break-even"),
+  key: "mgmt-break-even", title: "Break-even sales", part: 3, group: "calculate", learn: learn("decisions", "break-even"),
   blurb: "Fixed costs ÷ the contribution margin ratio, and the sales for a target profit.",
   make: (rng) => {
     const fixed = int(rng, 12, 30) * 10_000;
@@ -277,7 +277,7 @@ const breakEvenDrill: Drill = {
 };
 
 const mixDrill: Drill = {
-  key: "mgmt-mix", title: "Break-even with a sales mix", icon: "🥧", part: 3, group: "calculate", learn: learn("decisions", "sales-mix"),
+  key: "mgmt-mix", title: "Break-even with a sales mix", part: 3, group: "calculate", learn: learn("decisions", "sales-mix"),
   blurb: "Weight each product's margin by its share of sales.",
   make: (rng) => {
     const drinkShare = int(rng, 50, 70);
@@ -294,7 +294,7 @@ const mixDrill: Drill = {
 };
 
 const mosDrill: Drill = {
-  key: "mgmt-margin-of-safety", title: "Margin of safety and leverage", icon: "🛟", part: 3, group: "calculate", learn: learn("decisions", "margin-of-safety"),
+  key: "mgmt-margin-of-safety", title: "Margin of safety and leverage", part: 3, group: "calculate", learn: learn("decisions", "margin-of-safety"),
   blurb: "How far sales can fall, and how much profit moves when they do.",
   make: (rng) => {
     const sales = int(rng, 30, 60) * 10_000;
@@ -315,7 +315,7 @@ const mosDrill: Drill = {
 };
 
 const specialOrderDrill: Drill = {
-  key: "mgmt-special-order", title: "A special order", icon: "📦", part: 3, group: "calculate", learn: learn("decisions", "special-orders"),
+  key: "mgmt-special-order", title: "A special order", part: 3, group: "calculate", learn: learn("decisions", "special-orders"),
   blurb: "What a one-off order adds to profit, counting only what changes.",
   make: (rng) => {
     const qty = int(rng, 10, 40) * 10;
@@ -333,7 +333,7 @@ const specialOrderDrill: Drill = {
 };
 
 const makeOrBuyDrill: Drill = {
-  key: "mgmt-make-or-buy", title: "Make or buy", icon: "🍞", part: 3, group: "calculate", learn: learn("decisions", "make-or-buy"),
+  key: "mgmt-make-or-buy", title: "Make or buy", part: 3, group: "calculate", learn: learn("decisions", "make-or-buy"),
   blurb: "Compare the outside price with the costs that would really stop.",
   make: (rng) => {
     const units = int(rng, 5, 15) * 10;
@@ -350,7 +350,7 @@ const makeOrBuyDrill: Drill = {
 };
 
 const keepDropDrill: Drill = {
-  key: "mgmt-keep-drop", title: "Keep or drop?", icon: "✂️", part: 3, group: "calculate", learn: learn("decisions", "keep-or-drop"),
+  key: "mgmt-keep-drop", title: "Keep or drop?", part: 3, group: "calculate", learn: learn("decisions", "keep-or-drop"),
   blurb: "What dropping a product really does to profit.",
   make: (rng) => {
     const contribution = int(rng, 30, 90);
@@ -364,7 +364,7 @@ const keepDropDrill: Drill = {
 };
 
 const bottleneckDrill: Drill = {
-  key: "mgmt-bottleneck", title: "The bottleneck", icon: "⏱️", part: 3, group: "classify", learn: learn("decisions", "bottleneck"),
+  key: "mgmt-bottleneck", title: "The bottleneck", part: 3, group: "classify", learn: learn("decisions", "bottleneck"),
   blurb: "Which product earns most per minute of the scarce resource?",
   make: (rng) => {
     const names = shuffle(rng, ["Flat white", "Long black", "Mocha", "Chai latte", "Iced latte", "Hot chocolate"]).slice(0, 3);
@@ -394,13 +394,13 @@ const APPROACHES = [
 ] as const;
 
 const budgetApproach: Drill = {
-  key: "mgmt-budget-approach", title: "Which way of budgeting?", icon: "🔄", part: 4, group: "classify", length: 6, learn: learn("budgets", "budgeting-approaches"),
+  key: "mgmt-budget-approach", title: "Which way of budgeting?", part: 4, group: "classify", length: 6, learn: learn("budgets", "budgeting-approaches"),
   blurb: "Incremental, zero-based, rolling, the master budget, or Beyond Budgeting?",
   make: (rng) => fromBank(rng, APPROACHES, ["Incremental budgeting", "Zero-based budgeting", "Rolling forecast", "Master budget", "Beyond Budgeting"], (s) => `Which is this? **${s}**`),
 };
 
 const flexDrill: Drill = {
-  key: "mgmt-flex", title: "Flex the budget", icon: "🪗", part: 4, group: "calculate", learn: learn("budgets", "flexible-budgets"),
+  key: "mgmt-flex", title: "Flex the budget", part: 4, group: "calculate", learn: learn("budgets", "flexible-budgets"),
   blurb: "Re-work a variable cost for the sales actually made, then find the real variance.",
   make: (rng) => {
     const budgetSales = int(rng, 40, 60) * 1000;
@@ -419,7 +419,7 @@ const flexDrill: Drill = {
 };
 
 const volumeDrill: Drill = {
-  key: "mgmt-volume-variance", title: "Sales volume variance", icon: "🌊", part: 4, group: "calculate", learn: learn("budgets", "variance-analysis"),
+  key: "mgmt-volume-variance", title: "Sales volume variance", part: 4, group: "calculate", learn: learn("budgets", "variance-analysis"),
   blurb: "The profit effect of selling more or less, at the budget's margins.",
   make: (rng) => {
     const budget = int(rng, 30, 50) * 1000;
@@ -432,7 +432,7 @@ const volumeDrill: Drill = {
 };
 
 const materialDrill: Drill = {
-  key: "mgmt-material-variance", title: "Price and usage variances", icon: "📏", part: 4, group: "calculate", learn: learn("budgets", "standard-costing"),
+  key: "mgmt-material-variance", title: "Price and usage variances", part: 4, group: "calculate", learn: learn("budgets", "standard-costing"),
   blurb: "Split a materials overspend into paying more and using more.",
   make: (rng) => {
     const units = int(rng, 20, 40) * 100;
@@ -461,7 +461,7 @@ const GAMES = [
 ] as const;
 
 const budgetGames: Drill = {
-  key: "mgmt-budget-games", title: "Budget games", icon: "🎲", part: 4, group: "classify", length: 6, learn: learn("budgets", "human-side"),
+  key: "mgmt-budget-games", title: "Budget games", part: 4, group: "classify", length: 6, learn: learn("budgets", "human-side"),
   blurb: "Spot slack, gaming and fair targets.",
   make: (rng) => fromBank(rng, GAMES, ["Building in slack", "Use it or lose it spending", "Moving results between periods", "Hitting the number, not the goal", "A fair target"], (s) => `What's going on? **${s}**`),
 };
@@ -469,7 +469,7 @@ const budgetGames: Drill = {
 /* ───────────── Part 5 ───────────── */
 
 const forecastDrill: Drill = {
-  key: "mgmt-forecast", title: "Forecast next month", icon: "🔮", part: 5, group: "calculate", learn: learn("operations", "forecasting-demand"),
+  key: "mgmt-forecast", title: "Forecast next month", part: 5, group: "calculate", learn: learn("operations", "forecasting-demand"),
   blurb: "A three-month moving average, or last year's month plus growth.",
   make: (rng) => {
     if (rng() < 0.5) {
@@ -487,7 +487,7 @@ const forecastDrill: Drill = {
 };
 
 const rosterDrill: Drill = {
-  key: "mgmt-roster", title: "Wage cost % and sales per labour hour", icon: "📅", part: 5, group: "calculate", learn: learn("operations", "rosters"),
+  key: "mgmt-roster", title: "Wage cost % and sales per labour hour", part: 5, group: "calculate", learn: learn("operations", "rosters"),
   blurb: "Labour cost ÷ sales, and sales ÷ hours rostered.",
   make: (rng) => {
     const hours = int(rng, 24, 44) / 2;
@@ -515,14 +515,14 @@ const BREAKS = [
   ["1½ hours", "No break required", "The entitlement starts at 2 hours of work."],
 ] as const;
 const breaksDrill: Drill = {
-  key: "mgmt-breaks", title: "Rest and meal breaks", icon: "☕", part: 5, group: "classify", length: 6, learn: learn("operations", "rosters"),
+  key: "mgmt-breaks", title: "Rest and meal breaks", part: 5, group: "classify", length: 6, learn: learn("operations", "rosters"),
   blurb: "What the Employment Relations Act gives for each shift length.",
   make: (rng) => fromBank(rng, BREAKS, ["No break required", "One 10-minute paid rest break", "One rest break and one 30-minute meal break", "Two rest breaks and one 30-minute meal break"],
     (s) => `Under NZ's Employment Relations Act, what breaks is an employee entitled to in a work period of **${s}**?`),
 };
 
 const queueDrill: Drill = {
-  key: "mgmt-queue", title: "Queues and Little's law", icon: "🚶", part: 5, group: "calculate", learn: learn("operations", "queues"),
+  key: "mgmt-queue", title: "Queues and Little's law", part: 5, group: "calculate", learn: learn("operations", "queues"),
   blurb: "People in the café = arrivals × time; and how utilisation drives the wait.",
   make: (rng) => {
     if (rng() < 0.5) {
@@ -543,7 +543,7 @@ const queueDrill: Drill = {
 };
 
 const parDrill: Drill = {
-  key: "mgmt-par", title: "Par levels and reorder points", icon: "🥛", part: 5, group: "calculate", learn: learn("operations", "stock-levels"),
+  key: "mgmt-par", title: "Par levels and reorder points", part: 5, group: "calculate", learn: learn("operations", "stock-levels"),
   blurb: "How much to order to reach par, and when to reorder.",
   make: (rng) => {
     if (rng() < 0.5) {
@@ -563,7 +563,7 @@ const parDrill: Drill = {
 };
 
 const eoqDrill: Drill = {
-  key: "mgmt-eoq", title: "Economic order quantity", icon: "📦", part: 5, group: "calculate", learn: learn("operations", "stock-levels"),
+  key: "mgmt-eoq", title: "Economic order quantity", part: 5, group: "calculate", learn: learn("operations", "stock-levels"),
   blurb: "√(2 × yearly use × cost per order ÷ holding cost per unit).",
   make: (rng) => {
     const demand = int(rng, 10, 40) * 1000;
@@ -576,7 +576,7 @@ const eoqDrill: Drill = {
 };
 
 const usageDrill: Drill = {
-  key: "mgmt-usage-variance", title: "Stocktake variance", icon: "⚖️", part: 5, group: "calculate", learn: learn("operations", "waste-and-stocktake"),
+  key: "mgmt-usage-variance", title: "Stocktake variance", part: 5, group: "calculate", learn: learn("operations", "waste-and-stocktake"),
   blurb: "Actual usage (opening + deliveries − closing) against what the sales should have used.",
   make: (rng) => {
     const opening = int(rng, 8, 16);
@@ -594,7 +594,7 @@ const usageDrill: Drill = {
 };
 
 const earlyPayDrill: Drill = {
-  key: "mgmt-early-pay", title: "Early-payment discounts", icon: "🚚", part: 5, group: "calculate", learn: learn("operations", "suppliers"),
+  key: "mgmt-early-pay", title: "Early-payment discounts", part: 5, group: "calculate", learn: learn("operations", "suppliers"),
   blurb: "The yearly interest rate of turning down a discount.",
   make: (rng) => {
     const d = pick(rng, [1, 1.5, 2, 2.5, 3]);
@@ -616,7 +616,7 @@ const STEPS = [
   ["Searching the chiller for the oat milk", "Waste", "Searching is waste: a fixed place for everything removes it."],
 ] as const;
 const valueStep: Drill = {
-  key: "mgmt-value-step", title: "Value or waste?", icon: "🔧", part: 5, group: "classify", length: 6, learn: learn("operations", "lean"),
+  key: "mgmt-value-step", title: "Value or waste?", part: 5, group: "classify", length: 6, learn: learn("operations", "lean"),
   blurb: "Sort steps in making a coffee the lean way.",
   make: (rng) => fromBank(rng, STEPS, ["Value-adding", "Necessary, not value-adding", "Waste"], (s) => `In lean terms, which kind of step is **${s}**?`),
 };
@@ -635,13 +635,13 @@ const LEAD_LAG = [
   ["Staff turnover for the year", "Lagging", "It counts departures after they've happened."],
 ] as const;
 const leadLag: Drill = {
-  key: "mgmt-leading-lagging", title: "Leading or lagging?", icon: "📊", part: 6, group: "classify", length: 6, learn: learn("performance", "choosing-kpis"),
+  key: "mgmt-leading-lagging", title: "Leading or lagging?", part: 6, group: "classify", length: 6, learn: learn("performance", "choosing-kpis"),
   blurb: "Does the measure warn you early, or report the result?",
   make: (rng) => fromBank(rng, LEAD_LAG, ["Leading", "Lagging"], (s) => `For a café, is **${s}** a [[leading-indicator|leading]] or a [[lagging-indicator|lagging]] indicator?`),
 };
 
 const primeCostDrill: Drill = {
-  key: "mgmt-prime-cost", title: "Prime cost", icon: "☕", part: 6, group: "calculate", learn: learn("performance", "cafe-kpis"),
+  key: "mgmt-prime-cost", title: "Prime cost", part: 6, group: "calculate", learn: learn("performance", "cafe-kpis"),
   blurb: "Cost of sales plus all labour, as a % of sales.",
   make: (rng) => {
     const sales = int(rng, 30, 60) * 1000;
@@ -663,13 +663,13 @@ const GAMING = [
   ["Waste is down to almost nothing, but the cabinet is half empty by 11am", "Too little was made", "Pair waste with stock-outs or sales lost."],
 ] as const;
 const goodhartDrill: Drill = {
-  key: "mgmt-goodhart", title: "Spot the gaming", icon: "🎯", part: 6, group: "classify", length: 5, learn: learn("performance", "goodharts-law"),
+  key: "mgmt-goodhart", title: "Spot the gaming", part: 6, group: "classify", length: 5, learn: learn("performance", "goodharts-law"),
   blurb: "A target was hit. How, and what would have caught it?",
   make: (rng) => fromBank(rng, GAMING, GAMING.map((g) => g[1]), (s) => `[[goodharts-law|Goodhart's law]]: **${s}.** What's the most likely way the number was hit?`),
 };
 
 const npsDrill: Drill = {
-  key: "mgmt-nps", title: "Net Promoter Score", icon: "⭐", part: 6, group: "calculate", learn: learn("performance", "customer-measures"),
+  key: "mgmt-nps", title: "Net Promoter Score", part: 6, group: "calculate", learn: learn("performance", "customer-measures"),
   blurb: "% promoters (9–10) minus % detractors (0–6).",
   make: (rng) => {
     const n = pick(rng, [50, 80, 100, 120, 200]);
@@ -685,7 +685,7 @@ const npsDrill: Drill = {
 /* ───────────── Part 7 ───────────── */
 
 const turnoverDrill: Drill = {
-  key: "mgmt-turnover", title: "The cost of replacing someone", icon: "🚪", part: 7, group: "calculate", learn: learn("people", "turnover-cost"),
+  key: "mgmt-turnover", title: "The cost of replacing someone", part: 7, group: "calculate", learn: learn("people", "turnover-cost"),
   blurb: "Add up hiring, training, lost speed and the gap.",
   make: (rng) => {
     const rate = int(rng, 26, 32);
@@ -711,7 +711,7 @@ const PAIRS = [
   ["Structured interview", "Handwriting analysis", "Handwriting analysis predicts essentially nothing."],
 ] as const;
 const hiringDrill: Drill = {
-  key: "mgmt-hiring", title: "Which hiring method predicts better?", icon: "🤝", part: 7, group: "classify", length: 5, learn: learn("people", "hiring"),
+  key: "mgmt-hiring", title: "Which hiring method predicts better?", part: 7, group: "classify", length: 5, learn: learn("people", "hiring"),
   blurb: "Pairs of methods, ranked by the evidence.",
   make: (rng) => {
     const [a, b, why] = pick(rng, PAIRS);
@@ -720,7 +720,7 @@ const hiringDrill: Drill = {
 };
 
 const trainingDrill: Drill = {
-  key: "mgmt-training-payback", title: "Training payback", icon: "🎓", part: 7, group: "calculate", learn: learn("people", "training"),
+  key: "mgmt-training-payback", title: "Training payback", part: 7, group: "calculate", learn: learn("people", "training"),
   blurb: "Training cost ÷ weekly gain = weeks to pay back.",
   make: (rng) => {
     const hours = int(rng, 4, 12);
@@ -744,7 +744,7 @@ const INCENTIVES = [
   ["Tips go to whoever is on the till, and the kitchen stops helping at the counter", "Rewarding A while hoping for B", "Pay rewarded one role's contact with customers, not the teamwork the café needs."],
 ] as const;
 const incentiveDrill: Drill = {
-  key: "mgmt-incentive", title: "When incentives go wrong", icon: "💵", part: 7, group: "classify", length: 5, learn: learn("people", "pay-and-incentives"),
+  key: "mgmt-incentive", title: "When incentives go wrong", part: 7, group: "classify", length: 5, learn: learn("people", "pay-and-incentives"),
   blurb: "Name the problem.",
   make: (rng) => fromBank(rng, INCENTIVES, INCENTIVES.map((x) => x[1]), (s) => `What's going wrong? **${s}.**`),
 };
@@ -761,7 +761,7 @@ const CLAIMS = [
   ["Herzberg's hygiene factors can't motivate, only prevent dissatisfaction", "🔴 Contested or unsupported", "The split mostly appears with one interview method; others don't reproduce it."],
 ] as const;
 const claimCheck: Drill = {
-  key: "mgmt-claim-check", title: "How well supported is it?", icon: "🧪", part: 7, group: "classify", length: 6, learn: learn("people", "weak-theories"),
+  key: "mgmt-claim-check", title: "How well supported is it?", part: 7, group: "classify", length: 6, learn: learn("people", "weak-theories"),
   blurb: "Give each management claim its evidence badge.",
   make: (rng) => fromBank(rng, CLAIMS, ["🟡 Works, with caveats", "🔴 Contested or unsupported"], (s) => `Which badge fits this claim? **${s}.**`),
 };
@@ -779,7 +779,7 @@ const PLAN_LEVELS = [
 ] as const;
 
 const planLevel: Drill = {
-  key: "mgmt-plan-level", title: "Mission, goal, plan or measure?", icon: "🗺️", part: 8, group: "classify", length: 6, learn: learn("strategy", "mission-and-plans"),
+  key: "mgmt-plan-level", title: "Mission, goal, plan or measure?", part: 8, group: "classify", length: 6, learn: learn("strategy", "mission-and-plans"),
   blurb: "Where does each statement sit in the plan?",
   make: (rng) => fromBank(rng, PLAN_LEVELS, ["Mission", "Goal", "Plan", "Measure"], (s) => `In Kōwhai's plan, what is this? **${s}**`),
 };
@@ -795,7 +795,7 @@ const MODEL_BOXES = [
 ] as const;
 
 const businessModelDrill: Drill = {
-  key: "mgmt-business-model", title: "Which box?", icon: "🧩", part: 8, group: "classify", length: 6, learn: learn("strategy", "business-model"),
+  key: "mgmt-business-model", title: "Which box?", part: 8, group: "classify", length: 6, learn: learn("strategy", "business-model"),
   blurb: "Place each part of Kōwhai's business model.",
   make: (rng) => fromBank(rng, MODEL_BOXES, ["Customers", "What they get", "How they're reached", "How it makes money", "What it needs", "What it costs"], (s) => `Which box of the [[business-model|business model]] is this? **${s}**`),
 };
@@ -810,7 +810,7 @@ const STRATEGIES = [
 ] as const;
 
 const strategyDrill: Drill = {
-  key: "mgmt-generic-strategy", title: "Cost, difference or focus?", icon: "♟️", part: 8, group: "classify", length: 5, learn: learn("strategy", "competitive-strategy"),
+  key: "mgmt-generic-strategy", title: "Cost, difference or focus?", part: 8, group: "classify", length: 5, learn: learn("strategy", "competitive-strategy"),
   blurb: "Which of Porter's generic strategies is each café following?",
   make: (rng) => fromBank(rng, STRATEGIES, ["Cost leadership", "Differentiation", "Focus"], (s) => `Which [[generic-strategies|generic strategy]]? **${s}**`),
 };
@@ -826,7 +826,7 @@ const FORCE_BANK = [
 ] as const;
 
 const forcesDrill: Drill = {
-  key: "mgmt-five-forces", title: "Which force?", icon: "🖐️", part: 8, group: "classify", length: 6, learn: learn("strategy", "five-forces"),
+  key: "mgmt-five-forces", title: "Which force?", part: 8, group: "classify", length: 6, learn: learn("strategy", "five-forces"),
   blurb: "Name the force behind each pressure on Kōwhai's profits.",
   make: (rng) => fromBank(rng, FORCE_BANK, ["Rivalry", "New entrants", "Substitutes", "Buyers' power", "Suppliers' power"], (s) => `Which of the [[five-forces|five forces]] is this? **${s}**`),
 };
@@ -841,13 +841,13 @@ const FAD_BANK = [
 ] as const;
 
 const fadDrill: Drill = {
-  key: "mgmt-fad-check", title: "Which check fails?", icon: "🔎", part: 8, group: "classify", length: 6, learn: learn("strategy", "spotting-fads"),
+  key: "mgmt-fad-check", title: "Which check fails?", part: 8, group: "classify", length: 6, learn: learn("strategy", "spotting-fads"),
   blurb: "A new idea sounds great. Which of the six checks does it fail?",
   make: (rng) => fromBank(rng, FAD_BANK, FAD_BANK.map((f) => f[1]), (s) => `Spotting a [[management-fad|fad]]: **${s}.** Which check does it fail?`),
 };
 
 const scenarioDrill: Drill = {
-  key: "mgmt-scenario", title: "A scenario's profit", icon: "🌦️", part: 8, group: "calculate", learn: learn("strategy", "risk-and-scenarios"),
+  key: "mgmt-scenario", title: "A scenario's profit", part: 8, group: "calculate", learn: learn("strategy", "risk-and-scenarios"),
   blurb: "Sales change, margin change: what's the profit in this scenario?",
   make: (rng) => {
     const sales = int(rng, 40, 60) * 10_000;
@@ -864,7 +864,7 @@ const scenarioDrill: Drill = {
 };
 
 const growthDrill: Drill = {
-  key: "mgmt-growth", title: "A growth option", icon: "🌱", part: 8, group: "calculate", learn: learn("strategy", "growth"),
+  key: "mgmt-growth", title: "A growth option", part: 8, group: "calculate", learn: learn("strategy", "growth"),
   blurb: "Break-even sales and payback for a way to grow.",
   make: (rng) => {
     const ratio = int(rng, 40, 70);
@@ -884,7 +884,7 @@ const growthDrill: Drill = {
 };
 
 const survivalDrill: Drill = {
-  key: "mgmt-survival", title: "Survival rates", icon: "🏁", part: 8, group: "calculate", learn: learn("strategy", "business-survival"),
+  key: "mgmt-survival", title: "Survival rates", part: 8, group: "calculate", learn: learn("strategy", "business-survival"),
   blurb: "Turn Stats NZ's survival rates into numbers of businesses.",
   make: (rng) => {
     const which = rng() < 0.5 ? "hospitality" : "all";

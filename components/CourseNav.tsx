@@ -60,7 +60,7 @@ export function CourseNav({ menu }: { menu: CourseMenu }) {
           <span className="hidden sm:inline">Kōwhai</span>
         </Link>
         <span aria-hidden className="text-stone-300">›</span>
-        <Link href={course.href} className="truncate rounded-lg hover:text-kowhai-700">{course.icon} {course.title}</Link>
+        <Link href={course.href} className="truncate rounded-lg hover:text-kowhai-700">{course.title}</Link>
         <button type="button" data-panel="courses" onClick={() => toggle("courses")} aria-expanded={open === "courses"} aria-controls="course-picker"
           title="Switch course" className={cx("hidden shrink-0 rounded-lg px-1.5 py-1 text-sm xl:block", open === "courses" ? "bg-ink text-white" : "text-stone-500 hover:bg-stone-200/60")}>
           ▾<span className="sr-only">Switch course</span>
@@ -95,7 +95,7 @@ export function CourseNav({ menu }: { menu: CourseMenu }) {
               <li key={c.id}>
                 <Link href={c.href} aria-current={c.id === course.id ? "page" : undefined}
                   className={cx("block h-full rounded-xl p-3 ring-1", c.id === course.id ? "bg-ink text-white ring-ink" : "bg-white ring-stone-200 hover:ring-kowhai-400")}>
-                  <span className="font-bold">{c.icon} {c.title}</span>
+                  <span className="font-bold">{c.title}</span>
                   <span className={cx("mt-1 block text-xs", c.id === course.id ? "text-stone-300" : "text-stone-500")}>{c.question}</span>
                 </Link>
               </li>
@@ -120,11 +120,11 @@ export function CourseNav({ menu }: { menu: CourseMenu }) {
               {others.map((c) => (
                 <Link key={c.id} href={c.href} aria-current={c.id === course.id ? "page" : undefined}
                   className={cx("shrink-0 rounded-full px-3 py-2 text-sm font-semibold ring-1", c.id === course.id ? "bg-ink text-white ring-ink" : "bg-white ring-stone-200")}>
-                  {c.icon} {c.title}
+                  {c.title}
                 </Link>
               ))}
             </div>
-            <Link href={course.href} className={cx("mt-2 block rounded-lg px-3 py-3 font-semibold", path === course.href ? "bg-ink text-white" : "hover:bg-stone-200/60")}>{course.icon} {course.title} home</Link>
+            <Link href={course.href} className={cx("mt-2 block rounded-lg px-3 py-3 font-semibold", path === course.href ? "bg-ink text-white" : "hover:bg-stone-200/60")}>{course.title} home</Link>
             {menu.links.map((l) => (
               <Link key={l.href} href={l.href} aria-current={within(path, l.href) ? "page" : undefined}
                 className={cx("block rounded-lg px-3 py-3 font-semibold", within(path, l.href) ? "bg-ink text-white" : "hover:bg-stone-200/60")}>{l.label}</Link>

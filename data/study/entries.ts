@@ -125,25 +125,25 @@ export const PART4_POOL = uniqueKinds(
 
 export const ENTRY_DRILLS: Drill[] = [
   {
-    key: "entry", group: "record", title: "Build the journal entry", icon: "✍️", part: 2, length: 5,
+    key: "entry", group: "record", title: "Build the journal entry", part: 2, length: 5,
     blurb: "A real Kōwhai transaction and its source document: choose the accounts, debit or credit, and the amounts.",
     learn: { href: "/accounting/cycle/journalise", label: "Step 3 · Journalise" },
     make: (rng) => entryQuestion(rng, pick(rng, EVERYDAY_POOL)),
   },
   {
-    key: "adjustment-entry", group: "record", title: "Year-end adjustments", icon: "🗓️", part: 2, length: 5,
+    key: "adjustment-entry", group: "record", title: "Year-end adjustments", part: 2, length: 5,
     blurb: "Accruals, prepayments, depreciation, stock, holiday pay, bad debts and tax: write each adjusting entry.",
     learn: { href: "/accounting/cycle/adjustments", label: "Step 7 · Adjusting entries" },
     make: (rng) => entryQuestion(rng, pick(rng, ADJUSTMENT_POOL)),
   },
   {
-    key: "closing-entry", group: "record", title: "Closing entries", icon: "🔒", part: 2, length: 5,
+    key: "closing-entry", group: "record", title: "Closing entries", part: 2, length: 5,
     blurb: "Close Kōwhai's real income and expense accounts, then move the profit to retained earnings.",
     learn: { href: "/accounting/cycle/closing", label: "Step 10 · Closing" },
     make: closingQuestion,
   },
   {
-    key: "year2-entry", group: "record", title: "Year 2 entries", icon: "🔁", part: 4, length: 5,
+    key: "year2-entry", group: "record", title: "Year 2 entries", part: 4, length: 5,
     blurb: "Reversing last year's accruals, selling an asset, paying a dividend, annual leave and provisional tax.",
     learn: { href: "/accounting/on-the-job?year=2", label: "A year on the job · Year 2" },
     make: (rng) => entryQuestion(rng, pick(rng, PART4_POOL)),
