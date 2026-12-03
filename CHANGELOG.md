@@ -27,6 +27,10 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-04
 
+### Mind map: a "How to use this" guide
+- The same foldable "New here? How to use this" box as the Explore tools: what the map shows, the four steps (pick a Part, tap a lesson, tap a term, Recall), and how to read the dots. Open at first; tap "(hide)" to fold it away.
+- The guide box can now leave out its "Words you'll meet" column (one column then), and name its last section.
+
 ### Fixed: every term tooltip popping up at once
 - On the Explore tools (and anywhere a term sat inside a "How to use this" box), hovering the box opened the tooltip of every term in it at once. Now each term's tooltip opens only when you hover that term. The cause: the box and the term tooltips shared the same hover "group"; each tooltip now has its own.
 - The month tooltips on the year charts got the same fix. `tests/tooltips.test.ts` stops it coming back.
