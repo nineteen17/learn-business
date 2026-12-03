@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACCOUNTS } from "@/data/chartOfAccounts";
 import { useDeck } from "./deck";
 import { useToTop } from "./Card";
+import { MASTERED_SCORE } from "@/lib/study/srs";
 import { $, formatAnswer, type Drill, isRight, newSeed, parseAnswer, seeded, shuffle, type ChoiceQ, type EntryLine, type EntryQ, type NumberQ, type OrderQ, type Question } from "@/data/study/core";
 import { RichText } from "@/components/learn/RichText";
 import { SourceDoc } from "@/components/documents/SourceDoc";
@@ -12,6 +13,12 @@ import { cx, pageKey } from "@/lib/ui";
 
 const ACC = Object.fromEntries(ACCOUNTS.map((a) => [a.code, a]));
 const sig = (q: Question) => q.prompt + (q.kind === "choice" ? q.options[q.answer] : q.kind === "number" ? q.answer : q.kind === "order" ? q.items.join("|") : "");
+
+/**
+ * Hints (docs/STUDY-GUIDE.md, E6): shown while a drill is new, behind a button once it's mastered,
+ * and off in a Part check.
+ */
+export type Hints = "shown" | "faded" | "off";
 
 /** one question: which drill, and the seed that regenerates it exactly */
 export interface RunItem { drill: string; seed: number }
@@ -51,12 +58,16 @@ interface RunProps {
   onExit: () => void;
   /** the main button on the score screen */
   again?: { label: string; run: () => RunItem[] | void };
+  /** how hints show for each question's drill (default: shown) */
+  hints?: (drill: string) => Hints;
+  /** a Part check (E5): the score screen says whether 80% was reached */
+  check?: boolean;
 }
 
 /** harder entry mode: amounts are never shown up front (saved in this browser) */
 const HARD_KEY = "study-entry-hard-v1";
 
-export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish, onExit, again }: RunProps) {
+export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish, onExit, again, hints, check }: RunProps) {
   const [items, setItems] = useState(start);
   const { DRILL_MAP } = useDeck();
   const qs = useMemo(() => items.map((it) => makeQuestion(DRILL_MAP, it)), [items, DRILL_MAP]);
@@ -88,7 +99,11 @@ export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish
       <div ref={top} className="mx-auto max-w-3xl min-h-[100dvh] scroll-mt-20">
         <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
           <h2 className="mt-2 text-2xl font-bold">{title}: {score} / {qs.length}</h2>
-          <p className="mt-1 text-stone-600">{score === qs.length ? "All right." : `${qs.length - score} to look over below.`}</p>
+          {check ? (
+            <p className="mt-1 text-stone-700">{score / qs.length >= MASTERED_SCORE
+              ? `${Math.round(MASTERED_SCORE * 100)}% or more: you're ready to move on.`
+              : `Below ${Math.round(MASTERED_SCORE * 100)}%: worth another look before moving on. Continue will bring back what you missed.`}</p>
+          ) : <p className="mt-1 text-stone-600">{score === qs.length ? "All right." : `${qs.length - score} to look over below.`}</p>}
           {missed.length > 0 && <p className="mt-1 text-sm text-stone-500">The {missed.length === 1 ? "one" : missed.length} you missed {missed.length === 1 ? "is" : "are"} saved and will come back when you tap <strong>Continue</strong> tomorrow.</p>}
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             {again && <button onClick={restart} className="rounded-xl bg-kowhai-400 px-5 py-2.5 font-bold text-ink hover:bg-kowhai-300">{again.label}</button>}
@@ -121,7 +136,7 @@ export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish
         <span className="text-right">{title} · {i + 1} / {qs.length} · {results.filter(Boolean).length} right</span>
       </div>
       <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full bg-kowhai-400 transition-all" style={{ width: `${(i / qs.length) * 100}%` }} /></div>
-      <QuestionCard key={`${i}-${it.seed}`} item={it} label={mixed ? DRILL_MAP[it.drill].title : undefined} onAnswer={answer} onNext={next} nextLabel={i + 1 >= qs.length ? "See your score →" : "Next →"} />
+      <QuestionCard key={`${i}-${it.seed}`} item={it} label={mixed ? DRILL_MAP[it.drill].title : undefined} hints={hints?.(it.drill)} onAnswer={answer} onNext={next} nextLabel={i + 1 >= qs.length ? "See your score →" : "Next →"} />
     </div>
   );
 }
@@ -130,7 +145,7 @@ export function DrillRun({ title, items: start, mixed, learn, onAnswer, onFinish
  * One drill question: answer it, see whether you were right and why, then Next (Enter).
  * Used by a drill's run and by Continue's rounds.
  */
-export function QuestionCard({ item, label, onAnswer, onNext, nextLabel = "Next →" }: { item: RunItem; label?: string; onAnswer: (right: boolean) => void; onNext: () => void; nextLabel?: string }) {
+export function QuestionCard({ item, label, hints = "shown", onAnswer, onNext, nextLabel = "Next →" }: { item: RunItem; label?: string; hints?: Hints; onAnswer: (right: boolean) => void; onNext: () => void; nextLabel?: string }) {
   const { DRILL_MAP } = useDeck();
   const { drill, seed } = item;
   const q = useMemo(() => makeQuestion(DRILL_MAP, { drill, seed }), [DRILL_MAP, drill, seed]);
@@ -157,8 +172,8 @@ export function QuestionCard({ item, label, onAnswer, onNext, nextLabel = "Next 
       {label && <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{label}</div>}
       <div ref={promptRef} tabIndex={-1} className="text-lg leading-relaxed"><RichText text={q.prompt} /></div>
       {q.kind === "choice" && <ChoiceView q={q} onAnswer={answer} />}
-      {q.kind === "number" && <NumberView q={q} onAnswer={answer} />}
-      {q.kind === "entry" && <EntryView q={q} hard={hard} onHard={setHard} onAnswer={answer} />}
+      {q.kind === "number" && <NumberView q={q} hints={hints} onAnswer={answer} />}
+      {q.kind === "entry" && <EntryView q={q} hard={hard} onHard={setHard} hints={hints} onAnswer={answer} />}
       {q.kind === "order" && <OrderView q={q} seed={item.seed} onAnswer={answer} />}
       {result !== null && (
         <div role="status" className={cx("mt-5 rounded-xl px-4 py-3 text-[15px] leading-relaxed", result ? "bg-emerald-50" : "bg-rose-50")}>
@@ -266,8 +281,9 @@ function ChoiceView({ q, onAnswer }: { q: ChoiceQ; onAnswer: (right: boolean) =>
 
 /* ───────────── typed amount ───────────── */
 
-function NumberView({ q, onAnswer }: { q: NumberQ; onAnswer: (right: boolean) => void }) {
+function NumberView({ q, hints, onAnswer }: { q: NumberQ; hints: Hints; onAnswer: (right: boolean) => void }) {
   const [typed, setTyped] = useState("");
+  const [showHint, setShowHint] = useState(false);
   const [done, setDone] = useState(false);
   const valid = parseAnswer(typed) !== null;
   const check = () => {
@@ -296,7 +312,8 @@ function NumberView({ q, onAnswer }: { q: NumberQ; onAnswer: (right: boolean) =>
         {!done && <button onClick={check} disabled={!valid} className="rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85 disabled:opacity-40">Check <span className="font-normal text-stone-400">(Enter)</span></button>}
         {done && !right && <span className="font-semibold text-emerald-700">Answer: {formatAnswer(q)}</span>}
       </div>
-      {q.hint && <div className="mt-1.5 text-sm text-stone-500">{q.hint}</div>}
+      {q.hint && (hints === "shown" || showHint) && <div className="mt-1.5 text-sm text-stone-500">{q.hint}</div>}
+      {q.hint && hints === "faded" && !showHint && !done && <button onClick={() => setShowHint(true)} className="mt-1.5 text-sm font-semibold text-kowhai-700 underline">Hint</button>}
     </div>
   );
 }
@@ -306,7 +323,9 @@ function NumberView({ q, onAnswer }: { q: NumberQ; onAnswer: (right: boolean) =>
 type Row = { side: "" | "debit" | "credit"; amount: string };
 
 /** a journal-entry question; onAnswer also gets the lines as entered (used by the year-end exercise) */
-export function EntryView({ q, hard, onHard, onAnswer }: { q: EntryQ; hard: boolean; onHard: (v: boolean) => void; onAnswer: (right: boolean, entered: EntryLine[]) => void }) {
+export function EntryView({ q, hard: chosenHard, onHard, hints = "shown", onAnswer }: { q: EntryQ; hard: boolean; onHard: (v: boolean) => void; hints?: Hints; onAnswer: (right: boolean, entered: EntryLine[]) => void }) {
+  // a mastered drill, or a Part check, works like harder mode whatever the setting
+  const hard = chosenHard || hints !== "shown";
   const [rows, setRows] = useState<Record<string, Row>>(() => Object.fromEntries(q.options.map((c) => [c, { side: "", amount: "" }])));
   const [done, setDone] = useState(false);
   // normal mode shows the amounts up front when some have to be worked out; harder mode never does
@@ -386,7 +405,7 @@ export function EntryView({ q, hard, onHard, onAnswer }: { q: EntryQ; hard: bool
         <span className="num">Debits <strong>{$(dr)}</strong></span>
         <span className="num">Credits <strong>{$(cr)}</strong></span>
         {dr > 0 && <span className={cx("font-semibold", Math.abs(dr - cr) < 0.005 ? "text-emerald-700" : "text-amber-700")}>{Math.abs(dr - cr) < 0.005 ? "Balanced ✓" : `Out by ${$(Math.abs(dr - cr))}`}</span>}
-        {!done && !hint && <button onClick={() => { setHint(true); setAskedHint(true); }} className="ml-auto text-sm font-semibold text-kowhai-700 underline">Hint: show the amounts</button>}
+        {!done && !hint && hints !== "off" && <button onClick={() => { setHint(true); setAskedHint(true); }} className="ml-auto text-sm font-semibold text-kowhai-700 underline">Hint: show the amounts</button>}
         {done && askedHint && <span className="ml-auto text-xs text-stone-500">You used the amounts hint</span>}
       </div>
       {hard && !hint && !done && !q.amountsGiven && <div className="mt-2 text-sm text-stone-500">Some amounts here aren&apos;t written anywhere: work them out from the story and the document (split off the GST, add up the payslips, net two figures).</div>}
@@ -394,10 +413,11 @@ export function EntryView({ q, hard, onHard, onAnswer }: { q: EntryQ; hard: bool
 
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         {!done && <button onClick={check} disabled={!used} className="rounded-xl bg-ink px-5 py-3 font-bold text-white hover:bg-ink/85 disabled:opacity-40">Check my entry</button>}
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-stone-600">
+        {hints === "faded" && <span className="text-sm text-stone-500">You&apos;ve mastered this drill, so the amounts stay hidden unless you ask.</span>}
+        {hints === "shown" && <label className="flex cursor-pointer items-center gap-2 text-sm text-stone-600">
           <input type="checkbox" checked={hard} onChange={(e) => toggleHard(e.target.checked)} className="h-4 w-4 accent-kowhai-600" />
           <span><strong>Harder:</strong> work out the amounts yourself (they&apos;re never shown up front)</span>
-        </label>
+        </label>}
       </div>
 
       {done && (

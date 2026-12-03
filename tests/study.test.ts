@@ -24,18 +24,31 @@ const money = (s: string) => Number(s.replace(/,/g, ""));
 describe("spaced repetition", () => {
   it("moves cards up a box when remembered and back to the start when forgotten", () => {
     const t = "2026-11-27";
+    // E1: a new card remembered first time skips tomorrow and comes back in 3 days
     const a = schedule(undefined, "good", t);
-    expect(a).toMatchObject({ box: 1, due: "2026-11-28", reps: 1, lapses: 0 });
-    const b = schedule(a, "good", "2026-11-28");
-    expect(b).toMatchObject({ box: 2, due: "2026-12-01" });
-    const c = schedule(b, "easy", "2026-12-01");
-    expect(c).toMatchObject({ box: 4, due: "2026-12-15" });
-    const d = schedule(c, "again", "2026-12-15");
-    expect(d).toMatchObject({ box: 0, due: "2026-12-15", lapses: 1 });
-    expect(schedule(d, "hard", "2026-12-15").box).toBe(1);
+    expect(a).toMatchObject({ box: 2, due: "2026-11-30", reps: 1, lapses: 0, rightDays: 1, lastRight: t });
+    const b = schedule(a, "good", "2026-11-30");
+    expect(b).toMatchObject({ box: 3, due: "2026-12-07", rightDays: 2 });
+    const d = schedule(b, "again", "2026-12-07");
+    expect(d).toMatchObject({ box: 0, due: "2026-12-07", lapses: 1, rightDays: 0 });
+    expect(schedule(d, "hard", "2026-12-07").box).toBe(1);
+    // a new card forgotten first time starts at the beginning
+    expect(schedule(undefined, "again", t)).toMatchObject({ box: 0, due: t });
     expect(intervalLabel(undefined, "again")).toBe("again now");
-    expect(intervalLabel(c, "good")).toBe("1 month");
-    expect(intervalLabel(c, "easy")).toBe("2 months");
+    expect(intervalLabel(undefined, "good")).toBe("3 days");
+  });
+
+  it("E2: remembered on three separate days, it comes back rarely", () => {
+    const a = schedule(undefined, "good", "2026-11-01");
+    const again = schedule(a, "good", "2026-11-01"); // twice the same day counts once
+    expect(again.rightDays).toBe(1);
+    const b = schedule(a, "good", "2026-11-04");
+    const c = schedule(b, "good", "2026-11-11");
+    expect(c).toMatchObject({ rightDays: 3, box: 5, due: "2026-12-11" });
+    expect(schedule(c, "good", "2026-12-11")).toMatchObject({ box: 6, due: "2027-02-09" });
+    // forgetting starts the count again
+    const f = schedule(c, "again", "2026-12-11");
+    expect(schedule(f, "good", "2026-12-11")).toMatchObject({ rightDays: 1, box: 1 });
   });
 
   it("counts a streak of consecutive days and survives bad saved data", () => {

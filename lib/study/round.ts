@@ -156,3 +156,48 @@ export function addReady(ready: Record<string, string>, ids: string[], today: st
   for (const id of ids) kept[id] ??= today;
   return kept;
 }
+
+/* ───────────── mixing across Parts (E4) ───────────── */
+
+/** the drill groups worth mixing: problems that look alike, where you must pick the method (not new words) */
+export const MIXABLE = new Set(["classify", "calculate"]);
+
+/**
+ * Once two or more Parts are in play, deal the "sort it" and "work it out" drills out one Part at a time,
+ * so neighbouring questions come from different Parts. Each Part keeps its own order (best first); other drills follow.
+ */
+export function mixAcrossParts<T extends { part: number; group: string }>(drills: T[]): T[] {
+  const mix = drills.filter((d) => MIXABLE.has(d.group));
+  const parts = [...new Set(mix.map((d) => d.part))];
+  if (parts.length < 2) return drills;
+  const queues = parts.map((p) => mix.filter((d) => d.part === p));
+  const out: T[] = [];
+  for (let n = 0; out.length < mix.length; n++) for (const q of queues) if (q[n]) out.push(q[n]);
+  return [...out, ...drills.filter((d) => !MIXABLE.has(d.group))];
+}
+
+/* ───────────── Part check (E5) ───────────── */
+
+export const CHECK_SIZE = 10;
+export interface CheckResult { score: number; total: number; when: string }
+export const checksKey = (storageKey: string) => `${storageKey}:checks`;
+export const loadChecks = (raw: string | null) => loadReady(raw) as unknown as Record<string, CheckResult>;
+
+/** 10 questions spread across a Part's drills, in turn */
+export function checkPlan(drills: string[], size = CHECK_SIZE): string[] {
+  return drills.length ? Array.from({ length: size }, (_, n) => drills[n % drills.length]) : [];
+}
+
+/**
+ * The Part Continue offers a check for: every drill in it has been opened in a lesson or tried,
+ * and it hasn't been passed (80%). A check that fell short is offered again from the next day.
+ */
+export function checkDue(parts: { part: number; drills: string[] }[], done: (drill: string) => boolean, checks: Record<string, CheckResult>, today: string, pass: number): number | null {
+  for (const { part, drills } of parts) {
+    if (!drills.length || !drills.every(done)) continue;
+    const c = checks[part];
+    if (c && (c.score / c.total >= pass || c.when >= today)) continue;
+    return part;
+  }
+  return null;
+}

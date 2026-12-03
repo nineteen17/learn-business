@@ -77,6 +77,29 @@ const precedentDrill: Drill = {
   make: (rng) => fromBank(rng, PRECEDENT_BANK, ["Binding", "Persuasive only"], (s) => `A High Court judge is deciding a case. Is ${s} on the same point binding on them, or only persuasive?`),
 };
 
+/** E7: why a decision binds a High Court judge or only persuades them: the reason, for each case in PRECEDENT_BANK */
+const PRECEDENT_WHY = {
+  higher: "It comes from a court above the High Court in New Zealand",
+  same: "It comes from a court at the same level as the High Court",
+  foreign: "It comes from a court outside New Zealand",
+  lower: "It comes from a court below the High Court",
+} as const;
+const PRECEDENT_REASON: Record<string, keyof typeof PRECEDENT_WHY> = {
+  "a decision of the Supreme Court": "higher", "a decision of the Court of Appeal": "higher", "a decision of another High Court judge": "same",
+  "a decision of the UK Supreme Court": "foreign", "a decision of the High Court of Australia": "foreign", "a decision of the District Court": "lower",
+};
+
+const precedentWhyDrill: Drill = {
+  key: "law-precedent-why", title: "Why binding or persuasive?", part: 1, group: "classify", learn: learn("legal-system", "precedent"),
+  blurb: "The reason a High Court judge must follow a decision, or needn't.",
+  make: (rng) => {
+    const [s, right, why] = pick(rng, PRECEDENT_BANK);
+    const reason = PRECEDENT_WHY[PRECEDENT_REASON[s]];
+    return mc(rng, reason, Object.values(PRECEDENT_WHY).filter((r) => r !== reason),
+      `A High Court judge is deciding a case. ${s[0].toUpperCase()}${s.slice(1)} on the same point is **${right.toLowerCase()}**. Why?`, `**${reason}.** ${why}`);
+  },
+};
+
 const TREATY_BANK = [
   ["Inquires into Māori claims that the Crown has breached Treaty principles, and makes recommendations", "The Waitangi Tribunal", "Treaty of Waitangi Act 1975, ss 5 and 6."],
   ["Advises whether a trade mark derived from a Māori sign is likely to offend Māori", "The Māori advisory committee", "Trade Marks Act 2002, s 178."],
@@ -572,7 +595,7 @@ const marketsDrill: Drill = {
   make: (rng) => fromBank(rng, MARKETS_BANK, ["The Financial Markets Conduct Act", "The Takeovers Code", "The Commerce Act", "The Overseas Investment Act"], (s) => `Which law is the main one here? **${s}**.`),
 };
 
-export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
+export const LAW_DRILLS: Drill[] = [sourceDrill, forumDrill, precedentDrill, precedentWhyDrill, treatyDrill, deadlineDrill, structureDrill, veilDrill, votesDrill, agreementDrill, recordsDrill,
   dutyDrill, interestDrill, recklessDrill, solvencyDrill, liableDrill, contractDrill, offerDrill, formalityDrill,
   cancelDrill, remedyDrill, misleadingDrill, cgaDrill, workerDrill, employmentDrill, breaksDrill, dismissalDrill, safetyDrill, tortDrill, reviewDrill, propertyDrill, priorityDrill,
   ipDrill, breachDrill, rankDrill, marketsDrill];

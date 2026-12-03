@@ -6,7 +6,7 @@ import { FlashCard, useToTop } from "./Card";
 import { QuestionCard } from "./DrillRun";
 import { useDeck } from "./deck";
 import { roundDone, roundLine, type SavedRound } from "@/lib/study/round";
-import type { Grade, StudyData } from "@/lib/study/srs";
+import { isMastered, type Grade, type StudyData } from "@/lib/study/srs";
 
 interface Props {
   round: SavedRound;
@@ -59,7 +59,7 @@ export function Round({ round, data, typed, howHref, onCard, onQuestion, onNext,
         <FlashCard key={`${round.i}-${it.id}`} id={it.id} prev={data.cards[it.id]} typed={typed}
           onGrade={(g) => { onCard(it.id, g); onNext(g !== "again"); toTop(); }} />
       ) : DRILL_MAP[it.drill] ? (
-        <RoundQuestion key={`${round.i}-${it.seed}`} drill={it.drill} seed={it.seed} label={DRILL_MAP[it.drill].title} last={round.i + 1 >= n}
+        <RoundQuestion key={`${round.i}-${it.seed}`} drill={it.drill} seed={it.seed} label={DRILL_MAP[it.drill].title} faded={isMastered(data, it.drill)} last={round.i + 1 >= n}
           onAnswer={(right) => onQuestion(it.drill, it.seed, right)} onNext={(right) => { onNext(right); toTop(); }} />
       ) : null}
       <p className="mt-3 text-center text-xs text-stone-500">Stop whenever you like: your place is saved, and Continue picks up from here.</p>
@@ -68,10 +68,10 @@ export function Round({ round, data, typed, howHref, onCard, onQuestion, onNext,
 }
 
 /** a question in a round: remembers whether it was right, for when you tap Next */
-function RoundQuestion({ drill, seed, label, last, onAnswer, onNext }: { drill: string; seed: number; label: string; last: boolean; onAnswer: (right: boolean) => void; onNext: (right: boolean) => void }) {
+function RoundQuestion({ drill, seed, label, faded, last, onAnswer, onNext }: { drill: string; seed: number; label: string; faded: boolean; last: boolean; onAnswer: (right: boolean) => void; onNext: (right: boolean) => void }) {
   const right = useRef(false);
   return (
-    <QuestionCard item={{ drill, seed }} label={label} nextLabel={last ? "Finish the round →" : "Next →"}
+    <QuestionCard item={{ drill, seed }} label={label} hints={faded ? "faded" : "shown"} nextLabel={last ? "Finish the round →" : "Next →"}
       onAnswer={(r) => { right.current = r; onAnswer(r); }} onNext={() => onNext(right.current)} />
   );
 }

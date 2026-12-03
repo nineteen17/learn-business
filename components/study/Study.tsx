@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TermEntry } from "@/lib/terms";
-import { DrillRun, makeSet, type RunItem } from "./DrillRun";
+import { DrillRun, makeSet, type Hints, type RunItem } from "./DrillRun";
 import { DeckProvider, useDeck, type StudyDeck } from "./deck";
 import { CardBack, FlashCard, LEVELS, cardKey, useToTop } from "./Card";
 import { Round } from "./Round";
@@ -11,7 +11,7 @@ import {
   KNOWN_BOX, MASTERED_SCORE, isMastered, emptyStudy, exportStudy, parseImport, isDue, isKnown, loadStudy, markStudied, recordAnswer, schedule, todayLocal,
   type Grade, type StudyData,
 } from "@/lib/study/srs";
-import { ROUND_SIZE, advance, buildRound, loadReady, loadRound, minutes, newRound, readyKey, roundDone, roundKey, type SavedRound } from "@/lib/study/round";
+import { CHECK_SIZE, ROUND_SIZE, advance, buildRound, checkDue, checkPlan, checksKey, loadChecks, loadReady, loadRound, minutes, mixAcrossParts, newRound, readyKey, roundDone, roundKey, type CheckResult, type SavedRound } from "@/lib/study/round";
 import { RichText } from "@/components/learn/RichText";
 import { MemoryAid } from "@/components/learn/MemoryAid";
 import { cx, pageKey } from "@/lib/ui";
@@ -49,6 +49,8 @@ interface Run {
   drill?: string;
   learn?: { href: string; label: string };
   again?: { label: string; run: () => RunItem[] | void };
+  /** a Part check (E5): no hints, and its score is saved for that Part */
+  checkPart?: number;
 }
 
 /** a toggle button: aria-pressed tells screen readers whether it's on */
@@ -77,6 +79,7 @@ function StudyTool() {
   const [round, setRound] = useState<SavedRound | null>(null);
   const [saved, setSaved] = useState<SavedRound | null>(null);
   const [ready, setReady] = useState<Record<string, string>>({});
+  const [checks, setChecks] = useState<Record<string, CheckResult>>({});
   const [go, setGo] = useState(false);
 
   useEffect(() => {
@@ -91,6 +94,7 @@ function StudyTool() {
     setData(loadStudy(localStorage.getItem(STORAGE_KEY)));
     setSaved(loadRound(localStorage.getItem(roundKey(STORAGE_KEY))));
     setReady(loadReady(localStorage.getItem(readyKey(STORAGE_KEY))));
+    setChecks(loadChecks(localStorage.getItem(checksKey(STORAGE_KEY))));
     setToday(todayLocal());
     // ?go=1 (the Continue button in the menu and on the course home) starts the round straight away
     if (q.get("go")) setGo(true);
@@ -140,10 +144,11 @@ function StudyTool() {
       ...Object.keys(ready).filter((id) => id.startsWith("d:")).map((id) => DRILL_MAP[id.slice(2)]?.part ?? 0),
     ]);
     const score = (k: string) => { const st = data.drills[k]; return st ? st.last / st.total : 0.6; };
-    return DRILLS.filter((d) => settings.parts.includes(d.part) && (started.has(d.part) || ready[`d:${d.key}`]) && !isMastered(data, d.key))
+    const picks = DRILLS.filter((d) => settings.parts.includes(d.part) && (started.has(d.part) || ready[`d:${d.key}`]) && !isMastered(data, d.key))
       // drills of opened lessons you haven't tried yet come first, then the weakest
-      .sort((a, b) => Number(!ready[`d:${a.key}`] || !!data.drills[a.key]) - Number(!ready[`d:${b.key}`] || !!data.drills[b.key]) || score(a.key) - score(b.key) || a.key.localeCompare(b.key))
-      .map((d) => d.key);
+      .sort((a, b) => Number(!ready[`d:${a.key}`] || !!data.drills[a.key]) - Number(!ready[`d:${b.key}`] || !!data.drills[b.key]) || score(a.key) - score(b.key) || a.key.localeCompare(b.key));
+    // E4: with two or more Parts started, neighbouring questions come from different Parts
+    return mixAcrossParts(picks).map((d) => d.key);
   }, [data, ready, DRILLS, DRILL_MAP, settings.parts, deck, aidPart]);
   // a lesson you've opened counts whatever its cards' level: they join the chosen cards for Continue
   const continueIds = useMemo(() => {
@@ -160,6 +165,18 @@ function StudyTool() {
   const saveRound = useCallback((r: SavedRound) => { localStorage.setItem(roundKey(STORAGE_KEY), JSON.stringify(r)); setSaved(r); setRound(r); }, [STORAGE_KEY]);
   const startNew = () => saveRound(newRound(plan(drillPicks.map((k) => ({ drill: k, seed: makeSet(DRILL_MAP, k, 1)[0].seed }))).items, today));
   const startContinue = () => (inProgress ? setRound(inProgress) : startNew());
+  /** hints fade once a drill is mastered (E6) */
+  const hintsFor = useCallback((k: string): Hints => (isMastered(data, k) ? "faded" : "shown"), [data]);
+  /** E5: the Part whose drills you've all opened or tried, with no passed check yet */
+  const checkPart = today ? checkDue(
+    partNums.filter((p) => settings.parts.includes(p)).map((p) => ({ part: p, drills: DRILLS.filter((d) => d.part === p).map((d) => d.key) })),
+    (k) => !!ready[`d:${k}`] || !!data.drills[k], checks, today, MASTERED_SCORE) : null;
+  const startCheck = (p: number) => {
+    const plan = checkPlan(shuffled(DRILLS.filter((d) => d.part === p).map((d) => d.key)));
+    const counts = plan.reduce<Record<string, number>>((m, k) => ({ ...m, [k]: (m[k] ?? 0) + 1 }), {});
+    const items = shuffled(Object.entries(counts).flatMap(([k, n]) => makeSet(DRILL_MAP, k, n)));
+    setRun({ title: `Part ${PARTS[p]} check`, items, mixed: true, checkPart: p });
+  };
   useEffect(() => {
     if (!go || !today) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- ?go=1 starts once the saved progress has loaded
@@ -209,8 +226,15 @@ function StudyTool() {
       <DrillRun
         key={`${run.title}-${run.items[0]?.seed}`}
         {...run}
+        hints={run.checkPart ? () => "off" : hintsFor}
+        check={!!run.checkPart}
         onAnswer={onAnswer}
         onFinish={(score, total) => {
+          if (run.checkPart) {
+            const next = { ...checks, [run.checkPart]: { score, total, when: today } };
+            localStorage.setItem(checksKey(STORAGE_KEY), JSON.stringify(next));
+            setChecks(next);
+          }
           if (!k) return;
           update((d) => {
             const prev = d.drills[k];
@@ -236,6 +260,12 @@ function StudyTool() {
         howHref={`/${deck.course}/study/how`}
         onGo={startContinue}
       />
+      {checkPart !== null && !inProgress && (
+        <div className="-mt-3 mb-6 flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-stone-200 sm:flex-row sm:items-center">
+          <p className="min-w-0 flex-1 text-[15px] text-stone-700"><strong>Part {PARTS[checkPart]}: ready for a check?</strong> {CHECK_SIZE} mixed questions from its drills, no hints. {Math.round(MASTERED_SCORE * 100)}% or more means you&apos;re ready to move on.</p>
+          <button onClick={() => startCheck(checkPart)} className="shrink-0 rounded-xl px-5 py-2.5 font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Take the check</button>
+        </div>
+      )}
 
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Stat label="Due for review" value={due.length} note="cards you've seen before, ready to recall again" />
@@ -440,7 +470,7 @@ function HowItWorks() {
       <ol className="mt-2 list-decimal space-y-2 pl-5">
         <li><strong>Recall first.</strong> You see a term and try to remember what it means <em>before</em> you look. Pulling it out of memory is what makes it stick: much more than re-reading.</li>
         <li><strong>Then check, and be honest.</strong> Mark it <em>Got it</em> or <em>Forgot</em>. Half remembered counts as Forgot.</li>
-        <li><strong>Spaced repetition.</strong> Cards you know come back less often (1 day, 3 days, a week, two weeks, a month…). Cards you forget come back straight away. A term is <strong>known</strong> once you&apos;ve recalled it well for a week or more.</li>
+        <li><strong>Spaced repetition.</strong> Cards you know come back less often (1 day, 3 days, a week, two weeks, a month…). A new card you remember first time skips tomorrow; one remembered on three separate days comes back only every month or two. Cards you forget come back straight away. A term is <strong>known</strong> once you&apos;ve recalled it well for a week or more.</li>
         <li><strong>A little often.</strong> Ten minutes a day beats an hour once a week. Your progress is saved in this browser.</li>
       </ol>
       <p className="mt-3 text-sm">Keys: <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">Space</kbd> to show the answer, <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">1</kbd> Forgot, <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">2</kbd> Got it. With <em>Type it</em> on, type the term and press <kbd className="rounded bg-white px-1.5 ring-1 ring-stone-300">Enter</kbd>.</p>

@@ -34,6 +34,9 @@ export type DrillKey = string;
 /** accounts a learner should be able to classify (not the closing-only helpers) */
 export const DRILL_ACCOUNTS = ACCOUNTS.filter((a) => !["320", "519"].includes(a.code));
 const TYPE_LABEL: Record<Account["type"], string> = { asset: "Asset", liability: "Liability", equity: "Equity", income: "Income", expense: "Expense" };
+const PLURAL: Record<Account["type"], string> = { asset: "assets", liability: "liabilities", equity: "equity accounts", income: "income accounts", expense: "expenses" };
+/** the side each element goes up with */
+const ACC_NORMAL: Record<Account["type"], "debit" | "credit"> = { asset: "debit", liability: "credit", equity: "credit", income: "credit", expense: "debit" };
 const TYPE_WHY: Record<Account["type"], string> = {
   asset: "something the café owns or is owed",
   liability: "something the café owes to someone else",
@@ -68,6 +71,30 @@ const BASIC_DRILLS: Drill[] = [
         `So it's a **${side.toLowerCase()}**.` + (l.why && l.why.length > 40 ? `\n\n${l.why}` : "");
       return mc(rng, side, side === "Debit" ? ["Credit"] : ["Debit"],
         `**${t.title}** (${nzDate(t.date)})\n\nThe **${a.name}** line for **${$(amount)}**: debit or credit?`, explain);
+    },
+  },
+  {
+    // E7 (docs/STUDY-GUIDE.md): a "why?" question, with the reasons as options
+    key: "debit-credit-why", group: "classify", title: "Why debit or credit?", part: 1,
+    blurb: "A real journal line, and the reason it's a debit or a credit.",
+    learn: { href: "/accounting/foundations/debits-credits", label: "Debits & credits" },
+    make(rng) {
+      const { t, l } = pick(rng, LINES.filter(({ l }) => !ACC[l.account].contra));
+      const a = ACC[l.account];
+      const side = (l.debit ?? 0) > 0 ? "debit" : "credit";
+      const up = (side === "debit") === (a.normal === "debit");
+      const reason = (type: Account["type"], goesUp: boolean) => {
+        const name = TYPE_LABEL[type].toLowerCase();
+        return `It's ${article(name)} ${name} going ${goesUp ? "up" : "down"}, and ${PLURAL[type]} go up with a ${ACC_NORMAL[type]}`;
+      };
+      const other = pick(rng, (Object.keys(TYPE_LABEL) as Account["type"][]).filter((x) => x !== a.type));
+      const correct = reason(a.type, up);
+      const wrong = [reason(a.type, !up), reason(other, up), "A debit means money coming in, and a credit means money going out"];
+      return mc(rng, correct, wrong,
+        `**${t.title}** (${nzDate(t.date)})
+
+The **${a.name}** line is a **${side}** of **${$(l.debit || l.credit || 0)}**. Why?`,
+        `**${a.name}** is ${article(TYPE_LABEL[a.type].toLowerCase())} ${TYPE_LABEL[a.type].toLowerCase()}. Here it goes **${up ? "up" : "down"}**, and ${PLURAL[a.type]} go up with a **${a.normal}**, so it's a **${side}**. Debit and credit only mean left and right: they say nothing about money coming in or going out.`);
     },
   },
   {

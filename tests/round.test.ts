@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addReady, advance, buildRound, loadRound, minutes, newRound, risk, roundDone, roundLine, type RoundInput } from "@/lib/study/round";
+import { addReady, advance, buildRound, checkDue, checkPlan, loadRound, mixAcrossParts, minutes, newRound, risk, roundDone, roundLine, type RoundInput } from "@/lib/study/round";
 import { emptyStudy, type CardState } from "@/lib/study/srs";
 
 const T = "2026-12-10";
@@ -111,5 +111,30 @@ describe("the ready list", () => {
   it("adds new ids, keeps the first date, and drops entries over 60 days old", () => {
     const r = addReady({ "f:old": "2026-09-01", "f:a": "2026-12-01" }, ["f:a", "f:b"], T);
     expect(r).toEqual({ "f:a": "2026-12-01", "f:b": T });
+  });
+});
+
+describe("mixing and Part checks", () => {
+  const d = (key: string, part: number, group = "classify") => ({ key, part, group });
+  it("deals sort-it and work-it-out drills one Part at a time; other drills follow", () => {
+    const out = mixAcrossParts([d("a1", 1), d("a2", 1), d("a3", 1, "record"), d("b1", 2, "calculate"), d("c1", 3)]);
+    expect(out.map((x) => x.key)).toEqual(["a1", "b1", "c1", "a2", "a3"]);
+  });
+  it("with one Part, nothing changes", () => {
+    const xs = [d("a2", 1), d("a1", 1)];
+    expect(mixAcrossParts(xs)).toBe(xs);
+  });
+  it("a check spreads 10 questions over the Part's drills", () => {
+    expect(checkPlan(["x", "y", "z"])).toEqual(["x", "y", "z", "x", "y", "z", "x", "y", "z", "x"]);
+    expect(checkPlan([])).toEqual([]);
+  });
+  it("offers a check once a Part's drills are all opened, until it's passed", () => {
+    const parts = [{ part: 1, drills: ["x", "y"] }, { part: 2, drills: ["z"] }];
+    const done = (k: string) => k !== "y";
+    expect(checkDue(parts, done, {}, T, 0.8)).toBe(2);
+    expect(checkDue(parts, () => true, {}, T, 0.8)).toBe(1);
+    expect(checkDue(parts, () => true, { 1: { score: 8, total: 10, when: "2026-12-01" } }, T, 0.8)).toBe(2);
+    expect(checkDue(parts, () => true, { 1: { score: 5, total: 10, when: T } }, T, 0.8)).toBe(2);
+    expect(checkDue(parts, () => true, { 1: { score: 5, total: 10, when: "2026-12-09" } }, T, 0.8)).toBe(1);
   });
 });

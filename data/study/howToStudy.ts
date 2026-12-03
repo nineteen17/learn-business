@@ -55,7 +55,7 @@ export const TECHNIQUES: Technique[] = [
   {
     name: "Spacing", strength: "strong",
     what: "Reviewing something over several days instead of all at once (cramming).",
-    here: "Cards come back after 1, 3, 7, 14, 30 and then 60 days. Each time you remember, the gap grows; when you forget, it starts again.",
+    here: "Cards come back after 1, 3, 7, 14, 30 and then 60 days. Each time you remember, the gap grows; when you forget, it starts again. A new card you remember first time skips tomorrow, so your time goes to what you don't know yet.",
     evidence: [
       "The same 2013 review also rated spacing \"high utility\".",
       "A study of over 1,350 people tested up to a year later (Cepeda and colleagues, 2008) found the best gap depends on how long you need to remember: to remember for a week, review after 2–3 days; for a year, after 3–5 weeks.",
@@ -65,7 +65,7 @@ export const TECHNIQUES: Technique[] = [
   {
     name: "Right on separate days (successive relearning)", strength: "strong",
     what: "Testing and spacing together: get each item right once, then again on later days.",
-    here: "Behind the scenes, an item you've got right on three different days comes back only rarely.",
+    here: "Behind the scenes, a card you've remembered on three different days, with no forgetting in between, jumps to once a month, then once every two months.",
     evidence: [
       "Recalling each item correctly once in each of three spaced sessions was remembered far better a week later than recalling it three times in one sitting (Rawson, Dunlosky and colleagues).",
       "In a real course it lifted exam grades by about a letter grade. The researchers note part of the gain may come simply from seeing the material more often.",
@@ -80,6 +80,17 @@ export const TECHNIQUES: Technique[] = [
       "In a real Grade 8 Spanish course (Lindsey and colleagues, 2014), personalised review beat cramming by 16.5% on an exam a month after the course, and beat the same spacing for everyone by 10%. Both are relative gains, not percentage points.",
     ],
     sources: [{ label: "Lindsey et al. 2014 (PDF)", href: "https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/LindseyShroyerPashlerMozer2014Published.pdf" }],
+  },
+  {
+    name: "Hints that fade", strength: "strong",
+    what: "Worked help, such as the amounts in a journal entry, while something is new, and less of it as you get good at it.",
+    here: "Hints show while a drill is new. Once you've mastered it (80% or more), they sit behind a Hint button. A Part check has none.",
+    evidence: [
+      "Worked examples help beginners most; for people who already know the material, the same help gets in the way (the expertise reversal effect, Kalyuga and colleagues). So the help should fade as skill grows.",
+    ],
+    sources: [
+      { label: "MIT: worked and faded examples", href: "https://openlearning.mit.edu/mit-faculty/research-based-learning-findings/worked-and-faded-examples" },
+    ],
   },
   {
     name: "Feedback that explains", strength: "strong",
@@ -106,7 +117,7 @@ export const TECHNIQUES: Technique[] = [
   {
     name: "Mixing similar problems (interleaving)", strength: "conditional",
     what: "Mixing different kinds of problem, so you have to work out which method fits each one.",
-    here: "Continue mixes questions from different drills in the Parts you've started. It doesn't mix brand-new terms, where mixing doesn't help.",
+    here: "Once you've started two or more Parts, Continue deals its sort-it and work-it-out questions from a different Part each time. It doesn't mix brand-new terms, where mixing doesn't help. A Part check mixes 10 questions from a whole Part.",
     evidence: [
       "A trial in 54 Grade 7 maths classes found mixed practice greatly improved test scores (Rohrer and colleagues, 2020).",
       "A meta-analysis of 59 studies found a medium-small effect overall. It helped most when the problems look alike and are easy to confuse, and didn't help, or hurt, when learning words (Brunmair and Richter, 2019).",
@@ -116,7 +127,7 @@ export const TECHNIQUES: Technique[] = [
   {
     name: "Asking yourself why (self-explanation)", strength: "conditional",
     what: "Explaining to yourself why an answer is right, not just what it is.",
-    here: "When a drill explains an answer, read the why. With a card, try to say why before you flip it.",
+    here: "Some drills ask the reason itself, such as \"Why is this a debit?\", with the reasons as options. When a drill explains an answer, read the why.",
     evidence: [
       "A meta-analysis of 64 reports found a medium effect, and prompts phrased as questions (\"Why is this a credit?\") worked well (Bisra and colleagues, 2018).",
     ],

@@ -15,6 +15,9 @@ export interface CardState {
   due: string;
   reps: number;
   lapses: number;
+  /** separate days it was remembered since it was last forgotten, and the last of them (E2) */
+  rightDays?: number;
+  lastRight?: string;
 }
 
 /** days to wait before a card in each box comes back */
@@ -41,19 +44,37 @@ export function nextBox(box: number, grade: Grade) {
   return Math.min(MAX_BOX, box + 2);
 }
 
+/** a new card remembered the first time starts here (3 days), skipping tomorrow (E1: skip what you already know) */
+export const SKIP_TO_BOX = 2;
+/** remembered on this many separate days in a row of successes: it comes back rarely from then on (E2) */
+export const RELEARN_DAYS = 3;
+/** "rarely": the 30-day box, then 60 */
+export const RARE_BOX = 5;
+
+/**
+ * The next state of a card after one answer.
+ * - E1: a card you've never seen, remembered first time, skips the early steps.
+ * - E2: once it's been remembered on 3 separate days (with no forgetting in between), it jumps to 30 days, then 60.
+ *   That's successive relearning: right on three spaced days is the design those studies used.
+ */
 export function schedule(prev: CardState | undefined, grade: Grade, today: string): CardState {
-  const box = nextBox(prev?.box ?? 0, grade);
+  const remembered = grade !== "again";
+  const rightDays = !remembered ? 0 : (prev?.rightDays ?? 0) + (prev?.lastRight === today ? 0 : 1);
+  let box = !prev && grade === "good" ? SKIP_TO_BOX : nextBox(prev?.box ?? 0, grade);
+  if (remembered && rightDays >= RELEARN_DAYS) box = Math.max(box, RARE_BOX);
   return {
     box,
     due: addDays(today, BOX_DAYS[box]),
     reps: (prev?.reps ?? 0) + 1,
     lapses: (prev?.lapses ?? 0) + (grade === "again" && prev && prev.box > 0 ? 1 : 0),
+    rightDays,
+    ...(remembered ? { lastRight: today } : {}),
   };
 }
 
 /** how long until the card comes back, for the grade buttons */
-export function intervalLabel(prev: CardState | undefined, grade: Grade) {
-  const d = BOX_DAYS[nextBox(prev?.box ?? 0, grade)];
+export function intervalLabel(prev: CardState | undefined, grade: Grade, today = "2026-01-01") {
+  const d = BOX_DAYS[schedule(prev, grade, today).box];
   if (d === 0) return "again now";
   if (d === 1) return "1 day";
   if (d < 30) return `${d} days`;

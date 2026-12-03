@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **📖 How to study (building, go-ahead 2026-12-03; phases 0 and 1 done).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
+- **📖 How to study (building, go-ahead 2026-12-03; phases 0–2 done).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
@@ -24,6 +24,17 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### Study time goes further (study plan phase 2)
+From `docs/STUDY-GUIDE.md` (E1–E7), in all five courses.
+- **Skip what you know:** a new card you remember the first time comes back in 3 days, not tomorrow.
+- **Three days right, then rarely:** a card remembered on three separate days, with no forgetting in between, jumps to 30 days, then 60. "Known" works as before.
+- **Most at risk first** (from phase 1): reviews you've forgotten before, or that are long overdue, come first.
+- **Mixed only where it helps:** once two or more Parts are started, Continue's sort-it and work-it-out questions come from a different Part each time. New terms aren't mixed.
+- **Part check:** when you've opened every drill in a Part, the Study page offers 10 mixed questions from it, with no hints. 80% or more means ready to move on. Below that, it's offered again the next day.
+- **Hints fade:** once a drill is mastered, its hints (typed-answer hints, and the amounts in a journal entry) sit behind a Hint button.
+- **Why? questions:** two new drills ask for the reason, with the reasons as options: *Why debit or credit?* (Accounting) and *Why binding or persuasive?* (Law).
+- How to study explains each of these.
 
 ### ▶ Continue: one button to study (study plan phase 1)
 From `docs/STUDY-GUIDE.md` (F1–F5, L1, G1, K1, K4), in all five courses.

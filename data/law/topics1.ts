@@ -91,7 +91,7 @@ Reading a judgment: find the **facts**, the **question** the court had to answer
       "Quoting a judge's passing remark as the rule. What binds is the reasoning the decision turned on.",
       "Forgetting that an Act overrides a case: if Parliament has changed the rule since, the old case no longer states the law.",
     ],
-    drills: ["law-precedent"],
+    drills: ["law-precedent", "law-precedent-why"],
   },
   {
     slug: "te-tiriti", title: "Te Tiriti o Waitangi and business law", 
