@@ -58,18 +58,14 @@ function MapTool({ parts }: { parts: MapPart[] }) {
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="relative mb-4 flex flex-wrap items-center gap-3">
         <div role="group" aria-label="Mode" className="inline-flex rounded-xl bg-stone-100 p-1">
           {([["explore", "Explore"], ["recall", "Recall"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => switchMode(k)} aria-pressed={mode === k}
               className={cx("rounded-lg px-4 py-2 text-sm font-semibold", mode === k ? "bg-white shadow-sm" : "text-stone-600 hover:text-ink")}>{l}</button>
           ))}
         </div>
-        <p className="min-w-0 flex-1 basis-64 text-sm text-stone-600">
-          {mode === "explore"
-            ? <>Looking doesn&apos;t make things stick on its own: study with <Link href={`/${deck.course}/study?go=1`} className="font-semibold text-kowhai-700 underline">Continue</Link>.</>
-            : <>Name a lesson&apos;s terms, then say what each one means before you reveal it. Each answer counts as a flashcard review. <Link href={`/${deck.course}/study/how`} className="underline">Why this works</Link></>}
-        </p>
+        <Help />
       </div>
 
       <div role="group" aria-label="Part" className="mb-4 flex flex-wrap gap-2">
@@ -120,6 +116,24 @@ function MapTool({ parts }: { parts: MapPart[] }) {
 
       {term && <TermDialog k={term} state={stateOf(data, term)} onClose={() => setTerm(null)} />}
     </div>
+  );
+}
+
+/** a small "How to use" link that opens a short note, so the help doesn't take over the page */
+function Help() {
+  return (
+    // the note is placed against the whole row (not the link), so it stays on screen on a phone
+    <details className="text-sm">
+      <summary className="cursor-pointer list-none font-semibold text-stone-600 underline decoration-dotted underline-offset-2 hover:text-ink">How to use</summary>
+      <div className="absolute left-0 top-full z-20 mt-2 w-full max-w-sm rounded-xl bg-white p-4 text-[14px] leading-relaxed text-stone-700 shadow-lg ring-1 ring-stone-200">
+        <ul className="list-disc space-y-1.5 pl-4">
+          <li>Pick a Part, then a lesson: its terms branch out.</li>
+          <li>Tap a term to see what it means.</li>
+          <li><strong>Recall:</strong> name a lesson&apos;s terms, then say what each one means before you show it, and mark Forgot or Got it. Each answer counts as a flashcard review.</li>
+          <li>Best after you&apos;ve finished a lesson or Part, a day or more later.</li>
+        </ul>
+      </div>
+    </details>
   );
 }
 
@@ -301,7 +315,7 @@ function Recall({ name, terms, lessonHref, onShow, onGrade, onClose }: { name: s
       {done && (
         <div role="status" className="mt-3 rounded-xl bg-white p-3 ring-1 ring-stone-200">
           <p className="font-semibold">You knew the meaning of {got} of {list.length}.</p>
-          <p className="mt-0.5 text-sm text-stone-600">Saved as flashcard reviews: {got < list.length ? "the ones you forgot come back sooner in Continue." : "they'll come back later in Continue."}</p>
+          <p className="mt-0.5 text-sm text-stone-600">Saved as flashcard reviews: {got < list.length ? "the ones you forgot come back sooner." : "they'll come back later."}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {lessonHref && <Link href={lessonHref} className="rounded-xl px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Open the lesson</Link>}
             <button onClick={onClose} className="rounded-xl px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Done</button>

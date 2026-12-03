@@ -27,9 +27,8 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-04
 
-### Mind map: a "How to use this" guide
-- The same foldable "New here? How to use this" box as the Explore tools: what the map shows, the four steps (pick a Part, tap a lesson, tap a term, Recall), and how to read the dots. A fifth step says when to use it: Continue first every day; Recall after a lesson or Part, ideally a day or more later; Explore before a Part or when unsure where something fits. Open at first; tap "(hide)" to fold it away.
-- The guide box can now leave out its "Words you'll meet" column (one column then), and name its last section.
+### Mind map: lighter help, no Continue
+- The help is a small **How to use** link beside Explore / Recall that opens a short note, in place of the full guide box, which was too much. The "study with Continue" line is gone from the map too.
 
 ### Fixed: every term tooltip popping up at once
 - On the Explore tools (and anywhere a term sat inside a "How to use this" box), hovering the box opened the tooltip of every term in it at once. Now each term's tooltip opens only when you hover that term. The cause: the box and the term tooltips shared the same hover "group"; each tooltip now has its own.

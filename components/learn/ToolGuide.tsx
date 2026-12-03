@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { Term } from "./Term";
 import { useTerms } from "./Overlay";
-import { cx } from "@/lib/ui";
 
 /** the glossary's own name for a term, without its bracketed note: "Use-of-money interest (UOMI)" → "Use-of-money interest" */
 const shortName = (term: string | undefined, k: string) => term?.replace(/\s*\(.*\)$/, "") ?? k;
@@ -13,14 +12,11 @@ const shortName = (term: string | undefined, k: string) => term?.replace(/\s*\(.
  * What the tool shows, how to use it step by step, the words you'll meet (each one opens its glossary entry),
  * and how to read the main table. Open by default; a learner who knows it can fold it away.
  */
-export function ToolGuide({ what, steps, terms = [], read, readTitle = "Reading the results" }: {
+export function ToolGuide({ what, steps, terms, read }: {
   what: ReactNode;
   steps: ReactNode[];
-  /** the glossary words the tool uses; leave out for a page with none (one column then) */
-  terms?: { k: string; label?: string; says: ReactNode }[];
+  terms: { k: string; label?: string; says: ReactNode }[];
   read?: ReactNode;
-  /** the heading over `read` */
-  readTitle?: string;
 }) {
   const glossary = useTerms();
   return (
@@ -30,7 +26,7 @@ export function ToolGuide({ what, steps, terms = [], read, readTitle = "Reading 
         <span className="ml-2 text-xs font-normal text-sky-700 group-open:hidden">(show)</span>
         <span className="ml-2 hidden text-xs font-normal text-sky-700 group-open:inline">(hide)</span>
       </summary>
-      <div className={cx("mt-3 grid gap-5 text-[15px] leading-relaxed", terms.length > 0 && "lg:grid-cols-2")}>
+      <div className="mt-3 grid gap-5 text-[15px] leading-relaxed lg:grid-cols-2">
         <div className="space-y-3">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-sky-800">What it shows</div>
@@ -42,24 +38,22 @@ export function ToolGuide({ what, steps, terms = [], read, readTitle = "Reading 
           </div>
           {read && (
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-sky-800">{readTitle}</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-sky-800">Reading the results</div>
               <div className="mt-1">{read}</div>
             </div>
           )}
         </div>
-        {terms.length > 0 && (
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-sky-800">Words you&apos;ll meet <span className="font-normal normal-case tracking-normal">(tap one for more)</span></div>
-            <dl className="mt-1 space-y-1.5">
-              {terms.map((t) => (
-                <div key={t.k}>
-                  <dt className="inline font-semibold"><Term k={t.k}>{t.label ?? shortName(glossary.lookup(t.k)?.term, t.k)}</Term>: </dt>
-                  <dd className="inline">{t.says}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
+        <div>
+          <div className="text-xs font-semibold uppercase tracking-wider text-sky-800">Words you&apos;ll meet <span className="font-normal normal-case tracking-normal">(tap one for more)</span></div>
+          <dl className="mt-1 space-y-1.5">
+            {terms.map((t) => (
+              <div key={t.k}>
+                <dt className="inline font-semibold"><Term k={t.k}>{t.label ?? shortName(glossary.lookup(t.k)?.term, t.k)}</Term>: </dt>
+                <dd className="inline">{t.says}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </details>
   );
