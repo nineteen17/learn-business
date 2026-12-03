@@ -29,7 +29,7 @@ export const TOPICS_2: Topic[] = [
       "Move the waste slider to zero. That's the cost on paper; the books show what's really bought.",
       "Set a target food cost of 25% and see the price it suggests for the pie.",
     ],
-    idea: `A [[recipe-card|recipe card]] (or costing sheet) lists every ingredient in one item, the quantity, and what that quantity costs at the supplier's price. Add them up and you have the item's ingredient cost. It's the café version of a manufacturer's **direct materials**.
+    idea: `A [[recipe-card|recipe card]] (or costing sheet) lists every ingredient in one item, the quantity, and what that quantity costs at the supplier's price. Add them up and you have the item's ingredient cost. It's the café version of a manufacturer's [[direct-materials|direct materials]].
 
 Three things make it accurate:
 

@@ -1,6 +1,6 @@
 # How to study: research and a blueprint for every course
 
-**Status: plan complete, waiting for the go-ahead to build (2026-12-03).** From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
+**Status: building (go-ahead 2026-12-03).** Phase 0, deck quality, is done (2026-12-03). Phase 1, the frictionless core, is next. From notes item 3: "a clear way of studying that maximises efficiency… that I can access and most importantly understand".
 
 **Your ideas, checked against the evidence** (2026-12-03). They were inputs to test, not rules. The evidence decides.
 

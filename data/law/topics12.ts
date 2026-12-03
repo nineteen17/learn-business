@@ -66,7 +66,7 @@ It starts (s 241) by:
 
 From then (s 248), the directors lose their powers, and creditors can't sue the company or seize its property; instead they file a **claim** with the liquidator.
 
-**Receivership** is different: a **secured** creditor (usually the bank) appoints a **receiver** under its security to sell the secured assets and repay that one creditor. The company may continue, or go into liquidation afterwards.
+[[receivership|Receivership]] is different: a **secured** creditor (usually the bank) appoints a **receiver** under its security to sell the secured assets and repay that one creditor. The company may continue, or go into liquidation afterwards.
 
 **The order of payment.** Try it in the tool:
 
@@ -241,9 +241,9 @@ This is why the **guarantee** is the most important document a small company's d
 
 **The ladder, from cheapest to most expensive**
 
-1. **Negotiation.** Talk directly, then put your position in writing. A letter marked **"without prejudice"** (an offer to settle that can't later be shown to the court) lets both sides compromise safely.
-2. **Mediation.** A neutral **mediator** helps the parties reach their own agreement; they don't decide. It's confidential, quick and much cheaper than court. Employment disputes have a free government mediation service (Part 7), and many contracts and leases require mediation first.
-3. **Arbitration.** A private **arbitrator**, chosen by the parties, decides, and the decision is binding. Common in construction contracts and some leases. Private, but it can cost as much as court.
+1. **Negotiation.** Talk directly, then put your position in writing. A letter marked [[without-prejudice|"without prejudice"]] (an offer to settle that can't later be shown to the court) lets both sides compromise safely.
+2. **Mediation.** A neutral [[mediation|mediator]] helps the parties reach their own agreement; they don't decide. It's confidential, quick and much cheaper than court. Employment disputes have a free government mediation service (Part 7), and many contracts and leases require mediation first.
+3. **Arbitration.** A private [[arbitration|arbitrator]], chosen by the parties, decides, and the decision is binding. Common in construction contracts and some leases. Private, but it can cost as much as court.
 4. **The Disputes Tribunal** (up to $60,000). Informal, no lawyers, a referee tries to get agreement and otherwise decides. Low fee, a hearing within months.
 5. **The courts.** The **District Court** (up to $350,000) and the **High Court** (any amount). Lawyers, formal procedures, and usually **a year or more** to a hearing. The loser usually pays part of the winner's legal costs, but not all.
 

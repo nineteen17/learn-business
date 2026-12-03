@@ -17,13 +17,13 @@ export const TOPICS_10: Topic[] = [
 
 • **Term and rights of renewal**: for example 6 years, with rights to renew for two more terms of 3 years (written "6 + 3 + 3").
 • **Rent**, plus GST, usually monthly in advance.
-• **Rent reviews**: how the rent changes, for example to **market** rent every 3 years, or by CPI; a "ratchet" clause stops it ever going down.
-• **Outgoings**: the tenant's share of the building's rates, insurance, maintenance and management, on top of rent.
+• [[rent-review|Rent reviews]]: how the rent changes, for example to **market** rent every 3 years, or by CPI; a "ratchet" clause stops it ever going down.
+• [[outgoings|Outgoings]]: the tenant's share of the building's rates, insurance, maintenance and management, on top of rent.
 • **Security**: a **bond**, a **bank bond**, or **personal guarantees** from the directors.
 • **Use**: what the premises may be used for (a café, not a bar).
 • **Repairs and maintenance**: who fixes what.
-• **Assignment**: selling the business usually means **assigning the lease**. The landlord can't unreasonably refuse consent (s 226), but **the original tenant stays liable** for the rest of the term unless the landlord releases it (s 241), and guarantors usually too.
-• **Make good**: at the end, the tenant must usually remove its fit-out and return the premises to their original state, which can cost tens of thousands of dollars.
+• **Assignment**: selling the business usually means [[assignment-of-lease|assigning the lease]]. The landlord can't unreasonably refuse consent (s 226), but **the original tenant stays liable** for the rest of the term unless the landlord releases it (s 241), and guarantors usually too.
+• [[make-good|Make good]]: at the end, the tenant must usually remove its fit-out and return the premises to their original state, which can cost tens of thousands of dollars.
 
 **Implied terms** (s 218, Schedule 3). Every lease includes some terms automatically, such as the tenant's right to [[quiet-enjoyment|quiet enjoyment]] (to use the premises without interference from the landlord), unless the lease changes them.
 
@@ -107,7 +107,7 @@ If Kōwhai hadn't paid and Esplanade re-entered, Kōwhai could still apply to th
 
 **Priority** (s 66). If the debtor fails, the secured creditors are paid from the collateral in priority order:
 
-• a **perfected** (registered) interest beats an **unperfected** one;
+• a [[perfection|perfected]] (registered) interest beats an **unperfected** one;
 • between registered interests, generally **first registered wins**.
 
 An unregistered security interest is close to worthless if the debtor fails: a liquidator, or a registered creditor, takes priority.

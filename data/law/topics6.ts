@@ -59,7 +59,7 @@ The fix is to keep claims accurate, and check them when suppliers change.` },
 • "from $X" must be available at $X;
 • compulsory extra charges (a surcharge, a booking fee) mustn't be hidden: the price must give a true picture.
 
-**Unconscionable conduct** (s 7). A business must not, in trade, act **unconscionably**: conduct so far below accepted business standards that it's against good conscience, such as exploiting a customer's vulnerability or using unfair pressure. It applies whether or not a contract results, and between businesses too.
+**Unconscionable conduct** (s 7). A business must not, in trade, act [[unconscionable-conduct|unconscionably]]: conduct so far below accepted business standards that it's against good conscience, such as exploiting a customer's vulnerability or using unfair pressure. It applies whether or not a contract results, and between businesses too.
 
 Other parts of the Act regulate particular sales: layby sales, door-to-door sales and online auctions have their own rules.`,
     example: { cafe: true, title: "A public holiday surcharge and \"NZ's best flat white\"", text: `**Surcharge.** Kōwhai adds 15% on public holidays to cover penal rates. That's lawful if customers are told **before** they order: a clear sign at the door and on the menu. Adding it silently at the till misleads about price.

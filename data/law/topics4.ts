@@ -15,7 +15,7 @@ export const TOPICS_4: Topic[] = [
 • an [[offer]]: a definite proposal, made to be accepted;
 • an [[acceptance]] of that offer, unconditional and communicated;
 • [[consideration]]: each side gives something in return (or the promise is made by [[deed]]);
-• an **intention to be legally bound** (assumed for business deals, not for social or family promises);
+• an [[intention-to-be-legally-bound|intention to be legally bound]] (assumed for business deals, not for social or family promises);
 • **certainty**: the essential terms are agreed, or there's a way to work them out; and
 • **capacity**: both sides can make contracts.
 

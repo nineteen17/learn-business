@@ -21,7 +21,7 @@ To succeed in negligence, the claimant must prove four things:
 
 **The NZ twist: ACC.** In most countries, the biggest negligence claims are for personal injury. In New Zealand, ACC covers personal injury and **bars suing** for it (Part 8). So negligence claims here are mostly about **property damage** and **money lost** (pure economic loss), such as leaky buildings and careless advice.
 
-The claimant's own carelessness (**contributory negligence**) can reduce the damages.`,
+The claimant's own carelessness ([[contributory-negligence|contributory negligence]]) can reduce the damages.`,
     example: { cafe: true, title: "A wobbly shelf", text: `Kōwhai has a display shelf by the door. Leo noticed last week that a bracket was loose, but no one fixed it. On Saturday it falls, smashing a customer's laptop and grazing her arm.
 
 • **Her arm**: a personal injury covered by ACC. She can't sue Kōwhai for it.

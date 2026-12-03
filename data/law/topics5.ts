@@ -13,11 +13,11 @@ export const TOPICS_5: Topic[] = [
     idea: `A contract's [[contract-term|terms]] are the promises that make it up:
 
 • **express terms**: what the parties actually said or wrote (price, delivery date, quantity);
-• **implied terms**: terms the law or the circumstances add without anyone saying them. Some come from Acts (the Consumer Guarantees Act's guarantees, Part 6); others are implied by a court because the contract can't work without them, or because the parties' past dealings or the trade's custom make them obvious.
+• [[implied-term|implied terms]]: terms the law or the circumstances add without anyone saying them. Some come from Acts (the Consumer Guarantees Act's guarantees, Part 6); others are implied by a court because the contract can't work without them, or because the parties' past dealings or the trade's custom make them obvious.
 
 **Reading the words.** When parties disagree about what a term means, the Supreme Court in *Firm PI 1 v Zurich* said the approach is **objective**: what would the document mean to a **reasonable person** who had all the background knowledge reasonably available to the parties when they made it? It's not what one side privately meant. The contract is read **as a whole**, in its context.
 
-**Entire agreement clauses.** Many contracts say "this document is the whole agreement; neither party relied on anything said before signing". That's meant to shut out claims about sales talk. Under the Contract and Commercial Law Act 2017, s 50, a court can still look into what was said unless it decides it's **fair and reasonable** for the clause to be conclusive, considering things like the parties' bargaining power and whether they had legal advice.
+**Entire agreement clauses.** Many contracts have an [[entire-agreement-clause|entire agreement clause]] saying "this document is the whole agreement; neither party relied on anything said before signing". That's meant to shut out claims about sales talk. Under the Contract and Commercial Law Act 2017, s 50, a court can still look into what was said unless it decides it's **fair and reasonable** for the clause to be conclusive, considering things like the parties' bargaining power and whether they had legal advice.
 
 **Agreed remedies.** A contract can set its own remedies (a late-delivery discount, a right to cancel on notice). The Act's remedies then apply **subject to** them (s 34).`,
     example: { cafe: true, title: "\"Weekly delivery\"", text: `Kōwhai's supply agreement with Southern Roasters says beans will be delivered "weekly". The roaster starts delivering every second Monday, saying "weekly" meant "on a week day".
@@ -127,15 +127,15 @@ If Kōwhai cancels, it emails Totara a clear notice, hires another builder, and 
 
 Limits on damages:
 
-• **Remoteness**: you recover loss that **arises naturally** from the breach, or that both sides would reasonably have **contemplated** as likely when they made the contract (*Hadley v Baxendale*). Unusual losses are recoverable only if the other side was told about the special circumstances.
-• **Mitigation**: you must take reasonable steps to reduce your loss (finding another supplier, re-letting); you can't recover loss you could reasonably have avoided.
+• [[remoteness|Remoteness]]: you recover loss that **arises naturally** from the breach, or that both sides would reasonably have **contemplated** as likely when they made the contract (*Hadley v Baxendale*). Unusual losses are recoverable only if the other side was told about the special circumstances.
+• [[mitigation|Mitigation]]: you must take reasonable steps to reduce your loss (finding another supplier, re-letting); you can't recover loss you could reasonably have avoided.
 • **Proof**: you must show the loss, with evidence.
 
 Other remedies:
 
 • **Agreed damages**: a contract can fix an amount payable on breach, if it's a genuine attempt to protect a legitimate interest rather than a penalty.
-• **Specific performance**: an order to actually do what was promised, given only where damages wouldn't be enough (classically, land or a unique item).
-• **Injunction**: an order **not** to do something, such as breaching a confidentiality clause.
+• [[specific-performance|Specific performance]]: an order to actually do what was promised, given only where damages wouldn't be enough (classically, land or a unique item).
+• [[injunction|Injunction]]: an order **not** to do something, such as breaching a confidentiality clause.
 • **Relief after cancellation** (Contract and Commercial Law Act 2017, s 43): orders to pay a sum or return property.
 • **Limitation**: a money claim must be brought within 6 years of the breach (Part 1).`,
     example: { cafe: true, title: "The missing delivery before a wedding", text: `Kōwhai's catering for the Morgans' wedding needs 30 litres of cream, ordered from Valley Dairy for delivery on the morning. It doesn't arrive.

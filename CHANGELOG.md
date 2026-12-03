@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **📖 How to study (plan complete 2026-12-03, waiting for the go-ahead).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
+- **📖 How to study (building, go-ahead 2026-12-03; phase 0 done).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
 - **More courses (direction agreed 2026-12-01).** The app grows from one course to five: 📒 Accounting → 🔬 Economics for business → 🧭 Management → 💰 Business finance → ⚖️ Business law. The overview and the shared principles are in `docs/COURSES.md`. Step 1, the course framework, is built (below).
 
@@ -24,6 +24,13 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### Flashcards: shorter, and the missing ones added (study plan phase 0)
+From `docs/STUDY-GUIDE.md` (W1, W2, C1).
+- **The card writing standard is now a test** (`tests/cards.test.ts`): a card's answer is at most 20 words, its example 25 and its common mistake 20. It covers every course, so new cards must pass too.
+- **96 cards rewritten to fit** (Accounting 37, Finance 21, Law 17, Economics 14, Management 7). Nothing was lost: any detail cut from the front of a card moved into its **Full explanation**.
+- **19 missing cards added**, each linked from the lesson that teaches it. Law: receivership, mediation, arbitration, "without prejudice", implied term, entire agreement clause, remoteness, mitigation, specific performance, injunction, intention to be legally bound, unconscionable conduct, contributory negligence, rent review, outgoings, make good, assignment of a lease, and perfected and unperfected security interests. Management: direct materials. Law now has 128 cards.
+- **The other courses checked:** a scan of every bolded term in the Economics, Finance and Management lessons found no other real gaps.
 
 ### 🧹 Decorative emojis removed
 The UI fix's second half (`docs/UI-FIX.md`, audit in `docs/EMOJI-AUDIT.md`, approved by the user).
