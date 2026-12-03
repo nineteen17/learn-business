@@ -12,6 +12,7 @@ import { TopicInteractive } from "@/components/finance/TopicInteractive";
 import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Interactive } from "@/data/finance/course";
 import { FIN_TERM_MAP } from "@/data/finance/glossary";
 import { FIN_DRILL_MAP } from "@/data/finance/drills";
+import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
 
@@ -73,7 +74,7 @@ async function Content({ params }: { params: PageProps<"/finance/[part]/[topic]"
   const guide = topic.interactive ? GUIDES[topic.interactive] : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <SectionNav
         ariaLabel={`Part ${part.n} topics`}
         overview={{ href: `/finance/${part.slug}`, label: `Part ${part.n}` }}

@@ -2,12 +2,13 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/learn/bits";
 import { GlossaryTabs } from "@/components/learn/GlossaryTabs";
 import { MemoryAidGroups } from "@/components/learn/MemoryAidGroups";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Memory aids – Kōwhai Café" };
 
 export default function MemoryAidsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow="Reference" title="Memory aids">
         Short, catchy ways to remember the ideas beginners mix up most: which side is a debit, what a trial balance can&apos;t catch, how to find the GST in a price, when things are due. Each one says <strong>why it works</strong>, so you understand it rather than just memorise it. You&apos;ll also meet them in the lessons and tasks where they&apos;re used. Pick a group below.
       </PageHeader>

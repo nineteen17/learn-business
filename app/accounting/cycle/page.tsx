@@ -5,12 +5,13 @@ import { MemoryAid } from "@/components/learn/MemoryAid";
 import { PageHeader } from "@/components/learn/bits";
 import { SystemFlow } from "@/components/job/SystemFlow";
 import { PractiseLinks } from "@/components/study/PractiseLinks";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "The accounting cycle – Kōwhai Café" };
 
 export default function CyclePage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow="Part 2" title="The accounting cycle, step by step">
         Follow Kōwhai Café through a full financial year, from the first share issue on 1 April 2026 to the closing entries on 31 March 2027. Every number comes from the café&apos;s real journal, so you can trace any figure all the way back to its source document.
       </PageHeader>

@@ -1,6 +1,6 @@
 # UI fix: fewer emojis, and pages that don't jump
 
-**Status: plan complete, waiting for the go-ahead to build (2026-12-03).** Separate from the study plan (`docs/STUDY-GUIDE.md`).
+**Status: part 2, page sizing, built (2026-12-03). Part 1, emojis, next: the audit list goes to the user first.** Separate from the study plan (`docs/STUDY-GUIDE.md`).
 
 The two problems, in the user's words:
 - "get rid of all the unnecessary emojis that are littering the app";
@@ -85,7 +85,9 @@ The Part numbers (1 · Borrowing) and clear titles do the job the icons were doi
 - **The scrollbar space is always reserved:** `scrollbar-gutter: stable` on the page, so long and short pages line up.
 - **Phones:** the same rules. The frame is the full width minus `px-4` on every page.
 
-### How
+### How (built 2026-12-03)
+Built as a shared class, not a wrapper component: `PAGE` (and `FRAME`, for the Accounting home's full-width bands) in `lib/ui.ts`, used by all 39 pages and the cycle's `StepShell`. `tests/layout.test.ts` checks every page uses it and none sets its own width. A measure of the page heading on 20 pages of every kind found the left edge identical on all of them (52px at 1366px wide, 16px at 390px), with nothing wider than the screen. Lessons, the cycle steps and Explore tools have their breadcrumb or step bar above the heading, so the heading sits lower there than on other pages, but at the same left edge.
+
 1. **A shared `<Page>` wrapper** (`components/Page.tsx`) owns the width, the padding and the space under the heading. Every `page.tsx` uses it instead of its own `mx-auto max-w-… px-4 py-…`.
 2. **Move all pages over**, one course at a time. Pages that are deliberately narrow (the exercises, the glossary) keep their *content* narrow inside the standard frame, not a narrower frame.
 3. **Add `scrollbar-gutter: stable`** in `app/globals.css`.

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/learn/bits";
 import { UsVsNz } from "@/components/usnz/UsVsNz";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "US GAAP vs NZ: every difference – Kōwhai Café" };
 
 export default function UsVsNzPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow="🇺🇸 → 🇳🇿 Reference" title="US GAAP vs New Zealand: every difference in one place">
         Learned the basics from an American source? This page translates everything: words, statements, tax, payroll, assets and business structures, with worked examples from Kōwhai Café.
       </PageHeader>

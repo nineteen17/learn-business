@@ -4,6 +4,7 @@ import { CYCLE_STEPS, stepIndex } from "@/data/cycle";
 import { MarkVisited } from "./CycleWheel";
 import { SectionNav } from "@/components/learn/SectionNav";
 import { PractiseLinks } from "@/components/study/PractiseLinks";
+import { PAGE } from "@/lib/ui";
 
 export function StepShell({ slug, children }: { slug: string; children: ReactNode }) {
   const i = stepIndex(slug);
@@ -11,7 +12,7 @@ export function StepShell({ slug, children }: { slug: string; children: ReactNod
   const prev = CYCLE_STEPS[i - 1];
   const next = CYCLE_STEPS[i + 1];
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
+    <div className={PAGE}>
       <MarkVisited slug={slug} />
       <SectionNav
         ariaLabel="Accounting cycle steps"

@@ -9,6 +9,7 @@ import * as L from "@/components/foundations/Lessons";
 import { PageHeader } from "@/components/learn/bits";
 import { SectionNav } from "@/components/learn/SectionNav";
 import { UsVsNz } from "@/components/usnz/UsVsNz";
+import { PAGE } from "@/lib/ui";
 
 const LESSONS: Record<string, () => React.ReactNode> = {
   "what-is-accounting": () => <L.WhatIsAccounting />,
@@ -54,7 +55,7 @@ async function Content({ params }: { params: Promise<{ topic: string }> }) {
   const prev = FOUNDATIONS[i - 1];
   const next = FOUNDATIONS[i + 1];
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <SectionNav
         ariaLabel="Foundations lessons"
         overview={{ href: "/accounting/foundations", label: "Foundations" }}

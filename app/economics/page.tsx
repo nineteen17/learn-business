@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { BadgeChips } from "@/components/economics/Badges";
 import { BADGES, PARTS, topicHref, type Badge } from "@/data/economics/course";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Economics for business – Kōwhai" };
 
 export default function EconomicsHome() {
   const first = PARTS[0];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className={PAGE}>
       <section className="max-w-3xl">
         <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">🔬 Economics for business</div>
         <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">Why do markets, prices and the economy behave as they do?</h1>

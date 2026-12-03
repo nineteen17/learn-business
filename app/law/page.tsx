@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BadgeChips } from "@/components/law/Badges";
 import { BADGES, GROUPS, LATER_PARTS, PARTS, topicHref, type Badge, type Group } from "@/data/law/course";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Business law – Kōwhai" };
 
@@ -9,7 +10,7 @@ const ORDER: Group[] = ["all", "markets"];
 export default function LawHome() {
   const first = PARTS[0];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className={PAGE}>
       <section className="max-w-3xl">
         <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">⚖️ Business law</div>
         <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">What are we required, and allowed, to do?</h1>

@@ -2,13 +2,14 @@ import Link from "next/link";
 import { NZ_TOPICS } from "@/data/topics";
 import { PageHeader } from "@/components/learn/bits";
 import { RATES_AS_AT } from "@/lib/nz/rates";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "NZ tax & rules – Kōwhai Café" };
 
 export default function NzPage() {
   const groups = Array.from(new Set(NZ_TOPICS.map((t) => t.group)));
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow="Part 3" title="New Zealand tax & rules, in depth">
         Everything specific to running the books for a small NZ business: GST, payroll, income tax, depreciation and compliance. Each page has calculators, and examples drawn from Kōwhai Café&apos;s real ledger. Rates as at {RATES_AS_AT}.
       </PageHeader>

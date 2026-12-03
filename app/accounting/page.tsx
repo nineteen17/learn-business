@@ -8,6 +8,7 @@ import { RATES_AS_AT } from "@/lib/nz/rates";
 import { FOUNDATIONS, NZ_TOPICS } from "@/data/topics";
 import { CYCLE_STEPS } from "@/data/cycle";
 import { EXPLORE_TOOLS } from "@/app/accounting/explore/tools";
+import { FRAME, cx } from "@/lib/ui";
 import { GLOSSARY } from "@/data/glossary";
 import { DRILLS } from "@/data/study/drills";
 import { JOB_YEARS } from "@/data/job/years";
@@ -119,7 +120,7 @@ export default function Home() {
   return (
     <div>
       <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
+        <div className={cx(FRAME, "grid items-center gap-10 pb-14 pt-8 lg:grid-cols-[1.2fr_1fr]")}>
           <div>
             <div className="mb-3 text-sm font-semibold uppercase tracking-widest text-kowhai-300">Learn accounting by following one café for a year</div>
             <h1 className="text-4xl font-black leading-tight sm:text-5xl">Every number, every entry, every NZ rule, <span className="text-kowhai-300">visualised</span>.</h1>
@@ -135,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12">
+      <section className={cx(FRAME, "py-12")}>
         <h2 className="text-2xl font-bold">What&apos;s in this tool</h2>
         <p className="mt-1 max-w-3xl text-stone-600">
           The menu at the top has seven sections. The four numbered ones are the course, meant to be done in order. The other three are tools you can use at any time.
@@ -169,14 +170,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-12">
+      <section className={cx(FRAME, "pb-12")}>
         <h2 className="text-2xl font-bold">The big picture</h2>
         <p className="mb-5 mt-1 max-w-3xl text-stone-600">All of accounting in one diagram. Each box is a page in this tool, so you can start anywhere and always see where you are.</p>
         <SystemFlow linked note="Click any box to jump to it." />
       </section>
 
       <section className="border-y border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className={cx(FRAME, "grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr]")}>
           <div>
             <h2 className="text-2xl font-bold">Meet Kōwhai Café ☕</h2>
             <p className="mt-3 text-stone-700">{BUSINESS.story}</p>
@@ -199,7 +200,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12">
+      <section className={cx(FRAME, "py-12")}>
         <h2 className="mb-4 text-2xl font-bold">How to use this tool</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-kowhai-50 p-5"><div className="font-bold">Underlined terms</div><p className="mt-1 text-sm text-stone-700">Hover for a one-line definition. Click to open a full explanation in a side panel, with a café example and the common mistakes.</p></div>

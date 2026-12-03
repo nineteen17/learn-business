@@ -7,7 +7,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **🧹 UI fix (plan, 2026-12-03, not built yet).** Plan in `docs/UI-FIX.md`. (1) Pages that don't jump: one shared page frame like the shared header, so every page has the same width as the header (pages now use 4 different widths), the same top padding, and the same two inner widths (full and text). Scrollbar space reserved. A test and a position check guard it. (2) Fewer emojis: about 1,000 in the source and 614 `icon` fields. Only ones that carry meaning stay (✓ ✗, maybe the badge dots); the rest go, with a test to stop them coming back.
+- **🧹 UI fix: emojis (plan, 2026-12-03).** Plan in `docs/UI-FIX.md`. Page sizing is done (see 2026-12-03). Still to do: remove decorative emojis (about 1,000 in the source, plus 614 `icon` fields), keeping those with a real purpose (✓ ✗, the 🟢🟡🔴 badge dots, consistent markers, the ☕ logo). The audit list goes to the user before anything is deleted, then a test stops them coming back.
 
 - **📖 How to study (plan complete 2026-12-03, waiting for the go-ahead).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
 
@@ -26,6 +26,12 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-03
+
+### 📐 Pages no longer jump in width
+
+- **One page frame, like the one header.** Pages used four different widths (the glossaries, the exercises, course homes and Part pages were narrower than lessons), so the left edge moved as you went from page to page, and narrower pages didn't line up under the header. Every page now uses the same frame as the header (`PAGE` / `FRAME` in `lib/ui.ts`): the same width, side padding and top padding.
+- **The scrollbar no longer shifts the page.** Its space is always reserved (`scrollbar-gutter: stable`), so short pages (no scrollbar) and long ones line up.
+- **Checked:** the page heading's left edge measured on 20 pages of every kind is identical on all of them (desktop and phone), and nothing is wider than the screen. `tests/layout.test.ts` fails if a page sets its own width.
 
 ### 🧭 Navigation: section dropdowns, a course picker, and glossary topic tabs
 

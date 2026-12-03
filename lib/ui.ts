@@ -22,4 +22,15 @@ export function pageKey(ev: KeyboardEvent, activates = false) {
   return true;
 }
 
+/**
+ * The one page frame: every page sits in it, the same width and padding as the header (components/CourseNav.tsx),
+ * so moving between pages nothing jumps. Inside it, use full width for tables, tools and grids,
+ * and TEXT for paragraphs. No page sets its own outer width (tests/layout.test.ts checks).
+ */
+/** the frame's width and side padding alone, for pages built from full-bleed bands (the Accounting home) */
+export const FRAME = "mx-auto w-full max-w-7xl px-4";
+export const PAGE = `${FRAME} py-8`;
+/** the one reading width for paragraphs, the same on every page */
+export const TEXT = "max-w-3xl";
+
 export const cx = (...xs: (string | number | false | null | undefined)[]) => xs.filter(Boolean).join(" ");

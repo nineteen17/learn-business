@@ -8,6 +8,7 @@ import { EXPLORE_TOOLS } from "../tools";
 import { PractiseLinks } from "@/components/study/PractiseLinks";
 import { LawBox } from "@/components/nz/LawBox";
 import { ExploreGuide } from "@/components/explore/guides";
+import { PAGE } from "@/lib/ui";
 
 const TOOLS: Record<string, () => React.ReactNode> = {
   journal: () => <X.JournalTool />,
@@ -50,7 +51,7 @@ async function Content({ params }: { params: Promise<{ tool: string }> }) {
   const t = EXPLORE_TOOLS.find((x) => x.slug === tool);
   if (!t || !TOOLS[tool]) notFound();
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <nav className="mb-6 flex flex-wrap gap-1">
         {EXPLORE_TOOLS.map((x) => (
           <Link key={x.slug} href={`/accounting/explore/${x.slug}`} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${x.slug === tool ? "bg-ink text-white" : "bg-white hover:bg-stone-100"}`}>{x.title}</Link>

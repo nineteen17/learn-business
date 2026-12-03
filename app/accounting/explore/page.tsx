@@ -2,12 +2,13 @@ import Link from "next/link";
 import { PageHeader } from "@/components/learn/bits";
 import { EXPLORE_TOOLS } from "./tools";
 import { ALL } from "@/data/books";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Explore the books – Kōwhai Café" };
 
 export default function ExplorePage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow="Explore" title="Explore Kōwhai Café's books">
         The complete set of books: {ALL.length} journal entries, one source of truth. Every tool below is built from the same journal, so the numbers always agree.
       </PageHeader>

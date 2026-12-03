@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { FOUNDATIONS } from "@/data/topics";
 import { PageHeader } from "@/components/learn/bits";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Foundations – Kōwhai Café" };
 
 export default function FoundationsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow="Part 1" title="Foundations">
         Start here if you&apos;ve never done accounting before. Eleven short lessons build the mental model you need for the accounting cycle: what the numbers mean, why debits and credits exist, and how a business&apos;s records are organised.
       </PageHeader>

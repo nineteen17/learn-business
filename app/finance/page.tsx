@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BadgeChips } from "@/components/finance/Badges";
 import { BADGES, HALVES, LATER_PARTS, PARTS, topicHref, type Badge, type Half } from "@/data/finance/course";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Business finance – Kōwhai" };
 
@@ -9,7 +10,7 @@ const GROUPS: Half[] = ["both", "small", "markets"];
 export default function FinanceHome() {
   const first = PARTS[0];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className={PAGE}>
       <section className="max-w-3xl">
         <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">💰 Business finance</div>
         <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">Where does the money come from, and is it worth spending?</h1>

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { BadgeChips } from "@/components/management/Badges";
 import { BADGES, LATER_PARTS, PARTS, topicHref, type Badge } from "@/data/management/course";
+import { PAGE } from "@/lib/ui";
 
 export const metadata = { title: "Management – Kōwhai" };
 
 export default function ManagementHome() {
   const first = PARTS[0];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className={PAGE}>
       <section className="max-w-3xl">
         <div className="text-sm font-semibold uppercase tracking-wider text-kowhai-700">🧭 Management</div>
         <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">How do we run it well, day to day?</h1>

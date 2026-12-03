@@ -12,6 +12,7 @@ import { TopicInteractive } from "@/components/management/TopicInteractive";
 import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Interactive } from "@/data/management/course";
 import { MGMT_TERM_MAP } from "@/data/management/glossary";
 import { MGMT_DRILL_MAP } from "@/data/management/drills";
+import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
 
@@ -89,7 +90,7 @@ async function Content({ params }: { params: PageProps<"/management/[part]/[topi
   const guide = topic.interactive ? GUIDES[topic.interactive] : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <SectionNav
         ariaLabel={`Part ${part.n} topics`}
         overview={{ href: `/management/${part.slug}`, label: `Part ${part.n}` }}

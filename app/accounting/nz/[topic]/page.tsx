@@ -11,6 +11,7 @@ import { SectionNav } from "@/components/learn/SectionNav";
 import { RATES_AS_AT } from "@/lib/nz/rates";
 import { PractiseLinks } from "@/components/study/PractiseLinks";
 import { LawBox } from "@/components/nz/LawBox";
+import { PAGE } from "@/lib/ui";
 
 const PAGES: Record<string, () => React.ReactNode> = {
   gst: () => <T.GstTopic />,
@@ -59,7 +60,7 @@ async function Content({ params }: { params: Promise<{ topic: string }> }) {
   const prev = NZ_TOPICS[i - 1];
   const next = NZ_TOPICS[i + 1];
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <SectionNav
         ariaLabel="NZ tax and rules topics"
         overview={{ href: "/accounting/nz", label: "NZ tax & rules" }}

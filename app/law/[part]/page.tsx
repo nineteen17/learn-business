@@ -6,6 +6,7 @@ import { PageSkeleton } from "@/components/learn/PageSkeleton";
 import { PageHeader } from "@/components/learn/bits";
 import { BadgeChips } from "@/components/law/Badges";
 import { PARTS, partOf, topicHref } from "@/data/law/course";
+import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
 
@@ -32,7 +33,7 @@ async function Content({ params }: { params: PageProps<"/law/[part]">["params"] 
   if (!part) notFound();
   const next = PARTS[PARTS.indexOf(part) + 1];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className={PAGE}>
       <PageHeader eyebrow={`Part ${part.n}`} title={`${part.icon} ${part.title}`}>{part.blurb}</PageHeader>
       <ol className="grid gap-3 sm:grid-cols-2">
         {part.topics.map((t, i) => (

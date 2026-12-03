@@ -11,6 +11,7 @@ import { TaxRecView } from "@/components/cycle/steps/End";
 import { Callout, UsNote } from "@/components/learn/bits";
 import { QueryTabs } from "@/components/learn/QueryTabs";
 import { Term } from "@/components/learn/Term";
+import { PAGE, cx } from "@/lib/ui";
 
 export const metadata = { title: "The second year, with comparatives – Kōwhai Café" };
 
@@ -42,7 +43,7 @@ export default function SecondYearPage() {
   const icaClosing = Y2.YEAR2_FACTS.icaClosing;
   const icaRows = Y2.ICA.map((e, i) => ({ ...e, balance: Y2.ICA.slice(0, i + 1).reduce((s, x) => s + x.credit - x.debit, 0) }));
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-8">
+    <div className={cx(PAGE, "space-y-12")}>
       <div>
         <Link href="/accounting/on-the-job?year=2" className="text-sm text-stone-500 underline">← A year on the job</Link>
         <div className="mt-3 text-sm font-semibold uppercase tracking-wider text-kowhai-700">Year 2 · 1 April 2027 – 31 March 2028</div>

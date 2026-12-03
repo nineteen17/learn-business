@@ -12,6 +12,7 @@ import { TopicInteractive } from "@/components/economics/TopicInteractive";
 import { ALL_TOPICS, BADGES, PARTS, findTopic, partOf, topicHref, type Badge, type Interactive } from "@/data/economics/course";
 import { ECON_TERM_MAP } from "@/data/economics/glossary";
 import { ECON_DRILL_MAP } from "@/data/economics/drills";
+import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
 
@@ -73,7 +74,7 @@ async function Content({ params }: { params: PageProps<"/economics/[part]/[topic
   const guide = topic.interactive && topic.interactive !== "badges" ? GUIDES[topic.interactive] : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <SectionNav
         ariaLabel={`Part ${part.n} topics`}
         overview={{ href: `/economics/${part.slug}`, label: `Part ${part.n}` }}

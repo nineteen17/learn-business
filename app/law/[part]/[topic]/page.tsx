@@ -14,6 +14,7 @@ import { ALL_TOPICS, LATER_PARTS, PARTS, findTopic, partOf, topicHref, type Inte
 import { LAW_SOURCES, type LawSource } from "@/data/law/sources";
 import { LAW_TERM_MAP } from "@/data/law/glossary";
 import { LAW_DRILL_MAP } from "@/data/law/drills";
+import { PAGE } from "@/lib/ui";
 
 export const dynamicParams = false;
 
@@ -64,7 +65,7 @@ async function Content({ params }: { params: PageProps<"/law/[part]/[topic]">["p
   const guide = topic.interactive ? GUIDES[topic.interactive] : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className={PAGE}>
       <SectionNav
         ariaLabel={`Part ${part.n} topics`}
         overview={{ href: `/law/${part.slug}`, label: `Part ${part.n}` }}
