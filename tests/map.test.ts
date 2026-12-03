@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GLOSSARY } from "@/data/glossary";
 import { accountingMenu, type CourseMenu } from "@/lib/courseMenus";
-import { buildMap, pagePath } from "@/lib/study/map";
+import { buildMap, foldLessons, pagePath } from "@/lib/study/map";
 import { ACCOUNTING_MAP_EXTRA } from "@/lib/study/mapPages";
 
 const menu: CourseMenu = {
@@ -21,8 +21,21 @@ describe("the mind map", () => {
     expect(pagePath("/a/b/?q=1#c")).toBe("/a/b");
   });
 
+  it("folds practice and reference pages into the Part most of their terms belong to", () => {
+    const parts = [
+      { href: "/1", label: "1", lessons: [{ href: "/1/a", label: "A", terms: ["a"] }] },
+      { href: "/2", label: "2", lessons: [{ href: "/2/b", label: "B", terms: ["b"] }] },
+      { href: "", label: "Tools", lessons: [{ href: "/t", label: "T", terms: ["x", "y", "z"] }] },
+    ];
+    const part: Record<string, number> = { x: 2, y: 2, z: 1 };
+    const out = foldLessons(parts, 2, (k) => part[k]);
+    expect(out.map((p) => p.lessons.map((l) => l.label))).toEqual([["A"], ["B", "T"]]);
+  });
+
   it("Accounting: every term appears exactly once, and none is left over", () => {
-    const parts = buildMap(accountingMenu(), GLOSSARY, ACCOUNTING_MAP_EXTRA);
+    const part = Object.fromEntries(GLOSSARY.map((e) => [e.key, e.part]));
+    const parts = foldLessons(buildMap(accountingMenu(), GLOSSARY, ACCOUNTING_MAP_EXTRA), 4, (k) => part[k]);
+    expect(parts).toHaveLength(4);
     const all = parts.flatMap((p) => p.lessons.flatMap((l) => l.terms));
     expect(all.length).toBe(GLOSSARY.length);
     expect(new Set(all).size).toBe(GLOSSARY.length);

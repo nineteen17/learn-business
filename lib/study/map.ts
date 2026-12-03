@@ -34,3 +34,19 @@ export function buildMap(menu: CourseMenu, terms: { key: string; href?: string }
   if (loose.length) parts.push({ href: "", label: "Other", lessons: [{ href: "", label: "Other terms", terms: loose }] });
   return parts.map((p) => ({ ...p, lessons: p.lessons.filter((l) => l.terms.length).map((l) => (blurbs[l.href] ? { ...l, blurb: blurbs[l.href] } : l)) })).filter((p) => p.lessons.length);
 }
+
+/**
+ * Keep only the first `keep` Parts (the teaching Parts). Every lesson from a later Part (practice tools,
+ * reference pages) moves into the Part most of its terms belong to, so a concept explained on a tool page
+ * still sits with the ideas it belongs to.
+ */
+export function foldLessons(parts: MapPart[], keep: number, partOfTerm: (key: string) => number): MapPart[] {
+  const main = parts.slice(0, keep).map((p) => ({ ...p, lessons: [...p.lessons] }));
+  for (const l of parts.slice(keep).flatMap((p) => p.lessons)) {
+    const count = new Map<number, number>();
+    for (const k of l.terms) count.set(partOfTerm(k), (count.get(partOfTerm(k)) ?? 0) + 1);
+    const best = [...count.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0] ?? 1;
+    main[Math.min(Math.max(best, 1), main.length) - 1].lessons.push(l);
+  }
+  return main;
+}

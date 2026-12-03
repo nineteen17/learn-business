@@ -114,6 +114,13 @@ The user's feedback: "this is more like a simple list", and they wanted to click
 - **Each lesson has a one-line description** below the diagram. These are the lessons' own blurbs, collected in `lib/study/mapPages.ts`; the Part descriptions come from each Part page's intro.
 - **Recall:** the terms (or the Part's lessons) show as dashed "?" boxes, so you can see how many there are, until you tap Show.
 
+### Second change (2026-12-04)
+The user's two points: only the first Parts teach, while the others show how it works; and "what is the point of learning only concept names if you don't know what it means?"
+- **Only the four teaching Parts.** The "Explore the books" tools and the reference pages are no longer Parts of their own. But 46 terms are only explained on those pages, such as the ratios, deferred tax, tax losses and the US-vs-NZ terms. So each of those pages now sits as a lesson inside the Part most of its terms belong to (`foldLessons`, using each term's `part`). For example, Tax losses goes under Part 3 and Ratios under Part 2.
+- **Recall tests meanings, not names.** Step 1: name the lesson's terms (the "?" boxes). Step 2: for each term, say what it means, show the meaning, and mark Forgot or Got it. That's exactly a term → meaning card review, so it's saved with `gradeCard`: it moves the card's schedule, counts toward the remembering rate, and a forgotten card comes back in Continue.
+  - This reverses section 3's "it doesn't feed the card scheduler". That rule was right for naming alone, which isn't the same as recalling a meaning; marking the meaning is.
+  - "Recall a Part's lesson names" was removed: names without meanings, for the same reason.
+
 ## 5. Sources
 - Schroeder, Nesbit, Anguiano and Adesope (2018), *Studying and constructing concept maps: a meta-analysis*, Educational Psychology Review 30, 431–455: [Springer](https://link.springer.com/article/10.1007/s10648-017-9403-9)
 - Nesbit and Adesope (2006), *Learning with concept and knowledge maps: a meta-analysis*, Review of Educational Research 76, 413–448: [abstract (SFU)](https://www.sfu.ca/~jcnesbit/articles/nesbitadesope2006.htm)

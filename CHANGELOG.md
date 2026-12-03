@@ -27,6 +27,10 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## 2026-12-03
 
+### Mind map: four Parts, and Recall tests meanings
+- Only the four teaching Parts now. The tool and reference pages that explain terms (Ratios, Tax losses, Deferred tax, US GAAP vs NZ and others) sit as lessons inside the Part their terms belong to, instead of as Parts of their own.
+- Recall now tests what each term means, not just its name. Name the lesson's terms, then for each one say the meaning, show it, and mark Forgot or Got it. Each answer is saved as a flashcard review, so forgotten ones come back in Continue. Recalling a Part's lesson names is gone.
+
 ### Mind map: now a real map, with a dialog per term
 - Rebuilt after the first look ("more like a simple list"). One Part at a time, chosen with chips: the Part branches into its lessons, and the chosen lesson into its terms, joined by curved lines. On a phone it's two columns.
 - Tap a term: a small dialog with its one-line meaning and whether you've studied it, plus "Example and more" and "Open the lesson".

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { CardBack } from "@/components/study/Card";
 import { DeckProvider, useDeck, type StudyDeck } from "@/components/study/deck";
 import { RichText } from "@/components/learn/RichText";
-import { emptyStudy, isKnown, loadStudy, type StudyData } from "@/lib/study/srs";
+import { emptyStudy, gradeCard, isKnown, loadStudy, markStudied, todayLocal, type Grade, type StudyData } from "@/lib/study/srs";
 import type { MapPart } from "@/lib/study/map";
 import { cx } from "@/lib/ui";
 
@@ -13,7 +13,8 @@ import { cx } from "@/lib/ui";
  * A course's mind map (docs/MIND-MAP.md), one Part at a time: the Part branches into its lessons,
  * and the chosen lesson into its terms. Two modes:
  * - Explore: tap a term for a small dialog with its one-line meaning. For seeing the shape and looking things up.
- * - Recall: the terms (or a Part's lessons) show as "?". Name them, reveal, mark each; missed terms open as flashcards.
+ * - Recall: a lesson's terms show as "?". Name them, then for each one say what it means, reveal the meaning
+ *   and mark Forgot / Got it. That's a real flashcard review (term → meaning), so it counts in the scheduler.
  */
 export function CourseMap({ deck, parts }: { deck: StudyDeck; parts: MapPart[] }) {
   return <DeckProvider deck={deck}><MapTool parts={parts} /></DeckProvider>;
@@ -34,7 +35,7 @@ function MapTool({ parts }: { parts: MapPart[] }) {
   const [data, setData] = useState<StudyData>(emptyStudy);
   const [pi, setPi] = useState(0);
   const [li, setLi] = useState(0);
-  const [recall, setRecall] = useState<"terms" | "lessons" | null>(null);
+  const [recall, setRecall] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [term, setTerm] = useState<string | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- saved progress is read after hydration
@@ -42,7 +43,14 @@ function MapTool({ parts }: { parts: MapPart[] }) {
 
   const part = parts[pi];
   const lesson = part.lessons[li] ?? part.lessons[0];
-  const resetRecall = () => { setRecall(null); setRevealed(false); };
+  const resetRecall = () => { setRecall(false); setRevealed(false); };
+  /** a meaning recalled from the map is a term → meaning card review, saved like any other */
+  const grade = (k: string, g: Grade) => {
+    const today = todayLocal();
+    const next = markStudied(gradeCard(loadStudy(localStorage.getItem(deck.storageKey)), `f:${k}`, g, today), today);
+    localStorage.setItem(deck.storageKey, JSON.stringify(next));
+    setData(next);
+  };
   const pickPart = (n: number) => { setPi(n); setLi(0); resetRecall(); };
   const pickLesson = (n: number) => { setLi(n); resetRecall(); };
   const switchMode = (m: Mode) => { setMode(m); resetRecall(); };
@@ -60,7 +68,7 @@ function MapTool({ parts }: { parts: MapPart[] }) {
         <p className="min-w-0 flex-1 basis-64 text-sm text-stone-600">
           {mode === "explore"
             ? <>Looking doesn&apos;t make things stick on its own: study with <Link href={`/${deck.course}/study?go=1`} className="font-semibold text-kowhai-700 underline">Continue</Link>.</>
-            : <>Name what&apos;s hidden, in your head or on paper, then reveal and check. <Link href={`/${deck.course}/study/how`} className="underline">Why this works</Link></>}
+            : <>Name a lesson&apos;s terms, then say what each one means before you reveal it. Each answer counts as a flashcard review. <Link href={`/${deck.course}/study/how`} className="underline">Why this works</Link></>}
         </p>
       </div>
 
@@ -73,17 +81,17 @@ function MapTool({ parts }: { parts: MapPart[] }) {
 
       {mode === "recall" && !recall && (
         <div className="mb-3 flex flex-wrap gap-2">
-          <button onClick={() => setRecall("terms")} className="rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink/85">Recall the terms in &ldquo;{lessonName(lesson)}&rdquo;</button>
-          {part.lessons.length > 1 && <button onClick={() => setRecall("lessons")} className="rounded-xl px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Recall this Part&apos;s lessons</button>}
+          <button onClick={() => setRecall(true)} className="rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink/85">Recall &ldquo;{lessonName(lesson)}&rdquo;</button>
+          <span className="self-center text-sm text-stone-500">or pick another lesson in the map</span>
         </div>
       )}
 
       <Diagram
         root={shortLabel(part.label)}
-        lessons={part.lessons.map((l) => ({ id: l.href + l.label, label: recall === "lessons" && !revealed ? "?" : lessonName(l), count: l.terms.length }))}
+        lessons={part.lessons.map((l) => ({ id: l.href + l.label, label: lessonName(l), count: l.terms.length }))}
         selected={li}
-        onLesson={(n) => { if (recall !== "lessons") pickLesson(n); }}
-        terms={recall === "lessons" ? [] : lesson.terms.map((k) => {
+        onLesson={pickLesson}
+        terms={lesson.terms.map((k) => {
           const hidden = mode === "recall" && !revealed;
           return { id: k, label: hidden ? "?" : deck.GLOSSARY_MAP[k]?.term ?? k, state: stateOf(data, k), hidden };
         })}
@@ -105,11 +113,8 @@ function MapTool({ parts }: { parts: MapPart[] }) {
 
       {recall && (
         <div className="mt-4 rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200">
-          {recall === "terms"
-            ? <Recall key={`t-${pi}-${li}`} what={`the ${lesson.terms.length} term${lesson.terms.length === 1 ? "" : "s"} taught in "${lessonName(lesson)}"`}
-                items={lesson.terms.map((k) => ({ id: k, label: deck.GLOSSARY_MAP[k]?.term ?? k }))} cards lessonHref={lesson.href || undefined} onShow={() => setRevealed(true)} onClose={resetRecall} />
-            : <Recall key={`l-${pi}`} what={`the ${part.lessons.length} lessons in ${part.label}`}
-                items={part.lessons.map((l) => ({ id: l.href + l.label, label: lessonName(l), href: l.href || undefined }))} onShow={() => setRevealed(true)} onClose={resetRecall} />}
+          <Recall key={`${pi}-${li}`} name={lessonName(lesson)} terms={lesson.terms} lessonHref={lesson.href || undefined}
+            onShow={() => setRevealed(true)} onGrade={grade} onClose={resetRecall} />
         </div>
       )}
 
@@ -240,19 +245,25 @@ function TermDialog({ k, state, onClose }: { k: string; state: State; onClose: (
 
 /* ───────────── recall ───────────── */
 
-/** name the hidden items, then check each one: Had it or Missed it */
-function Recall({ what, items, cards, lessonHref, onShow, onClose }: { what: string; items: { id: string; label: string; href?: string }[]; cards?: boolean; lessonHref?: string; onShow: () => void; onClose: () => void }) {
-  const { course } = useDeck();
+/**
+ * Recall a lesson: name its terms, then for each one say what it means before revealing it.
+ * Naming alone would be shallow; the meaning is what's marked, and it counts as a card review.
+ */
+function Recall({ name, terms, lessonHref, onShow, onGrade, onClose }: { name: string; terms: string[]; lessonHref?: string; onShow: () => void; onGrade: (k: string, g: Grade) => void; onClose: () => void }) {
+  const { GLOSSARY_MAP } = useDeck();
   const [shown, setShown] = useState(false);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const [marks, setMarks] = useState<Record<string, boolean>>({});
-  const done = items.every((x) => x.id in marks);
-  const missed = items.filter((x) => marks[x.id] === false);
+  const list = terms.filter((k) => GLOSSARY_MAP[k]);
+  const done = list.every((k) => k in marks);
+  const got = list.filter((k) => marks[k]).length;
+  const mark = (k: string, right: boolean) => { if (k in marks) return; setMarks((m) => ({ ...m, [k]: right })); onGrade(k, right ? "good" : "again"); };
   if (!shown) {
     return (
       <div>
-        <p className="text-[15px]">Name {what}. Take your time: in your head, out loud or on paper.</p>
+        <p className="text-[15px]"><strong>Step 1:</strong> name the {list.length} term{list.length === 1 ? "" : "s"} taught in &ldquo;{name}&rdquo;, in your head or on paper.</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button onClick={() => { setShown(true); onShow(); }} className="rounded-xl bg-ink px-4 py-2 font-bold text-white hover:bg-ink/85">Show them</button>
+          <button onClick={() => { setShown(true); onShow(); }} className="rounded-xl bg-ink px-4 py-2 font-bold text-white hover:bg-ink/85">Show the terms</button>
           <button onClick={onClose} className="rounded-xl px-4 py-2 text-sm font-semibold text-stone-600 ring-1 ring-stone-300 hover:bg-white">Cancel</button>
         </div>
       </div>
@@ -260,25 +271,38 @@ function Recall({ what, items, cards, lessonHref, onShow, onClose }: { what: str
   }
   return (
     <div>
-      <p className="text-sm text-stone-600">Did you name each one?</p>
-      <ul className="mt-2 space-y-1.5">
-        {items.map((x) => (
-          <li key={x.id} className="flex flex-wrap items-center gap-2">
-            <span className="min-w-0 flex-1 text-[15px]">{x.label}</span>
-            {(["Had it", "Missed it"] as const).map((l, n) => {
-              const v = n === 0;
-              return <button key={l} onClick={() => setMarks((m) => ({ ...m, [x.id]: v }))} aria-pressed={marks[x.id] === v}
-                className={cx("rounded-lg px-2.5 py-1 text-xs font-semibold ring-1", marks[x.id] === v ? (v ? "bg-emerald-100 text-emerald-800 ring-emerald-300" : "bg-rose-100 text-rose-800 ring-rose-300") : "bg-white ring-stone-300 hover:bg-stone-100")}>{l}</button>;
-            })}
-          </li>
-        ))}
+      <p className="text-[15px]"><strong>Step 2:</strong> for each term, say what it means, then show the meaning and mark yourself. Half remembered counts as Forgot.</p>
+      <ul className="mt-3 space-y-2">
+        {list.map((k) => {
+          const e = GLOSSARY_MAP[k];
+          return (
+            <li key={k} className="rounded-xl bg-white p-3 ring-1 ring-stone-200">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="min-w-0 flex-1 font-semibold">{e.term}</span>
+                {k in marks
+                  ? <span className={cx("text-sm font-semibold", marks[k] ? "text-emerald-700" : "text-rose-700")}>{marks[k] ? "✓ Got it" : "✗ Forgot"}</span>
+                  : !open[k] && <button onClick={() => setOpen((o) => ({ ...o, [k]: true }))} className="rounded-lg px-3 py-1 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Show meaning</button>}
+              </div>
+              {open[k] && (
+                <>
+                  <div className="mt-2 rounded-lg bg-kowhai-50 px-3 py-2 text-[15px] leading-snug"><RichText text={e.short} inlineOnly /></div>
+                  {!(k in marks) && (
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                      <button onClick={() => mark(k, false)} className="rounded-lg bg-rose-100 px-3 py-2 text-sm font-bold text-rose-800 hover:bg-rose-200">Forgot</button>
+                      <button onClick={() => mark(k, true)} className="rounded-lg bg-emerald-100 px-3 py-2 text-sm font-bold text-emerald-800 hover:bg-emerald-200">Got it</button>
+                    </div>
+                  )}
+                </>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {done && (
         <div role="status" className="mt-3 rounded-xl bg-white p-3 ring-1 ring-stone-200">
-          <p className="font-semibold">You named {items.length - missed.length} of {items.length}.</p>
+          <p className="font-semibold">You knew the meaning of {got} of {list.length}.</p>
+          <p className="mt-0.5 text-sm text-stone-600">Saved as flashcard reviews: {got < list.length ? "the ones you forgot come back sooner in Continue." : "they'll come back later in Continue."}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {cards && missed.length > 0 && <Link href={`/${course}/study?cards=${missed.map((x) => `f:${x.id}`).join(",")}`} className="rounded-xl bg-kowhai-400 px-4 py-2 font-bold text-ink hover:bg-kowhai-300">Study the {missed.length} you missed</Link>}
-            {!cards && missed.filter((x) => x.href).map((x) => <Link key={x.id} href={x.href!} className="rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Open: {x.label}</Link>)}
             {lessonHref && <Link href={lessonHref} className="rounded-xl px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Open the lesson</Link>}
             <button onClick={onClose} className="rounded-xl px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100">Done</button>
           </div>
