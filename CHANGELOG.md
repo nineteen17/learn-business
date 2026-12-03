@@ -28,7 +28,7 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ## 2026-12-04
 
 ### Mind map: a "How to use this" guide
-- The same foldable "New here? How to use this" box as the Explore tools: what the map shows, the four steps (pick a Part, tap a lesson, tap a term, Recall), and how to read the dots. Open at first; tap "(hide)" to fold it away.
+- The same foldable "New here? How to use this" box as the Explore tools: what the map shows, the four steps (pick a Part, tap a lesson, tap a term, Recall), and how to read the dots. A fifth step says when to use it: Continue first every day; Recall after a lesson or Part, ideally a day or more later; Explore before a Part or when unsure where something fits. Open at first; tap "(hide)" to fold it away.
 - The guide box can now leave out its "Words you'll meet" column (one column then), and name its last section.
 
 ### Fixed: every term tooltip popping up at once

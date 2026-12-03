@@ -26,6 +26,7 @@ export default function MapPage() {
             <>Tap a lesson: its terms branch out to the right, and a one-line description of the lesson shows below the map.</>,
             <>Tap a term to see what it means. <strong>Example and more</strong> shows its full flashcard; <strong>Open the lesson</strong> takes you to where it&apos;s taught.</>,
             <>To test yourself, switch to <strong>Recall</strong> and pick a lesson. First name its terms (they show as &ldquo;?&rdquo;). Then, for each one, say what it means before you show it, and mark <strong>Forgot</strong> or <strong>Got it</strong>.</>,
+            <><strong>When to use it:</strong> Continue comes first, every day. Use Recall after you&apos;ve finished a lesson or Part, ideally a day or more later. Glance at Explore before starting a Part to see what&apos;s coming, or any time you&apos;re unsure where something fits.</>,
           ]}
           readTitle="Reading the map"
           read={<>
