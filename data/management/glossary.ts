@@ -6,7 +6,7 @@
  */
 import type { TermEntry } from "@/lib/terms";
 
-export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock" | "kpis" | "customers" | "people" | "strategy";
+export type MgmtCategory = "basics" | "behaviour" | "contribution" | "decisions" | "costing" | "pricing" | "breakeven" | "budgets" | "variances" | "operations" | "stock" | "supply" | "kpis" | "customers" | "people" | "strategy";
 
 export interface MgmtTerm extends TermEntry {
   category: MgmtCategory;
@@ -361,6 +361,52 @@ export const MGMT_GLOSSARY: MgmtTerm[] = [
     short: "Toyota's approach: see a process through the customer's eyes and remove steps that don't add value.",
     body: "Waste includes waiting, unnecessary movement, rework and excess stock. Strong in repetitive manufacturing; outside factories the evidence on quality and outcomes is weaker.",
     example: "Restocking lids before the rush so the barista doesn't walk to the back mid-order." },
+  /* ───────────── Part 5: supply chain ───────────── */
+  { key: "supply-chain", term: "Supply chain", category: "supply", level: "essential", part: 5, href: O("supply-risk"),
+    short: "Every business that handles a product between the raw material and the customer.",
+    body: "Each link buys from the one before it and sells to the one after. What happens at one link (a late ship, a surge in orders) travels along the chain.",
+    example: "Kōwhai's coffee: a Colombian farm, an exporter, an importer, Southern Roasters, then the café.",
+    mistake: "Watching only your own supplier and not who they depend on." },
+  { key: "landed-cost", term: "Landed cost", category: "supply", level: "essential", part: 5, href: O("landed-cost"),
+    short: "What imported goods cost once they're in your building: price, freight, insurance, duty, levies, broker and cartage.",
+    body: "Worked out in NZ dollars at the exchange rate you actually pay. GST at the border is left out for a GST-registered business, because it's claimed back.",
+    example: "Southern Roasters' green beans: US$5.00 a kilo on the invoice, about $8.98 a kilo landed.",
+    mistake: "Comparing an overseas invoice price with a local price." },
+  { key: "customs-value", term: "Customs value", category: "supply", level: "working", part: 5, href: O("landed-cost"),
+    short: "The value NZ Customs charges duty on: broadly, the price paid for the goods before international freight and insurance.",
+    body: "GST at the border is then charged on the Customs value plus duty, freight and insurance.",
+    example: "A container of beans bought for US$96,000: about $165,500 at 0.58." },
+  { key: "import-gst", term: "GST on imports", category: "supply", level: "essential", part: 5, href: O("landed-cost"),
+    short: "15% GST charged by Customs on the Customs value plus duty, freight and insurance.",
+    body: "A GST-registered business importing for its taxable activity claims it back as input tax in its next GST return. It's not a cost, but it ties up cash until the refund.",
+    example: "About $25,700 on Southern Roasters' container, claimed back a couple of months later.",
+    mistake: "Adding GST paid at the border to the cost of the goods." },
+  { key: "incoterms", term: "Incoterms", category: "supply", level: "working", part: 5, href: O("landed-cost"),
+    short: "Standard international rules for who pays for, and carries the risk of, each leg of a shipment.",
+    body: "Set by the International Chamber of Commerce; the current edition is Incoterms 2020. Under FOB (free on board) the buyer pays the sea freight and insurance; under CIF (cost, insurance and freight) the seller does.",
+    example: "Beans bought FOB Cartagena: Southern Roasters pays the freight from the Colombian port." },
+  { key: "lead-time", term: "Lead time", category: "supply", level: "working", part: 5, href: O("landed-cost"),
+    short: "The time from placing an order to having the goods ready to use.",
+    body: "The reorder point has to cover the stock used during the lead time, plus safety stock in case it runs late. Long lead times mean more stock and more cash tied up.",
+    example: "A container of green beans: about 10 weeks door to door." },
+  { key: "total-cost-of-ownership", term: "Total cost of ownership", category: "supply", level: "essential", part: 5, href: O("total-cost"),
+    short: "Everything buying from a supplier costs over a period: price plus ordering, delivery, stock held, faults and delays.",
+    body: "Used to compare suppliers fairly. The cheapest price can be the dearest supplier once minimum orders, freight, cash tied up in stock and faults are counted.",
+    example: "Overseas cups 39% cheaper per cup, but about 8% dearer over a year.",
+    mistake: "Choosing on the invoice price alone." },
+  { key: "minimum-order-quantity", term: "Minimum order quantity", category: "supply", level: "working", part: 5, href: O("total-cost"),
+    short: "The smallest order a supplier will accept.",
+    body: "A big minimum forces you to hold more stock than you'd choose, which costs cash and space, and risks waste if the product changes.",
+    example: "The overseas cup maker sells by the pallet: six months of Kōwhai's cups." },
+  { key: "bullwhip-effect", term: "Bullwhip effect", category: "supply", level: "essential", part: 5, href: O("supply-risk"),
+    short: "Orders swinging more than the sales behind them, and more at each link further up the supply chain.",
+    body: "Caused by forecasting from orders rather than sales, ordering in batches, price promotions, and over-ordering when supply is rationed. Industry studies find it in wholesale more than in retail or most manufacturing.",
+    example: "A 15% rise in Kōwhai's coffee use became a swing about 7 times as big at the importer.",
+    mistake: "Reading a surge in a customer's orders as a surge in real demand." },
+  { key: "single-point-of-failure", term: "Single point of failure", category: "supply", level: "working", part: 5, href: O("supply-risk"),
+    short: "One supplier, machine or person whose failure would stop the business.",
+    body: "Finding them is the first step in supply risk: then decide whether a backup, spare stock or a contract is worth its cost.",
+    example: "Kōwhai has one espresso machine and one roaster." },
   /* ───────────── Part 6 ───────────── */
   { key: "kpi", term: "Key performance indicator (KPI)", category: "kpis", level: "essential", part: 6, href: K("choosing-kpis"),
     short: "A number watched regularly because it shows whether the business is on track.",

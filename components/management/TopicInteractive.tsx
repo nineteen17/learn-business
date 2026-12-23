@@ -7,6 +7,7 @@ import { BottleneckTool, CvpTool, KeepOrDropTool, LeverageTool, MakeOrBuyTool, S
 import { FlexTool, MasterBudgetTool, StandardCostTool, WaterfallTool } from "./BudgetTools";
 import { DemandTool, ProcessTool, QueueTool, RosterTool, StockTool, StocktakeTool, SupplierTool } from "./OperationsTools";
 import { DashboardTool, GoodhartTool, HiringTool, NpsTool, PrimeCostTool, TrainingTool, TurnoverTool } from "./PeopleTools";
+import { BullwhipTool, LandedCostTool, TcoTool } from "./SupplyTools";
 import { AdTestTool, FunnelTool, LifetimeValueTool, SegmentTool, StampCardTool, StarValueTool } from "./CustomerTools";
 import { FadCheckTool, FiveForcesTool, GrowthTool, ScenariosTool, SurvivalTool } from "./StrategyTools";
 
@@ -41,6 +42,9 @@ export function TopicInteractive({ kind }: { kind: Interactive }) {
     case "stock": return <StockTool />;
     case "stocktake": return <StocktakeTool />;
     case "supplier": return <SupplierTool />;
+    case "landed-cost": return <LandedCostTool />;
+    case "tco": return <TcoTool />;
+    case "bullwhip": return <BullwhipTool />;
     case "process": return <ProcessTool />;
     case "dashboard": return <DashboardTool />;
     case "prime-cost": return <PrimeCostTool />;

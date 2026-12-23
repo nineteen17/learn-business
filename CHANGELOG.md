@@ -7,8 +7,6 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **Management · Supply chain (planned 2026-12-23, not built).** Three lessons at the end of Part 5: buying from overseas (the landed cost, GST at the border, lead times), choosing suppliers on total cost rather than price, and supply chain risk with the bullwhip effect. Each has an evidence badge and a tool, using Southern Roasters' imported green beans and Kōwhai's cups. Plan and sources are in `docs/SUPPLY-CHAIN.md`.
-
 - **Mind map per course (pilot in Accounting, 2026-12-03; roll out to the other courses only if it proves useful).** Plan, verdict and the questions to decide it in `docs/MIND-MAP.md`.
 
 - **📖 How to study (built 2026-12-03, all four phases).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
@@ -28,6 +26,16 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 ---
 
 ## 2026-12-23
+
+### Management: supply chain lessons in Part 5
+
+Part 5 is now **Operations: rosters, queues, stock and supply**, with three new lessons between Suppliers and lean (URLs unchanged; Part 5 has 11 topics):
+
+- **Buying from overseas: the landed cost.** Southern Roasters' container of Colombian green beans, from US$5.00 a kilo FOB to $8.98 a kilo landed, which matches the $9 a kilo Part 2 assumed. Covers freight and insurance, duty (green coffee and paper cups are free; roasted coffee 5% at the normal tariff), the High-Value Goods Levy ($118.44 + GST by sea from 1 April 2026), Incoterms (FOB and CIF), GST at the border (claimed back, but it ties up cash), the exchange rate and lead time. Tool: a landed cost builder.
+- **Choosing suppliers on total cost, not price.** Kōwhai's 28,507 takeaway cups a year: overseas cups are 39% cheaper on the invoice but about 8% dearer in total, once shipments, faults, cash tied up in stock and storage are counted. Tool: a total cost comparison.
+- **Supply chain risk and the bullwhip effect.** A 15% summer rise in Kōwhai's coffee becomes a swing about 7 times as big at the importer; sharing real sales shrinks it. 🟡 claims for how common it is (Cachon, Randall & Schmidt 2007: wholesale yes, most retail and manufacturing no) and for what disruptions cost (Hendricks & Singhal 2005). Tool: a bullwhip simulator.
+
+Rates checked on 23 December 2026 against NZ Customs (goods levies, import payments, the Working Tariff) and IRD ("Claiming GST"); they're in `lib/nz/rates.ts` as `IMPORTS`. 10 glossary terms in a new study topic (supply chain); 5 drills (landed cost a kilo, GST at the border, total cost of two suppliers, why the orders swing, an order up the chain). Plan and notes: `docs/SUPPLY-CHAIN.md`.
 
 ### Management: new Part 7, Customers and sales
 

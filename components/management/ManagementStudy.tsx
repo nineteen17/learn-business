@@ -19,6 +19,7 @@ export const MGMT_TOPICS: Record<MgmtCategory, { title: string; about: string }>
   variances: { title: "Variances", about: "Static and flexed budgets, the sales volume variance, standard costs, price and usage variances." },
   operations: { title: "Operations", about: "Demand forecasts, seasonality, rosters, wage cost %, stable schedules, utilisation, queues, Little's law, lean." },
   stock: { title: "Stock and suppliers", about: "Par levels, safety stock, reorder points, EOQ, theoretical usage, stocktake variance, early-payment discounts, stock-outs." },
+  supply: { title: "Supply chain", about: "Landed cost, Customs value, GST on imports, Incoterms, lead time, total cost of ownership, minimum orders, the bullwhip effect and single points of failure." },
   kpis: { title: "Measuring performance", about: "KPIs, leading and lagging indicators, average spend, prime cost, benchmarking, Goodhart's law, the balanced scorecard, NPS." },
   customers: { title: "Customers and sales", about: "Segments and targets, the sales funnel and conversion rates, incremental sales and holdout tests, ROAS, word of mouth, loyalty programs, retention, double jeopardy, lifetime value and acquisition cost." },
   people: { title: "People", about: "Staff turnover and its cost, predictive validity, structured interviews, work samples, onboarding, performance pay, crowding out, Maslow." },

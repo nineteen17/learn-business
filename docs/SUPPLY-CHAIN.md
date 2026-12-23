@@ -118,6 +118,16 @@ Badges are the **expected** ones, confirmed against the sources at build time.
 - **Drills with worked answers:** a landed cost a kilo, import GST and when it's claimed, a total cost comparison, and spotting the bullwhip cause (classify).
 - **Cards:** these follow the card-writing standard.
 
+## Built (2026-12-23)
+
+- Topics: `data/management/topicsSupply.ts` (slugs `landed-cost`, `total-cost`, `supply-risk`), spliced into Part 5 before lean in `course.ts`. Part 5 renamed "Operations: rosters, queues, stock and supply".
+- Rates: `IMPORTS` in `lib/nz/rates.ts` (High-Value Goods Levy by sea and air, the $1,000 threshold, duty on green coffee, roasted coffee and paper cups), checked against customs.govt.nz on 23 December 2026.
+- Maths: `lib/management/supply.ts` (landed cost with import GST, a year's total cost of a supplier, an order-up-to bullwhip chain). Figures: `data/management/supply.ts`. Tested in `tests/management.test.ts`.
+- The container (19,200kg at US$5.00 FOB, US$3,000 freight, 0.58) lands at $8.98 a kilo, against Part 2's $9. Overseas cups (US$0.085, two pallets a year) are 39% cheaper per cup but about 8% dearer in total; one shipment a year would make them cheaper, which the tool shows.
+- Bullwhip: Kōwhai's 19.9kg a week (from the books) rising 15% in week 6; with a 4-week forecast and 3 weeks' cover the swings are 3.0, 5.3, 9.2 and 20.7kg up the chain; sharing real sales gives 9.8kg at the importer.
+- Sources added: Customs import payments and goods levies, the Working Tariff, IRD "Claiming GST", ICC Incoterms 2020, OpenStax Principles of Marketing 17.5 and 4.4, Slack et al. (supply chain chapter), Ellram (1993), Lee, Padmanabhan & Whang (1997), Cachon, Randall & Schmidt (2007), Hendricks & Singhal (2005). Drewry's container index (US$10,377 peak, Sept 2021; US$1,402 in 2019) is cited in the breaks text only.
+- Tools: `components/management/SupplyTools.tsx`. Glossary: 10 terms in a new `supply` category. Drills: 5.
+
 ## Build (one phase)
 
 1. Read and confirm the NZ Customs, Working Tariff and IRD pages and the studies; add sources and any rates.

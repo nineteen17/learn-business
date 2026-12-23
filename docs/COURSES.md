@@ -14,7 +14,7 @@ The home page asks **"What do you want to learn?"**. Each course then behaves li
 |---|---|---|---|
 | 1 | 📒 **Accounting** (built) | *What happened, and what do we owe?* | Recording, the accounting cycle, the year end and statements, GST, payroll, income tax: all for NZ |
 | 2 | 🔬 **Economics for business** | *Why do markets, prices and the economy behave as they do?* | Mainstream micro and macro in depth, other schools in short sections, a consensus badge on every topic. Plan: [ECONOMICS.md](ECONOMICS.md) |
-| 3 | 🧭 **Management** | *How do we run it well, day to day?* | Costing and pricing, break-even, budgets and variances, rosters and labour cost, stock and suppliers, KPIs, people, planning and strategy, with an evidence badge on every topic. Plan: [MANAGEMENT.md](MANAGEMENT.md) |
+| 3 | 🧭 **Management** | *How do we run it well, day to day?* | Costing and pricing, break-even, budgets and variances, rosters and labour cost, stock, suppliers and supply chains, KPIs, people, planning and strategy, with an evidence badge on every topic. Plan: [MANAGEMENT.md](MANAGEMENT.md) |
 | 4 | 💰 **Business finance** | *Where does the money come from, and is it worth spending?* | Full corporate finance in two labelled halves: 🏪 small business (borrowing, cash, lease or buy, raising money, valuing Kōwhai) and 🏢 companies and markets (bonds, shares, portfolios, capital structure, derivatives), on shared foundations (time value, NPV, risk and return), with an evidence badge on every topic. Plan: [FINANCE.md](FINANCE.md) |
 | 5 | ⚖️ **Business law** | *What are we required, and allowed, to do?* | Companies Act directors' duties, contracts, consumer law, employment law, health and safety, privacy, leases |
 
@@ -82,6 +82,6 @@ A restructure, with **no new content**. Accounting should look the same to the l
 | Course framework | **built** 2026-12-01: [COURSE-FRAMEWORK.md](COURSE-FRAMEWORK.md) |
 | 📒 Accounting | built |
 | 🔬 Economics for business | **All 8 Parts built** 2026-12-01 (phases 1–5): [ECONOMICS.md](ECONOMICS.md) |
-| 🧭 Management | **All 9 Parts built**: 8 on 2026-12-02 (phases 1–5), and Customers and sales (now Part 7) on 2026-12-23: [MANAGEMENT.md](MANAGEMENT.md), [CUSTOMERS-SALES.md](CUSTOMERS-SALES.md) |
+| 🧭 Management | **All 9 Parts built**: 8 on 2026-12-02 (phases 1–5), Customers and sales (now Part 7) and three supply chain lessons in Part 5 on 2026-12-23: [MANAGEMENT.md](MANAGEMENT.md), [CUSTOMERS-SALES.md](CUSTOMERS-SALES.md) |
 | 💰 Business finance | **built** 2026-12-02 (all 11 Parts, 69 topics): [FINANCE.md](FINANCE.md) |
 | ⚖️ Business law | **built** 2026-12-03 (all 6 phases; Parts 1–13): [LAW.md](LAW.md) |

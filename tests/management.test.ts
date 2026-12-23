@@ -26,6 +26,9 @@ import { EMPLOYEES, MONTHLY_SALES } from "@/data/business";
 import * as O from "@/data/management/operations";
 import * as PF from "@/data/management/performance";
 import * as CU from "@/data/management/customers";
+import * as SU from "@/data/management/supply";
+import { bullwhip, landedCost, swing, totalCost } from "@/lib/management/supply";
+import { IMPORTS } from "@/lib/nz/rates";
 import { acquisitionCost, adBreakEvenSales, daysToDetect, expectedYears, funnel, lifetimeValue, roas, stampCard, starValue } from "@/lib/management/customers";
 import { nps, primeCost, replacementCost, trainingPayback } from "@/lib/management/people";
 import { discountRate, eoq, littlesLaw, processTime, queueWait, simulatePar, stockCost } from "@/lib/management/operations";
@@ -448,7 +451,7 @@ describe("management: Part 9, planning and strategy", () => {
 
 describe("management: content", () => {
   it("has all nine Parts built, numbered in order", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8, 6, 6, 7, 9]);
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 11, 6, 6, 7, 9]);
     expect(PARTS.map((p) => p.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(PARTS.map((p) => p.slug).slice(6)).toEqual(["customers", "people", "strategy"]);
     expect(LATER_PARTS).toEqual([]);
@@ -525,5 +528,52 @@ describe("management: drills", () => {
         }
       }
     }
+  });
+});
+
+describe("Management Part 5 · supply chain", () => {
+  it("places the three supply topics after Suppliers and before lean", () => {
+    const slugs = PARTS[4].topics.map((t) => t.slug);
+    expect(slugs.slice(-5)).toEqual(["suppliers", "landed-cost", "total-cost", "supply-risk", "lean"]);
+  });
+  it("uses NZ Customs' border levy, and the tariff's free rates for green coffee and cups", () => {
+    expect(IMPORTS.highValueLevy.sea.total).toBeCloseTo(IMPORTS.highValueLevy.sea.customs + IMPORTS.highValueLevy.sea.mpi, 2);
+    expect(IMPORTS.highValueLevy.air.total).toBeCloseTo(IMPORTS.highValueLevy.air.customs + IMPORTS.highValueLevy.air.mpi, 2);
+    expect([IMPORTS.duty.greenCoffee, IMPORTS.duty.paperCups]).toEqual([0, 0]);
+  });
+  it("works out a landed cost by hand", () => {
+    const c = landedCost({ kg: 1000, fobPerKg: 5, freightUsd: 500, insuranceRate: 0, fx: 0.5, duty: 0.05, levy: 100, broker: 0, cartage: 0 });
+    expect(c.goods).toBe(10_000);
+    expect(c.freight).toBe(1_000);
+    expect(c.duty).toBe(500);
+    expect(c.total).toBe(11_600);
+    expect(c.importGst).toBeCloseTo((10_000 + 500 + 1_000) * 0.15, 6);
+  });
+  it("reconciles Southern Roasters' container with the $9/kg green beans Part 2 assumed", () => {
+    expect(Math.abs(SU.CONTAINER_COST.perKg - SU.ROASTER_GREEN_PER_KG)).toBeLessThan(0.1);
+    expect(SU.CONTAINER.kg).toBeGreaterThan(IMPORTS.highValueOver);
+    expect(SU.CONTAINER_WEEKS).toBeGreaterThan(SU.IMPORT_LEAD_WEEKS);
+  });
+  it("shows the overseas cups cheaper on the invoice but dearer in total", () => {
+    expect(SU.OVERSEAS_CUPS.unitPrice).toBeLessThan(SU.LOCAL_CUPS.unitPrice);
+    expect(SU.OVERSEAS_TOTAL.total).toBeGreaterThan(SU.LOCAL_TOTAL.total);
+    // one shipment a year flips it: the fixed charges are what make overseas dearer
+    const once = totalCost({ ...SU.OVERSEAS_CUPS, orderSize: SU.CUPS_A_YEAR }, SU.CUPS_A_YEAR, SU.MONEY_RATE);
+    expect(once.total).toBeLessThan(SU.LOCAL_TOTAL.total);
+  });
+  it("makes the bullwhip grow up the chain, and sharing sales shrinks it at the top", () => {
+    const sw = [swing(SU.CHAIN_DEMAND), ...SU.CHAIN.map(swing)];
+    for (let i = 1; i < sw.length; i++) expect(sw[i]).toBeGreaterThan(sw[i - 1]);
+    expect(swing(SU.CHAIN_SHARED[2])).toBeLessThan(sw[3]);
+    // steady demand gives steady orders
+    expect(bullwhip([10, 10, 10, 10], 3, 2, 3, false).flat().every((x) => x === 10)).toBe(true);
+    expect(SU.CHAIN.flat().every((x) => x >= 0)).toBe(true);
+  });
+  it("matches the figures quoted in the glossary", () => {
+    const d = SU.OVERSEAS_TOTAL.total / SU.LOCAL_TOTAL.total - 1;
+    expect(Math.round(d * 100)).toBe(8);
+    expect(Math.round((1 - SU.OVERSEAS_CUPS.unitPrice / SU.LOCAL_CUPS.unitPrice) * 100)).toBe(39);
+    expect(Math.round(swing(SU.CHAIN[2]) / swing(SU.CHAIN_DEMAND))).toBe(7);
+    expect(SU.CONTAINER_COST.perKg.toFixed(2)).toBe("8.98");
   });
 });

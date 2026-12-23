@@ -13,6 +13,7 @@ import { TOPICS_6 } from "./topics6";
 import { TOPICS_7 } from "./topics7";
 import { TOPICS_8 } from "./topics8";
 import { TOPICS_CUSTOMERS } from "./topicsCustomers";
+import { TOPICS_SUPPLY } from "./topicsSupply";
 
 export type Badge = "settled" | "mostly" | "contested";
 export const BADGES: Record<Badge, { icon: string; label: string; means: string; cls: string }> = {
@@ -33,7 +34,7 @@ export type Interactive =
   | "recipe" | "abc" | "job-quote" | "pricing" | "menu-matrix" | "discount" | "commission"
   | "cvp" | "sales-mix" | "leverage" | "special-order" | "make-or-buy" | "keep-or-drop" | "bottleneck"
   | "master-budget" | "flex" | "waterfall" | "standard-cost"
-  | "demand" | "roster" | "queue" | "stock" | "stocktake" | "supplier" | "process"
+  | "demand" | "roster" | "queue" | "stock" | "stocktake" | "supplier" | "landed-cost" | "tco" | "bullwhip" | "process"
   | "dashboard" | "prime-cost" | "goodhart" | "nps"
   | "segments" | "funnel" | "ad-test" | "star-value" | "stamp-card" | "lifetime-value"
   | "turnover" | "hiring" | "training"
@@ -68,7 +69,7 @@ export const PARTS: Part[] = [
   { n: 2, slug: "costing", title: "Costing and pricing", blurb: "What each item really costs, spreading the costs that aren't in a recipe, quoting a job, setting prices, the menu matrix, discounts and delivery apps.", topics: TOPICS_2 },
   { n: 3, slug: "decisions", title: "Break-even and short-term decisions", blurb: "Cost–volume–profit, the sales mix, margin of safety, special orders, make or buy, keep or drop, and the bottleneck.", topics: TOPICS_3 },
   { n: 4, slug: "budgets", title: "Budgets and control", blurb: "The master budget, ways to budget, flexible budgets, variances from budget to actual, standard costing, and the human side of budgets.", topics: TOPICS_4 },
-  { n: 5, slug: "operations", title: "Operations: rosters, queues and stock", blurb: "Forecasting demand by the hour, rosters and labour cost, stable schedules, queues, par levels and reorder points, waste and suppliers, and lean.", topics: TOPICS_5 },
+  { n: 5, slug: "operations", title: "Operations: rosters, queues, stock and supply", blurb: "Forecasting demand by the hour, rosters and labour cost, stable schedules, queues, par levels and reorder points, waste and suppliers, importing and the landed cost, total cost of ownership, supply chain risk and the bullwhip effect, and lean.", topics: [...TOPICS_5.slice(0, -1), ...TOPICS_SUPPLY, ...TOPICS_5.slice(-1)] },
   { n: 6, slug: "performance", title: "Measuring performance", blurb: "Choosing KPIs, the café numbers that matter, benchmarking, Goodhart's law, the balanced scorecard, and customer measures.", topics: TOPICS_6 },
   { n: 7, slug: "customers", title: "Customers and sales", blurb: "Who the customers are, how they find you and how catering is sold, whether advertising pays, reviews, loyalty schemes, and what a customer is worth.", topics: TOPICS_CUSTOMERS },
   { n: 8, slug: "people", title: "People", blurb: "The cost of turnover, hiring that predicts performance, training, pay and incentives, goals and feedback, management practices, and popular theories with weak evidence.", topics: TOPICS_7 },

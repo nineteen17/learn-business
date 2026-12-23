@@ -265,3 +265,23 @@ export const RECORD_KEEPING_YEARS = 7;
 
 /** Fortnightly pays in a year */
 export const PAYS_PER_YEAR = 26;
+
+/**
+ * Importing goods (checked 23 December 2026 on customs.govt.nz, "Goods levies" and "Import payments", and the Working
+ * Tariff Document effective 20 October 2026). GST of 15% is charged on the Customs value plus duty, freight and insurance;
+ * a GST-registered importer claims it back as input tax (ird.govt.nz, "Claiming GST").
+ * Consignments over $1,000 are "high-value": from 1 April 2026 each pays the High-Value Goods Levy (Customs + MPI, excl GST).
+ */
+export const IMPORTS = {
+  highValueOver: 1_000,
+  highValueLevy: {
+    sea: { customs: 73.87, mpi: 44.57, total: 118.44 },
+    air: { customs: 7.24, mpi: 44.57, total: 51.81 },
+    from: "2026-04-01",
+  },
+  /** normal tariff rates of duty (Working Tariff): green coffee 0901.11.00 and paper cups 4823.69.00 are free;
+   *  roasted coffee 0901.21.00 is 5% unless a preferential (trade agreement) rate applies */
+  duty: { greenCoffee: 0, paperCups: 0, roastedCoffee: 0.05 },
+  source: "https://www.customs.govt.nz/business/goods-levies/",
+  tariffSource: "https://www.customs.govt.nz/business/tariffs/working-tariff-document/",
+};

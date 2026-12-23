@@ -102,7 +102,9 @@ Badges below are **expected** ones, to be confirmed against sources while buildi
 | The human side of budgets | 🟡 | Budget slack and gaming targets; participation in budgeting (with the evidence) |
 | Beyond budgeting? | 🔴 | The case for dropping fixed annual budgets, and the evidence (thin) |
 
-### Part 5 · Operations: rosters, queues and stock
+### Part 5 · Operations: rosters, queues, stock and supply
+
+The three supply chain topics (landed cost, total cost, supply risk and the bullwhip effect) were added on 2026-12-23: see [SUPPLY-CHAIN.md](SUPPLY-CHAIN.md).
 
 | Topic | Badge | Example / interactive |
 |---|---|---|

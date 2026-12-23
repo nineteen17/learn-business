@@ -621,6 +621,85 @@ const valueStep: Drill = {
   make: (rng) => fromBank(rng, STEPS, ["Value-adding", "Necessary, not value-adding", "Waste"], (s) => `In lean terms, which kind of step is **${s}**?`),
 };
 
+/* ───────────── Part 5: supply chain ───────────── */
+
+const landedCostDrill: Drill = {
+  key: "mgmt-landed-cost", title: "Landed cost a kilo", part: 5, group: "calculate", learn: learn("operations", "landed-cost"),
+  blurb: "Turn an overseas price into what the goods cost here.",
+  make: (rng) => {
+    const kg = pick(rng, [5_000, 10_000, 19_200]);
+    const usd = pick(rng, [4, 4.5, 5, 5.5, 6]);
+    const fx = pick(rng, [0.55, 0.58, 0.6, 0.62]);
+    const freight = pick(rng, [2_000, 3_000, 4_000]);
+    const local = pick(rng, [800, 1_000, 1_200]);
+    const goods = (kg * usd) / fx, fr = freight / fx;
+    const ans = r2((goods + fr + local) / kg);
+    return num(`An importer buys **${kg.toLocaleString("en-NZ")}kg** of green beans at **US$${usd.toFixed(2)} a kilo**, FOB. Sea freight is **US$${freight.toLocaleString("en-NZ")}**. The NZ dollar buys **US$${fx.toFixed(2)}**. Duty is free, and the border levy, broker and cartage come to **${$$(local)}** (NZ dollars, excl GST). Ignoring insurance, what's the [[landed-cost|landed cost]] a kilo in NZ dollars?`, ans,
+      `Beans: ${kg.toLocaleString("en-NZ")} × US$${usd.toFixed(2)} ÷ ${fx.toFixed(2)} = ${$(r2(goods))}. Freight: US$${freight.toLocaleString("en-NZ")} ÷ ${fx.toFixed(2)} = ${$(r2(fr))}. Plus ${$$(local)}: ${$(r2(goods + fr + local))} ÷ ${kg.toLocaleString("en-NZ")}kg = **${$(ans)}** a kilo. (GST at the border isn't a cost: it's claimed back.)`, { tolerance: 0.01 });
+  },
+};
+
+const importGstDrill: Drill = {
+  key: "mgmt-import-gst", title: "GST at the border", part: 5, group: "calculate", learn: learn("operations", "landed-cost"),
+  blurb: "15% on the Customs value plus duty, freight and insurance.",
+  make: (rng) => {
+    const value = pick(rng, [20_000, 40_000, 80_000, 120_000, 165_000]);
+    const dutyRate = pick(rng, [0, 0, 5]);
+    const freight = pick(rng, [2_000, 3_500, 5_000]);
+    const ins = pick(rng, [200, 400, 800]);
+    const duty = (value * dutyRate) / 100;
+    const ans = r2((value + duty + freight + ins) * 0.15);
+    return num(`Goods arrive with a Customs value of **${$$(value)}**, duty of **${dutyRate}%**, and freight and insurance of **${$$(freight)}** and **${$$(ins)}** (all NZ dollars). How much [[import-gst|GST]] does Customs charge?`, ans,
+      `Duty: ${$$(value)} × ${dutyRate}% = ${$$(duty)}. GST: 15% × (${$$(value)} + ${$$(duty)} + ${$$(freight)} + ${$$(ins)}) = **${$(ans)}**. A GST-registered importer claims it back in the next GST return, so it's a cash-flow cost, not a real one.`);
+  },
+};
+
+const totalCostDrill: Drill = {
+  key: "mgmt-total-cost", title: "Total cost, two suppliers", part: 5, group: "calculate", learn: learn("operations", "total-cost"),
+  blurb: "Price plus the costs behind it: which supplier is cheaper over a year?",
+  make: (rng) => {
+    const units = pick(rng, [20_000, 25_000, 30_000]);
+    const local = pick(rng, [0.22, 0.24, 0.26]);
+    const over = pick(rng, [0.14, 0.15, 0.16, 0.18]);
+    const shipments = pick(rng, [1, 2, 3, 4]);
+    const perShipment = pick(rng, [800, 1_000, 1_200]);
+    const storage = pick(rng, [0, 300, 500]);
+    const localTotal = units * local;
+    const overTotal = units * over + shipments * perShipment + storage;
+    const ans = r2(overTotal - localTotal);
+    return num(`Kōwhai needs **${units.toLocaleString("en-NZ")}** cups a year. A local wholesaler charges **${$(local)}** a cup, delivered. An overseas maker charges **${$(over)}** a cup (NZ dollars), but each of **${shipments}** shipments a year costs **${$$(perShipment)}** in freight, levy, broker and cartage, and storage costs **${$$(storage)}** a year. By how much is the overseas option **dearer** over a year? (Negative if it's cheaper.)`, ans,
+      `Local: ${units.toLocaleString("en-NZ")} × ${$(local)} = ${$$(r2(localTotal))}. Overseas: ${units.toLocaleString("en-NZ")} × ${$(over)} + ${shipments} × ${$$(perShipment)} + ${$$(storage)} = ${$$(r2(overTotal))}. Difference: **${$(ans)}**${ans > 0 ? ": the cheaper price costs more in total" : ": the overseas cups win, before counting faults and cash tied up"}.`);
+  },
+};
+
+const BULLWHIP_CAUSES = [
+  ["The roaster sees Kōwhai's orders jump and orders extra green beans, not knowing Kōwhai was just building up stock", "Forecasting from orders, not sales", "Each link only sees the orders it gets, and reads a stock top-up as rising demand."],
+  ["A café orders a month's milk in one go to save on delivery fees", "Ordering in batches", "One big order a month looks like a spike, then nothing."],
+  ["A wholesaler offers 10% off cups this month, so cafés buy three months' worth", "Price promotions", "Buying ahead when prices are low, then ordering nothing for weeks."],
+  ["Oat milk is short, so every café orders double, hoping to get half", "Rationing and shortage gaming", "Over-ordering when supply is rationed, then cancelling when it eases."],
+  ["The importer bases its orders on the roaster's orders, which already include safety stock", "Forecasting from orders, not sales", "Forecasts built on orders compound every link's own adjustments."],
+  ["The roaster runs a 'buy 10 bags, get 1 free' deal at the end of each quarter", "Price promotions", "Deals make orders bunch up around them."],
+] as const;
+
+const bullwhipCause: Drill = {
+  key: "mgmt-bullwhip-cause", title: "Why the orders swing", part: 5, group: "classify", length: 6, learn: learn("operations", "supply-risk"),
+  blurb: "Name the cause of the bullwhip effect in each case.",
+  make: (rng) => fromBank(rng, BULLWHIP_CAUSES, ["Forecasting from orders, not sales", "Ordering in batches", "Price promotions", "Rationing and shortage gaming"], (s) => `Which cause of the [[bullwhip-effect|bullwhip effect]] is this? **${s}.**`),
+};
+
+const bullwhipOrder: Drill = {
+  key: "mgmt-bullwhip-order", title: "An order up the chain", part: 5, group: "calculate", learn: learn("operations", "supply-risk"),
+  blurb: "Demand plus the top-up to a higher target stock.",
+  make: (rng) => {
+    const before = pick(rng, [20, 40, 50, 100]);
+    const rise = pick(rng, [2, 4, 5, 10]);
+    const cover = pick(rng, [2, 3, 4]);
+    const ans = before + rise + cover * rise;
+    return num(`A roaster's customer usually orders **${before}kg** a week. This week it orders **${before + rise}kg**, and the roaster raises its forecast to match. The roaster keeps **${cover} weeks** of its forecast in stock. How much does the roaster order this week, to meet the new demand and lift its stock to the new target?`, ans,
+      `It passes on the ${before + rise}kg, plus the top-up: target stock rises by ${cover} weeks × ${rise}kg = ${cover * rise}kg. Order: ${before + rise} + ${cover * rise} = **${ans}**kg. A ${rise}kg rise became a ${ans - before}kg jump: that's the [[bullwhip-effect|bullwhip effect]].`, { unit: "", tolerance: 0, hint: "Kilograms" });
+  },
+};
+
 /* ───────────── Part 6 ───────────── */
 
 const LEAD_LAG = [
@@ -1014,7 +1093,7 @@ export const MGMT_DRILLS: Drill[] = [
   foodCost, abc, jobQuoteDrill, markupMargin, priceTarget, menuClass, discount, appOrderDrill,
   breakEvenDrill, mixDrill, mosDrill, specialOrderDrill, makeOrBuyDrill, keepDropDrill, bottleneckDrill,
   budgetApproach, flexDrill, volumeDrill, materialDrill, budgetGames,
-  forecastDrill, rosterDrill, breaksDrill, queueDrill, parDrill, eoqDrill, usageDrill, earlyPayDrill, valueStep,
+  forecastDrill, rosterDrill, breaksDrill, queueDrill, parDrill, eoqDrill, usageDrill, earlyPayDrill, landedCostDrill, importGstDrill, totalCostDrill, bullwhipCause, bullwhipOrder, valueStep,
   leadLag, primeCostDrill, goodhartDrill, npsDrill,
   segmentValue, funnelDrill, adBreakEven, starValueDrill, stampCardDrill, customerClaims, lifetimeValueDrill, acquisitionCostDrill,
   turnoverDrill, hiringDrill, trainingDrill, incentiveDrill, claimCheck,

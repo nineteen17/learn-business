@@ -411,6 +411,60 @@ export const SOURCES = {
     url: "https://doi.org/10.1023/A:1024433630958",
     finding: "US Census data: about half of new employer firms survived beyond four years, and about a third of the owners of closed businesses said the business was successful when it closed. Closure isn't the same as failure.",
   },
+  /* ───────────── Part 5: supply chain (checked 23 December 2026) ───────────── */
+  customsPayments: {
+    kind: "law",
+    title: "NZ Customs Service, \"Import payments\": duty is worked out on the goods' Customs value; GST of 15% on the Customs value plus duty, shipping and insurance",
+    url: "https://www.customs.govt.nz/business/import/import-payments/",
+  },
+  customsLevies: {
+    kind: "law",
+    title: "NZ Customs Service, \"Goods levies\": the levies from 1 April 2026 (high-value import by sea $118.44 excl GST: Customs $73.87, MPI $44.57)",
+    url: "https://www.customs.govt.nz/business/goods-levies/",
+  },
+  workingTariff: {
+    kind: "law",
+    title: "NZ Customs Service, Working Tariff Document (effective 20 October 2026): 0901.11.00 green coffee, free; 0901.21.00 roasted coffee, 5% normal tariff; 4823.69.00 paper cups, free",
+    url: "https://www.customs.govt.nz/business/tariffs/working-tariff-document/",
+  },
+  irdImportGst: {
+    kind: "law",
+    title: "Inland Revenue, \"Claiming GST\": GST charged by Customs on imported goods can be claimed back by a GST-registered business using them to make taxable supplies",
+    url: "https://www.ird.govt.nz/gst/claiming-gst",
+  },
+  incoterms: {
+    kind: "original",
+    title: "International Chamber of Commerce, Incoterms® 2020 (the current edition): FOB, CFR and CIF",
+    url: "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+  },
+  osmkSupplyChain: mk("17-5-the-supply-chain-and-its-functions", "17.5", "The Supply Chain and Its Functions"),
+  osmkB2bBuying: mk("4-4-stages-in-the-b2b-buying-process", "4.4", "Stages in the B2B Buying Process"),
+  slackSupply: {
+    kind: "textbook",
+    title: "Slack, Brandon-Jones & Burgess, Operations Management (Pearson): the chapter on supply chain management, including supplier selection and supply chain dynamics (the bullwhip effect)",
+  },
+  ellramTco: {
+    kind: "original",
+    title: "Ellram (1993), \"A Framework for Total Cost of Ownership\", International Journal of Logistics Management 4(2), 49–60",
+    url: "https://doi.org/10.1108/09574099310804984",
+  },
+  leeBullwhip: {
+    kind: "original",
+    title: "Lee, Padmanabhan & Whang (1997), \"Information Distortion in a Supply Chain: The Bullwhip Effect\", Management Science 43(4), 546–558",
+    url: "https://doi.org/10.1287/mnsc.43.4.546",
+  },
+  cachonBullwhip: {
+    kind: "study",
+    title: "Cachon, Randall & Schmidt (2007), \"In Search of the Bullwhip Effect\", Manufacturing & Service Operations Management 9(4), 457–479",
+    url: "https://doi.org/10.1287/msom.1060.0149",
+    finding: "In US industry-level data, wholesale industries showed the bullwhip effect (orders swinging more than sales), but most retail and manufacturing industries didn't; seasonal industries tended to smooth their orders instead.",
+  },
+  hendricksSinghal: {
+    kind: "study",
+    title: "Hendricks & Singhal (2005), \"An Empirical Analysis of the Effect of Supply Chain Disruptions on Long-Run Stock Price Performance and Equity Risk of the Firm\", Production and Operations Management 14(1), 35–52",
+    url: "https://doi.org/10.1111/j.1937-5956.2005.tb00008.x",
+    finding: "827 publicly announced supply chain disruptions (1989–2000): from a year before to two years after the announcement, the firms' share returns were about 33–40% below their benchmarks, with little sign of quick recovery, and their share prices became more volatile.",
+  },
   /* ───────────── Part 7: customers and sales ───────────── */
   osmkSegment: mk("5-1-market-segmentation-and-consumer-markets", "5.1", "Market Segmentation and Consumer Markets"),
   osmkTarget: mk("5-5-selecting-target-markets", "5.5", "Selecting Target Markets"),
