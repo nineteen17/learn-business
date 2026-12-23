@@ -7,6 +7,8 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
+- **Management · Supply chain (planned 2026-12-23, not built).** Three lessons at the end of Part 5: buying from overseas (the landed cost, GST at the border, lead times), choosing suppliers on total cost rather than price, and supply chain risk with the bullwhip effect. Each has an evidence badge and a tool, using Southern Roasters' imported green beans and Kōwhai's cups. Plan and sources are in `docs/SUPPLY-CHAIN.md`.
+
 - **Mind map per course (pilot in Accounting, 2026-12-03; roll out to the other courses only if it proves useful).** Plan, verdict and the questions to decide it in `docs/MIND-MAP.md`.
 
 - **📖 How to study (built 2026-12-03, all four phases).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
