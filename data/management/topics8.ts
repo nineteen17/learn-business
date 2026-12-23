@@ -11,7 +11,7 @@ const cat = GROWTH[0], whole = GROWTH[1], second = GROWTH[2];
 const catR = growthResult(cat, cat.sales.start), wholeR = growthResult(whole, whole.sales.start), secondR = growthResult(second, second.sales.start);
 const topRisks = [...RISKS].sort((a, b) => b.likelihood * b.impact - a.likelihood * a.impact).slice(0, 3);
 
-/** Part 8 · Planning and strategy */
+/** Part 9 · Planning and strategy */
 export const TOPICS_8: Topic[] = [
   {
     slug: "mission-and-plans",
@@ -24,7 +24,7 @@ export const TOPICS_8: Topic[] = [
     idea: `Planning connects four things, from the general to the specific:
 
 • A [[mission-statement|mission]]: what the business is for, in a sentence. "Good coffee and simple fresh food, fast, for the people who work and live on Kōwhai Street."
-• **Goals**: what it wants to achieve in a period, ideally specific and measurable (Part 7's goal-setting research applies): "Sales of $490,000 in year 3 with prime cost under 68%."
+• **Goals**: what it wants to achieve in a period, ideally specific and measurable (Part 8's goal-setting research applies): "Sales of $490,000 in year 3 with prime cost under 68%."
 • **Plans**: the actions that should get there: a new lunch menu in March, a second barista on Saturday mornings.
 • **Budgets and measures** (Parts 4 and 6): the numbers that show whether it's working.
 
@@ -62,7 +62,7 @@ The usual boxes:
 
 • **Customers**: who, exactly? Different groups may want different things.
 • **What they get** (the value proposition): why they come here rather than elsewhere.
-• **How they're reached**: foot traffic, reviews, word of mouth, delivery apps.
+• **How they're reached**: foot traffic, reviews, word of mouth, delivery apps (Part 7).
 • **How it makes money**: what's sold, at what margin (Parts 2 and 3).
 • **What it needs**: the key resources, people and partners.
 • **What it costs**: and how much of it is fixed (Part 1).

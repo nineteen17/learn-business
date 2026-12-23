@@ -43,7 +43,7 @@ Surveys of chief financial officers find payback is still used by a majority of 
 
 Running total: −${$0(-SITE_FLOWS[0])}, then −${$0(-(SITE_FLOWS[0] + y[0].cash))} after year 1, −${$0(-(SITE_FLOWS[0] + y[0].cash + y[1].cash))} after year 2, and it turns positive during year 5: payback **${sitePb.toFixed(1)} years**. Discounted at ${pc(r, 0)}, it's **${discountedPayback(r, SITE_FLOWS).toFixed(1)} years**.
 
-If Ben and Aroha insisted on payback within 3 years, they'd reject it. The next topic shows it's worth about ${$0(siteNpv)} more than it costs. (Management Part 8 gave a payback of 3.4 years using profit before tax and before the ramp-up; here it's cash after tax, year by year.)`,
+If Ben and Aroha insisted on payback within 3 years, they'd reject it. The next topic shows it's worth about ${$0(siteNpv)} more than it costs. (Management Part 9 gave a payback of 3.4 years using profit before tax and before the ramp-up; here it's cash after tax, year by year.)`,
     },
     tryThis: [
       "Set the cut-off to 3 years, then 5. Which decision does each give for the second site?",
@@ -226,7 +226,7 @@ The ${$0(SITE.depreciation)} of depreciation saves ${$0(SITE.depreciation * COMP
     idea: `An NPV is a single number built on many guesses. Before trusting it, find out **which guesses matter**.
 
 • [[sensitivity-analysis|Sensitivity analysis]]: change one input at a time (sales, margin, costs, the rate) between a low and a high value, and see how far the NPV moves. Drawn as a **tornado chart**, with the biggest swing at the top.
-• **Scenario analysis**: change several inputs together into a story (a downturn: lower sales *and* margins). Management Part 8's scenarios are this, for one year.
+• **Scenario analysis**: change several inputs together into a story (a downturn: lower sales *and* margins). Management Part 9's scenarios are this, for one year.
 • **Break-even analysis**: how far can one input fall before the NPV reaches zero? That's the project's margin for error.
 
 The point isn't the numbers themselves. It's to find where to spend effort: on the forecast that swings the answer most, check it harder, test it small first, or find a way to protect against it (a shorter lease, a break clause).`,

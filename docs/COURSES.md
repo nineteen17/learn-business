@@ -82,6 +82,6 @@ A restructure, with **no new content**. Accounting should look the same to the l
 | Course framework | **built** 2026-12-01: [COURSE-FRAMEWORK.md](COURSE-FRAMEWORK.md) |
 | 📒 Accounting | built |
 | 🔬 Economics for business | **All 8 Parts built** 2026-12-01 (phases 1–5): [ECONOMICS.md](ECONOMICS.md) |
-| 🧭 Management | **All 8 Parts built** 2026-12-02 (phases 1–5): [MANAGEMENT.md](MANAGEMENT.md) |
+| 🧭 Management | **All 9 Parts built**: 8 on 2026-12-02 (phases 1–5), and Customers and sales (now Part 7) on 2026-12-23: [MANAGEMENT.md](MANAGEMENT.md), [CUSTOMERS-SALES.md](CUSTOMERS-SALES.md) |
 | 💰 Business finance | **built** 2026-12-02 (all 11 Parts, 69 topics): [FINANCE.md](FINANCE.md) |
 | ⚖️ Business law | **built** 2026-12-03 (all 6 phases; Parts 1–13): [LAW.md](LAW.md) |

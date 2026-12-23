@@ -7,8 +7,6 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 
 ## Proposed / not yet done
 
-- **Management · Customers and sales (planned 2026-12-23, not built).** A new Part 7 with six topics: segments, how customers find you, whether advertising pays, reviews, loyalty schemes, and customer lifetime value. Each has an evidence badge and a Kōwhai tool. People and Strategy move to Parts 8 and 9. Plan and sources are in `docs/CUSTOMERS-SALES.md`.
-
 - **Mind map per course (pilot in Accounting, 2026-12-03; roll out to the other courses only if it proves useful).** Plan, verdict and the questions to decide it in `docs/MIND-MAP.md`.
 
 - **📖 How to study (built 2026-12-03, all four phases).** Plan in `docs/STUDY-GUIDE.md`: the research on what makes study stick, with the user's ideas checked against it. Every feature names its evidence (🟢 proven, 🟡 supported, ⚪ design choice serving a proven technique). Phases: deck quality (a card writing standard enforced by a test, and a two-way coverage audit, Law first); a frictionless core (one Continue button, 5-minute rounds, exact resume, gentle catch-up, two grades, no emojis on cards); efficiency (riskiest first, skip what you know, the three-days rule); and proof (remembering rate, still-remembered after 1 week, 1 month and 3 months, a quiet per-card tally). Memory aids and full exercises for the other courses are future updates.
@@ -26,6 +24,35 @@ Dates are when the change was made. Rates and rules are for the 2026–27 NZ inc
 - **2027–28 rates (on or after 1 April 2027)**. Follow README "Updating the rates" (`npm run rates` lists what to check). In short: when IRD, ACC and MBIE announce them, fill in `PAYROLL_2027_28` in `lib/nz/rates.ts` and clear its `toConfirm` list (tax brackets, IETC, student loan threshold and ESCT bands are carried forward for now); update `MINIMUM_WAGE`; then on 1 April 2027 point `CURRENT_PAYROLL` at 2027–28. Year 1's books keep the 2026–27 rates. Also update `ACC_CAFE_LEVIES` (the café work levy and working safer levy) from ACC's 2027/28 Levy Guidebook and clear its `toConfirm`.
 
 ---
+
+## 2026-12-23
+
+### Management: new Part 7, Customers and sales
+
+Six lessons on the step between costing a coffee and measuring the result: how customers find Kōwhai, why they come back, and what it's worth spending to win one. Each has evidence badges, a tool using Kōwhai's figures, "Where this technique breaks", common mistakes and drills.
+
+- **Who the customers are.** Four segments that add up to the books' $1,196 a day: weekday coffee, weekday lunch, weekend brunch and passers-by, plus catering. Ten more orders a week from lunch or brunch is worth about 2.5 times as much as from morning coffee.
+- **How customers find you, and how a business sells.** The funnel from noticing Kōwhai to becoming a regular, and catering's enquiry → quote → booking. The tool shows which step is worth fixing.
+- **Does advertising pay? (🟢 maths, 🔴 measuring it)**
+  - The $400 Winter warmers ad had to bring about 59 extra orders, under 2 a day.
+  - Telling that apart from normal day-to-day swings would take about 620 days with the ad and 620 without.
+  - The evidence on measuring ads is in the lesson: Lewis & Rao's 25 experiments, and eBay's search ads.
+  - Return on ad spend counts sales, not profit, so a high figure can still be a loss.
+- **Reviews and word of mouth (🟡).**
+  - One more star meant 5–9% more revenue for independent restaurants; half a star is worth $7,600–$13,600 a year to Kōwhai.
+  - Replying to reviews helped hotels a little.
+  - Fake or rewarded reviews break the Fair Trading Act.
+- **Loyalty schemes and repeat customers.**
+  - The stamp card must bring about 34 extra coffees a week to pay for itself.
+  - Loyalty programs raise how often people buy (🟡).
+  - The "5% more retention = 25–95% more profit" claim gets 🔴.
+  - Double jeopardy gets 🟡.
+  - The anti-spam law (Unsolicited Electronic Messages Act 2007) needs consent and a working unsubscribe for email and text offers.
+- **What a customer is worth.**
+  - A weekday coffee regular is worth about $2,100 against $133 to win one, if the ad won three.
+  - The answer hangs on the retention guess.
+
+People is now Part 8 and Planning and strategy Part 9; lesson addresses haven't changed. Customer lifetime value moved from Part 6's glossary to Part 7. 13 new terms and 8 new drills. Plan, sources and build notes are in `docs/CUSTOMERS-SALES.md`.
 
 ## 2026-12-04
 

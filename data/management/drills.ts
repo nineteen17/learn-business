@@ -684,8 +684,120 @@ const npsDrill: Drill = {
 
 /* ───────────── Part 7 ───────────── */
 
+const segmentValue: Drill = {
+  key: "mgmt-segment-value", title: "What a segment is worth", part: 7, group: "calculate", learn: learn("customers", "segments"),
+  blurb: "Extra orders a week from a segment, turned into contribution a year.",
+  make: (rng) => {
+    const orders = pick(rng, [5, 10, 15, 20, 25]);
+    const spend = pick(rng, [5.5, 6, 6.5, 12, 14.5, 16, 18]);
+    const ratio = int(rng, 60, 75);
+    const ans = Math.round(orders * spend * (ratio / 100) * 52);
+    return num(`Kōwhai could win **${orders} more orders a week** from a [[market-segment|segment]] that spends **${$(spend)}** an order (ex GST). The contribution margin is **${ratio}%**. How much contribution would that add in a year of 52 weeks? (To the nearest dollar.)`, ans,
+      `${orders} orders × ${$(spend)} × ${ratio}% × 52 weeks = **${$$(ans)}** a year.`, { tolerance: 1, hint: "Whole dollars" });
+  },
+};
+
+const funnelDrill: Drill = {
+  key: "mgmt-funnel", title: "Through the funnel", part: 7, group: "calculate", learn: learn("customers", "finding-customers"),
+  blurb: "Multiply the conversion rates to find how many reach the end.",
+  make: (rng) => {
+    const start = pick(rng, [200, 300, 400, 500, 800, 1000]);
+    const a = pick(rng, [60, 70, 80, 90]), b = pick(rng, [20, 30, 40, 50]), c = pick(rng, [30, 40, 50, 60]);
+    const ans = Math.round(start * a * b * c / 1e6);
+    return num(`**${start}** people work in a new building nearby. **${a}%** notice Kōwhai, **${b}%** of those try it, and **${c}%** of those come back and become regulars. How many new regulars is that? (To the nearest whole person.)`, ans,
+      `Multiply along the [[sales-funnel|funnel]]: ${start} × ${a}% = ${r2(start * a / 100)}; × ${b}% = ${r2(start * a * b / 1e4)}; × ${c}% = ${r2(start * a * b * c / 1e6)}, about **${ans}** regulars. (Not ${start} × (${a}% + ${b}% + ${c}%): rates are multiplied, not added.)`, { unit: "", tolerance: 1, hint: "A whole number of people" });
+  },
+};
+
+const adBreakEven: Drill = {
+  key: "mgmt-ad-breakeven", title: "An ad's break-even", part: 7, group: "calculate", learn: learn("customers", "advertising"),
+  blurb: "How many extra orders an ad must cause to pay for itself.",
+  make: (rng) => {
+    const cost = pick(rng, [200, 300, 400, 500, 600, 800]);
+    const ratio = int(rng, 60, 75);
+    const order = pick(rng, [8, 9, 9.75, 10, 12]);
+    const sales = cost / (ratio / 100);
+    const ans = Math.ceil(sales / order);
+    return num(`Kōwhai spends **${$$(cost)}** (ex GST) on a month of ads. The contribution margin is **${ratio}%** and the average order is **${$(order)}**. How many **extra** orders must the ads cause to pay for themselves? (Round up to a whole order.)`, ans,
+      `[[incremental-sales|Extra sales]] needed = ${$$(cost)} ÷ ${ratio}% = ${$(r2(sales))}. ÷ ${$(order)} an order = ${r2(sales / order)}, so **${ans}** extra orders: about ${(ans / 30).toFixed(1)} a day over a month, which is hard to see among normal day-to-day swings.`, { unit: "", tolerance: 0, hint: "A whole number of orders" });
+  },
+};
+
+const starValueDrill: Drill = {
+  key: "mgmt-star-value", title: "What a better rating is worth", part: 7, group: "calculate", learn: learn("customers", "reviews"),
+  blurb: "Turn the evidence on star ratings into contribution a year.",
+  make: (rng) => {
+    const sales = pick(rng, [300_000, 400_000, 436_700, 500_000]);
+    const lift = pick(rng, [5, 6, 7, 8, 9]);
+    const stars = pick(rng, [0.5, 1]);
+    const ratio = int(rng, 60, 75);
+    const ans = Math.round(sales * lift / 100 * stars * ratio / 100);
+    return num(`An independent café has sales of **${$$(sales)}** a year and a contribution margin of **${ratio}%**. Suppose each extra star on its rating brings **${lift}%** more sales. What would **${stars === 1 ? "one more star" : "half a star more"}** add to contribution a year? (To the nearest dollar.)`, ans,
+      `${$$(sales)} × ${lift}% × ${stars} star${stars === 1 ? "" : "s"} × ${ratio}% = **${$$(ans)}** a year. (Studies found 5–9% more revenue per star for independents, almost nothing for chains.)`, { tolerance: 1, hint: "Whole dollars" });
+  },
+};
+
+const stampCardDrill: Drill = {
+  key: "mgmt-stamp-card", title: "Does the stamp card pay?", part: 7, group: "calculate", learn: learn("customers", "loyalty"),
+  blurb: "The extra coffees a loyalty card must bring to cover its free ones.",
+  make: (rng) => {
+    const coffees = pick(rng, [200, 250, 300, 400]);
+    const every = pick(rng, [8, 10, 12]);
+    const price = pick(rng, [4.8, 5, 5.2]);
+    const cost = pick(rng, [1.2, 1.3, 1.5]);
+    const free = coffees / every;
+    const ans = Math.round(free * price / (price - cost) * 10) / 10;
+    return num(`Regulars who'd come anyway get **1 free coffee for every ${every}**. They buy **${coffees}** coffees a week, and every reward is claimed. A coffee sells for **${$(price)}** ex GST and its ingredients and cup cost **${$(cost)}**. How many **extra** paid coffees a week must the card bring to break even? (One decimal place.)`, ans,
+      `Free coffees: ${coffees} ÷ ${every} = ${r2(free)} a week. Each would have been paid for, so the card gives away ${r2(free)} × ${$(price)} = ${$(r2(free * price))}. Each extra paid coffee earns ${$(price)} − ${$(cost)} = ${$(r2(price - cost))}. Extra coffees needed: ${$(r2(free * price))} ÷ ${$(r2(price - cost))} = **${ans.toFixed(1)}** a week.`, { unit: "", tolerance: 0.1, hint: "Coffees a week, one decimal place" });
+  },
+};
+
+const CUSTOMER_CLAIMS = [
+  ["Loyalty programs make people buy more often", "🟡 Works, with caveats", "A meta-analysis of 30 years of studies found they do, mainly in behaviour, not in how people feel; it depends on the design."],
+  ["A 5% rise in customer retention always raises profits by 25–95%", "🔴 Contested or unsupported", "It comes from a few firms' examples, not a general finding; tested on customer data, loyalty and profit were only weakly linked."],
+  ["Sales during an ad campaign show what the ad caused", "🔴 Contested or unsupported", "Experiments find ordinary estimates flatter ads: many buyers were coming anyway, and the noise hides small effects."],
+  ["For independent restaurants, a higher star rating brings more revenue", "🟡 Works, with caveats", "About 5–9% per star in one well-designed study (Seattle, Yelp); chains hardly moved."],
+  ["Replying to reviews lifts a business's rating a little", "🟡 Works, with caveats", "In a study of hotels, about 0.12 stars and more reviews; it hasn't been tested on cafés."],
+  ["Small brands have fewer buyers, who are also slightly less loyal", "🟡 Works, with caveats", "Double jeopardy is well replicated for packaged goods; less tested for a single local business."],
+] as const;
+
+const customerClaims: Drill = {
+  key: "mgmt-customer-claims", title: "Customer claims: how well supported?", part: 7, group: "classify", length: 6, learn: learn("customers", "loyalty"),
+  blurb: "Give each claim about customers and marketing its evidence badge.",
+  make: (rng) => fromBank(rng, CUSTOMER_CLAIMS, ["🟡 Works, with caveats", "🔴 Contested or unsupported"], (s) => `Which badge fits this claim? **${s}.**`),
+};
+
+const lifetimeValueDrill: Drill = {
+  key: "mgmt-lifetime-value", title: "Customer lifetime value", part: 7, group: "calculate", learn: learn("customers", "lifetime-value"),
+  blurb: "A customer's contribution over all the years they keep coming.",
+  make: (rng) => {
+    const visits = pick(rng, [50, 100, 150, 180]);
+    const spend = pick(rng, [6, 8, 10, 15]);
+    const ratio = pick(rng, [60, 65, 70]);
+    const retention = pick(rng, [50, 60, 70, 80]);
+    const yearly = visits * spend * ratio / 100;
+    const ans = Math.round(yearly / (1 - retention / 100));
+    return num(`A regular visits **${visits}** times a year and spends **${$(spend)}** each time (ex GST). The contribution margin is **${ratio}%**, and each year **${retention}%** of regulars keep coming. Ignoring discounting, what's the regular's [[customer-lifetime-value|lifetime value]]? (To the nearest dollar.)`, ans,
+      `A year's contribution: ${visits} × ${$(spend)} × ${ratio}% = ${$$(r2(yearly))}. Expected years: 1 ÷ (1 − ${retention}%) = ${r2(1 / (1 - retention / 100))}. Lifetime value: ${$$(r2(yearly))} × ${r2(1 / (1 - retention / 100))} = **${$$(ans)}**.`, { tolerance: 2, hint: "Whole dollars" });
+  },
+};
+
+const acquisitionCostDrill: Drill = {
+  key: "mgmt-acquisition-cost", title: "What it costs to win a customer", part: 7, group: "calculate", learn: learn("customers", "lifetime-value"),
+  blurb: "Spend ÷ new customers won, compared with what they're worth.",
+  make: (rng) => {
+    const spend = pick(rng, [300, 400, 600, 900, 1200]);
+    const won = pick(rng, [2, 3, 4, 5, 6, 8]);
+    const ans = r2(spend / won);
+    return num(`A campaign cost **${$$(spend)}** and won **${won}** new regulars. ${won * 10} other customers bought during the campaign but were already regulars. What's the [[customer-acquisition-cost|customer acquisition cost]]?`, ans,
+      `Divide by the **new** customers only: ${$$(spend)} ÷ ${won} = **${$(ans)}** each. The existing regulars weren't won by the campaign, so they don't count.`);
+  },
+};
+
+/* ───────────── Part 8 ───────────── */
+
 const turnoverDrill: Drill = {
-  key: "mgmt-turnover", title: "The cost of replacing someone", part: 7, group: "calculate", learn: learn("people", "turnover-cost"),
+  key: "mgmt-turnover", title: "The cost of replacing someone", part: 8, group: "calculate", learn: learn("people", "turnover-cost"),
   blurb: "Add up hiring, training, lost speed and the gap.",
   make: (rng) => {
     const rate = int(rng, 26, 32);
@@ -711,7 +823,7 @@ const PAIRS = [
   ["Structured interview", "Handwriting analysis", "Handwriting analysis predicts essentially nothing."],
 ] as const;
 const hiringDrill: Drill = {
-  key: "mgmt-hiring", title: "Which hiring method predicts better?", part: 7, group: "classify", length: 5, learn: learn("people", "hiring"),
+  key: "mgmt-hiring", title: "Which hiring method predicts better?", part: 8, group: "classify", length: 5, learn: learn("people", "hiring"),
   blurb: "Pairs of methods, ranked by the evidence.",
   make: (rng) => {
     const [a, b, why] = pick(rng, PAIRS);
@@ -720,7 +832,7 @@ const hiringDrill: Drill = {
 };
 
 const trainingDrill: Drill = {
-  key: "mgmt-training-payback", title: "Training payback", part: 7, group: "calculate", learn: learn("people", "training"),
+  key: "mgmt-training-payback", title: "Training payback", part: 8, group: "calculate", learn: learn("people", "training"),
   blurb: "Training cost ÷ weekly gain = weeks to pay back.",
   make: (rng) => {
     const hours = int(rng, 4, 12);
@@ -744,7 +856,7 @@ const INCENTIVES = [
   ["Tips go to whoever is on the till, and the kitchen stops helping at the counter", "Rewarding A while hoping for B", "Pay rewarded one role's contact with customers, not the teamwork the café needs."],
 ] as const;
 const incentiveDrill: Drill = {
-  key: "mgmt-incentive", title: "When incentives go wrong", part: 7, group: "classify", length: 5, learn: learn("people", "pay-and-incentives"),
+  key: "mgmt-incentive", title: "When incentives go wrong", part: 8, group: "classify", length: 5, learn: learn("people", "pay-and-incentives"),
   blurb: "Name the problem.",
   make: (rng) => fromBank(rng, INCENTIVES, INCENTIVES.map((x) => x[1]), (s) => `What's going wrong? **${s}.**`),
 };
@@ -761,12 +873,12 @@ const CLAIMS = [
   ["Herzberg's hygiene factors can't motivate, only prevent dissatisfaction", "🔴 Contested or unsupported", "The split mostly appears with one interview method; others don't reproduce it."],
 ] as const;
 const claimCheck: Drill = {
-  key: "mgmt-claim-check", title: "How well supported is it?", part: 7, group: "classify", length: 6, learn: learn("people", "weak-theories"),
+  key: "mgmt-claim-check", title: "How well supported is it?", part: 8, group: "classify", length: 6, learn: learn("people", "weak-theories"),
   blurb: "Give each management claim its evidence badge.",
   make: (rng) => fromBank(rng, CLAIMS, ["🟡 Works, with caveats", "🔴 Contested or unsupported"], (s) => `Which badge fits this claim? **${s}.**`),
 };
 
-/* ───────────── Part 8 ───────────── */
+/* ───────────── Part 9 ───────────── */
 
 const PLAN_LEVELS = [
   ["Good coffee and simple fresh food, fast, for the people who work and live on the street", "Mission", "What the business is for, in a sentence: no number, no date."],
@@ -779,7 +891,7 @@ const PLAN_LEVELS = [
 ] as const;
 
 const planLevel: Drill = {
-  key: "mgmt-plan-level", title: "Mission, goal, plan or measure?", part: 8, group: "classify", length: 6, learn: learn("strategy", "mission-and-plans"),
+  key: "mgmt-plan-level", title: "Mission, goal, plan or measure?", part: 9, group: "classify", length: 6, learn: learn("strategy", "mission-and-plans"),
   blurb: "Where does each statement sit in the plan?",
   make: (rng) => fromBank(rng, PLAN_LEVELS, ["Mission", "Goal", "Plan", "Measure"], (s) => `In Kōwhai's plan, what is this? **${s}**`),
 };
@@ -795,7 +907,7 @@ const MODEL_BOXES = [
 ] as const;
 
 const businessModelDrill: Drill = {
-  key: "mgmt-business-model", title: "Which box?", part: 8, group: "classify", length: 6, learn: learn("strategy", "business-model"),
+  key: "mgmt-business-model", title: "Which box?", part: 9, group: "classify", length: 6, learn: learn("strategy", "business-model"),
   blurb: "Place each part of Kōwhai's business model.",
   make: (rng) => fromBank(rng, MODEL_BOXES, ["Customers", "What they get", "How they're reached", "How it makes money", "What it needs", "What it costs"], (s) => `Which box of the [[business-model|business model]] is this? **${s}**`),
 };
@@ -810,7 +922,7 @@ const STRATEGIES = [
 ] as const;
 
 const strategyDrill: Drill = {
-  key: "mgmt-generic-strategy", title: "Cost, difference or focus?", part: 8, group: "classify", length: 5, learn: learn("strategy", "competitive-strategy"),
+  key: "mgmt-generic-strategy", title: "Cost, difference or focus?", part: 9, group: "classify", length: 5, learn: learn("strategy", "competitive-strategy"),
   blurb: "Which of Porter's generic strategies is each café following?",
   make: (rng) => fromBank(rng, STRATEGIES, ["Cost leadership", "Differentiation", "Focus"], (s) => `Which [[generic-strategies|generic strategy]]? **${s}**`),
 };
@@ -826,7 +938,7 @@ const FORCE_BANK = [
 ] as const;
 
 const forcesDrill: Drill = {
-  key: "mgmt-five-forces", title: "Which force?", part: 8, group: "classify", length: 6, learn: learn("strategy", "five-forces"),
+  key: "mgmt-five-forces", title: "Which force?", part: 9, group: "classify", length: 6, learn: learn("strategy", "five-forces"),
   blurb: "Name the force behind each pressure on Kōwhai's profits.",
   make: (rng) => fromBank(rng, FORCE_BANK, ["Rivalry", "New entrants", "Substitutes", "Buyers' power", "Suppliers' power"], (s) => `Which of the [[five-forces|five forces]] is this? **${s}**`),
 };
@@ -841,13 +953,13 @@ const FAD_BANK = [
 ] as const;
 
 const fadDrill: Drill = {
-  key: "mgmt-fad-check", title: "Which check fails?", part: 8, group: "classify", length: 6, learn: learn("strategy", "spotting-fads"),
+  key: "mgmt-fad-check", title: "Which check fails?", part: 9, group: "classify", length: 6, learn: learn("strategy", "spotting-fads"),
   blurb: "A new idea sounds great. Which of the six checks does it fail?",
   make: (rng) => fromBank(rng, FAD_BANK, FAD_BANK.map((f) => f[1]), (s) => `Spotting a [[management-fad|fad]]: **${s}.** Which check does it fail?`),
 };
 
 const scenarioDrill: Drill = {
-  key: "mgmt-scenario", title: "A scenario's profit", part: 8, group: "calculate", learn: learn("strategy", "risk-and-scenarios"),
+  key: "mgmt-scenario", title: "A scenario's profit", part: 9, group: "calculate", learn: learn("strategy", "risk-and-scenarios"),
   blurb: "Sales change, margin change: what's the profit in this scenario?",
   make: (rng) => {
     const sales = int(rng, 40, 60) * 10_000;
@@ -864,7 +976,7 @@ const scenarioDrill: Drill = {
 };
 
 const growthDrill: Drill = {
-  key: "mgmt-growth", title: "A growth option", part: 8, group: "calculate", learn: learn("strategy", "growth"),
+  key: "mgmt-growth", title: "A growth option", part: 9, group: "calculate", learn: learn("strategy", "growth"),
   blurb: "Break-even sales and payback for a way to grow.",
   make: (rng) => {
     const ratio = int(rng, 40, 70);
@@ -884,7 +996,7 @@ const growthDrill: Drill = {
 };
 
 const survivalDrill: Drill = {
-  key: "mgmt-survival", title: "Survival rates", part: 8, group: "calculate", learn: learn("strategy", "business-survival"),
+  key: "mgmt-survival", title: "Survival rates", part: 9, group: "calculate", learn: learn("strategy", "business-survival"),
   blurb: "Turn Stats NZ's survival rates into numbers of businesses.",
   make: (rng) => {
     const which = rng() < 0.5 ? "hospitality" : "all";
@@ -903,7 +1015,9 @@ export const MGMT_DRILLS: Drill[] = [
   breakEvenDrill, mixDrill, mosDrill, specialOrderDrill, makeOrBuyDrill, keepDropDrill, bottleneckDrill,
   budgetApproach, flexDrill, volumeDrill, materialDrill, budgetGames,
   forecastDrill, rosterDrill, breaksDrill, queueDrill, parDrill, eoqDrill, usageDrill, earlyPayDrill, valueStep,
-  leadLag, primeCostDrill, goodhartDrill, npsDrill, turnoverDrill, hiringDrill, trainingDrill, incentiveDrill, claimCheck,
+  leadLag, primeCostDrill, goodhartDrill, npsDrill,
+  segmentValue, funnelDrill, adBreakEven, starValueDrill, stampCardDrill, customerClaims, lifetimeValueDrill, acquisitionCostDrill,
+  turnoverDrill, hiringDrill, trainingDrill, incentiveDrill, claimCheck,
   planLevel, businessModelDrill, strategyDrill, forcesDrill, fadDrill, scenarioDrill, growthDrill, survivalDrill,
 ];
 

@@ -6,7 +6,7 @@ const $0 = (n: number) => money(n, { dp: 0 });
 const pc = (n: number, dp = 1) => pct(n, dp);
 const share = REPLACE_LEO.total / LEO_YEAR.pay;
 
-/** Part 7 · People */
+/** Part 8 · People */
 export const TOPICS_7: Topic[] = [
   {
     slug: "turnover-cost",

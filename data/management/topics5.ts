@@ -122,7 +122,7 @@ Across a week, the rule asks for about **${decRule}** person-hours in December, 
 
 The hidden costs:
 
-• Staff who can't plan childcare, study or a second job leave, and replacing them is expensive (Part 7).
+• Staff who can't plan childcare, study or a second job leave, and replacing them is expensive (Part 8).
 • Experienced staff are faster and make fewer mistakes; constant churn means more trainees on the floor.
 • Uncertain hours mean uncertain pay, which people notice.
 

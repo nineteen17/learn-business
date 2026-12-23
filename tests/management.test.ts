@@ -25,6 +25,8 @@ import { profitAndLoss } from "@/lib/engine/statements";
 import { EMPLOYEES, MONTHLY_SALES } from "@/data/business";
 import * as O from "@/data/management/operations";
 import * as PF from "@/data/management/performance";
+import * as CU from "@/data/management/customers";
+import { acquisitionCost, adBreakEvenSales, daysToDetect, expectedYears, funnel, lifetimeValue, roas, stampCard, starValue } from "@/lib/management/customers";
 import { nps, primeCost, replacementCost, trainingPayback } from "@/lib/management/people";
 import { discountRate, eoq, littlesLaw, processTime, queueWait, simulatePar, stockCost } from "@/lib/management/operations";
 
@@ -313,7 +315,7 @@ describe("management: Part 5, operations", () => {
   });
 });
 
-describe("management: Parts 6–7, performance and people", () => {
+describe("management: Parts 6 and 8, performance and people", () => {
   it("the dashboard comes from the books, month by month", () => {
     expect(PF.DASHBOARD.length).toBe(STAFF_BY_MONTH.length);
     for (const d of PF.DASHBOARD) {
@@ -347,6 +349,59 @@ describe("management: Parts 6–7, performance and people", () => {
   });
 });
 
+describe("management: Part 7, customers and sales", () => {
+  it("the four segments add up to the books' café sales and orders", () => {
+    const orders = CU.SEGMENTS.reduce((s, x) => s + CU.segmentDay(x).orders, 0);
+    const sales = CU.SEGMENTS.reduce((s, x) => s + CU.segmentDay(x).sales, 0);
+    expect(orders).toBeCloseTo(BOOKS.cafeSales / 365 / O.AVG_ORDER, 6);
+    expect(Math.abs(sales * 365 - BOOKS.cafeSales)).toBeLessThan(365); // passers-by's spend is rounded to the cent
+    const passers = CU.SEGMENTS.find((x) => x.key === "passers")!;
+    expect(passers.spend).toBeGreaterThan(6);
+    expect(passers.spend).toBeLessThan(10);
+    expect(CU.tenMoreAWeek(CU.SEGMENTS[0])).toBeCloseTo(10 * 5.9 * F.CONTRIBUTION.ratio * 52, 6);
+  });
+  it("the Winter warmers ad is $400 + GST of advertising in August 2026's books, and catering is five jobs", () => {
+    const ad = DURING_YEAR.find((t) => t.title === "Social media advertising")!;
+    expect(ad.date.slice(0, 7)).toBe(CU.WINTER_AD.month);
+    expect(ad.lines.find((l) => l.account === "617")?.debit).toBe(CU.WINTER_AD.cost);
+    const catering = [...DURING_YEAR, ...ADJUSTMENTS].filter((t) => t.lines.some((l) => l.account === "410" && l.credit));
+    expect(catering.length).toBe(CU.CATERING_YEAR.jobs);
+    expect(catering.reduce((s, t) => s + t.lines.filter((l) => l.account === "410").reduce((a, l) => a + (l.credit ?? 0), 0), 0)).toBe(CU.CATERING_YEAR.sales);
+  });
+  it("funnels multiply; the office funnel loses most at the first visit", () => {
+    expect(funnel(400, [0.8, 0.4, 0.5, 0.4])).toEqual([400, 320, 128, 64, 25.6]);
+    expect(CU.funnelCounts(CU.FUNNELS[1])).toEqual([25, 20, 5]);
+    expect(CU.funnelCounts(CU.FUNNELS[1])[2]).toBe(CU.CATERING_YEAR.jobs);
+  });
+  it("the ad: about $576 of extra sales, 59 orders, under 2 a day, and hundreds of days to detect", () => {
+    expect(adBreakEvenSales(400, 0.5)).toBe(800);
+    expect(CU.AD_SALES_NEEDED).toBeCloseTo(400 / F.CONTRIBUTION.ratio, 6);
+    expect(Math.round(CU.AD_ORDERS_NEEDED)).toBe(59);
+    expect(daysToDetect(10, 10)).toBe(16);
+    expect(CU.AD_DAYS_TO_DETECT).toBeGreaterThan(500);
+    expect(roas(2000, 400)).toBe(5);
+  });
+  it("reviews: half a star is worth $7,600 to $13,600 a year, as the glossary says", () => {
+    expect(starValue(100_000, 0.05, 1, 0.5)).toBe(2500);
+    expect(Math.round(CU.HALF_STAR.low / 100) * 100).toBe(7600);
+    expect(Math.round(CU.HALF_STAR.high / 100) * 100).toBe(13600);
+  });
+  it("the stamp card: 22.5 free coffees a week, about 34 extra needed", () => {
+    const r = stampCard({ coffees: 100, every: 10, unredeemed: 0, price: 5, cost: 1, appFee: 0 });
+    expect(r).toMatchObject({ rewards: 10, lost: 50, perExtra: 4, extraNeeded: 12.5, discount: 0.1 });
+    expect(CU.CARD_RESULT.rewards).toBeCloseTo(22.5, 6);
+    expect(Math.round(CU.CARD_RESULT.extraNeeded)).toBe(34);
+  });
+  it("lifetime value: the formula, the glossary's $2,100 coffee regular and $133 acquisition cost", () => {
+    expect(lifetimeValue(100, 0, 0)).toBe(100);
+    expect(lifetimeValue(100, 0.5, 0)).toBe(200);
+    expect(expectedYears(0.7)).toBeCloseTo(3.333, 3);
+    expect(Math.round(CU.typeValue(CU.CUSTOMER_TYPES[0]) / 100) * 100).toBe(2100);
+    expect(Math.round(acquisitionCost(400, 3))).toBe(133);
+    expect(CU.typeValue(CU.CUSTOMER_TYPES[0])).toBeGreaterThan(CU.typeValue(CU.CUSTOMER_TYPES[2]) * 3);
+  });
+});
+
 describe("management: badges and sources", () => {
   it("every 🟡 and 🔴 claim cites a review or study; every 🟢 a textbook", () => {
     for (const { topic } of ALL_TOPICS) for (const c of topic.claims) expect(claimProblems(c), `${topic.slug}: ${c.claim}`).toBeNull();
@@ -362,7 +417,7 @@ describe("management: badges and sources", () => {
   });
 });
 
-describe("management: Part 8, planning and strategy", () => {
+describe("management: Part 9, planning and strategy", () => {
   it("splits year 2's actual results into variable and fixed, and the profit adds back", () => {
     expect(S.Y2.sales).toBe(STATIC.actual.revenue);
     expect(S.Y2.sales * S.Y2.ratio - S.Y2.fixed + S.Y2.otherIncome).toBeCloseTo(STATIC.actual.profitBeforeTax, 2);
@@ -392,8 +447,10 @@ describe("management: Part 8, planning and strategy", () => {
 });
 
 describe("management: content", () => {
-  it("has all eight Parts built", () => {
-    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8, 6, 7, 9]);
+  it("has all nine Parts built, numbered in order", () => {
+    expect(PARTS.map((p) => p.topics.length)).toEqual([6, 7, 7, 7, 8, 6, 6, 7, 9]);
+    expect(PARTS.map((p) => p.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(PARTS.map((p) => p.slug).slice(6)).toEqual(["customers", "people", "strategy"]);
     expect(LATER_PARTS).toEqual([]);
     expect(new Set(ALL_TOPICS.map((x) => x.topic.slug)).size).toBe(ALL_TOPICS.length);
   });

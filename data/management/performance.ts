@@ -1,5 +1,5 @@
 /**
- * Figures for Part 6 (measuring performance) and Part 7 (people). Monthly sales, purchases, staff costs and hours come
+ * Figures for Part 6 (measuring performance) and Part 8 (people). Monthly sales, purchases, staff costs and hours come
  * from Kōwhai's books; the hiring, training and survey figures are assumed, and labelled on the pages.
  */
 import { LEO_HOURS } from "@/data/books/year";

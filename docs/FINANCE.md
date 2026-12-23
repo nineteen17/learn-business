@@ -62,7 +62,7 @@ The aim is **the corporate finance and investments half of a business degree**, 
 | Dividends and imputation | Accounting (recording them, the imputation credit account) | Payout policy and how imputation changes the case for debt |
 | Depreciation and tax | Accounting (depreciation, tax returns) | Tax as a cash flow in investment decisions; the depreciation tax shield |
 | Early-payment discounts; payback | Management Parts 5 and 7 | Trade credit as a source of finance; payback against NPV |
-| Growth options (second site) | Management Part 8 (contribution, capacity, payback) | Whether it's worth it (NPV) and how to fund it |
+| Growth options (second site) | Management Part 9 (contribution, capacity, payback) | Whether it's worth it (NPV) and how to fund it |
 | Interest rates, the OCR, money | Economics (how banks and the OCR work) | What a loan costs Kōwhai; fixed against floating |
 | Risk and uncertainty; behavioural biases | Economics Part 4 | Risk premiums, diversification, behavioural finance |
 | Directors' duties, the solvency test | Law (planned) | Only what the finance decision needs |

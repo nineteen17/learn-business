@@ -1,6 +1,6 @@
 # Plan: Management · Customers and sales (a new Part)
 
-Status: **plan only, not built** (written 2026-12-23). The Management course's rules apply (docs/MANAGEMENT.md): an evidence badge on every claim, Kōwhai's real figures, a tool per topic, and a beginner explanation for every term.
+Status: **built 2026-12-23** (planned the same day). What was built, and what changed from the plan, is at the end. The Management course's rules apply (docs/MANAGEMENT.md): an evidence badge on every claim, Kōwhai's real figures, a tool per topic, and a beginner explanation for every term.
 
 ## Why
 
@@ -127,3 +127,22 @@ A source that can't be confirmed on the build date is dropped, and its claim is 
 3. Renumber People → 8 and Strategy → 9, then update the course home, MANAGEMENT.md, menus and the study deck.
 4. Tests (figures add up to the books, every claim passes the badge rule), drills, cards, and a visual check on phone and desktop.
 5. CHANGELOG, then commit and push.
+
+## Built (2026-12-23)
+
+- **Lessons:** `data/management/topicsCustomers.ts` (6 topics, 17 badged claims). The Part is `/management/customers`, Part 7; People is now Part 8 and Strategy Part 9 (lesson URLs unchanged).
+- **Figures:** `data/management/customers.ts`.
+  - From the books, and tested: café sales and orders, the margin, the $400 + GST Winter warmers ad (August 2026), and catering at $6,000 from **five** jobs (four invoiced, plus one done in March and accrued at year end; the plan's "six" was wrong).
+  - Assumed and labelled: the segment split (passers-by's spend is worked out so the four segments add up to the books), the funnel rates, the day-to-day swing in orders, the rating, the stamp card and the retention rates.
+- **Maths:** `lib/management/customers.ts`: funnel, ad break-even, days a test needs (5% significance, 80% power), ROAS, the value of a star, the stamp card, lifetime value (first year in full, later years kept and discounted), expected years, acquisition cost.
+- **Tools:** `components/management/CustomerTools.tsx`: segments, funnel (office block and catering), ad test (simulated weeks with and without the ad), star value, stamp card, lifetime value.
+- **Study:** 13 glossary terms in a new "Customers and sales" topic (customer lifetime value moved here from Part 6), and 8 drills.
+- **Sources:** all checked on 23 December 2026.
+  - The 7 OpenStax *Principles of Marketing* sections were read on openstax.org. §2.4 defines CLV and CAC; it also repeats "cheaper to keep a customer than find one", which the loyalty topic puts in context.
+  - The studies were checked against their publishers' records.
+  - The Unsolicited Electronic Messages Act was read on legislation.govt.nz: s 4 defines consent (express, inferred or deemed), s 9 bans unsolicited messages (an unsubscribe takes effect after 5 working days), and s 11 requires the unsubscribe facility.
+  - Luca's Yelp study was already a Management source (Part 6), so it was reused.
+- **Added beyond the plan:**
+  - Proserpio & Zervas (2017) on replying to reviews (🟡).
+  - Fair Trading Act s 9 for fake reviews (reusing the Law course's source).
+- **Checks:** 948 tests passed; the build's link check found 11,593 links in 478 pages, none broken. The 6 pages and the Part page were checked at 390px (no sideways scrolling, no script errors) and on desktop.

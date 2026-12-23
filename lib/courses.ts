@@ -26,7 +26,7 @@ export const COURSES: Course[] = [
   {
     id: "management", title: "Management", href: "/management", built: true,
     question: "How do we run it well, day to day?",
-    blurb: "Costing and pricing, break-even, budgets, rosters, stock and suppliers, performance and planning.",
+    blurb: "Costing and pricing, break-even, budgets, rosters, stock and suppliers, performance, customers and sales, people and planning.",
   },
   {
     id: "finance", title: "Business finance", href: "/finance", built: true,

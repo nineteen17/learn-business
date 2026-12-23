@@ -6,7 +6,12 @@
  *
  * Checked 1 December 2026 (Parts 3–4's added the same day): the OpenStax sections from the book's own contents; the studies from their
  * publishers' records (Crossref) and abstracts.
+ * Part 7 (Customers and sales) added 23 December 2026: the OpenStax Principles of Marketing sections read on openstax.org; the
+ * studies from their publishers' records and abstracts (RePEc, NBER, HBS); the Unsolicited Electronic Messages Act read on
+ * legislation.govt.nz (version as at 28 October 2021).
  */
+import { LAW_SOURCES } from "@/data/law/sources";
+
 export type SourceKind = "textbook" | "law" | "survey" | "review" | "study" | "original";
 
 export interface Source {
@@ -22,6 +27,13 @@ const os = (slug: string, section: string, name: string): Source => ({
   kind: "textbook",
   title: `OpenStax, Principles of Accounting, Volume 2: Managerial Accounting, ${section} "${name}"`,
   url: `${OS}${slug}`,
+});
+
+const MK = "https://openstax.org/books/principles-marketing/pages/";
+const mk = (slug: string, section: string, name: string): Source => ({
+  kind: "textbook",
+  title: `OpenStax, Principles of Marketing, ${section} "${name}"`,
+  url: `${MK}${slug}`,
 });
 
 export const SOURCES = {
@@ -399,6 +411,62 @@ export const SOURCES = {
     url: "https://doi.org/10.1023/A:1024433630958",
     finding: "US Census data: about half of new employer firms survived beyond four years, and about a third of the owners of closed businesses said the business was successful when it closed. Closure isn't the same as failure.",
   },
+  /* ───────────── Part 7: customers and sales ───────────── */
+  osmkSegment: mk("5-1-market-segmentation-and-consumer-markets", "5.1", "Market Segmentation and Consumer Markets"),
+  osmkTarget: mk("5-5-selecting-target-markets", "5.5", "Selecting Target Markets"),
+  osmkMetrics: mk("2-4-marketing-plan-progress-using-metrics", "2.4", "Marketing Plan Progress Using Metrics"),
+  osmkAdMetrics: mk("14-3-the-use-of-metrics-to-measure-advertising-campaign-effectiveness", "14.3", "The Use of Metrics to Measure Advertising Campaign Effectiveness"),
+  osmkSelling: mk("15-3-steps-in-the-personal-selling-process", "15.3", "Steps in the Personal Selling Process"),
+  osmkSalesPromo: mk("15-6-main-types-of-sales-promotion", "15.6", "Main Types of Sales Promotion"),
+  osmkChannels: mk("17-1-the-use-and-value-of-marketing-channels", "17.1", "The Use and Value of Marketing Channels"),
+  lewisRao: {
+    kind: "study",
+    title: "Lewis & Rao (2015), \"The Unfavorable Economics of Measuring the Returns to Advertising\", Quarterly Journal of Economics 130(4), 1941–1973",
+    url: "https://doi.org/10.1093/qje/qjv023",
+    finding: "25 large online ad field experiments at US retailers and brokerages: one person's purchases swing so much more than an ad's effect that the median 95% confidence interval on a campaign's return was over 100 percentage points wide. Telling a good campaign from a bad one could need over 10 million person-weeks.",
+  },
+  blakeNoskoTadelis: {
+    kind: "study",
+    title: "Blake, Nosko & Tadelis (2015), \"Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment\", Econometrica 83(1), 155–174",
+    url: "https://doi.org/10.3982/ECTA12423",
+    finding: "eBay switched its search ads off in some areas: brand-keyword ads brought no measurable short-term benefit (buyers came through the free results instead), and the returns on other ads were a fraction of the usual estimates, because most clicks came from frequent buyers who'd have bought anyway.",
+  },
+
+  proserpioZervas: {
+    kind: "study",
+    title: "Proserpio & Zervas (2017), \"Online Reputation Management: Estimating the Impact of Management Responses on Consumer Reviews\", Marketing Science 36(5), 645–665",
+    url: "https://doi.org/10.1287/mksc.2017.1043",
+    finding: "Hotels that started replying to TripAdvisor reviews (compared with the same hotels on Expedia, where they don't reply) saw ratings rise about 0.12 stars and 12% more reviews; they got fewer, but longer, negative reviews.",
+  },
+  belliLoyalty: {
+    kind: "review",
+    title: "Belli, O'Rourke, Carrillat, Pupovac, Melnyk & Napolova (2022), \"40 years of loyalty programs: how effective are they? Generalizations from a meta-analysis\", Journal of the Academy of Marketing Science 50(1), 147–173",
+    url: "https://doi.org/10.1007/s11747-021-00804-z",
+    finding: "429 effect sizes from studies between 1990 and 2020: loyalty programs do increase loyalty, mainly behaviour (buying more often), much less attitude (how people feel about the brand). The effect depends on the program's design and the industry.",
+  },
+  reichheldSasser: {
+    kind: "original",
+    title: "Reichheld & Sasser (1990), \"Zero Defections: Quality Comes to Services\", Harvard Business Review, September–October 1990",
+    url: "https://hbr.org/1990/09/zero-defections-quality-comes-to-services",
+  },
+  reinartzKumar: {
+    kind: "study",
+    title: "Reinartz & Kumar (2002), \"The Mismanagement of Customer Loyalty\", Harvard Business Review, July 2002",
+    url: "https://hbr.org/2002/07/the-mismanagement-of-customer-loyalty",
+    finding: "In four companies' customer databases, the link between how long customers stayed and how profitable they were was weak to moderate: some long-standing customers were barely profitable, and some short-term ones very profitable.",
+  },
+  ehrenbergDj: {
+    kind: "review",
+    title: "Ehrenberg, Goodhardt & Barwise (1990), \"Double Jeopardy Revisited\", Journal of Marketing 54(3), 82–91",
+    url: "https://doi.org/10.1177/002224299005400307",
+    finding: "Across many product categories, smaller brands have far fewer buyers, and those buyers also buy them slightly less often: the 'double jeopardy' pattern, with its theory, exceptions and implications.",
+  },
+  uema: {
+    kind: "law",
+    title: "Unsolicited Electronic Messages Act 2007, sections 4 (meaning of consent), 9 (unsolicited commercial messages must not be sent) and 11 (a functional unsubscribe facility)",
+    url: "https://www.legislation.govt.nz/act/public/2007/7/en/latest/",
+  },
+  ftaMisleading: { kind: "law", title: LAW_SOURCES.ftaMisleading.title, url: LAW_SOURCES.ftaMisleading.url },
   kasavanaSmith: { kind: "original", title: "Kasavana & Smith (1982), Menu Engineering: A Practical Guide to Menu Analysis (Hospitality Publications)" },
   kaplanAnderson: {
     kind: "original",
