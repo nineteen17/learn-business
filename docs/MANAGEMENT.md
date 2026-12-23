@@ -1,6 +1,6 @@
 # Plan: 🧭 Management (course 3)
 
-Status: **all five phases built** (framework and Parts 1–4 on 2026-12-01, Parts 5–8 on 2026-12-02). A ninth Part, **Customers and sales**, is planned in `docs/CUSTOMERS-SALES.md` (not built).
+Status: **all five phases built** (framework and Parts 1–4 on 2026-12-01, Parts 5–8 on 2026-12-02). A new Part 7, **Customers and sales** (People and Strategy become 8 and 9), is planned in `docs/CUSTOMERS-SALES.md` (not built).
 
 ## Why
 
